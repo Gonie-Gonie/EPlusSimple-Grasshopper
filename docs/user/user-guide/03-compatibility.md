@@ -117,6 +117,12 @@ current-regulation floors it uses the construction prescribed for the model's
 current climate region. The explicit, vintage-regulation, and current-regulation
 floor cases all match the EPlusSimple 0.8.2 summary property.
 
+Water, steam, and electric baseboards authored with a positive radiant fraction
+assign radiant heat to the zone surfaces in proportion to their areas. The
+people fraction is zero. EPlusSimple 0.8.2 leaves the receivers empty, which
+EnergyPlus 26.2 rejects. The standard GRM conversion uses a zero radiant
+fraction. The design-day comparison exercised all three types at 0.21.
+
 The 0.2.0 compatibility suite compares 11 paired Python/C# engineering cases in
 66 declared stages covering GRM cross-read, authored and expanded IDF,
 EnergyPlus 26.2 execution, GRR values, and diagnostics. The host gates also

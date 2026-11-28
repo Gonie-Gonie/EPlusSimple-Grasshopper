@@ -24,6 +24,9 @@ version exactly. The tag for version `0.2.0` is `v0.2.0`.
 - Accept signed photovoltaic azimuths between -360° and 360° in SimpleDragon.
   Single and batch simulations use the upstream electric radiant floor setpoint
   and recalculate results cached under the previous execution profile.
+- Distribute positive radiant heat from water, steam and electric baseboards
+  by zone surface area. Compare native output and upstream exports in nine
+  EnergyPlus design-day runs. The zero-fraction GRM default is preserved.
 - Preserve saved wires, parameter IDs and existing settings when earlier
   Grasshopper definitions reopen with the new optional inputs.
 

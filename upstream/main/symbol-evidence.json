@@ -1,5 +1,5 @@
 {
-  "content_sha256": "sha256:fec7ae6991175b1d50b914c681b33ec1d7af66f16e4af352ec8f719c819433bd",
+  "content_sha256": "sha256:d5bea0e24a63c69e11a622f2d3dd4b52001b108eabd1ea87357ce9f68029de1b",
   "entries": [
     {
       "implementation": {
@@ -14875,6 +14875,32 @@
     },
     {
       "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
+        "symbol": "Dragons.InvisibleDragon.Hvac.ElectricRadiator.Generate"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "Checks all emitted object fields and applicable assembled equipment-list, node, source-loop and radiant-construction fields in 2 current ElectricRadiator cases, with IDD defaults and binary numeric comparison. Positive radiant baseboards use the separately exercised receiver distribution.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:7bf0e3cb45affc792c537a88ac140aac07dd6f2a04bdc3d5ec00200067428778",
+          "id": "idragon-hvac-terminal-emission-electricradiator-to-idf-object-e1593192",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalEmissionTests.cs",
+          "test_source_sha256": "sha256:c14ab8c668520e81b953660aa9cc51c7bea6c90b347b70a7c023c51d3c3e16db",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalEmissionTests.EmitsTerminalEquipmentAndAppliesFloorLayersInPlace",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "ElectricRadiator.to_idf_object",
+      "upstream_symbol_hash": "sha256:e15931923550afa35476f5cdcf01c7bbfa434329b26fed648611f1b673303be5"
+    },
+    {
+      "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/VentilationAndPv.cs",
         "source_sha256": "sha256:04bb293e22a5a7e7f8d9cf667efee16d02b9ca6f0cd6ff5b4d0682490253e7f4",
         "symbol": "Dragons.InvisibleDragon.Hvac.EnergyRecoveryVentilator"
@@ -16357,6 +16383,32 @@
     },
     {
       "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/HydronicSupplySystems.cs",
+        "source_sha256": "sha256:c8e27de5f81cf6ba017765b001df115a3e60f0d98a87d40d9b1cc4eca0e6c58b",
+        "symbol": "Dragons.InvisibleDragon.Hvac.Radiator.Generate"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "Checks all emitted object fields and applicable assembled equipment-list, node, source-loop and radiant-construction fields in 6 current Radiator cases, with IDD defaults and binary numeric comparison. Positive radiant baseboards use the separately exercised receiver distribution.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:ddae740b3d16b749eb58ab5abcb68a6b25adae5260e3b61dcfcb874691f90e2b",
+          "id": "idragon-hvac-terminal-emission-radiator-to-idf-object-9b311c38",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalEmissionTests.cs",
+          "test_source_sha256": "sha256:c14ab8c668520e81b953660aa9cc51c7bea6c90b347b70a7c023c51d3c3e16db",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalEmissionTests.EmitsTerminalEquipmentAndAppliesFloorLayersInPlace",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Radiator.to_idf_object",
+      "upstream_symbol_hash": "sha256:9b311c387e8297dc88d1c195477130f70955fae2ba0cd092488c042146bfd777"
+    },
+    {
+      "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModel.cs",
         "source_sha256": "sha256:5f530b8536376ade4bf22b052420bc26d8e7563f0a78cf8d76d37a2fbd77f448",
         "symbol": "Dragons.InvisibleDragon.Model.EnergyModel.ToIdfDocument"
@@ -17047,6 +17099,32 @@
     },
     {
       "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModelIdfAssembler.cs",
+        "source_sha256": "sha256:8a407c15ee1d0f71a6b3acfe5480207fee725c5908b5df0adddc6ebaec2dcb39",
+        "symbol": "Dragons.InvisibleDragon.Model.EnergyModelIdfAssembler.AppendHvac"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "Checks all emitted object fields and applicable assembled equipment-list, node, source-loop and radiant-construction fields in 2 current SupplyGroup cases, with IDD defaults and binary numeric comparison. Positive radiant baseboards use the separately exercised receiver distribution.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:9c4fe8e72b108888096bb2ad459690046a5eed567bcc97fb92365327857fd243",
+          "id": "idragon-hvac-terminal-emission-supplygroup-to-idf-object-3f9c508c",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalEmissionTests.cs",
+          "test_source_sha256": "sha256:c14ab8c668520e81b953660aa9cc51c7bea6c90b347b70a7c023c51d3c3e16db",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalEmissionTests.EmitsTerminalEquipmentAndAppliesFloorLayersInPlace",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "SupplyGroup.to_idf_object",
+      "upstream_symbol_hash": "sha256:3f9c508c5b0d784d27bc327dfe65c84bd7d17ffc144615b852c37b59cbe51a41"
+    },
+    {
+      "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/HvacAbstractions.cs",
         "source_sha256": "sha256:5f4e46a7516055f0e73d0b6ec05895ec5f6d4f0f42d9e5e73adb8045fbd10fe7",
         "symbol": "Dragons.InvisibleDragon.Hvac.SupplySystem"
@@ -17200,6 +17278,32 @@
       ],
       "symbol": "SupplySystem.idf_objtypename",
       "upstream_symbol_hash": "sha256:658520082df92fc4c03d549af63dad643ecb1962a52d7ce52cc27db4c5486918"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/HvacAbstractions.cs",
+        "source_sha256": "sha256:5f4e46a7516055f0e73d0b6ec05895ec5f6d4f0f42d9e5e73adb8045fbd10fe7",
+        "symbol": "Dragons.InvisibleDragon.Hvac.SupplySystem.Generate"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "Checks all emitted object fields and applicable assembled equipment-list, node, source-loop and radiant-construction fields in 26 current SupplySystem cases, with IDD defaults and binary numeric comparison. Positive radiant baseboards use the separately exercised receiver distribution.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:1ca7e23c962bede96aa6ecc41dec0ce24044d80790f3d682edc1806ae5bcf55a",
+          "id": "idragon-hvac-terminal-emission-supplysystem-to-idf-object-18690953",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalEmissionTests.cs",
+          "test_source_sha256": "sha256:c14ab8c668520e81b953660aa9cc51c7bea6c90b347b70a7c023c51d3c3e16db",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalEmissionTests.EmitsTerminalEquipmentAndAppliesFloorLayersInPlace",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "SupplySystem.to_idf_object",
+      "upstream_symbol_hash": "sha256:186909537d0e1c3f8e7e6fdcdac153f3ce50c8816fbef58a88266f97f3e59f87"
     },
     {
       "implementation": {
@@ -27761,9 +27865,9 @@
   "inventory_sha256": "sha256:fe2d1299447b65fa50c5d3816459be5345171e363966baf53697a7196df6a26c",
   "schema": "dragons.upstream-symbol-evidence.v1",
   "summary": {
-    "entry_count": 1067,
-    "passed_receipt_count": 1068,
-    "receipt_count": 1068,
+    "entry_count": 1071,
+    "passed_receipt_count": 1072,
+    "receipt_count": 1072,
     "skipped_receipt_count": 0,
     "structural_only_receipt_count": 0,
     "zero_load_active_claim_count": 0

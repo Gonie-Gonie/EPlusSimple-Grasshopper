@@ -20,6 +20,9 @@ Both Dragon products target EPlusSimple/IDragon 0.8.2 at upstream commit
   setpoint control and recalculate results cached under the earlier profile.
 - The exterior floor U-value in `SD Model Summary` matches the corrected
   EPlusSimple 0.8.2 calculation for current-regulation constructions.
+- Water, steam, and electric baseboards with a positive radiant fraction
+  distribute heat to zone surfaces in proportion to their areas. This lets
+  EnergyPlus run directly authored baseboards of all three types.
 - Earlier Grasshopper definitions preserve their existing connections and
   saved values when loading the newly appended optional inputs.
 - Grasshopper automatically registers the installed Dragon parameters when

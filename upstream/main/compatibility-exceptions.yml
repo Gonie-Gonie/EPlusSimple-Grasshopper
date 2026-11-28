@@ -6172,6 +6172,18 @@
     scope: Only ElectricRadiantFloor.to_idf_object for the independently exercised zone and equipment selections is covered.
     engineering_result: Each compared primary and connected object agrees on every effective positional field.
   approval: accepted-native-api-adaptation
+- id: typed-terminal-idf-electricradiator-to-idf-object-e1593192
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: ElectricRadiator.to_idf_object
+    symbol_hash: sha256:e15931923550afa35476f5cdcf01c7bbfa434329b26fed648611f1b673303be5
+  difference:
+    upstream: Python returns IDF objects and separate mutable postprocessors. At positive radiant fraction, the Python baseboard omits receiving surfaces.
+    dotnet: The public native model compiler emits fresh finalized equipment, plant topology and envelope objects from the typed equipment graph. For positive radiant fractions the native baseboard assigns zero radiant energy to people and allocates the remainder to each zone surface in proportion to its gross area.
+  effect:
+    scope: Only ElectricRadiator.to_idf_object for the independently exercised zone and equipment selections is covered. EnergyPlus 26.2.0 build 4bd7a1f26f was exercised at a 0.21 fraction for water, steam and electric baseboards on the Golden design days; the zero-fraction GRM control retains its upstream fields.
+    engineering_result: Literal positive-field originals each terminate with the corresponding GetHWBaseboardInput, GetSteamBaseboardInput or GetElectricBaseboardInput missing-receiver-group error. The area-distributed controls and the three compiled native models complete with zero severe errors. These are design-day input checks; no annual result equivalence is asserted.
+  approval: owner-approved-positive-radiant-baseboard-receivers
 - id: typed-terminal-idf-fancoilunit-to-idf-object-c46a171d
   upstream:
     path: src/idragon/dragon/hvac.py
@@ -6208,6 +6220,42 @@
     scope: Only construction mortar insertion for hydronic and electric floors, direct and adjacent surfaces, sparse cases, and observed ten-layer overflow is covered.
     engineering_result: Exact layer order, reverse-side insertion, unrelated constructions and partial writes on overflow match the current original.
   approval: accepted-native-api-adaptation
+- id: typed-terminal-idf-radiator-to-idf-object-9b311c38
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: Radiator.to_idf_object
+    symbol_hash: sha256:9b311c387e8297dc88d1c195477130f70955fae2ba0cd092488c042146bfd777
+  difference:
+    upstream: Python returns IDF objects and separate mutable postprocessors. At positive radiant fraction, the Python baseboard omits receiving surfaces.
+    dotnet: The public native model compiler emits fresh finalized equipment, plant topology and envelope objects from the typed equipment graph. For positive radiant fractions the native baseboard assigns zero radiant energy to people and allocates the remainder to each zone surface in proportion to its gross area.
+  effect:
+    scope: Only Radiator.to_idf_object for the independently exercised zone and equipment selections is covered. EnergyPlus 26.2.0 build 4bd7a1f26f was exercised at a 0.21 fraction for water, steam and electric baseboards on the Golden design days; the zero-fraction GRM control retains its upstream fields.
+    engineering_result: Literal positive-field originals each terminate with the corresponding GetHWBaseboardInput, GetSteamBaseboardInput or GetElectricBaseboardInput missing-receiver-group error. The area-distributed controls and the three compiled native models complete with zero severe errors. These are design-day input checks; no annual result equivalence is asserted.
+  approval: owner-approved-positive-radiant-baseboard-receivers
+- id: typed-terminal-idf-supplygroup-to-idf-object-3f9c508c
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: SupplyGroup.to_idf_object
+    symbol_hash: sha256:3f9c508c5b0d784d27bc327dfe65c84bd7d17ffc144615b852c37b59cbe51a41
+  difference:
+    upstream: Python returns IDF objects and separate mutable postprocessors. At positive radiant fraction, the Python baseboard omits receiving surfaces. The real explicit-OFF schedule in the two-system group is emitted, then downstream original sequential processing raises AttributeError at Schedule.changetype.
+    dotnet: The public native model compiler emits fresh finalized equipment, plant topology and envelope objects from the typed equipment graph. For positive radiant fractions the native baseboard assigns zero radiant energy to people and allocates the remainder to each zone surface in proportion to its gross area.
+  effect:
+    scope: Only SupplyGroup.to_idf_object for the independently exercised zone and equipment selections is covered. EnergyPlus 26.2.0 build 4bd7a1f26f was exercised at a 0.21 fraction for water, steam and electric baseboards on the Golden design days; the zero-fraction GRM control retains its upstream fields. The two-system explicit-OFF case has exactly one heating and one cooling participant. Its implicit-availability control supplies the successful sequential assignment.
+    engineering_result: Literal positive-field originals each terminate with the corresponding GetHWBaseboardInput, GetSteamBaseboardInput or GetElectricBaseboardInput missing-receiver-group error. The area-distributed controls and the three compiled native models complete with zero severe errors. These are design-day input checks; no annual result equivalence is asserted. The compiled explicit-OFF schedule is applied to its equipment while the completed group retains the control equipment-list modes and assignments.
+  approval: owner-approved-positive-radiant-baseboard-receivers
+- id: typed-terminal-idf-supplysystem-to-idf-object-18690953
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: SupplySystem.to_idf_object
+    symbol_hash: sha256:186909537d0e1c3f8e7e6fdcdac153f3ce50c8816fbef58a88266f97f3e59f87
+  difference:
+    upstream: Python returns IDF objects and separate mutable postprocessors. At positive radiant fraction, the Python baseboard omits receiving surfaces.
+    dotnet: The public native model compiler emits fresh finalized equipment, plant topology and envelope objects from the typed equipment graph. For positive radiant fractions the native baseboard assigns zero radiant energy to people and allocates the remainder to each zone surface in proportion to its gross area.
+  effect:
+    scope: Only SupplySystem.to_idf_object for the independently exercised zone and equipment selections is covered. EnergyPlus 26.2.0 build 4bd7a1f26f was exercised at a 0.21 fraction for water, steam and electric baseboards on the Golden design days; the zero-fraction GRM control retains its upstream fields.
+    engineering_result: Literal positive-field originals each terminate with the corresponding GetHWBaseboardInput, GetSteamBaseboardInput or GetElectricBaseboardInput missing-receiver-group error. The area-distributed controls and the three compiled native models complete with zero severe errors. These are design-day input checks; no annual result equivalence is asserted.
+  approval: owner-approved-positive-radiant-baseboard-receivers
 - id: untyped-python-vertex-algebra-a5c7ecea
   upstream:
     path: src/idragon/dragon/shape.py

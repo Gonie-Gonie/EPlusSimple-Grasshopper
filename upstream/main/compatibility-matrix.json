@@ -788,7 +788,7 @@
     "equivalent",
     "exception",
     "equivalent",
-    "needs_reverification",
+    "exception",
     "exception",
     "exception",
     "exception",
@@ -848,17 +848,7 @@
     "equivalent",
     "equivalent",
     "exception",
-    "needs_reverification",
     "exception",
-    "exception",
-    "exception",
-    "exception",
-    "exception",
-    "exception",
-    "exception",
-    "equivalent",
-    "exception",
-    "equivalent",
     "exception",
     "exception",
     "exception",
@@ -868,6 +858,16 @@
     "exception",
     "equivalent",
     "exception",
+    "equivalent",
+    "exception",
+    "exception",
+    "exception",
+    "exception",
+    "exception",
+    "exception",
+    "exception",
+    "equivalent",
+    "exception",
     "exception",
     "exception",
     "equivalent",
@@ -875,14 +875,14 @@
     "equivalent",
     "equivalent",
     "exception",
-    "needs_reverification",
-    "equivalent",
-    "exception",
-    "exception",
     "exception",
     "equivalent",
     "exception",
-    "needs_reverification",
+    "exception",
+    "exception",
+    "equivalent",
+    "exception",
+    "exception",
     "exception",
     "exception",
     "exception",
@@ -1342,7 +1342,7 @@
     "exception",
     "exception"
   ],
-  "content_sha256": "sha256:80c82740b4cf68959aa1888f70969a070eb89acda4160f756c1a34d33ee14c87",
+  "content_sha256": "sha256:805c075544392fdf936785acb378f7a1e6f63fa755129a1f24635e315bf2bb70",
   "details": [
     {
       "evidence": [
@@ -7424,6 +7424,15 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-terminal-idf-electricradiator-to-idf-object-e1593192",
+        "upstream/main/symbol-evidence.json#idragon-hvac-terminal-emission-electricradiator-to-idf-object-e1593192"
+      ],
+      "exception_id": "typed-terminal-idf-electricradiator-to-idf-object-e1593192",
+      "index": 788,
+      "rationale": "Checks all emitted object fields and applicable assembled equipment-list, node, source-loop and radiant-construction fields in 2 current ElectricRadiator cases, with IDD defaults and binary numeric comparison. Positive radiant baseboards use the separately exercised receiver distribution."
+    },
+    {
+      "evidence": [
         "upstream/main/compatibility-exceptions.yml#typed-generation-energyrecoveryventilator-f233aecd",
         "upstream/main/symbol-evidence.json#idragon-hvac-generation-energyrecoveryventilator-f233aecd"
       ],
@@ -7893,6 +7902,15 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-terminal-idf-radiator-to-idf-object-9b311c38",
+        "upstream/main/symbol-evidence.json#idragon-hvac-terminal-emission-radiator-to-idf-object-9b311c38"
+      ],
+      "exception_id": "typed-terminal-idf-radiator-to-idf-object-9b311c38",
+      "index": 848,
+      "rationale": "Checks all emitted object fields and applicable assembled equipment-list, node, source-loop and radiant-construction fields in 6 current Radiator cases, with IDD defaults and binary numeric comparison. Positive radiant baseboards use the separately exercised receiver distribution."
+    },
+    {
+      "evidence": [
         "upstream/main/compatibility-exceptions.yml#immutable-hvac-postprocessing-sequentialloadfractioncontroller-35b327ea",
         "upstream/main/symbol-evidence.json#idragon-hvac-appender-sequentialloadfractioncontroller-35b327ea"
       ],
@@ -8114,6 +8132,15 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-terminal-idf-supplygroup-to-idf-object-3f9c508c",
+        "upstream/main/symbol-evidence.json#idragon-hvac-terminal-emission-supplygroup-to-idf-object-3f9c508c"
+      ],
+      "exception_id": "typed-terminal-idf-supplygroup-to-idf-object-3f9c508c",
+      "index": 875,
+      "rationale": "Checks all emitted object fields and applicable assembled equipment-list, node, source-loop and radiant-construction fields in 2 current SupplyGroup cases, with IDD defaults and binary numeric comparison. Positive radiant baseboards use the separately exercised receiver distribution."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#idragon-hvac-terminal-supplysystem-13ed0898"
       ],
       "index": 876,
@@ -8161,6 +8188,15 @@
       "exception_id": "typed-terminal-supplysystem-idf-objtypename-65852008",
       "index": 881,
       "rationale": "Every tested SupplySystem terminal resolves to an emitted native EnergyPlus object of the exact current Python equipment type."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-terminal-idf-supplysystem-to-idf-object-18690953",
+        "upstream/main/symbol-evidence.json#idragon-hvac-terminal-emission-supplysystem-to-idf-object-18690953"
+      ],
+      "exception_id": "typed-terminal-idf-supplysystem-to-idf-object-18690953",
+      "index": 882,
+      "rationale": "Checks all emitted object fields and applicable assembled equipment-list, node, source-loop and radiant-construction fields in 26 current SupplySystem cases, with IDD defaults and binary numeric comparison. Positive radiant baseboards use the separately exercised receiver distribution."
     },
     {
       "evidence": [
@@ -11870,8 +11906,8 @@
   "summary": {
     "classification_counts": {
       "equivalent": 488,
-      "exception": 579,
-      "needs_reverification": 4,
+      "exception": 583,
+      "needs_reverification": 0,
       "out_of_scope": 270
     },
     "entry_count": 1341
