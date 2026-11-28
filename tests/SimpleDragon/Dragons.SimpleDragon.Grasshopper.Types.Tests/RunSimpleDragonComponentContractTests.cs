@@ -1,3 +1,4 @@
+using GH_IO.Serialization;
 using System.Collections;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
@@ -19,6 +20,34 @@ public sealed class RunSimpleDragonComponentContractTests
 {
     private const string ComponentTypeName =
         "Dragons.SimpleDragon.Grasshopper.Components.RunSimpleDragonComponent";
+
+    [Theory]
+    [InlineData(5)]
+    [InlineData(6)]
+    [InlineData(7)]
+    public void SavedRunRestoresAuthoredPortsAcrossArchiveVersions(int savedPortCount)
+    {
+        GH_Component authored = Component();
+        ((Param_String)authored.Params.Input[5]).SetPersistentData(new GH_String("case.grr"));
+        var demand = (Param_Boolean)authored.Params.Input[6];
+        demand.PersistentData.Clear();
+        demand.SetPersistentData(new GH_Boolean(false));
+
+        var archive = new GH_Archive();
+        var chunk = archive.CreateTopLevelNode("Component");
+        Assert.True(authored.Write(chunk));
+        for (int index = savedPortCount; index < authored.Params.Input.Count; index++)
+        {
+            chunk.RemoveChunk("param_input", index);
+        }
+
+        GH_Component restored = Component();
+        Assert.True(restored.Read((GH_IReader)chunk));
+        Assert.Equal(0, archive.MessageCount(false, true, true));
+        Assert.Equal(authored.Params.Input[4].InstanceGuid, restored.Params.Input[4].InstanceGuid);
+        Assert.Equal(savedPortCount >= 6 ? "case.grr" : null, PersistentDefault(restored.Params.Input[5]));
+        Assert.Equal(savedPortCount < 7, PersistentDefault(restored.Params.Input[6]));
+    }
 
     [Fact]
     public void DirectRunHasStableSimpleDragonContractWithOneOptionalResultPath()
