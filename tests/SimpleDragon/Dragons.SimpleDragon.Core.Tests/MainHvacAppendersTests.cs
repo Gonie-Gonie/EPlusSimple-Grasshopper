@@ -15,9 +15,8 @@ public sealed class MainHvacAppendersTests
     [Fact]
     public void RecompilesThePinnedHvacConnectionsWithoutMutatingEarlierDocuments()
     {
-        DirectoryInfo? root = new(AppContext.BaseDirectory);
-        while (root is not null && !File.Exists(Path.Combine(root.FullName,"upstream","main.lock.json"))) root = root.Parent;
-        string path = Path.Combine(root!.FullName, "fixtures", "reference", "python-0.8.2", "hvac-appender-runtime.json");
+        string repository = TrustedEvidenceRecorder.SourceRoot;
+        string path = Path.Combine(repository, "fixtures", "reference", "python-0.8.2", "hvac-appender-runtime.json");
         byte[] bytes = File.ReadAllBytes(path);
         string fixtureHash = "sha256:" + Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
         using JsonDocument corpus = JsonDocument.Parse(bytes);
@@ -26,7 +25,7 @@ public sealed class MainHvacAppendersTests
         foreach (JsonElement example in corpus.RootElement.GetProperty("examples").EnumerateArray())
         {
             string grm = example.GetProperty("grm").GetString()!;
-            byte[] grmBytes = File.ReadAllBytes(Path.Combine(root.FullName, grm));
+            byte[] grmBytes = File.ReadAllBytes(Path.Combine(repository, grm));
             Assert.Equal(example.GetProperty("sha256").GetString(), Convert.ToHexString(SHA256.HashData(grmBytes)).ToLowerInvariant());
             var converted = GreenRetrofitConverter.Convert(GrmReader.Read(Encoding.UTF8.GetString(grmBytes)).RequireModel());
             var graph = converted.RequireEnergyModel();
@@ -80,7 +79,7 @@ public sealed class MainHvacAppendersTests
         }
         Assert.True(failures.Count == 0, string.Join(Environment.NewLine, failures));
         var capacity = new List<object>();
-        string schemaFile = Path.Combine(root.FullName, "fixtures", "reference", "python-0.8.2", "capacity-boundaries.idd.gz");
+        string schemaFile = Path.Combine(repository, "fixtures", "reference", "python-0.8.2", "capacity-boundaries.idd.gz");
         using FileStream packed = File.OpenRead(schemaFile);
         using var reader = new StreamReader(new GZipStream(packed, CompressionMode.Decompress));
         IddSchema schema = IddParser.Parse(reader.ReadToEnd());

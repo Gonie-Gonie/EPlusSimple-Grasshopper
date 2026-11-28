@@ -23,8 +23,7 @@ public sealed class CurrentTerminalModelTests
         Assert.True(root.GetProperty("base_mutable").GetBoolean());
         Assert.True(typeof(SupplySystem).IsSealed);
         var results = root.GetProperty("symbols").EnumerateObject().ToDictionary(s => s.Name, _ => new List<object>(), StringComparer.Ordinal);
-        var find = typeof(HvacSupplySystemOracleParityTests).GetMethod("FindRepositoryFile", BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.DeclaredOnly,
-            null, [typeof(string)], null)!.CreateDelegate<Func<string, string>>();
+        string repository = TrustedEvidenceRecorder.SourceRoot;
         Type converterType = typeof(GreenRetrofitConverter).GetNestedType("Converter", BindingFlags.NonPublic)!;
         MethodInfo convert = converterType.GetMethod("ConvertSupply", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.DeclaredOnly,
             null, [typeof(SupplySystem)], null)!;
@@ -32,7 +31,7 @@ public sealed class CurrentTerminalModelTests
         foreach (JsonElement sample in root.GetProperty("cases").EnumerateArray())
         {
             string path = sample.GetProperty("model").GetString()!;
-            byte[] bytes = File.ReadAllBytes(find(path));
+            byte[] bytes = File.ReadAllBytes(Path.Combine(repository, path));
             string hash = "sha256:" + Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
             Assert.Equal(sample.GetProperty("model_sha256").GetString(), hash);
             GreenRetrofitModel model = GrmReader.Read(System.Text.Encoding.UTF8.GetString(bytes)).RequireModel();

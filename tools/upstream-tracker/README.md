@@ -318,6 +318,11 @@ to the directory in `DRAGONS_EVIDENCE_RECORDS_DIRECTORY`, using the nonce in
 TRX `test_case`, `exercised_load`, `structural_only: false`, and a finite JSON
 `output`. Theory cases are ordered by exact TRX name and the collector computes
 `sha256(canonical-json({"cases":[{"output":...,"test_case":...}, ...]}))`.
+Read tracked test inputs relative to `TrustedEvidenceRecorder.SourceRoot`. During
+collection it resolves to the verified `s` snapshot. Use `Path.GetTempPath()`
+for writable test data. The collector gives each project its own temporary
+directory. A test that runs EnergyPlus obtains the installed runtime from host
+setup and verifies the runtime and weather hashes against the pinned fixtures.
 Tests can link the tracked
 `tools/upstream-tracker/csharp/TrustedEvidenceRecorder.cs` helper with one exact
 literal `<Compile Include="..." Link="TrustedEvidenceRecorder.cs" />`; the

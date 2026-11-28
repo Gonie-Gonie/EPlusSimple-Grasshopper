@@ -11,11 +11,7 @@ public sealed class CurrentModelSummaryTests
     [Fact]
     public void ReadsCurrentModelAndZoneProjections()
     {
-        DirectoryInfo? root = new(AppContext.BaseDirectory);
-        while (root is not null && !File.Exists(Path.Combine(root.FullName, "upstream", "main.lock.json")))
-            root = root.Parent;
-        Assert.NotNull(root);
-        string repository = root.FullName;
+        string repository = TrustedEvidenceRecorder.SourceRoot;
         using JsonDocument oracle = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(repository,
             "fixtures", "reference", "python-" + PackageInfo.Compatibility.UpstreamVersion, "model-summaries.json")));
         string commit = oracle.RootElement.GetProperty("upstream_commit").GetString()!;

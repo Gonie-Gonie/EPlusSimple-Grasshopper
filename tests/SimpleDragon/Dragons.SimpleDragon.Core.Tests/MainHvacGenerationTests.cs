@@ -14,9 +14,8 @@ public sealed class MainHvacGenerationTests
     [Fact]
     public void ObservesCurrentDhwVentilatorAndGeneratorAuthoring()
     {
-        DirectoryInfo? root = new(AppContext.BaseDirectory);
-        while (root is not null && !File.Exists(Path.Combine(root.FullName, "upstream", "main.lock.json"))) root = root.Parent;
-        string fixtures = Path.Combine(root!.FullName, "fixtures");
+        string repository = TrustedEvidenceRecorder.SourceRoot;
+        string fixtures = Path.Combine(repository, "fixtures");
         byte[] bytes = File.ReadAllBytes(Path.Combine(fixtures, "reference", "python-0.8.2", "hvac-generation.json"));
         string binding = "sha256:" + Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
         using JsonDocument corpus = JsonDocument.Parse(bytes);

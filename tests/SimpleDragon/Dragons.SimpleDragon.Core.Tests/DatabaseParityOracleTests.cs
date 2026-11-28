@@ -288,30 +288,13 @@ public sealed class DatabaseParityOracleTests
     private static T ReadOracle<T>(string fileName)
     {
         string path = Path.Combine(
-            FindRepositoryRoot().FullName,
+            TrustedEvidenceRecorder.SourceRoot,
             "fixtures",
             "reference",
             "python-0.8.2",
             fileName);
         return JsonSerializer.Deserialize<T>(File.ReadAllText(path), SerializerOptions)
             ?? throw new InvalidDataException("Could not deserialize database parity oracle: " + path);
-    }
-
-    private static DirectoryInfo FindRepositoryRoot()
-    {
-        DirectoryInfo? current = new(AppContext.BaseDirectory);
-        while (current is not null)
-        {
-            if (File.Exists(Path.Combine(current.FullName, "upstream", "upstream.lock.json")))
-            {
-                return current;
-            }
-
-            current = current.Parent;
-        }
-
-        throw new DirectoryNotFoundException(
-            "Could not locate the repository root from the test output directory.");
     }
 
     private sealed class SurfaceDatabaseOracle

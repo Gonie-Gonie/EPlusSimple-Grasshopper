@@ -14,14 +14,13 @@ public sealed class MainHvacTerminalTests
     [Fact]
     public void PairsTerminalStateConnectivityAndGroupMembership()
     {
-        DirectoryInfo? root = new(AppContext.BaseDirectory);
-        while (root is not null && !File.Exists(Path.Combine(root.FullName, "upstream", "main.lock.json"))) root = root.Parent;
-        string path = Path.Combine(root!.FullName, "fixtures", "reference", "python-0.8.2", "hvac-terminals.json");
+        string repository = TrustedEvidenceRecorder.SourceRoot;
+        string path = Path.Combine(repository, "fixtures", "reference", "python-0.8.2", "hvac-terminals.json");
         byte[] bytes = File.ReadAllBytes(path);
         string binding = "sha256:" + Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
         using JsonDocument corpus = JsonDocument.Parse(bytes);
         var f = corpus.RootElement;
-        byte[] grm = File.ReadAllBytes(Path.Combine(root.FullName, f.GetProperty("grm").GetString()!));
+        byte[] grm = File.ReadAllBytes(Path.Combine(repository, f.GetProperty("grm").GetString()!));
         Assert.Equal(f.GetProperty("grm_sha256").GetString(), Convert.ToHexString(SHA256.HashData(grm)).ToLowerInvariant());
         var zone = GreenRetrofitConverter.Convert(GrmReader.Read(System.Text.Encoding.UTF8.GetString(grm)).RequireModel()).RequireEnergyModel().Zones[0];
         Assert.Equal(f.GetProperty("zone").GetString(), zone.Name);

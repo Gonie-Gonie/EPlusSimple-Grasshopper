@@ -2,6 +2,7 @@ using System.Globalization;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Text.Json;
+using System.Xml.Linq;
 using Dragons.UpstreamTracker;
 
 namespace Dragons.SimpleDragon.Tests;
@@ -19,9 +20,6 @@ public sealed class CurrentConstantFamiliesTests
         stream.Position = 0;
         using JsonDocument fixture = JsonDocument.Parse(stream);
         JsonElement root = fixture.RootElement;
-        var frameworks = typeof(IdentifierConventionsOracleParityTests).GetMethod("DeclaredTargetFrameworks",
-            BindingFlags.Static | BindingFlags.NonPublic | BindingFlags.DeclaredOnly, null, Type.EmptyTypes, null)!
-            .CreateDelegate<Func<string[]>>();
         foreach (JsonProperty entry in root.GetProperty("cases").EnumerateObject())
         {
             string name = entry.Name;
@@ -86,7 +84,10 @@ public sealed class CurrentConstantFamiliesTests
                 Assert.Equal("PackageInfo.REQUIRED_PYTHON", name);
                 Assert.Equal(Python, facts.GetProperty("version").EnumerateArray().Select(v => v.GetInt32()));
                 Assert.True(facts.GetProperty("runtime_meets_requirement").GetBoolean());
-                string[] targets = frameworks();
+                string project = Path.Combine(TrustedEvidenceRecorder.SourceRoot,
+                    "src/SimpleDragon/Dragons.SimpleDragon.Core/Dragons.SimpleDragon.Core.csproj");
+                string[] targets = XDocument.Load(project).Root!.Elements("PropertyGroup")
+                    .Elements("TargetFrameworks").Single().Value.Split(';');
                 Assert.Equal(Targets, targets);
                 observations.Add(targets);
             }

@@ -1175,7 +1175,7 @@ if (-not $rejected) {{ exit 14 }}
             calls = 0
             planted = session / "p" / slug / "restore.stdout.bin"
 
-            def fake_run(command: list[str], **_: object) -> subprocess.CompletedProcess[bytes]:
+            def fake_run(command: list[str], *, env: dict[str, str], **_: object) -> subprocess.CompletedProcess[bytes]:
                 nonlocal calls
                 calls += 1
                 if calls == 1:
@@ -1188,6 +1188,7 @@ if (-not $rejected) {{ exit 14 }}
                         stderr=b"",
                     )
                 self.assertEqual("test", command[1])
+                self.assertEqual(source, Path(env["DRAGONS_EVIDENCE_SOURCE_ROOT"]))
                 self.assertFalse(planted.exists())
                 planted.write_bytes(b"forged by test process")
                 return subprocess.CompletedProcess(

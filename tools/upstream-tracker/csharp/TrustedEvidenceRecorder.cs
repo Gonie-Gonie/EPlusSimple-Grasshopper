@@ -12,6 +12,34 @@ internal static class TrustedEvidenceRecorder
 {
     private const string RecordSchema = "dragons.trusted-evidence-record.v1";
 
+    public static string SourceRoot
+    {
+        get
+        {
+            string? snapshot = Environment.GetEnvironmentVariable("DRAGONS_EVIDENCE_SOURCE_ROOT");
+            if (!string.IsNullOrWhiteSpace(snapshot))
+            {
+                if (!Path.IsPathFullyQualified(snapshot) || !File.Exists(Path.Combine(snapshot, "Directory.Build.props")))
+                {
+                    throw new DirectoryNotFoundException("The materialized test-source directory is missing.");
+                }
+                return snapshot;
+            }
+
+            foreach (string start in new[] { Environment.CurrentDirectory, AppContext.BaseDirectory })
+            {
+                for (DirectoryInfo? directory = new(start); directory is not null; directory = directory.Parent)
+                {
+                    if (File.Exists(Path.Combine(directory.FullName, "Directory.Build.props")))
+                    {
+                        return directory.FullName;
+                    }
+                }
+            }
+            throw new DirectoryNotFoundException("The repository root could not be found for the tests.");
+        }
+    }
+
     public static void Record(
         string assertionId,
         string testCase,

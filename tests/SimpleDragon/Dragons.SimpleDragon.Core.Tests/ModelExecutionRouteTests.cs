@@ -11,16 +11,13 @@ public sealed partial class SimpleDragonSimulationExecutorTests
     [Fact]
     public async Task CurrentModelCompilesBothModesAndRunsTheRequestedPasses()
     {
-        DirectoryInfo? root = new(AppContext.BaseDirectory);
-        while (root is not null && !File.Exists(Path.Combine(root.FullName, "upstream", "main.lock.json")))
-            root = root.Parent;
-        Assert.NotNull(root);
-        using var fixture = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(root.FullName, "fixtures", "reference",
+        string repository = TrustedEvidenceRecorder.SourceRoot;
+        using var fixture = JsonDocument.Parse(File.ReadAllBytes(Path.Combine(repository, "fixtures", "reference",
             "python-" + PackageInfo.Compatibility.UpstreamVersion, "model-execution-routes.json")));
         JsonElement data = fixture.RootElement;
         string commit = data.GetProperty("upstream_commit").GetString()!;
         Assert.Equal(PackageInfo.Compatibility.UpstreamCommit, commit);
-        string grm = Path.Combine(root.FullName, data.GetProperty("file").GetString()!);
+        string grm = Path.Combine(repository, data.GetProperty("file").GetString()!);
         GreenRetrofitModel model = GrmReader.ReadFile(grm).RequireModel();
         var conversion = GreenRetrofitConverter.Convert(model);
         var exports = new List<object>();

@@ -8,13 +8,10 @@ internal sealed class TestDirectory : IDisposable
 {
     internal TestDirectory()
     {
-        var root = FindRepositoryRoot();
-        Path = System.IO.Path.Combine(
-            root,
-            "temp",
-            "tests",
-            "energyplus-runtime",
-            Guid.NewGuid().ToString("N"));
+        string scratch = string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("DRAGONS_EVIDENCE_SOURCE_ROOT"))
+            ? System.IO.Path.Combine(FindRepositoryRoot(), "temp", "tests")
+            : System.IO.Path.GetTempPath();
+        Path = System.IO.Path.Combine(scratch, "energyplus-runtime", Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(Path);
     }
 
@@ -36,24 +33,7 @@ internal sealed class TestDirectory : IDisposable
         }
     }
 
-    internal static string FindRepositoryRoot()
-    {
-        foreach (var startingPath in new[] { Environment.CurrentDirectory, AppContext.BaseDirectory })
-        {
-            var directory = new DirectoryInfo(startingPath);
-            while (directory is not null)
-            {
-                if (File.Exists(System.IO.Path.Combine(directory.FullName, "Directory.Build.props")))
-                {
-                    return directory.FullName;
-                }
-
-                directory = directory.Parent;
-            }
-        }
-
-        throw new DirectoryNotFoundException("The repository root could not be found for test isolation.");
-    }
+    internal static string FindRepositoryRoot() => Dragons.UpstreamTracker.TrustedEvidenceRecorder.SourceRoot;
 }
 
 internal static class TestRuntimeFactory

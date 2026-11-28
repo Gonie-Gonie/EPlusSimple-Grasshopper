@@ -14,11 +14,7 @@ public sealed class BuildingGeometryRouteTests
     [Fact]
     public void ReadsAndConvertsTheCurrentBuildingGeometry()
     {
-        DirectoryInfo? root = new(AppContext.BaseDirectory);
-        while (root is not null && !File.Exists(Path.Combine(root.FullName, "upstream", "main.lock.json")))
-            root = root.Parent;
-        Assert.NotNull(root);
-        string repository = root.FullName;
+        string repository = TrustedEvidenceRecorder.SourceRoot;
         using var file = File.OpenRead(Path.Combine(repository, "fixtures", "reference",
             "python-" + PackageInfo.Compatibility.UpstreamVersion, "building-geometry-routes.json.gz"));
         using var stream = new GZipStream(file, CompressionMode.Decompress);

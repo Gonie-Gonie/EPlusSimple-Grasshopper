@@ -17,9 +17,8 @@ public sealed class MainHvacPlantEquipmentTests
     [Fact]
     public void EmitsCurrentSourceTowerAndGeneratorEquipment()
     {
-        DirectoryInfo? root = new(AppContext.BaseDirectory);
-        while (root is not null && !File.Exists(Path.Combine(root.FullName,"upstream","main.lock.json"))) root = root.Parent;
-        string refs = Path.Combine(root!.FullName, "fixtures","reference","python-0.8.2");
+        string repository = TrustedEvidenceRecorder.SourceRoot;
+        string refs = Path.Combine(repository, "fixtures","reference","python-0.8.2");
         byte[] bytes = File.ReadAllBytes(Path.Combine(refs,"hvac-plant-equipment.json"));
         string binding = "sha256:" + Convert.ToHexString(SHA256.HashData(bytes)).ToLowerInvariant();
         using var corpus = JsonDocument.Parse(bytes);
