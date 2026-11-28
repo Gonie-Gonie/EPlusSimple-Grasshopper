@@ -29,6 +29,8 @@ _, diagnostics = EnergyPlusResult.parse_err(text)
 EnergyPlusError(diagnostics)
 ```
 
+표 형식 진단은 실제 EnergyPlus 26.2 출력에서도 재현했다. 기본 예제 `1ZoneUncontrolled.idf`로 만든 `eplustbl.xml`을 읽으면 `UnboundLocalError`가 발생한다. HTML 출력의 실제 파일명 `eplustbl.htm`을 넘기면 결과 표가 비어 있고, 같은 파일의 내용을 `parse_table(text, "html")`로 직접 넘기면 `UnboundLocalError`가 발생한다.
+
 원본의 바닥난방 요약 차이는 저장소 루트에서 다음 코드로 확인한다.
 
 ```python

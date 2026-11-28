@@ -115,7 +115,10 @@ still rejected.
 `SD Model Summary` reports the area-weighted exterior floor U-value. For
 current-regulation floors it uses the construction prescribed for the model's
 current climate region. The explicit, vintage-regulation, and current-regulation
-floor cases all match the EPlusSimple 0.8.2 summary property.
+floor cases all match the EPlusSimple 0.8.2 summary property. For a regulated
+floor with radiant heating or a wall with additional retrofit layers, the
+upstream summary can differ from the U-value of the full assembly used in
+the simulation.
 
 Water, steam, and electric baseboards authored with a positive radiant fraction
 assign radiant heat to the zone surfaces in proportion to their areas. The
