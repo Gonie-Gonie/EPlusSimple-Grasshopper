@@ -8,11 +8,20 @@ against that tree, and compares `temp/reference/main-output` with
 `fixtures/reference/python-0.8.1`. Generated IDFs normalize runtime memory
 addresses and the manifest includes a SHA-256 for every output.
 
+The SimpleDragon constants oracle reads numeric values, identifier tokens and
+formatted prefixes from the pinned `epsimple.constants` module. Numeric
+comparisons use the binary64 bits of each declared member, including aliases.
+
 The current DaySchedule oracle reuses eight 144-value input series from the
 historical regression corpus. It evaluates thirteen grid properties and metrics
 on the pinned Python module. The corresponding C# test reads the resulting
 fixture and records each property independently, including compensated
 cancellation, mixed signs, and zero schedules.
+
+The compressed schedule-predicates oracle records 256 typed inputs and
+outcomes from the current Python implementation. The native comparators
+exercise 16 DaySchedule, 16 RuleSet and 18 annual Schedule operators and
+predicates, including errors and changes across calendar periods.
 
 ```text
 dev.cmd setup -InstallEnergyPlus -RequireEnergyPlus

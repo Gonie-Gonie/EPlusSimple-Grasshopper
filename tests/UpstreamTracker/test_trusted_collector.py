@@ -32,6 +32,7 @@ from dragons_upstream_tracker.trusted_collector import (
     _dotnet_test_command,
     _evaluate_project_graph,
     _hmac_sha256,
+    _historical_test_filter,
     _isolated_dotnet_environment,
     _json_loads,
     _materialize_source_tree,
@@ -46,6 +47,7 @@ from dragons_upstream_tracker.trusted_collector import (
     _validate_session_artifact,
     _verify_canonical_evidence_binding,
     _verify_materialized_source,
+    _verify_project_commands,
     _verify_sdk_toolchain_manifest,
     _relative_path,
     _resolve_git,
@@ -970,6 +972,68 @@ if (-not $rejected) {{ exit 14 }}
             with self.subTest(value=value):
                 with self.assertRaises(TrustedCollectorError):
                     _relative_path(value, "adversarial path")
+
+    def test_active_commands_exclude_exact_frozen_receipt_methods_only(self) -> None:
+        archive = "upstream/symbol-evidence.json"
+        with TemporaryWorkspace() as workspace:
+            request = self._empty_request(workspace)
+            source = Path(request["source"]["root"])
+            target = source / archive
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(REPOSITORY_ROOT / archive, target)
+            descriptor = {"path": archive, "sha256": _sha256_bytes(target.read_bytes())}
+            request["source"]["files"].append(descriptor)
+            request["inputs"].append(descriptor)
+            cases = [
+                ("InvisibleDragon/Dragons.InvisibleDragon.Core.Tests", 44),
+                ("SimpleDragon/Dragons.SimpleDragon.Core.Tests", 12),
+                ("Shared/Dragons.EnergyPlus.Runtime.Tests", 1),
+                ("Other/Other.Tests", 0),
+            ]
+            for directory, count in cases:
+                project = {"path": f"tests/{directory}/{directory.split('/')[-1]}.csproj", "assertions": []}
+                arguments = _historical_test_filter(request, project)
+                if count == 0:
+                    self.assertEqual([], arguments)
+                    continue
+                self.assertEqual("--filter", arguments[0])
+                terms = arguments[1].split("&")
+                self.assertEqual(count, len(terms))
+                self.assertEqual(sorted(set(terms)), terms)
+                self.assertTrue(all(term.startswith("FullyQualifiedName!=") for term in terms))
+                project["assertions"] = [{"test_symbol": terms[0].split("!=", 1)[1]}]
+                with self.assertRaisesRegex(TrustedCollectorError, "active assertion"):
+                    _historical_test_filter(request, project)
+
+            project = {"path": "tests/Shared/Dragons.EnergyPlus.Runtime.Tests/Dragons.EnergyPlus.Runtime.Tests.csproj",
+                       "slug": "runtime-tests", "assertions": []}
+            session = Path(request["session_directory"])
+            props = session / "c/runtime-tests/d.props"
+            props.parent.mkdir(parents=True)
+            props.write_bytes(b"<Project/>")
+            project["build_props"] = {"path": "c/runtime-tests/d.props", "bytes": props.stat().st_size,
+                                      "sha256": _sha256_bytes(props.read_bytes())}
+            base = session / "p" / project["slug"]
+            project["restore_arguments"] = _dotnet_restore_command(request, project)
+            project["arguments"] = _dotnet_test_command(request, project, base/"b", base/"o", base/"t")
+            self.assertIn("--filter", project["arguments"])
+            _verify_project_commands(request, project)
+            project["arguments"][-1] += "&FullyQualifiedName!=Product.Tests.ActiveMethod"
+            with self.assertRaisesRegex(TrustedCollectorError, "arguments are not independently reproducible"):
+                _verify_project_commands(request, project)
+
+            request["evidence_binding"]["upstream_commit"] = "847b01f68f438f560a986072bcaa7768fbf67897"
+            self.assertEqual([], _historical_test_filter(request, project))
+            request["inputs"].remove(descriptor)
+            with self.assertRaisesRegex(TrustedCollectorError, "not pinned"):
+                _historical_test_filter(request, project)
+            request["inputs"].append(descriptor)
+            target.write_bytes(target.read_bytes() + b" ")
+            with self.assertRaisesRegex(TrustedCollectorError, "registry bytes"):
+                _historical_test_filter(request, project)
+            request["source"]["files"].remove(descriptor)
+            with self.assertRaisesRegex(TrustedCollectorError, "absent from the source"):
+                _historical_test_filter(request, project)
 
     def test_dotnet_build_cannot_inherit_targets_or_restore_injection(self) -> None:
         injected = {

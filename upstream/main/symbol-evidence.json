@@ -1,6 +1,1462 @@
 {
-  "content_sha256": "sha256:21fbad599a88b2bde879b85b494e1515cb4e261e9d11bce30fdf1b6fd009b207",
+  "content_sha256": "sha256:9c9d8e9215680fe4c7b149918d53e12042a9316f393ddebfd18070a0d5a47143",
   "entries": [
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.AutoIdPrefix.DaySchedule"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The AUTOID_PREFIX.DAY_SCHEDULE singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:7ac3a108e07bb67efea6827eed6a1d14aa578a867c771e0a3039180d2838c6f3",
+          "id": "epsimple-constant-autoid-prefix-day-schedule-7d4821ca",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AUTOID_PREFIX.DAY_SCHEDULE",
+      "upstream_symbol_hash": "sha256:7d4821ca360166e6a06218c647b7ea935dd62080d896fd2f45cdff14da52eea0"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.AutoIdPrefix.Fenestration"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The AUTOID_PREFIX.FENESTRATION singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:569acd9cc35ee913c3faf2428ed658909b1a3672ee6875ea9e31605518abece3",
+          "id": "epsimple-constant-autoid-prefix-fenestration-d327acd7",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AUTOID_PREFIX.FENESTRATION",
+      "upstream_symbol_hash": "sha256:d327acd7e82d257668484c17fe1ad79cca5a086b7977682c6e0a07af27987603"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.AutoIdPrefix.FenestrationConstruction"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The AUTOID_PREFIX.FENESTRATION_CONSTRUCTION singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:4e34e55aa8f191ea491d16f45f3fdf2059576038e87ccd4794da2fb628bf49f1",
+          "id": "epsimple-constant-autoid-prefix-fenestration-construction-a00d7b14",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AUTOID_PREFIX.FENESTRATION_CONSTRUCTION",
+      "upstream_symbol_hash": "sha256:a00d7b14c20b1fbeaedf4e6b456bff8555bcb9ee539f74799d9e7e42a40fcc80"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.AutoIdPrefix.HeatExchanger"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The AUTOID_PREFIX.HEAT_EXCHANGER singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:362ac70305ddfe4e73d3244738b92b54eba7d8ce1fafd409d10fe361c741a1d5",
+          "id": "epsimple-constant-autoid-prefix-heat-exchanger-d76b9ddc",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AUTOID_PREFIX.HEAT_EXCHANGER",
+      "upstream_symbol_hash": "sha256:d76b9ddc6df8f01d27ebf334bb8797bf798947ed40835eea8f0cf5fc84d94ccd"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.AutoIdPrefix.Material"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The AUTOID_PREFIX.MATERIAL singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:03596fc564702abfd02613207584bcdaf46983807fe25885a77c20335911a63c",
+          "id": "epsimple-constant-autoid-prefix-material-9b7489e4",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AUTOID_PREFIX.MATERIAL",
+      "upstream_symbol_hash": "sha256:9b7489e4c9b530dab76d9d2dd9cc834d6f751d1d35188c70976af5ecea048275"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.AutoIdPrefix.Profile"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The AUTOID_PREFIX.PROFILE singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:eb716c651cb7e6c4de76e83e1a51c0b9f672757e0b1964d734299a180f5d0f46",
+          "id": "epsimple-constant-autoid-prefix-profile-f0401457",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AUTOID_PREFIX.PROFILE",
+      "upstream_symbol_hash": "sha256:f04014577c229312753d0289ef8342419fb7fed9452799dc2bce8e6d5438c32e"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.AutoIdPrefix.PvPanel"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The AUTOID_PREFIX.PV_PANEL singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:0b325029fe803df7e165eb6ddf63a370976f5fc1b9130ac4c6266507d56fd392",
+          "id": "epsimple-constant-autoid-prefix-pv-panel-46500b8a",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AUTOID_PREFIX.PV_PANEL",
+      "upstream_symbol_hash": "sha256:46500b8a4aa511167e9fcfb13e33c74b901d1ba1a274ec71390708960fee493a"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.AutoIdPrefix.Ruleset"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The AUTOID_PREFIX.RULESET singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:385b6d7a32bd77aa0460d55cd28f9729375e964afcc712a8260a124cb60217c6",
+          "id": "epsimple-constant-autoid-prefix-ruleset-e5ac2688",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AUTOID_PREFIX.RULESET",
+      "upstream_symbol_hash": "sha256:e5ac2688f0382545b277dae27cc3a02744e6d5f7f3de1c1111ce2b487751bc15"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.AutoIdPrefix.Schedule"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The AUTOID_PREFIX.SCHEDULE singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:db0507f4b4039c010c3116d6adcef6e3758d298d9588971aff155b0e89f78a55",
+          "id": "epsimple-constant-autoid-prefix-schedule-c61dbb42",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AUTOID_PREFIX.SCHEDULE",
+      "upstream_symbol_hash": "sha256:c61dbb424961f11afedba70eabadd6c54ccdb52a7f7be1d56299ede42c0468c6"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.AutoIdPrefix.SourceSystem"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The AUTOID_PREFIX.SOURCE_SYSTEM singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:35e091ab0ace9a762b32d113031a441fd0b01dd2ea63aeaab61f38f209bff733",
+          "id": "epsimple-constant-autoid-prefix-source-system-60d01621",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AUTOID_PREFIX.SOURCE_SYSTEM",
+      "upstream_symbol_hash": "sha256:60d016219cabe29d48669ee37e1d223932bfc6556bcc8f0a4a5ea0af147655c3"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.AutoIdPrefix.SupplySystem"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The AUTOID_PREFIX.SUPPLY_SYSTEM singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:654f0fdac192bf5a5454b28b61a726f82504d25960308977baf034f7aff3e519",
+          "id": "epsimple-constant-autoid-prefix-supply-system-c2e6d435",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AUTOID_PREFIX.SUPPLY_SYSTEM",
+      "upstream_symbol_hash": "sha256:c2e6d435b1a6650d0998650fdb23d4310cd07ce02806553a645755990ca3bcd4"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.AutoIdPrefix.Surface"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The AUTOID_PREFIX.SURFACE singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:53da3bbb8bf066e02b1622b95eb0b73f42cd3f7926993c88690ee045e6fc5eb8",
+          "id": "epsimple-constant-autoid-prefix-surface-7fca2d17",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AUTOID_PREFIX.SURFACE",
+      "upstream_symbol_hash": "sha256:7fca2d17fabcb91b32dd28349a50f44fe1ed0c0be63cf6dba21d37ffbf229472"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.AutoIdPrefix.SurfaceConstruction"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The AUTOID_PREFIX.SURFACE_CONSTRUCTION singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:1eef441fbaca627840a8892866987e8ec50b4ac8f84a61c69d638c454bcf5a5d",
+          "id": "epsimple-constant-autoid-prefix-surface-construction-147095a3",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AUTOID_PREFIX.SURFACE_CONSTRUCTION",
+      "upstream_symbol_hash": "sha256:147095a3d8aeedcd5fb82264a34c353733325268d6ad25b8e85222340fff3ca5"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.AutoIdPrefix.WindTurbine"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The AUTOID_PREFIX.WIND_TURBINE singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:212e52fc1e78583403f7b759ac9bfe6e2d0c18cfae613e56ea6a0afd0a1328bf",
+          "id": "epsimple-constant-autoid-prefix-wind-turbine-a3618b1f",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AUTOID_PREFIX.WIND_TURBINE",
+      "upstream_symbol_hash": "sha256:a3618b1f85ab09403803ceacff42075066d6dc7804763c98ed971f6dee441fa1"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.AutoIdPrefix.Zone"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The AUTOID_PREFIX.ZONE singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:8f422320fd1f7e399394be1a057b7b2b2aefe0796f1cd90b6b83ba305910bf92",
+          "id": "epsimple-constant-autoid-prefix-zone-5f36f901",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AUTOID_PREFIX.ZONE",
+      "upstream_symbol_hash": "sha256:5f36f9019cc2b5ad1e96b3338a84b04d4da0360941a4499db6846ddafa926ccf"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.AutoIdPrefix.ToString"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "For every Python AUTOID_PREFIX member, native formatting matches format(member, spec) for the empty, ASCII, Unicode and whitespace format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:d05302fde0ffeafb7ff8325f268687ad8dbca74cb9aad192907a79edb394a27d",
+          "id": "epsimple-constant-autoid-prefix-format-d0c85092",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AUTOID_PREFIX.__format__",
+      "upstream_symbol_hash": "sha256:d0c85092c98182b0366673cd287507b75d62850d9e272b32896597e787a58170"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.AutoIdPrefix.ToString"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "For every Python AUTOID_PREFIX member, native ToString matches str(member).",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:065086d684031aef953d4befc3bdd10eb249ab5b2bdab55650072d96d6948002",
+          "id": "epsimple-constant-autoid-prefix-str-13ed292a",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AUTOID_PREFIX.__str__",
+      "upstream_symbol_hash": "sha256:13ed292afebbf1a59717e776df9d6ba3e220d2cc248ac2cc450deab9c2261c98"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.ConvectionHeatTransfer.Interior"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for ConvectionHeatTransfer.IN has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:1df3c44b717f6e5b7bb466fdb3cc61ea4ad334b23795435ea6ce91908f4cc60b",
+          "id": "epsimple-constant-convectionheattransfer-in-f4d1b691",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "ConvectionHeatTransfer.IN",
+      "upstream_symbol_hash": "sha256:f4d1b69119dd3619805511a2f0b25fddbe63554a38c3001f672cd1efdcea1edf"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.ConvectionHeatTransfer.Exterior"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for ConvectionHeatTransfer.OUT has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:7ad89e6d99ed94c68b1ff3a6994cd1e2681a5f2855ad7b12565675077958cbcf",
+          "id": "epsimple-constant-convectionheattransfer-out-c36faf62",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "ConvectionHeatTransfer.OUT",
+      "upstream_symbol_hash": "sha256:c36faf62dd987cd8561bd92a0c78e218baa23444f8d487070612ff8b5b3aa5b9"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToCarbon"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2CO2.BIOMASS has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:0ce40e25e0a6274e3af667159f117ce223ed5bd9c530a913da76b7ec6c88a4f9",
+          "id": "epsimple-constant-site2co2-biomass-b540dbd6",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2CO2.BIOMASS",
+      "upstream_symbol_hash": "sha256:b540dbd6ac9cde6f51810081d5a9ce075633d858813d3dd32e0f936cd9f2d70a"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToCarbon"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2CO2.DISTRICTCOOLING has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:ab78c69309faa8b85772dd7cbb126798042c42456c3f0d718444e6c7fda3f15d",
+          "id": "epsimple-constant-site2co2-districtcooling-2be46648",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2CO2.DISTRICTCOOLING",
+      "upstream_symbol_hash": "sha256:2be466487b42b50302fe67dc587f2412ba2cd7115549907340cdcc32aa30da68"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToCarbon"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2CO2.DISTRICTHEATING has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:356d61e03d4f16135eccd915772bf038d19709a1af7241bdace0ba7c7be3afa9",
+          "id": "epsimple-constant-site2co2-districtheating-1d7b874c",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2CO2.DISTRICTHEATING",
+      "upstream_symbol_hash": "sha256:1d7b874c5a80a7b28fe56c8dbc5b20c395c260feb0c339657a1ee76922bf447d"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToCarbon"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2CO2.ELECTRICITY has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:4c4b88ad5c6ef1292a0b9ffa23e9e6adebd510ecc8b6966538df1dc113857516",
+          "id": "epsimple-constant-site2co2-electricity-427886a2",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2CO2.ELECTRICITY",
+      "upstream_symbol_hash": "sha256:427886a21467ffa2e70b09b222f44e9185d1bdc8cf3ff6cc3d858f370b439b5a"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToCarbon"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2CO2.LPG has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:78b8c28768c885168cc2811d000f84f8e718180d297a0a95aa493ea2cbed589a",
+          "id": "epsimple-constant-site2co2-lpg-68cf7791",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2CO2.LPG",
+      "upstream_symbol_hash": "sha256:68cf7791fd2569d21d8dfdc36fffb54c82dcb4493c258708b2da1bda096b62f1"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToCarbon"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2CO2.NATURALGAS has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:013d3a5c0ae5f559dce0c11b434accb31ce99c035cd9a3a45feaa3182a49fcad",
+          "id": "epsimple-constant-site2co2-naturalgas-860c2f93",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2CO2.NATURALGAS",
+      "upstream_symbol_hash": "sha256:860c2f939cbd8d3c6c89855296706c774d24d3a93a70fb1595e7f04cec6a9e90"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToCarbon"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2CO2.OIL has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:696cb150027e6efcb59613e2ff87e7ccc44af8ac27b59949fc762d32899f830b",
+          "id": "epsimple-constant-site2co2-oil-4a1979a2",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2CO2.OIL",
+      "upstream_symbol_hash": "sha256:4a1979a27d16ba6b4e0765d2d5f97142a35f5485967e05be6e52916100e07727"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToCost"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2Cost.BIOMASS has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:9d3bf72c67bf84542143eb086db65e329cbdd6df3161d9909e35171aef4f9236",
+          "id": "epsimple-constant-site2cost-biomass-9b8adbbe",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2Cost.BIOMASS",
+      "upstream_symbol_hash": "sha256:9b8adbbe43227dcff4436037595cb754fb494f9fb81e9bab1eabd43cef3593bd"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToCost"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2Cost.DISTRICTCOOLING has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:dd90ae648853b5224b8a9c26eee24e56cf1b530c27643503beb29d642a893afc",
+          "id": "epsimple-constant-site2cost-districtcooling-a9275aa3",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2Cost.DISTRICTCOOLING",
+      "upstream_symbol_hash": "sha256:a9275aa3b41e8afd2515da9e53494ae3b2993841c04e4802d80337d264960587"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToCost"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2Cost.DISTRICTHEATING has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:abb08dff0c8a210fdf55f5dd526a2830ffc3ac40811a4bafc754086130076039",
+          "id": "epsimple-constant-site2cost-districtheating-956e2b0d",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2Cost.DISTRICTHEATING",
+      "upstream_symbol_hash": "sha256:956e2b0d76110c8aa33eb3b33fec599d6e1ea9f8c98b7cb58d535c5f16884ebb"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToCost"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2Cost.ELECTRICITY has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:fe8e6291ac4a4451208c1c5016e0ef8ad172989fec9c30e09833dc49cc9c9978",
+          "id": "epsimple-constant-site2cost-electricity-b9b2bc99",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2Cost.ELECTRICITY",
+      "upstream_symbol_hash": "sha256:b9b2bc9925459d830c1de8a4e971d5f4597021ec62d980f162e8a7718ac9abff"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToCost"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2Cost.LPG has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:e7cc5e2f7e188591da4e9b63129e64b4a4c73d34a7f03257048ab847a6f8800f",
+          "id": "epsimple-constant-site2cost-lpg-08fe014b",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2Cost.LPG",
+      "upstream_symbol_hash": "sha256:08fe014b98f9d0492866d4b64446982476f8b07432d981ccd8ff76a96cec5ecf"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToCost"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2Cost.NATURALGAS has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:5cde2ab8dd3e3b1b059356bf020dec67eda77a80beb23d8be2af970e3bfa3fd6",
+          "id": "epsimple-constant-site2cost-naturalgas-6c00bbfc",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2Cost.NATURALGAS",
+      "upstream_symbol_hash": "sha256:6c00bbfc4ae58ce5287c7748b5f9dd75141457e56c37b6e9d4a9284a57064055"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToCost"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2Cost.OIL has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:3cd623c3e9369154852c15bdc78465e624f3513392fb5db1a326a6bdb70d068e",
+          "id": "epsimple-constant-site2cost-oil-f58bfe50",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2Cost.OIL",
+      "upstream_symbol_hash": "sha256:f58bfe501cf9658b50f5541c6fa314ddcb98369d59b760f626fd1318aaf607d1"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToSource"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2Source.BIOMASS has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:9a32f8690eb68da412fc77fe8b55894cd3fe6c423d48fca58943f6092f9720ae",
+          "id": "epsimple-constant-site2source-biomass-2efab430",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2Source.BIOMASS",
+      "upstream_symbol_hash": "sha256:2efab43031b3be530d676260497c53d6c8e668fcc5431fd296bd92d7f8bbdafa"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToSource"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2Source.DISTRICTCOOLING has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:cd89a785b41a57667e56b8be6818641d9c9d72bee46742717c374fe0f9717e6c",
+          "id": "epsimple-constant-site2source-districtcooling-d8c0a47d",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2Source.DISTRICTCOOLING",
+      "upstream_symbol_hash": "sha256:d8c0a47dd50e0cc11ac4e0f2ceb7b90c29737b68af4a8370ddea22b0d5fbbcb6"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToSource"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2Source.DISTRICTHEATING has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:4ed82b82ce5b524cfbbbddca3996c87c46390b6672a78ac0467f154fadf07f88",
+          "id": "epsimple-constant-site2source-districtheating-5f0ca3b7",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2Source.DISTRICTHEATING",
+      "upstream_symbol_hash": "sha256:5f0ca3b7ed38e426a21befb255af26cd257c025be81734a4e7be8469a777f9f7"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToSource"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2Source.ELECTRICITY has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:035e28c144c0f433875abd2b5bc8dfc23d19eecff93b8746ccab7b29a3050d75",
+          "id": "epsimple-constant-site2source-electricity-9f6e831e",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2Source.ELECTRICITY",
+      "upstream_symbol_hash": "sha256:9f6e831e10bc5bee518399cec50e39fc7258fa7186028636d6e7dce89cbd637c"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToSource"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2Source.LPG has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:8254169dcd37e65dad1c86e21f3263954ed4ba31eefb4f259cdd76f7f72572a0",
+          "id": "epsimple-constant-site2source-lpg-f891444c",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2Source.LPG",
+      "upstream_symbol_hash": "sha256:f891444c39ad8d08e27afa90b0bd7817d5704ee1b70b187e35c86bf1bf08582e"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToSource"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2Source.NATURALGAS has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:c23de4048dd907bd1a9dac2de5b41a3a4e1d135d14190eb7d1997eb0e3d4ba9e",
+          "id": "epsimple-constant-site2source-naturalgas-8661aaea",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2Source.NATURALGAS",
+      "upstream_symbol_hash": "sha256:8661aaeabf25d8c5c520b75d20acb9994e59b3153f07d21eafa57971ab6c7394"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.EnergyConversionFactors.SiteToSource"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Site2Source.OIL has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:7d495df8bd77c3db872bbee597201e4d2b50f7181f80f70519d4b1f371b5cca7",
+          "id": "epsimple-constant-site2source-oil-18468fb1",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Site2Source.OIL",
+      "upstream_symbol_hash": "sha256:18468fb1b142964ae9104c7ad816347e9109c40ef4205c7872dc577758efc254"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.SpecialTag.Clone"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The SpecialTag.CLONE singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:b2c4069ec1802c158a548108d23ed0154bc10c9b7bed9a6eb425683eea738f07",
+          "id": "epsimple-constant-specialtag-clone-00989ee6",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "SpecialTag.CLONE",
+      "upstream_symbol_hash": "sha256:00989ee6011feaa240308f2a1e1bb8c47def1f4be493b51b91e75c75ee7bf39f"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.SpecialTag.CoolRoof"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The SpecialTag.COOLROOF singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:e37ce94c6914faa8f215d2cc3a71504a268275b9815e595822830e486329d3b6",
+          "id": "epsimple-constant-specialtag-coolroof-622c00d2",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "SpecialTag.COOLROOF",
+      "upstream_symbol_hash": "sha256:622c00d22fff7838ef72f37deeac6461b137ff084511ea1085717955cc893f4b"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.SpecialTag.Database"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The SpecialTag.DB singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:b41c7610528e19f4a0330f5c41c9baeb425bc97e09dcfa6b1fcb14905c989f10",
+          "id": "epsimple-constant-specialtag-db-a43168ea",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "SpecialTag.DB",
+      "upstream_symbol_hash": "sha256:a43168ea5003995edfe35fec6f3f6b25ad26eb9111e97337db7dece5e0ede870"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.SpecialTag.Flip"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The SpecialTag.FLIP singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:1e3893692b90107c38efbbba6f5e8bbb3055a0c50386d4b2a17b22fb049307c7",
+          "id": "epsimple-constant-specialtag-flip-4a588438",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "SpecialTag.FLIP",
+      "upstream_symbol_hash": "sha256:4a5884386e242adce385eb0991559fb93426172ac5e152276000036947d4683f"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.SpecialTag.Reserved"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The SpecialTag.RESERVED singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:7ae79379b2b510c844204d0350da69ee9f130be8673a053564c5926a0d46ed61",
+          "id": "epsimple-constant-specialtag-reserved-4bfafd74",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "SpecialTag.RESERVED",
+      "upstream_symbol_hash": "sha256:4bfafd74b6e8be9069db503403214f0558f8e5873c9a53c64313a50bd99a2ee2"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.SpecialTag.Special"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The SpecialTag.SPECIAL singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:efd48831be78c74778e1f830240bba0a8551792f661dbefa9c60106967e5f55f",
+          "id": "epsimple-constant-specialtag-special-0faf9b24",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "SpecialTag.SPECIAL",
+      "upstream_symbol_hash": "sha256:0faf9b24524c68d912d1b0d1438b85bf856778fbbdc7a11ef7c20137c8d08be6"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.SpecialTag.ToString"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "For every Python SpecialTag member, native formatting matches format(member, spec) for the empty, ASCII, Unicode and whitespace format strings.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:affc5ca0e19fe856b1eec4d5f3d987224a729ac5c6ff9f952f016889efaf2374",
+          "id": "epsimple-constant-specialtag-format-4ef932bb",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "SpecialTag.__format__",
+      "upstream_symbol_hash": "sha256:4ef932bb8135c4cfaf7e17e805cfb299e50d9400f4a106605bdb2fb75477d3a0"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/IdentifierConventions.cs",
+        "source_sha256": "sha256:8889cb25c64a7c5cf26b98fb76e4cfca0e6399643faeb1b258df21b5d4675845",
+        "symbol": "Dragons.SimpleDragon.SpecialTag.ToString"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "For every Python SpecialTag member, native ToString matches str(member).",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:4b9b6231816d5d44372fcf77610879c1f5c71edd355d08b27bc63acefc43d3e4",
+          "id": "epsimple-constant-specialtag-str-13ed292a",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "SpecialTag.__str__",
+      "upstream_symbol_hash": "sha256:13ed292afebbf1a59717e776df9d6ba3e220d2cc248ac2cc450deab9c2261c98"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.UnitConversions.AirChangesAt50PaToNaturalAirChanges"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Unit.ACH50_TO_ACH has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:203584d24433c5990768d682407c67de71667d8ab589c32930d4832340d6611b",
+          "id": "epsimple-constant-unit-ach50-to-ach-fd2a09b0",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Unit.ACH50_TO_ACH",
+      "upstream_symbol_hash": "sha256:fd2a09b09735722d7642be7d9f6f477970306a19540ac5b01d0357ea47c57401"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.UnitConversions.CubicMetresPerHourToPerSecond"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Unit.CMH_TO_M3_PER_S has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:37d4a8b4d3eeb379aea56e5ae3327e37be40ee1f696583b9d640f713eb6583d0",
+          "id": "epsimple-constant-unit-cmh-to-m3-per-s-0e00f6dc",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Unit.CMH_TO_M3_PER_S",
+      "upstream_symbol_hash": "sha256:0e00f6dc65af99da1ae00964255581ba2e8add7b67acb73757023e87266e9bf1"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.UnitConversions.FractionToPercent"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Unit.FRACTION_TO_PERCENT has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:c540186689c67dcd64d10a4481ebf04fb07bae55f450ea495db44a6fe6821d51",
+          "id": "epsimple-constant-unit-fraction-to-percent-55d3f412",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Unit.FRACTION_TO_PERCENT",
+      "upstream_symbol_hash": "sha256:55d3f412e4fc8dc309ceb1e5d298946b289c8adb66736a8de5de2533b5050880"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.UnitConversions.CubicMetresPerSecondToPerHour"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Unit.M3_PER_S_TO_CMH has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:fcc944c6e1e5e6d3e0a3517b1a146e230e9352066f3934faaad2fadc5fdf9f60",
+          "id": "epsimple-constant-unit-m3-per-s-to-cmh-c67e87d9",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Unit.M3_PER_S_TO_CMH",
+      "upstream_symbol_hash": "sha256:c67e87d901a7d2de66c51d559d4b4d6552f188503c1f9dc331d5bf698540ea73"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.UnitConversions.MillimetresToMetres"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Unit.MM_TO_M has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:bb06fe28663bf99d1b387b03cefca54a806bc27f59f366de81931f84a1115a13",
+          "id": "epsimple-constant-unit-mm-to-m-78d61c82",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Unit.MM_TO_M",
+      "upstream_symbol_hash": "sha256:78d61c825c4faade4c8268ca8c23a95c00ad44ce68574bc3afaf7791387ba1b5"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.UnitConversions.MetresToMillimetres"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Unit.M_TO_MM has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:267bc7411222140a82dded3a1868b14388b2d297e902273e44f661a19e5c101f",
+          "id": "epsimple-constant-unit-m-to-mm-b49a8507",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Unit.M_TO_MM",
+      "upstream_symbol_hash": "sha256:b49a8507bdd65b293983e5930a4b5710befca44ce1583d8ae3ada9d7ddd4c85b"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.UnitConversions.PercentToFraction"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Unit.PERCENT_TO_FRACTION has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:455eadde706810c7e67f3e98415036e5d4e204cfa494b915b34e6c799945a01e",
+          "id": "epsimple-constant-unit-percent-to-fraction-2f91a99f",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Unit.PERCENT_TO_FRACTION",
+      "upstream_symbol_hash": "sha256:2f91a99f89863099df480e571f6e4f05249479b3adb70f77f1f141838035e240"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Constants/SimpleDragonConstants.cs",
+        "source_sha256": "sha256:e1de301f95fa9567a10f41ce2e9f86044291129616ef5bf3d5c50dee4b37a25f",
+        "symbol": "Dragons.SimpleDragon.UnitConversions.WattsToKilowatts"
+      },
+      "path": "src/epsimple/constants.py",
+      "receipts": [
+        {
+          "assertion": "The native scalar for Unit.W_TO_KW has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:53d99deb5d6f3e42cc13d81d30331d3046115a1523485d85474dca133bca892f",
+          "id": "epsimple-constant-unit-w-to-kw-9891f5c1",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainConstantValuesTests.cs",
+          "test_source_sha256": "sha256:2daae9bb29f2a33b63f7c75390dfff56a1e7c59cb7aa7e12fca992f8b79fca3c",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainConstantValuesTests.MatchesPinnedConstantsAndIdentifierFormatting",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Unit.W_TO_KW",
+      "upstream_symbol_hash": "sha256:9891f5c1310487862261f06e345c18941cad2fac3c22b2210a7a5ee92e22f215"
+    },
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Model/GreenRetrofitModel.cs",
@@ -57,6 +1513,188 @@
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/DaySchedule.cs",
         "source_sha256": "sha256:731f771e2d5198dc4b59d53aa532c594a0bfa5640b3531f602872c404df3e461",
+        "symbol": "Dragons.InvisibleDragon.Profile.DaySchedule.op_BitwiseAnd"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For DaySchedule.__and__, the native comparator matched the Python results or typed failures and operand postconditions for all 3 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:a015471e474ff98bf38dea346a388cfda41526c680fb532b1dbc749965628ce3",
+          "id": "profile-dayschedule-and-28b1aedc",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DaySchedule.__and__",
+      "upstream_symbol_hash": "sha256:28b1aedc4bfa287ba2a8cb24dc3146eed48c955ebfcf167f85ea1c58dddcd238"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/DaySchedule.cs",
+        "source_sha256": "sha256:731f771e2d5198dc4b59d53aa532c594a0bfa5640b3531f602872c404df3e461",
+        "symbol": "Dragons.InvisibleDragon.Profile.DaySchedule.GreaterThanOrEqual"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For DaySchedule.__ge__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:70ec69e3f46abb442b3a76bef1c2c5a26012bbabfe7c69e3367ed8b8f1a07552",
+          "id": "profile-dayschedule-ge-ea94e336",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DaySchedule.__ge__",
+      "upstream_symbol_hash": "sha256:ea94e3369cd6b4314bae0a24563fb18cf478872702352f5439ee030b2024ada0"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/DaySchedule.cs",
+        "source_sha256": "sha256:731f771e2d5198dc4b59d53aa532c594a0bfa5640b3531f602872c404df3e461",
+        "symbol": "Dragons.InvisibleDragon.Profile.DaySchedule.GreaterThan"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For DaySchedule.__gt__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:6b83ca13557b14e5975fb09b8ae5fd16e7fd3201430f98d7221d0e074d31585d",
+          "id": "profile-dayschedule-gt-5b9a4135",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DaySchedule.__gt__",
+      "upstream_symbol_hash": "sha256:5b9a41353d9b00038482ace45403592e4f63c95442789d384b3f06831bebdee1"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/DaySchedule.cs",
+        "source_sha256": "sha256:731f771e2d5198dc4b59d53aa532c594a0bfa5640b3531f602872c404df3e461",
+        "symbol": "Dragons.InvisibleDragon.Profile.DaySchedule.op_LogicalNot"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For DaySchedule.__invert__, the native comparator matched the Python results or typed failures and operand postconditions for all 2 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:a168f40f14bc8d9fc3e488b8564fa4460ee0e27a4999b1ce5e5b76155a33c50f",
+          "id": "profile-dayschedule-invert-0920f474",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DaySchedule.__invert__",
+      "upstream_symbol_hash": "sha256:0920f4745c4f599b013798696350c268640ce02822d4bcc405fdd5fea20916e4"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/DaySchedule.cs",
+        "source_sha256": "sha256:731f771e2d5198dc4b59d53aa532c594a0bfa5640b3531f602872c404df3e461",
+        "symbol": "Dragons.InvisibleDragon.Profile.DaySchedule.LessThanOrEqual"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For DaySchedule.__le__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:bba8542524b00a899371f914a6b06d96402ed5ed85922d56dfc2ac350471d145",
+          "id": "profile-dayschedule-le-5c35fbea",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DaySchedule.__le__",
+      "upstream_symbol_hash": "sha256:5c35fbea76e3e4da3f516363b17530e1972fde58b452ee210c22cb5e8d40f68f"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/DaySchedule.cs",
+        "source_sha256": "sha256:731f771e2d5198dc4b59d53aa532c594a0bfa5640b3531f602872c404df3e461",
+        "symbol": "Dragons.InvisibleDragon.Profile.DaySchedule.LessThan"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For DaySchedule.__lt__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:8cc963ff8a6bf4c9341ebe85330fab33364193dfe88abb22abe8c357f35a05f0",
+          "id": "profile-dayschedule-lt-495dc274",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DaySchedule.__lt__",
+      "upstream_symbol_hash": "sha256:495dc27481315dcb97554de321b8e45a12379a1747bbb8d63bc5cbae2af46aee"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/DaySchedule.cs",
+        "source_sha256": "sha256:731f771e2d5198dc4b59d53aa532c594a0bfa5640b3531f602872c404df3e461",
+        "symbol": "Dragons.InvisibleDragon.Profile.DaySchedule.op_BitwiseOr"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For DaySchedule.__or__, the native comparator matched the Python results or typed failures and operand postconditions for all 3 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:198681c24963756e2685ed5217a463720e5e36a130f47d24941f53b8e826eaf0",
+          "id": "profile-dayschedule-or-1bf84ec9",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DaySchedule.__or__",
+      "upstream_symbol_hash": "sha256:1bf84ec95560db45c4e29a34678c9ff7edad4906bbb3a231bc47aff0481f6fce"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/DaySchedule.cs",
+        "source_sha256": "sha256:731f771e2d5198dc4b59d53aa532c594a0bfa5640b3531f602872c404df3e461",
         "symbol": "Dragons.InvisibleDragon.Profile.DaySchedule.Average"
       },
       "path": "src/idragon/dragon/profile.py",
@@ -78,6 +1716,58 @@
       ],
       "symbol": "DaySchedule.average",
       "upstream_symbol_hash": "sha256:55bc4967765bbee28662c491439fa2c95a4e4128bc1660284502b31b05b24d52"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/DaySchedule.cs",
+        "source_sha256": "sha256:731f771e2d5198dc4b59d53aa532c594a0bfa5640b3531f602872c404df3e461",
+        "symbol": "Dragons.InvisibleDragon.Profile.DaySchedule.ElementEqual"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For DaySchedule.element_eq, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:6494f44a5234d570206da2c61f2edd74be9c42e3264761564ef5290a81350296",
+          "id": "profile-dayschedule-element-eq-ef895644",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DaySchedule.element_eq",
+      "upstream_symbol_hash": "sha256:ef89564449828b40d613fe45cb0f86fe06727df8af9b4f2fa967437a68a1e139"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/DaySchedule.cs",
+        "source_sha256": "sha256:731f771e2d5198dc4b59d53aa532c594a0bfa5640b3531f602872c404df3e461",
+        "symbol": "Dragons.InvisibleDragon.Profile.DaySchedule.ElementNotEqual"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For DaySchedule.element_ne, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:66e3c6b7a6bfb830430ab7eedb1772e482917e1484bcb38f47d2da227e90ebe0",
+          "id": "profile-dayschedule-element-ne-93fa9bc6",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DaySchedule.element_ne",
+      "upstream_symbol_hash": "sha256:93fa9bc6ed088f976183ab9cf80f0388eb4dedffa2d72422d1ca7fef37987493"
     },
     {
       "implementation": {
@@ -187,6 +1877,32 @@
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/DaySchedule.cs",
         "source_sha256": "sha256:731f771e2d5198dc4b59d53aa532c594a0bfa5640b3531f602872c404df3e461",
+        "symbol": "Dragons.InvisibleDragon.Profile.DaySchedule.IsBetween"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For DaySchedule.is_between, the native comparator matched the Python results or typed failures and operand postconditions for all 8 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:d24fd3c81854760d71f6e84a255ef9827f31bb8c140d160583ec57d0a7d100d1",
+          "id": "profile-dayschedule-is-between-44e0340f",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DaySchedule.is_between",
+      "upstream_symbol_hash": "sha256:44e0340fd4f8c80dd25355692d36795370a2957bf582a23243d01a6c38736b29"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/DaySchedule.cs",
+        "source_sha256": "sha256:731f771e2d5198dc4b59d53aa532c594a0bfa5640b3531f602872c404df3e461",
         "symbol": "Dragons.InvisibleDragon.Profile.DaySchedule.IsConstant"
       },
       "path": "src/idragon/dragon/profile.py",
@@ -208,6 +1924,162 @@
       ],
       "symbol": "DaySchedule.is_constant",
       "upstream_symbol_hash": "sha256:48c772e45f4c329dffcfccd76d09f8fb8e58b954461263a96d98904af1378f4e"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/DaySchedule.cs",
+        "source_sha256": "sha256:731f771e2d5198dc4b59d53aa532c594a0bfa5640b3531f602872c404df3e461",
+        "symbol": "Dragons.InvisibleDragon.Profile.DaySchedule.IsNegative"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For DaySchedule.is_negative, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:c7719c1313939af43153890d4248aa6ec4c5246de783bc888c87cf4b9d079925",
+          "id": "profile-dayschedule-is-negative-556646a1",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DaySchedule.is_negative",
+      "upstream_symbol_hash": "sha256:556646a16befc126236753ebe15e3e626de264cc292fa7aeafeccc87f1d6230a"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/DaySchedule.cs",
+        "source_sha256": "sha256:731f771e2d5198dc4b59d53aa532c594a0bfa5640b3531f602872c404df3e461",
+        "symbol": "Dragons.InvisibleDragon.Profile.DaySchedule.IsNonzero"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For DaySchedule.is_nonzero, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:f153e3f4d57a464d202d034ab7e9d46213a17ed164ae32f51daa6b6843f33876",
+          "id": "profile-dayschedule-is-nonzero-c63f38e6",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DaySchedule.is_nonzero",
+      "upstream_symbol_hash": "sha256:c63f38e66d2c02edbc31f84afe616eda8196ac16dd71ee7a198c5ac12c8105a6"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/DaySchedule.cs",
+        "source_sha256": "sha256:731f771e2d5198dc4b59d53aa532c594a0bfa5640b3531f602872c404df3e461",
+        "symbol": "Dragons.InvisibleDragon.Profile.DaySchedule.IsOff"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For DaySchedule.is_off, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:4af54816e74c292f370b48d5bbd9816cca1df3a5a15b514f0d34ce0c8b3c345c",
+          "id": "profile-dayschedule-is-off-c26b058f",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DaySchedule.is_off",
+      "upstream_symbol_hash": "sha256:c26b058f1987f339e99fb32a831d3e7861f856b5a86ad618f86b4e55335060b5"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/DaySchedule.cs",
+        "source_sha256": "sha256:731f771e2d5198dc4b59d53aa532c594a0bfa5640b3531f602872c404df3e461",
+        "symbol": "Dragons.InvisibleDragon.Profile.DaySchedule.IsOn"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For DaySchedule.is_on, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:9b53b739fbb08c695029968ed8e7cc74e17e91993fe6730b09312ac7b46ae47f",
+          "id": "profile-dayschedule-is-on-1125889a",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DaySchedule.is_on",
+      "upstream_symbol_hash": "sha256:1125889a0369f6326f366dbc743ca024aa4f59ccbf04f21448237818620958a4"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/DaySchedule.cs",
+        "source_sha256": "sha256:731f771e2d5198dc4b59d53aa532c594a0bfa5640b3531f602872c404df3e461",
+        "symbol": "Dragons.InvisibleDragon.Profile.DaySchedule.IsPositive"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For DaySchedule.is_positive, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:5755af1246ac6251fc8e10cb691361ac49651ff9a032a164b32dd455c43d55a1",
+          "id": "profile-dayschedule-is-positive-95ca3954",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DaySchedule.is_positive",
+      "upstream_symbol_hash": "sha256:95ca3954321930aceddb80707aedfff689163c7fcc4cce416cbe4af558801f8c"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/DaySchedule.cs",
+        "source_sha256": "sha256:731f771e2d5198dc4b59d53aa532c594a0bfa5640b3531f602872c404df3e461",
+        "symbol": "Dragons.InvisibleDragon.Profile.DaySchedule.IsZero"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For DaySchedule.is_zero, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:b6c40d7760495e6df9c984400844a58da7f3bd27b453368b575daecbe7d7dcfb",
+          "id": "profile-dayschedule-is-zero-c26b058f",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DaySchedule.is_zero",
+      "upstream_symbol_hash": "sha256:c26b058f1987f339e99fb32a831d3e7861f856b5a86ad618f86b4e55335060b5"
     },
     {
       "implementation": {
@@ -364,14 +2236,924 @@
       ],
       "symbol": "DaySchedule.step_in_hours",
       "upstream_symbol_hash": "sha256:8f0c0fc9d2013fb3c88672e86d6bba893a91d01467f9d481ee740379e729f0b3"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/RuleSet.cs",
+        "source_sha256": "sha256:9a29f8f8274d96ddf8f9f647ab39a2eddbb01a6f23895a5c2c8a876179dd98ec",
+        "symbol": "Dragons.InvisibleDragon.Profile.RuleSet.op_BitwiseAnd"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For RuleSet.__and__, the native comparator matched the Python results or typed failures and operand postconditions for all 3 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:5d5e0bb6ad841921672792a02411c878b2bda321fdcb68b551f8adda50d0a6dd",
+          "id": "profile-ruleset-and-68f36cc1",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RuleSet.__and__",
+      "upstream_symbol_hash": "sha256:68f36cc14f5d257034871f8f96c9ae1e8b225489ee47fd5ce398ade357148315"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/RuleSet.cs",
+        "source_sha256": "sha256:9a29f8f8274d96ddf8f9f647ab39a2eddbb01a6f23895a5c2c8a876179dd98ec",
+        "symbol": "Dragons.InvisibleDragon.Profile.RuleSet.GreaterThanOrEqual"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For RuleSet.__ge__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:6e749d91a7b0cb9fcd88da1695218484fe03ffbf3c6bd0425e16dd8acf316b1a",
+          "id": "profile-ruleset-ge-66ecfa68",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RuleSet.__ge__",
+      "upstream_symbol_hash": "sha256:66ecfa68f9710c8f9914577b4617b989292394b534ca98b83e213e7fe735d2b7"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/RuleSet.cs",
+        "source_sha256": "sha256:9a29f8f8274d96ddf8f9f647ab39a2eddbb01a6f23895a5c2c8a876179dd98ec",
+        "symbol": "Dragons.InvisibleDragon.Profile.RuleSet.GreaterThan"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For RuleSet.__gt__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:cc077d7f0c2c5964c9fc70125f33750809ca07bdfe3725e07d6832194b84cbd6",
+          "id": "profile-ruleset-gt-c73275fa",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RuleSet.__gt__",
+      "upstream_symbol_hash": "sha256:c73275fa255d1916ee360c0d6a50ea20828cb75191f9733fa193e1ee4a4f0005"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/RuleSet.cs",
+        "source_sha256": "sha256:9a29f8f8274d96ddf8f9f647ab39a2eddbb01a6f23895a5c2c8a876179dd98ec",
+        "symbol": "Dragons.InvisibleDragon.Profile.RuleSet.op_LogicalNot"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For RuleSet.__invert__, the native comparator matched the Python results or typed failures and operand postconditions for all 2 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:f9ffda2f9dcfcf0e8d50f270df3b45dc883588ee45037fecac18fe5620b8ae3c",
+          "id": "profile-ruleset-invert-4c2c5922",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RuleSet.__invert__",
+      "upstream_symbol_hash": "sha256:4c2c592271f4031026fa49d9f7b90e2e9d7edf0ce708cef18108e1509768780e"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/RuleSet.cs",
+        "source_sha256": "sha256:9a29f8f8274d96ddf8f9f647ab39a2eddbb01a6f23895a5c2c8a876179dd98ec",
+        "symbol": "Dragons.InvisibleDragon.Profile.RuleSet.LessThanOrEqual"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For RuleSet.__le__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:409a9548e41e6088b366a9776b23a5ee67800d6cb0644a3d7ef2ba59d01c8e26",
+          "id": "profile-ruleset-le-c28491e9",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RuleSet.__le__",
+      "upstream_symbol_hash": "sha256:c28491e978f051599d30f0582d7d3e6b92ed39207719422007d5f99e44aec32b"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/RuleSet.cs",
+        "source_sha256": "sha256:9a29f8f8274d96ddf8f9f647ab39a2eddbb01a6f23895a5c2c8a876179dd98ec",
+        "symbol": "Dragons.InvisibleDragon.Profile.RuleSet.LessThan"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For RuleSet.__lt__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:12e67ac6da8011b04fc69d372b76b451dbbe7339e391d8973c4eb5c9ab34d9a6",
+          "id": "profile-ruleset-lt-cb4515a2",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RuleSet.__lt__",
+      "upstream_symbol_hash": "sha256:cb4515a256ae510fed02b2d73955fd02ec0316d68fc480772662ed3faab38a48"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/RuleSet.cs",
+        "source_sha256": "sha256:9a29f8f8274d96ddf8f9f647ab39a2eddbb01a6f23895a5c2c8a876179dd98ec",
+        "symbol": "Dragons.InvisibleDragon.Profile.RuleSet.op_BitwiseOr"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For RuleSet.__or__, the native comparator matched the Python results or typed failures and operand postconditions for all 3 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:cac78b5f6e0fef2eb3f9a4ffc8de12c8c4bf4a54f3a15c8870421ca110a191d8",
+          "id": "profile-ruleset-or-db95291f",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RuleSet.__or__",
+      "upstream_symbol_hash": "sha256:db95291ff1d42fb08f26255bca01aae3ca1bcb0ac48a860f335092d2782a83c5"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/RuleSet.cs",
+        "source_sha256": "sha256:9a29f8f8274d96ddf8f9f647ab39a2eddbb01a6f23895a5c2c8a876179dd98ec",
+        "symbol": "Dragons.InvisibleDragon.Profile.RuleSet.ElementEqual"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For RuleSet.element_eq, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:0e17c983b1b1ede4fb393fdcbfda579887fc0888ea370556aad1ae6518626e27",
+          "id": "profile-ruleset-element-eq-2d761982",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RuleSet.element_eq",
+      "upstream_symbol_hash": "sha256:2d76198253866a17cebeac482806cb4c7172bdd1eac0247412d9e53f96a07f6e"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/RuleSet.cs",
+        "source_sha256": "sha256:9a29f8f8274d96ddf8f9f647ab39a2eddbb01a6f23895a5c2c8a876179dd98ec",
+        "symbol": "Dragons.InvisibleDragon.Profile.RuleSet.ElementNotEqual"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For RuleSet.element_ne, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:e9cc48ae6d1772ff6454c1e2ae2d36521fcb4217be81e5499d53022aa18d6a61",
+          "id": "profile-ruleset-element-ne-acaa0bfa",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RuleSet.element_ne",
+      "upstream_symbol_hash": "sha256:acaa0bfa9274b747da2f9096ecb5598d67e8bb6515846462ae53512c65fe6f60"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/RuleSet.cs",
+        "source_sha256": "sha256:9a29f8f8274d96ddf8f9f647ab39a2eddbb01a6f23895a5c2c8a876179dd98ec",
+        "symbol": "Dragons.InvisibleDragon.Profile.RuleSet.IsBetween"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For RuleSet.is_between, the native comparator matched the Python results or typed failures and operand postconditions for all 8 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:5717888bf139e205c31102b920dffa36e42ef60ce9bebd130ae71cb615def1a6",
+          "id": "profile-ruleset-is-between-1ada7d9d",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RuleSet.is_between",
+      "upstream_symbol_hash": "sha256:1ada7d9d920d4732ef0bc1602db75a12d2cb97853e6cbbb5d0d7d32d15ec63e7"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/RuleSet.cs",
+        "source_sha256": "sha256:9a29f8f8274d96ddf8f9f647ab39a2eddbb01a6f23895a5c2c8a876179dd98ec",
+        "symbol": "Dragons.InvisibleDragon.Profile.RuleSet.IsNegative"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For RuleSet.is_negative, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:e00fcc64b5ab260c72862241931912f7529a21a4015a079c27fbc026bc40ad6f",
+          "id": "profile-ruleset-is-negative-344049ce",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RuleSet.is_negative",
+      "upstream_symbol_hash": "sha256:344049ce22623af29c4956fe51fd008ae546b6bbaedcaec1946037b00ef9d67e"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/RuleSet.cs",
+        "source_sha256": "sha256:9a29f8f8274d96ddf8f9f647ab39a2eddbb01a6f23895a5c2c8a876179dd98ec",
+        "symbol": "Dragons.InvisibleDragon.Profile.RuleSet.IsNonzero"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For RuleSet.is_nonzero, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:9d1fe3913edae0aaf1755759d1395c0dd09b2b4b8e75a8182d48f8bccce6bcc4",
+          "id": "profile-ruleset-is-nonzero-12a2434c",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RuleSet.is_nonzero",
+      "upstream_symbol_hash": "sha256:12a2434cf468d99a4e259487daa1141861bf48c4b4973115adb76e2c3a24333f"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/RuleSet.cs",
+        "source_sha256": "sha256:9a29f8f8274d96ddf8f9f647ab39a2eddbb01a6f23895a5c2c8a876179dd98ec",
+        "symbol": "Dragons.InvisibleDragon.Profile.RuleSet.IsOff"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For RuleSet.is_off, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:c129a157b65eff20c3e4264206fecb4663d9944157c0e9e320bce4086ec8dabb",
+          "id": "profile-ruleset-is-off-8f8e714f",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RuleSet.is_off",
+      "upstream_symbol_hash": "sha256:8f8e714ff0d9a931906eee296428f6565c13fa22152d731f7c0e22e31e0c1f52"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/RuleSet.cs",
+        "source_sha256": "sha256:9a29f8f8274d96ddf8f9f647ab39a2eddbb01a6f23895a5c2c8a876179dd98ec",
+        "symbol": "Dragons.InvisibleDragon.Profile.RuleSet.IsOn"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For RuleSet.is_on, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:ab692f08c4e9004996f10a9379f484eee648dd339b5cbc4a1a540061f662d663",
+          "id": "profile-ruleset-is-on-5c914c14",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RuleSet.is_on",
+      "upstream_symbol_hash": "sha256:5c914c14bc867f961622cad9d503ee0103ac1f6e5bbffd860be6739fcc093592"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/RuleSet.cs",
+        "source_sha256": "sha256:9a29f8f8274d96ddf8f9f647ab39a2eddbb01a6f23895a5c2c8a876179dd98ec",
+        "symbol": "Dragons.InvisibleDragon.Profile.RuleSet.IsPositive"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For RuleSet.is_positive, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:c4446694cfe31204e0703c7bfe4baf78bac884053251c4cde97f2c9be3373d74",
+          "id": "profile-ruleset-is-positive-7a7f9ce6",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RuleSet.is_positive",
+      "upstream_symbol_hash": "sha256:7a7f9ce61c60171028a80e0e81f072ea7f86e59a5053360cec60843db6714247"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/RuleSet.cs",
+        "source_sha256": "sha256:9a29f8f8274d96ddf8f9f647ab39a2eddbb01a6f23895a5c2c8a876179dd98ec",
+        "symbol": "Dragons.InvisibleDragon.Profile.RuleSet.IsZero"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For RuleSet.is_zero, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:c4384b64e73778dfd38c63a31b3412affca9919946517b55eb87243c4da35555",
+          "id": "profile-ruleset-is-zero-8f8e714f",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RuleSet.is_zero",
+      "upstream_symbol_hash": "sha256:8f8e714ff0d9a931906eee296428f6565c13fa22152d731f7c0e22e31e0c1f52"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/Schedule.cs",
+        "source_sha256": "sha256:a41f3a369447f29e646964cbc7b8fe2f2250537976e29e057ad224ac01cddc1f",
+        "symbol": "Dragons.InvisibleDragon.Profile.Schedule.op_BitwiseAnd"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For Schedule.__and__, the native comparator matched the Python results or typed failures and operand postconditions for all 3 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:4b8c798d26f3038813bf021fbc2e4f12a141a47773d1df4353225477d502c685",
+          "id": "profile-schedule-and-7f01a01b",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Schedule.__and__",
+      "upstream_symbol_hash": "sha256:7f01a01b4cac360d47a636894a07fd56068d60de8e9f38f0f2093136b7d5b604"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/Schedule.cs",
+        "source_sha256": "sha256:a41f3a369447f29e646964cbc7b8fe2f2250537976e29e057ad224ac01cddc1f",
+        "symbol": "Dragons.InvisibleDragon.Profile.Schedule.GreaterThanOrEqual"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For Schedule.__ge__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:0680ca9a48e6a763e70fad84aafaf294bbf21d781acad38228602ab45e259f70",
+          "id": "profile-schedule-ge-11523775",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Schedule.__ge__",
+      "upstream_symbol_hash": "sha256:11523775a19222ca1a489b107918fcfc6b8f82c3c0a546e353e56db07531549d"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/Schedule.cs",
+        "source_sha256": "sha256:a41f3a369447f29e646964cbc7b8fe2f2250537976e29e057ad224ac01cddc1f",
+        "symbol": "Dragons.InvisibleDragon.Profile.Schedule.GreaterThan"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For Schedule.__gt__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:aa0f0d2d3c5f5d23fe89e9c0e0511a18ee22bac283bcf94b401429acc1425d03",
+          "id": "profile-schedule-gt-e70545b0",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Schedule.__gt__",
+      "upstream_symbol_hash": "sha256:e70545b0c4551837664dfd3c684e8c835b11039a47898efd2c95df938cbcc6dc"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/Schedule.cs",
+        "source_sha256": "sha256:a41f3a369447f29e646964cbc7b8fe2f2250537976e29e057ad224ac01cddc1f",
+        "symbol": "Dragons.InvisibleDragon.Profile.Schedule.op_LogicalNot"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For Schedule.__invert__, the native comparator matched the Python results or typed failures and operand postconditions for all 2 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:db3db632967e0614a0bf38c6c02d6fbfbe003504f5d2faf1b1832019a511d6e3",
+          "id": "profile-schedule-invert-47427899",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Schedule.__invert__",
+      "upstream_symbol_hash": "sha256:474278997d954d91123564a0aa856a2ec834728fb3561ed94084cce5b7893b5e"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/Schedule.cs",
+        "source_sha256": "sha256:a41f3a369447f29e646964cbc7b8fe2f2250537976e29e057ad224ac01cddc1f",
+        "symbol": "Dragons.InvisibleDragon.Profile.Schedule.LessThanOrEqual"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For Schedule.__le__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:b827db338237ef8d70039673565aa83288fb746ff3b35cc426f4679375b2185d",
+          "id": "profile-schedule-le-2c231884",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Schedule.__le__",
+      "upstream_symbol_hash": "sha256:2c2318841748622514438612475423857eae8f569efe30da720d0f20fca8a21d"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/Schedule.cs",
+        "source_sha256": "sha256:a41f3a369447f29e646964cbc7b8fe2f2250537976e29e057ad224ac01cddc1f",
+        "symbol": "Dragons.InvisibleDragon.Profile.Schedule.LessThan"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For Schedule.__lt__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:594e3a40cbc12fdc4cd3a5c6dcf9fb6999d3583a72e166a8e5cd519389e36273",
+          "id": "profile-schedule-lt-78d60d6a",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Schedule.__lt__",
+      "upstream_symbol_hash": "sha256:78d60d6a572ac4b18c51274a13bd5f089f183508f1315e82c4a00767febd87b2"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/Schedule.cs",
+        "source_sha256": "sha256:a41f3a369447f29e646964cbc7b8fe2f2250537976e29e057ad224ac01cddc1f",
+        "symbol": "Dragons.InvisibleDragon.Profile.Schedule.op_BitwiseOr"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For Schedule.__or__, the native comparator matched the Python results or typed failures and operand postconditions for all 3 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:daa39a894159dac3b5b4d3792f2e4b719cf492906626b41efbcad106ec18989f",
+          "id": "profile-schedule-or-cad1d342",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Schedule.__or__",
+      "upstream_symbol_hash": "sha256:cad1d342fc3e187970f1e3c996ddcd1d8ab53e184ca980cd948c2f9641ead350"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/Schedule.cs",
+        "source_sha256": "sha256:a41f3a369447f29e646964cbc7b8fe2f2250537976e29e057ad224ac01cddc1f",
+        "symbol": "Dragons.InvisibleDragon.Profile.Schedule.ElementEqual"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For Schedule.element_eq, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:225ac58fef524382c0af6eace3a6fe5feb9fea29870b131848de9a6ac997a040",
+          "id": "profile-schedule-element-eq-e9c68d0b",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Schedule.element_eq",
+      "upstream_symbol_hash": "sha256:e9c68d0b1d5292abffaf63d02594825784cb1f07bdff0151f3ba0fefbcd1dae4"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/Schedule.cs",
+        "source_sha256": "sha256:a41f3a369447f29e646964cbc7b8fe2f2250537976e29e057ad224ac01cddc1f",
+        "symbol": "Dragons.InvisibleDragon.Profile.Schedule.ElementMaximum"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For Schedule.element_max, the native comparator matched the Python results or typed failures and operand postconditions for all 5 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:e7e09bd69b28a27b99b2838481957ba6bf4f047e807122163d95393362d6700b",
+          "id": "profile-schedule-element-max-6287b64a",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Schedule.element_max",
+      "upstream_symbol_hash": "sha256:6287b64a5cf6b3db41eeae0fdeea354e3803debaac7591381e47939c312a087c"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/Schedule.cs",
+        "source_sha256": "sha256:a41f3a369447f29e646964cbc7b8fe2f2250537976e29e057ad224ac01cddc1f",
+        "symbol": "Dragons.InvisibleDragon.Profile.Schedule.ElementMinimum"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For Schedule.element_min, the native comparator matched the Python results or typed failures and operand postconditions for all 5 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:454fdcd4ce7889889ed00ee18ba481ee3157afe3fdbbd69aa3cad1b979ff4505",
+          "id": "profile-schedule-element-min-56fdf733",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Schedule.element_min",
+      "upstream_symbol_hash": "sha256:56fdf733359e9c5e0fd96ec1d1288795816cc4eb3f34541a5b37917ee9297b36"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/Schedule.cs",
+        "source_sha256": "sha256:a41f3a369447f29e646964cbc7b8fe2f2250537976e29e057ad224ac01cddc1f",
+        "symbol": "Dragons.InvisibleDragon.Profile.Schedule.ElementNotEqual"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For Schedule.element_ne, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:e7e8869eb8aa5de79f39d483e1abfd3a081ce8fb7e31bc0e9c83e9be0b8f0b7c",
+          "id": "profile-schedule-element-ne-32a6c563",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Schedule.element_ne",
+      "upstream_symbol_hash": "sha256:32a6c5639c7affbca0e62ccf8ec70bb00ced57fbdf6e318cf1196eb7cd3f3e49"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/Schedule.cs",
+        "source_sha256": "sha256:a41f3a369447f29e646964cbc7b8fe2f2250537976e29e057ad224ac01cddc1f",
+        "symbol": "Dragons.InvisibleDragon.Profile.Schedule.IsBetween"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For Schedule.is_between, the native comparator matched the Python results or typed failures and operand postconditions for all 8 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:4ed0f5bb7a1a450c03a1d646b92edee02bee243e2ba2a0b4f9fe59f18b682a18",
+          "id": "profile-schedule-is-between-d359b7f1",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Schedule.is_between",
+      "upstream_symbol_hash": "sha256:d359b7f1264f8fedf1c8c448b7efcc6ac8179ec977bb1d3dd6f2e6f2ace4eb5f"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/Schedule.cs",
+        "source_sha256": "sha256:a41f3a369447f29e646964cbc7b8fe2f2250537976e29e057ad224ac01cddc1f",
+        "symbol": "Dragons.InvisibleDragon.Profile.Schedule.IsNegative"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For Schedule.is_negative, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:b72df3574a52aa8cc3d5b0ece9c8ab3a7f0bbd96fbce9f2fd53dd7c89d82611b",
+          "id": "profile-schedule-is-negative-49c07d55",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Schedule.is_negative",
+      "upstream_symbol_hash": "sha256:49c07d553db98c166cf8cf61ea861b974fe140062ea9f2152a5f830ef6ca94c6"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/Schedule.cs",
+        "source_sha256": "sha256:a41f3a369447f29e646964cbc7b8fe2f2250537976e29e057ad224ac01cddc1f",
+        "symbol": "Dragons.InvisibleDragon.Profile.Schedule.IsNonzero"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For Schedule.is_nonzero, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:defe1caae769360776179a9d26b4363ff002014cb124a53df85618d884eb34e4",
+          "id": "profile-schedule-is-nonzero-c4f3aa30",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Schedule.is_nonzero",
+      "upstream_symbol_hash": "sha256:c4f3aa30304e19e7b367eb2bb0e49b29c63d7b2b42e7b956334b56ef61aa4b01"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/Schedule.cs",
+        "source_sha256": "sha256:a41f3a369447f29e646964cbc7b8fe2f2250537976e29e057ad224ac01cddc1f",
+        "symbol": "Dragons.InvisibleDragon.Profile.Schedule.IsOff"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For Schedule.is_off, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:6d2ec17ee31c73c425997db35d269ff784ffd1fcf37d870b6eab3e68b2f84689",
+          "id": "profile-schedule-is-off-b57679c2",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Schedule.is_off",
+      "upstream_symbol_hash": "sha256:b57679c27fb4fd20277b0bfb3942f0227ac4a7a69f779b66a4e5d495f19755fa"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/Schedule.cs",
+        "source_sha256": "sha256:a41f3a369447f29e646964cbc7b8fe2f2250537976e29e057ad224ac01cddc1f",
+        "symbol": "Dragons.InvisibleDragon.Profile.Schedule.IsOn"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For Schedule.is_on, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:323a4a2b91fa1a4de180de9b04c9e29f309e789529da7ebc83185cb0bf802819",
+          "id": "profile-schedule-is-on-5b1abd1e",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Schedule.is_on",
+      "upstream_symbol_hash": "sha256:5b1abd1e95bc9b66d360bfec68721a2c989e2b98f37c063935239deffe2a1423"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/Schedule.cs",
+        "source_sha256": "sha256:a41f3a369447f29e646964cbc7b8fe2f2250537976e29e057ad224ac01cddc1f",
+        "symbol": "Dragons.InvisibleDragon.Profile.Schedule.IsPositive"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For Schedule.is_positive, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:952a506046408d06341fd86f44237063c7f99d76241b6b12a349abfc5125542d",
+          "id": "profile-schedule-is-positive-54b471f2",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Schedule.is_positive",
+      "upstream_symbol_hash": "sha256:54b471f257f020203e667a9496c22e38b0e021762b2b63dc793341013372a25c"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Profile/Schedule.cs",
+        "source_sha256": "sha256:a41f3a369447f29e646964cbc7b8fe2f2250537976e29e057ad224ac01cddc1f",
+        "symbol": "Dragons.InvisibleDragon.Profile.Schedule.IsZero"
+      },
+      "path": "src/idragon/dragon/profile.py",
+      "receipts": [
+        {
+          "assertion": "For Schedule.is_zero, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:60164ba19d5bbe42fd0615936e34ed7013ca6f76cb33d48f992f055338a3c6f4",
+          "id": "profile-schedule-is-zero-b57679c2",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Profile/MainProfilePredicateTests.cs",
+          "test_source_sha256": "sha256:ae83bbd3db9b650bc8a0b8b455c635f72634b7f53d84475a42a8f746a7153bf6",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Profile.MainProfilePredicateTests.MatchesCurrentPythonPredicateCases",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Schedule.is_zero",
+      "upstream_symbol_hash": "sha256:b57679c27fb4fd20277b0bfb3942f0227ac4a7a69f779b66a4e5d495f19755fa"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Idf/IdfValidator.cs",
+        "source_sha256": "sha256:12488433e2e9f349553e0716531e88db275f563b7f5b806c10a316ae3719cf7e",
+        "symbol": "Dragons.InvisibleDragon.Idf.IdfValidator.Validate"
+      },
+      "path": "src/idragon/idd_capacity_hotfix.py",
+      "receipts": [
+        {
+          "assertion": "On the official EnergyPlus 26.2 IDD, native validation and IDF round-trip preserve every supplied value for 80/81 groups of six ZoneHVAC:EquipmentList fields and 1200/1201 single-field BranchList groups. Python check_idf rejects only the upper counts with its default profile and accepts each increased allocation. Both reject an extra non-extensible Version field. These isolated objects do not exercise reference resolution or a building simulation.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:48bb9bb361a5c93616cc6e9da247741547c3bc15618dd770e70e2b305c68dff9",
+          "id": "idragon-idf-capacity-check-14808d86",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/InvisibleDragon/Dragons.InvisibleDragon.Core.Tests/Idd/ExtensibleCapacityTests.cs",
+          "test_source_sha256": "sha256:be85e67c4a541bb08b252e3eff3946bef94d801abdc7199c8c576bfa43a11775",
+          "test_symbol": "Dragons.InvisibleDragon.Tests.Idd.ExtensibleCapacityTests.PreservesEquipmentAndBranchGroupsBeyondThePythonDefault",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "check_idf",
+      "upstream_symbol_hash": "sha256:14808d8633f836ef7d35b4bde796b82cbd6c62e86cfdfa6c3922d5aaa88c9449"
     }
   ],
   "inventory_sha256": "sha256:89c3f093a1636ac2f0393d1336c3eea22a3d9ed268a6eb6d229dc5d5b61772ea",
   "schema": "dragons.upstream-symbol-evidence.v1",
   "summary": {
-    "entry_count": 14,
-    "passed_receipt_count": 14,
-    "receipt_count": 14,
+    "entry_count": 121,
+    "passed_receipt_count": 121,
+    "receipt_count": 121,
     "skipped_receipt_count": 0,
     "structural_only_receipt_count": 0,
     "zero_load_active_claim_count": 0

@@ -13,6 +13,9 @@ Both Dragon products target EPlusSimple/IDragon 0.8.1 at upstream commit
 - The components support wind turbines, district heating and cooling,
   steam boilers and DX indoor units. The revised model conversion includes
   radiant floor construction and solar orientation.
+- SimpleDragon accepts photovoltaic azimuths strictly between −360° and 360°.
+  Single and batch simulations use the EPlusSimple electric radiant floor
+  setpoint control and recalculate results cached under the earlier profile.
 - Earlier Grasshopper definitions preserve their existing connections and
   saved values when loading the newly appended optional inputs.
 - Grasshopper automatically registers the installed Dragon parameters when

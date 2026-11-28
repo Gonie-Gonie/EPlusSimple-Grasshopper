@@ -11,23 +11,27 @@
     "out_of_scope",
     "needs_reverification",
     "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
     "out_of_scope",
+    "equivalent",
+    "needs_reverification",
+    "equivalent",
+    "equivalent",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
@@ -38,52 +42,48 @@
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
     "needs_reverification",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
     "needs_reverification",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
     "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
     "out_of_scope",
+    "equivalent",
     "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
@@ -923,17 +923,17 @@
     "needs_reverification",
     "equivalent",
     "needs_reverification",
-    "needs_reverification",
+    "equivalent",
     "needs_reverification",
     "out_of_scope",
+    "equivalent",
+    "equivalent",
     "needs_reverification",
+    "equivalent",
+    "equivalent",
+    "equivalent",
     "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
+    "equivalent",
     "needs_reverification",
     "out_of_scope",
     "needs_reverification",
@@ -949,29 +949,29 @@
     "out_of_scope",
     "needs_reverification",
     "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "out_of_scope",
     "equivalent",
     "needs_reverification",
     "needs_reverification",
-    "needs_reverification",
-    "equivalent",
     "equivalent",
     "out_of_scope",
     "equivalent",
-    "needs_reverification",
-    "equivalent",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
     "equivalent",
     "equivalent",
+    "out_of_scope",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
     "equivalent",
     "needs_reverification",
     "out_of_scope",
@@ -988,80 +988,16 @@
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
+    "equivalent",
     "needs_reverification",
+    "equivalent",
+    "equivalent",
     "needs_reverification",
+    "equivalent",
+    "equivalent",
+    "equivalent",
     "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "out_of_scope",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "out_of_scope",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "out_of_scope",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "out_of_scope",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "out_of_scope",
-    "needs_reverification",
+    "equivalent",
     "needs_reverification",
     "out_of_scope",
     "needs_reverification",
@@ -1072,6 +1008,62 @@
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
+    "equivalent",
+    "needs_reverification",
+    "needs_reverification",
+    "equivalent",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "equivalent",
+    "needs_reverification",
+    "out_of_scope",
+    "equivalent",
+    "equivalent",
+    "needs_reverification",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "needs_reverification",
+    "equivalent",
+    "needs_reverification",
+    "out_of_scope",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "out_of_scope",
+    "needs_reverification",
+    "needs_reverification",
+    "out_of_scope",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
@@ -1079,38 +1071,27 @@
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
     "out_of_scope",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
     "out_of_scope",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
@@ -1143,6 +1124,25 @@
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
+    "out_of_scope",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
+    "needs_reverification",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
@@ -1187,7 +1187,7 @@
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
-    "needs_reverification",
+    "exception",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
@@ -1342,7 +1342,7 @@
     "needs_reverification",
     "needs_reverification"
   ],
-  "content_sha256": "sha256:8b716bd890a91fae50263b0f1930a13b42aaeae5af69c92f137a66ea6048e382",
+  "content_sha256": "sha256:f601370e29899e8d80afac92197e59dd32e9c079de32518ebe8cd49f6bec3f08",
   "details": [
     {
       "evidence": [
@@ -1395,6 +1395,118 @@
     },
     {
       "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-autoid-prefix-day-schedule-7d4821ca"
+      ],
+      "index": 11,
+      "rationale": "The AUTOID_PREFIX.DAY_SCHEDULE singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-autoid-prefix-fenestration-d327acd7"
+      ],
+      "index": 12,
+      "rationale": "The AUTOID_PREFIX.FENESTRATION singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-autoid-prefix-fenestration-construction-a00d7b14"
+      ],
+      "index": 13,
+      "rationale": "The AUTOID_PREFIX.FENESTRATION_CONSTRUCTION singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-autoid-prefix-heat-exchanger-d76b9ddc"
+      ],
+      "index": 14,
+      "rationale": "The AUTOID_PREFIX.HEAT_EXCHANGER singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-autoid-prefix-material-9b7489e4"
+      ],
+      "index": 15,
+      "rationale": "The AUTOID_PREFIX.MATERIAL singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-autoid-prefix-profile-f0401457"
+      ],
+      "index": 16,
+      "rationale": "The AUTOID_PREFIX.PROFILE singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-autoid-prefix-pv-panel-46500b8a"
+      ],
+      "index": 17,
+      "rationale": "The AUTOID_PREFIX.PV_PANEL singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-autoid-prefix-ruleset-e5ac2688"
+      ],
+      "index": 18,
+      "rationale": "The AUTOID_PREFIX.RULESET singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-autoid-prefix-schedule-c61dbb42"
+      ],
+      "index": 19,
+      "rationale": "The AUTOID_PREFIX.SCHEDULE singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-autoid-prefix-source-system-60d01621"
+      ],
+      "index": 20,
+      "rationale": "The AUTOID_PREFIX.SOURCE_SYSTEM singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-autoid-prefix-supply-system-c2e6d435"
+      ],
+      "index": 21,
+      "rationale": "The AUTOID_PREFIX.SUPPLY_SYSTEM singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-autoid-prefix-surface-7fca2d17"
+      ],
+      "index": 22,
+      "rationale": "The AUTOID_PREFIX.SURFACE singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-autoid-prefix-surface-construction-147095a3"
+      ],
+      "index": 23,
+      "rationale": "The AUTOID_PREFIX.SURFACE_CONSTRUCTION singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-autoid-prefix-wind-turbine-a3618b1f"
+      ],
+      "index": 24,
+      "rationale": "The AUTOID_PREFIX.WIND_TURBINE singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-autoid-prefix-zone-5f36f901"
+      ],
+      "index": 25,
+      "rationale": "The AUTOID_PREFIX.ZONE singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-autoid-prefix-format-d0c85092"
+      ],
+      "index": 26,
+      "rationale": "For every Python AUTOID_PREFIX member, native formatting matches format(member, spec) for the empty, ASCII, Unicode and whitespace format strings."
+    },
+    {
+      "evidence": [
         "upstream/main/scope-decisions.json#scope-src-epsimple-constants-py-autoid-prefix-repr-f40e4929"
       ],
       "index": 27,
@@ -1402,10 +1514,290 @@
     },
     {
       "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-autoid-prefix-str-13ed292a"
+      ],
+      "index": 28,
+      "rationale": "For every Python AUTOID_PREFIX member, native ToString matches str(member)."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-convectionheattransfer-in-f4d1b691"
+      ],
+      "index": 30,
+      "rationale": "The native scalar for ConvectionHeatTransfer.IN has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-convectionheattransfer-out-c36faf62"
+      ],
+      "index": 31,
+      "rationale": "The native scalar for ConvectionHeatTransfer.OUT has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2co2-biomass-b540dbd6"
+      ],
+      "index": 42,
+      "rationale": "The native scalar for Site2CO2.BIOMASS has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2co2-districtcooling-2be46648"
+      ],
+      "index": 43,
+      "rationale": "The native scalar for Site2CO2.DISTRICTCOOLING has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2co2-districtheating-1d7b874c"
+      ],
+      "index": 44,
+      "rationale": "The native scalar for Site2CO2.DISTRICTHEATING has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2co2-electricity-427886a2"
+      ],
+      "index": 45,
+      "rationale": "The native scalar for Site2CO2.ELECTRICITY has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2co2-lpg-68cf7791"
+      ],
+      "index": 46,
+      "rationale": "The native scalar for Site2CO2.LPG has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2co2-naturalgas-860c2f93"
+      ],
+      "index": 47,
+      "rationale": "The native scalar for Site2CO2.NATURALGAS has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2co2-oil-4a1979a2"
+      ],
+      "index": 48,
+      "rationale": "The native scalar for Site2CO2.OIL has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2cost-biomass-9b8adbbe"
+      ],
+      "index": 50,
+      "rationale": "The native scalar for Site2Cost.BIOMASS has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2cost-districtcooling-a9275aa3"
+      ],
+      "index": 51,
+      "rationale": "The native scalar for Site2Cost.DISTRICTCOOLING has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2cost-districtheating-956e2b0d"
+      ],
+      "index": 52,
+      "rationale": "The native scalar for Site2Cost.DISTRICTHEATING has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2cost-electricity-b9b2bc99"
+      ],
+      "index": 53,
+      "rationale": "The native scalar for Site2Cost.ELECTRICITY has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2cost-lpg-08fe014b"
+      ],
+      "index": 54,
+      "rationale": "The native scalar for Site2Cost.LPG has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2cost-naturalgas-6c00bbfc"
+      ],
+      "index": 55,
+      "rationale": "The native scalar for Site2Cost.NATURALGAS has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2cost-oil-f58bfe50"
+      ],
+      "index": 56,
+      "rationale": "The native scalar for Site2Cost.OIL has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2source-biomass-2efab430"
+      ],
+      "index": 58,
+      "rationale": "The native scalar for Site2Source.BIOMASS has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2source-districtcooling-d8c0a47d"
+      ],
+      "index": 59,
+      "rationale": "The native scalar for Site2Source.DISTRICTCOOLING has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2source-districtheating-5f0ca3b7"
+      ],
+      "index": 60,
+      "rationale": "The native scalar for Site2Source.DISTRICTHEATING has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2source-electricity-9f6e831e"
+      ],
+      "index": 61,
+      "rationale": "The native scalar for Site2Source.ELECTRICITY has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2source-lpg-f891444c"
+      ],
+      "index": 62,
+      "rationale": "The native scalar for Site2Source.LPG has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2source-naturalgas-8661aaea"
+      ],
+      "index": 63,
+      "rationale": "The native scalar for Site2Source.NATURALGAS has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-site2source-oil-18468fb1"
+      ],
+      "index": 64,
+      "rationale": "The native scalar for Site2Source.OIL has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-specialtag-clone-00989ee6"
+      ],
+      "index": 66,
+      "rationale": "The SpecialTag.CLONE singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-specialtag-coolroof-622c00d2"
+      ],
+      "index": 67,
+      "rationale": "The SpecialTag.COOLROOF singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-specialtag-db-a43168ea"
+      ],
+      "index": 68,
+      "rationale": "The SpecialTag.DB singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-specialtag-flip-4a588438"
+      ],
+      "index": 69,
+      "rationale": "The SpecialTag.FLIP singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-specialtag-reserved-4bfafd74"
+      ],
+      "index": 70,
+      "rationale": "The SpecialTag.RESERVED singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-specialtag-special-0faf9b24"
+      ],
+      "index": 71,
+      "rationale": "The SpecialTag.SPECIAL singleton exposes the pinned Python member name and Unicode token, resolves from the raw token, and formats its prefix identically for the observed format strings."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-specialtag-format-4ef932bb"
+      ],
+      "index": 72,
+      "rationale": "For every Python SpecialTag member, native formatting matches format(member, spec) for the empty, ASCII, Unicode and whitespace format strings."
+    },
+    {
+      "evidence": [
         "upstream/main/scope-decisions.json#scope-src-epsimple-constants-py-specialtag-repr-f40e4929"
       ],
       "index": 73,
       "rationale": "Human/debug representation only. The body is not consumed by GRM/IDF writing or conversion; many variants include process memory addresses. Python representation syntax is outside the native Grasshopper interface."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-specialtag-str-13ed292a"
+      ],
+      "index": 74,
+      "rationale": "For every Python SpecialTag member, native ToString matches str(member)."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-unit-ach50-to-ach-fd2a09b0"
+      ],
+      "index": 76,
+      "rationale": "The native scalar for Unit.ACH50_TO_ACH has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-unit-cmh-to-m3-per-s-0e00f6dc"
+      ],
+      "index": 77,
+      "rationale": "The native scalar for Unit.CMH_TO_M3_PER_S has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-unit-fraction-to-percent-55d3f412"
+      ],
+      "index": 78,
+      "rationale": "The native scalar for Unit.FRACTION_TO_PERCENT has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-unit-m3-per-s-to-cmh-c67e87d9"
+      ],
+      "index": 79,
+      "rationale": "The native scalar for Unit.M3_PER_S_TO_CMH has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-unit-mm-to-m-78d61c82"
+      ],
+      "index": 80,
+      "rationale": "The native scalar for Unit.MM_TO_M has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-unit-m-to-mm-b49a8507"
+      ],
+      "index": 81,
+      "rationale": "The native scalar for Unit.M_TO_MM has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-unit-percent-to-fraction-2f91a99f"
+      ],
+      "index": 82,
+      "rationale": "The native scalar for Unit.PERCENT_TO_FRACTION has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-constant-unit-w-to-kw-9891f5c1"
+      ],
+      "index": 83,
+      "rationale": "The native scalar for Unit.W_TO_KW has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
     },
     {
       "evidence": [
@@ -2706,10 +3098,59 @@
     },
     {
       "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-and-28b1aedc"
+      ],
+      "index": 923,
+      "rationale": "For DaySchedule.__and__, the native comparator matched the Python results or typed failures and operand postconditions for all 3 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
         "upstream/main/scope-decisions.json#scope-src-idragon-dragon-profile-py-dayschedule-delitem-554e0ab1"
       ],
       "index": 925,
       "rationale": "This method only rejects a Python list-style size mutation with AttributeError. No production caller invokes it, and mutable-container behavior is explicitly outside scope; fixed-length schedule values remain covered through constructors and writers."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-ge-ea94e336"
+      ],
+      "index": 926,
+      "rationale": "For DaySchedule.__ge__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-gt-5b9a4135"
+      ],
+      "index": 927,
+      "rationale": "For DaySchedule.__gt__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-invert-0920f474"
+      ],
+      "index": 929,
+      "rationale": "For DaySchedule.__invert__, the native comparator matched the Python results or typed failures and operand postconditions for all 2 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-le-5c35fbea"
+      ],
+      "index": 930,
+      "rationale": "For DaySchedule.__le__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-lt-495dc274"
+      ],
+      "index": 931,
+      "rationale": "For DaySchedule.__lt__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-or-1bf84ec9"
+      ],
+      "index": 933,
+      "rationale": "For DaySchedule.__or__, the native comparator matched the Python results or typed failures and operand postconditions for all 3 cases assigned to this symbol in the pinned predicate fixture."
     },
     {
       "evidence": [
@@ -2745,6 +3186,20 @@
       ],
       "index": 946,
       "rationale": "This method only rejects a Python list-style size mutation with AttributeError. No production caller invokes it, and mutable-container behavior is explicitly outside scope; fixed-length schedule values remain covered through constructors and writers."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-element-eq-ef895644"
+      ],
+      "index": 949,
+      "rationale": "For DaySchedule.element_eq, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-element-ne-93fa9bc6"
+      ],
+      "index": 952,
+      "rationale": "For DaySchedule.element_ne, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture."
     },
     {
       "evidence": [
@@ -2790,10 +3245,59 @@
     },
     {
       "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-is-between-44e0340f"
+      ],
+      "index": 962,
+      "rationale": "For DaySchedule.is_between, the native comparator matched the Python results or typed failures and operand postconditions for all 8 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#profile-dayschedule-is-constant-48c772e4"
       ],
       "index": 963,
       "rationale": "Pinned Python and live .NET DaySchedule constant-state results match exactly for all eight finite typed oracle vectors."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-is-negative-556646a1"
+      ],
+      "index": 964,
+      "rationale": "For DaySchedule.is_negative, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-is-nonzero-c63f38e6"
+      ],
+      "index": 965,
+      "rationale": "For DaySchedule.is_nonzero, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-is-off-c26b058f"
+      ],
+      "index": 966,
+      "rationale": "For DaySchedule.is_off, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-is-on-1125889a"
+      ],
+      "index": 967,
+      "rationale": "For DaySchedule.is_on, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-is-positive-95ca3954"
+      ],
+      "index": 968,
+      "rationale": "For DaySchedule.is_positive, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-is-zero-c26b058f"
+      ],
+      "index": 969,
+      "rationale": "For DaySchedule.is_zero, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture."
     },
     {
       "evidence": [
@@ -2846,6 +3350,55 @@
     },
     {
       "evidence": [
+        "upstream/main/symbol-evidence.json#profile-ruleset-and-68f36cc1"
+      ],
+      "index": 988,
+      "rationale": "For RuleSet.__and__, the native comparator matched the Python results or typed failures and operand postconditions for all 3 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-ruleset-ge-66ecfa68"
+      ],
+      "index": 990,
+      "rationale": "For RuleSet.__ge__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-ruleset-gt-c73275fa"
+      ],
+      "index": 991,
+      "rationale": "For RuleSet.__gt__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-ruleset-invert-4c2c5922"
+      ],
+      "index": 993,
+      "rationale": "For RuleSet.__invert__, the native comparator matched the Python results or typed failures and operand postconditions for all 2 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-ruleset-le-c28491e9"
+      ],
+      "index": 994,
+      "rationale": "For RuleSet.__le__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-ruleset-lt-cb4515a2"
+      ],
+      "index": 995,
+      "rationale": "For RuleSet.__lt__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-ruleset-or-db95291f"
+      ],
+      "index": 997,
+      "rationale": "For RuleSet.__or__, the native comparator matched the Python results or typed failures and operand postconditions for all 3 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
         "upstream/main/scope-decisions.json#scope-src-idragon-dragon-profile-py-ruleset-repr-d72176bc"
       ],
       "index": 999,
@@ -2860,10 +3413,122 @@
     },
     {
       "evidence": [
+        "upstream/main/symbol-evidence.json#profile-ruleset-element-eq-2d761982"
+      ],
+      "index": 1008,
+      "rationale": "For RuleSet.element_eq, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-ruleset-element-ne-acaa0bfa"
+      ],
+      "index": 1011,
+      "rationale": "For RuleSet.element_ne, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-ruleset-is-between-1ada7d9d"
+      ],
+      "index": 1017,
+      "rationale": "For RuleSet.is_between, the native comparator matched the Python results or typed failures and operand postconditions for all 8 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-ruleset-is-negative-344049ce"
+      ],
+      "index": 1018,
+      "rationale": "For RuleSet.is_negative, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-ruleset-is-nonzero-12a2434c"
+      ],
+      "index": 1019,
+      "rationale": "For RuleSet.is_nonzero, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-ruleset-is-off-8f8e714f"
+      ],
+      "index": 1020,
+      "rationale": "For RuleSet.is_off, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-ruleset-is-on-5c914c14"
+      ],
+      "index": 1021,
+      "rationale": "For RuleSet.is_on, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-ruleset-is-positive-7a7f9ce6"
+      ],
+      "index": 1022,
+      "rationale": "For RuleSet.is_positive, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-ruleset-is-zero-8f8e714f"
+      ],
+      "index": 1023,
+      "rationale": "For RuleSet.is_zero, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-schedule-and-7f01a01b"
+      ],
+      "index": 1044,
+      "rationale": "For Schedule.__and__, the native comparator matched the Python results or typed failures and operand postconditions for all 3 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
         "upstream/main/scope-decisions.json#scope-src-idragon-dragon-profile-py-schedule-delitem-493d77a9"
       ],
       "index": 1046,
       "rationale": "This method only rejects a Python list-style size mutation with AttributeError. No production caller invokes it, and mutable-container behavior is explicitly outside scope; fixed-length schedule values remain covered through constructors and writers."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-schedule-ge-11523775"
+      ],
+      "index": 1047,
+      "rationale": "For Schedule.__ge__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-schedule-gt-e70545b0"
+      ],
+      "index": 1048,
+      "rationale": "For Schedule.__gt__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-schedule-invert-47427899"
+      ],
+      "index": 1050,
+      "rationale": "For Schedule.__invert__, the native comparator matched the Python results or typed failures and operand postconditions for all 2 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-schedule-le-2c231884"
+      ],
+      "index": 1051,
+      "rationale": "For Schedule.__le__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-schedule-lt-78d60d6a"
+      ],
+      "index": 1052,
+      "rationale": "For Schedule.__lt__, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-schedule-or-cad1d342"
+      ],
+      "index": 1054,
+      "rationale": "For Schedule.__or__, the native comparator matched the Python results or typed failures and operand postconditions for all 3 cases assigned to this symbol in the pinned predicate fixture."
     },
     {
       "evidence": [
@@ -2895,10 +3560,87 @@
     },
     {
       "evidence": [
+        "upstream/main/symbol-evidence.json#profile-schedule-element-eq-e9c68d0b"
+      ],
+      "index": 1071,
+      "rationale": "For Schedule.element_eq, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-schedule-element-max-6287b64a"
+      ],
+      "index": 1072,
+      "rationale": "For Schedule.element_max, the native comparator matched the Python results or typed failures and operand postconditions for all 5 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-schedule-element-min-56fdf733"
+      ],
+      "index": 1073,
+      "rationale": "For Schedule.element_min, the native comparator matched the Python results or typed failures and operand postconditions for all 5 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-schedule-element-ne-32a6c563"
+      ],
+      "index": 1074,
+      "rationale": "For Schedule.element_ne, the native comparator matched the Python results or typed failures and operand postconditions for all 10 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
         "upstream/main/scope-decisions.json#scope-src-idragon-dragon-profile-py-schedule-extend-4f4001d4"
       ],
       "index": 1075,
       "rationale": "This method only rejects a Python list-style size mutation with AttributeError. No production caller invokes it, and mutable-container behavior is explicitly outside scope; fixed-length schedule values remain covered through constructors and writers."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-schedule-is-between-d359b7f1"
+      ],
+      "index": 1081,
+      "rationale": "For Schedule.is_between, the native comparator matched the Python results or typed failures and operand postconditions for all 8 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-schedule-is-negative-49c07d55"
+      ],
+      "index": 1082,
+      "rationale": "For Schedule.is_negative, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-schedule-is-nonzero-c4f3aa30"
+      ],
+      "index": 1083,
+      "rationale": "For Schedule.is_nonzero, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-schedule-is-off-b57679c2"
+      ],
+      "index": 1084,
+      "rationale": "For Schedule.is_off, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-schedule-is-on-5b1abd1e"
+      ],
+      "index": 1085,
+      "rationale": "For Schedule.is_on, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-schedule-is-positive-54b471f2"
+      ],
+      "index": 1086,
+      "rationale": "For Schedule.is_positive, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-schedule-is-zero-b57679c2"
+      ],
+      "index": 1087,
+      "rationale": "For Schedule.is_zero, the native comparator matched the Python results or typed failures and operand postconditions for all 1 cases assigned to this symbol in the pinned predicate fixture."
     },
     {
       "evidence": [
@@ -2941,6 +3683,15 @@
       ],
       "index": 1158,
       "rationale": "The reviewed call sites use this result only for human summaries/errors (or do not call it at all); engineering tokens for this type are obtained through .value, explicit mapping, or a separately retained writer symbol. Console/display formatting is outside scope."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#automatic-extensible-idf-capacity",
+        "upstream/main/symbol-evidence.json#idragon-idf-capacity-check-14808d86"
+      ],
+      "exception_id": "automatic-extensible-idf-capacity",
+      "index": 1187,
+      "rationale": "On the official EnergyPlus 26.2 IDD, native validation and IDF round-trip preserve every supplied value for 80/81 groups of six ZoneHVAC:EquipmentList fields and 1200/1201 single-field BranchList groups. Python check_idf rejects only the upper counts with its default profile and accepts each increased allocation. Both reject an extra non-extensible Version field. These isolated objects do not exercise reference resolution or a building simulation."
     },
     {
       "evidence": [
@@ -3082,9 +3833,9 @@
   "schema": "dragons.upstream-compatibility-matrix.v1",
   "summary": {
     "classification_counts": {
-      "equivalent": 13,
-      "exception": 1,
-      "needs_reverification": 1094,
+      "equivalent": 119,
+      "exception": 2,
+      "needs_reverification": 987,
       "out_of_scope": 233
     },
     "entry_count": 1341

@@ -1,3 +1,16 @@
+- id: automatic-extensible-idf-capacity
+  upstream:
+    path: src/idragon/idd_capacity_hotfix.py
+    symbol: check_idf
+    symbol_hash: sha256:14808d8633f836ef7d35b4bde796b82cbd6c62e86cfdfa6c3922d5aaa88c9449
+  difference:
+    upstream: the default named schema accepts 80 equipment groups and 1200 branch names, raises CapacityError for group 81 or branch 1201, and accepts both after the allocations are increased
+    dotnet: the native IDF validator automatically extends ZoneHVAC equipment and BranchList groups using the official IDD field template, so the larger lists validate and round-trip with all values
+  effect:
+    scope: structural validation of ZoneHVAC equipment lists with 80 or 81 groups of six fields and BranchList with 1200 or 1201 names, with references disabled on both sides
+    control: an extra non-extensible Version field is rejected by both implementations
+    engineering_result: these IDF object checks do not assert annual simulation results or coverage of other capacity hotfix functions
+  approval: owner-approved-native-extensible-fields
 - id: current-regulation-exterior-floor-average
   upstream:
     path: src/epsimple/core/model.py

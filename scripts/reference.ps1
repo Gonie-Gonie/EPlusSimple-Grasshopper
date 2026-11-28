@@ -687,6 +687,19 @@ else {
         -LogPath (Join-Path $logsRoot 'python-usage-profile-reference.log') `
         -FailureMessage 'Generating the Python usage-profile reference oracle failed'
 
+    $predicateGeneratorArguments = @(
+        '-S', '-P', '-B', '-X', 'utf8', $bootstrapPath,
+        '--dependency-root', $dependencyRoot,
+        '--upstream-source', $upstreamSource,
+        '--generator', (Join-Path $repositoryRoot 'tools\python-reference\generate_schedule_predicates_oracle.py'),
+        '--', '--repository-root', $repositoryRoot,
+        '--upstream-root', $UpstreamPath,
+        '--output', (Join-Path $outputRoot 'schedule-predicates-oracle.json.gz')
+    )
+    Invoke-LoggedNativeCommand -FilePath $pythonExecutable -ArgumentList $predicateGeneratorArguments `
+        -LogPath (Join-Path $logsRoot 'python-schedule-predicates.log') `
+        -FailureMessage 'Generating the schedule predicate oracle failed'
+
     $iddOraclePath = Join-Path $outputRoot "idd-$requiredEnergyPlusVersion.schema.json.gz"
     $iddGeneratorArguments = @(
         '-S', '-P', '-B',
@@ -722,6 +735,7 @@ else {
         '--repository-root', $repositoryRoot,
         '--upstream-root', $UpstreamPath,
         '--lock', $lockPath,
+        '--idd', $energyPlusIddPath,
         '--output', $outputRoot
     )
     Invoke-LoggedNativeCommand `

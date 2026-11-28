@@ -30,6 +30,8 @@ DEPENDENCIES = (
     "tzdata",
 )
 RUNTIME_ADDRESS_PATTERN = re.compile(r"0x[0-9a-fA-F]{7,16}")
+# Keep quoted field delimiters inside the field and leave IDF comments intact.
+IDF_FIELD_OR_COMMENT = re.compile(r'![^\r\n]*|(?:[^",;!]|"(?:[^"]|"")*")+')
 
 
 def parse_arguments() -> argparse.Namespace:
@@ -37,6 +39,7 @@ def parse_arguments() -> argparse.Namespace:
     parser.add_argument("--repository-root", type=Path, required=True)
     parser.add_argument("--upstream-root", type=Path, required=True)
     parser.add_argument("--lock", type=Path, required=True)
+    parser.add_argument("--idd", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     return parser.parse_args()
 
@@ -279,15 +282,29 @@ def generate_database_query_oracle(
 
 
 def canonicalize_runtime_addresses(text: str) -> tuple[str, int]:
-    replacements: dict[str, str] = {}
+    replacements: dict[tuple[str, str], str] = {}
 
-    def replace(match: re.Match[str]) -> str:
-        original = match.group(0)
-        if original not in replacements:
-            replacements[original] = f"0xAUTO{len(replacements):04d}"
-        return replacements[original]
+    def normalize_field(match: re.Match[str]) -> str:
+        field = match.group()
+        if field.startswith("!") or not RUNTIME_ADDRESS_PATTERN.search(field):
+            return field
+        value = field.strip()
+        if value.startswith('"') and value.endswith('"'):
+            value = value[1:-1].replace('""', '"')
+        template = RUNTIME_ADDRESS_PATTERN.sub("0xAUTO", " ".join(value.split()).casefold())
 
-    return RUNTIME_ADDRESS_PATTERN.sub(replace, text), len(replacements)
+        def replace_address(address: re.Match[str]) -> str:
+            # Python may reuse an address after a temporary schedule is freed.
+            # EnergyPlus links definitions and references by the whole field name.
+            key = (template, address.group().casefold())
+            if key not in replacements:
+                replacements[key] = f"0xAUTO{len(replacements):04d}"
+            return replacements[key]
+
+        return RUNTIME_ADDRESS_PATTERN.sub(replace_address, field)
+
+    normalized = IDF_FIELD_OR_COMMENT.sub(normalize_field, text)
+    return normalized, len(replacements)
 
 
 def enum_value(value: Any) -> Any:
@@ -395,7 +412,7 @@ def write_model_idf(output: Path, name: str, idf: Any) -> None:
             "canonical_idf_sha256": sha256_file(idf_path),
             "canonical_idf_bytes": idf_path.stat().st_size,
             "normalized_runtime_address_count": normalized_address_count,
-            "normalization": "first-occurrence mapping of 0x[0-9a-fA-F]{7,16} to 0xAUTO####",
+            "normalization": "first-occurrence address mapping to 0xAUTO#### within each complete IDF field template",
         },
     )
 
@@ -409,6 +426,48 @@ def git_commit(root: Path) -> str:
         encoding="utf-8",
     )
     return result.stdout.strip()
+
+
+def epsimple_constants(repository: Path, upstream: Path, commit: str) -> dict[str, Any]:
+    from epsimple import constants
+
+    path = "src/epsimple/constants.py"
+    source = (upstream / path).resolve()
+    inventory = json.loads((repository / "upstream/main/public-symbol-inventory.json").read_bytes())
+    source_hash = "sha256:" + sha256_file(source)
+    file_entry = next(item for item in inventory["files"] if item["path"] == path)
+    if (Path(constants.__file__).resolve() != source or file_entry["content_hash"] != source_hash
+            or inventory["upstream_commit"] != commit):
+        raise ValueError("The imported constants module does not match the active upstream inventory.")
+
+    numeric = {}
+    tokens = {}
+    for cls in (constants.Unit, constants.ConvectionHeatTransfer, constants.Site2Source,
+                constants.Site2CO2, constants.Site2Cost):
+        # __members__ also visits aliases such as Unit.W_TO_KW and Site2Source.BIOMASS.
+        for name, member in cls.__members__.items():
+            numeric[f"{cls.__name__}.{name}"] = {
+                "value": member.value, "value_type": type(member.value).__name__,
+                "canonical_name": member.name,
+            }
+    formats = ("", "ZONE", "한글:Δ", " ")
+    names = set(numeric)
+    for cls in (constants.AUTOID_PREFIX, constants.SpecialTag):
+        for name, member in cls.__members__.items():
+            symbol = f"{cls.__name__}.{name}"
+            tokens[symbol] = {
+                "value": member.value, "value_type": type(member.value).__name__,
+                "name": member.name, "text": str(member),
+                "formats": {spec: format(member, spec) for spec in formats},
+            }
+            names.add(symbol)
+        names.update((f"{cls.__name__}.__str__", f"{cls.__name__}.__format__"))
+    hashes = {item["symbol"]: item["symbol_hash"] for item in inventory["symbols"]
+              if item["path"] == path and item["symbol"] in names}
+    if hashes.keys() != names:
+        raise ValueError("A constant or formatting method is missing from the upstream inventory.")
+    return {"schema": "dragons.python-reference.epsimple-constant-values.v1", "upstream_commit": commit,
+            "source_sha256": source_hash, "symbols": hashes, "numeric": numeric, "tokens": tokens}
 
 
 def day_schedule_metrics(repository: Path, upstream: Path, commit: str) -> dict[str, Any]:
@@ -508,6 +567,82 @@ def exterior_floor_average(repository: Path, upstream: Path, lock: dict[str, Any
     }
 
 
+def write_idf_capacity_cases(repository: Path, upstream: Path, commit: str, idd_path: Path, output: Path) -> None:
+    import gzip
+    from idragon.idd_capacity_hotfix import CapacityError, DEFAULT_CAPACITIES, check_idf, install
+    from idragon.imugi import IDF
+
+    source_path = "src/idragon/idd_capacity_hotfix.py"
+    inventory = json.loads((repository / "upstream/main/public-symbol-inventory.json").read_bytes())
+    source = upstream / source_path
+    source_entry = next(entry for entry in inventory["files"] if entry["path"] == source_path)
+    if (Path(sys.modules[check_idf.__module__].__file__).resolve() != source or inventory["upstream_commit"] != commit
+            or "sha256:" + sha256_file(source) != source_entry["content_hash"]):
+        raise ValueError("Capacity validation must use the inventoried Python source.")
+    symbol = next(entry for entry in inventory["symbols"] if entry["path"] == source_path and entry["symbol"] == "check_idf")
+    runtime = json.loads((repository / "resources/runtime/manifest.template.json").read_bytes())
+    official_hash = sha256_file(idd_path)
+    if official_hash != runtime["energyplus_idd_sha256"]:
+        raise ValueError("Capacity fixtures require the pinned official EnergyPlus IDD.")
+
+    text = idd_path.read_text(encoding="utf-8-sig")
+    sections = []
+    for object_type in ("BranchList", "ZoneHVAC:EquipmentList", "Version"):
+        start = text.index("\n" + object_type + ",") + 1
+        section = text[start:text.index("\n\n", start)]
+        sections.append(section)
+    excerpt = ("\n\n".join(sections) + "\n").encode("utf-8")
+    excerpt_path = output / "capacity-boundaries.idd.gz"
+    with excerpt_path.open("wb") as compressed:
+        with gzip.GzipFile(filename="", mode="wb", fileobj=compressed, mtime=0) as stream:
+            stream.write(excerpt)
+
+    cases = []
+    for profile in ("default", "increased"):
+        capacities = dict(DEFAULT_CAPACITIES)
+        if profile == "increased":
+            capacities.update({"BranchList": 1201, "ZoneHVAC:EquipmentList": 81})
+        install(capacities, patch_equipment_helpers=False)
+        for object_type, groups in (
+            ("BranchList", 1200), ("BranchList", 1201),
+            ("ZoneHVAC:EquipmentList", 80), ("ZoneHVAC:EquipmentList", 81),
+        ):
+            fields = ["Branches"] if object_type == "BranchList" else ["Equipment", "SequentialLoad"]
+            for i in range(1, groups + 1):
+                if object_type == "BranchList":
+                    fields.append(f"Branch {i}")
+                else:
+                    fields.extend(["ZoneHVAC:Baseboard:Convective:Electric", f"Unit {i}", i, i, None, None])
+            # References need a full HVAC model; the upstream boundary tested here is structural.
+            idf = IDF(ensure_validity=False, create_required=False)
+            idf[object_type].append(fields)
+            try:
+                accepted = check_idf(idf)
+                error = None
+            except CapacityError as exc:
+                accepted = False
+                error = str(exc)
+            if accepted != (groups <= capacities[object_type]):
+                raise ValueError(f"Unexpected capacity result for {profile} {object_type} {groups}: {error}")
+            cases.append({"profile": profile, "object": object_type, "groups": groups,
+                          "fields": len(fields), "accepted": accepted, "error": error})
+    control = IDF(ensure_validity=False, create_required=False)
+    control["Version"].append(["26.2", "extra"])
+    try:
+        check_idf(control)
+    except CapacityError as exc:
+        fixed_overflow = str(exc)
+    else:
+        raise ValueError("Unexpected acceptance of a surplus non-extensible Version field.")
+    write_json(output / "idf-capacity-oracle.json", {
+        "schema": "dragons.python-reference.idf-capacity.v1", "upstream_commit": commit,
+        "source_path": source_path, "source_sha256": source_entry["content_hash"],
+        "symbol": symbol["symbol"], "symbol_sha256": symbol["symbol_hash"],
+        "official_idd_sha256": official_hash, "excerpt_sha256": sha256_bytes(excerpt),
+        "nonextensible_version_error": fixed_overflow, "cases": cases,
+    })
+
+
 def generate() -> None:
     args = parse_arguments()
     repository_root = args.repository_root.resolve()
@@ -527,6 +662,7 @@ def generate() -> None:
     if actual_commit.lower() != str(lock["commit"]).lower():
         raise SystemExit(f"Upstream commit mismatch: expected {lock['commit']}, found {actual_commit}.")
     verify_ported_data(repository_root, upstream_root, lock)
+    write_json(output / "epsimple-constant-values.json", epsimple_constants(repository_root, upstream_root, actual_commit))
     write_json(output / "day-schedule-metrics-oracle.json",
                day_schedule_metrics(repository_root, upstream_root, actual_commit))
 
@@ -633,6 +769,7 @@ def generate() -> None:
 
     write_model_idf(output, "ashrae-140-modified", model.to_idf("use"))
     write_model_idf(output, "ashrae-140-modified-demand", model.to_idf("demand"))
+    write_idf_capacity_cases(repository_root, upstream_root, actual_commit, args.idd, output)
 
     files = []
     for path in sorted(output.glob("*"), key=lambda candidate: candidate.name):

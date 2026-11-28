@@ -225,6 +225,12 @@ TRX and case records and seals the result only in memory:
   --collect-evidence
 ```
 
+For the active pin, each test project runs with the exact 0.7 receipt
+methods excluded, as in the regular build. The collector derives those
+method names from the byte-pinned historical registry in the isolated
+checkout. Parent and child reconstruct the command independently. Binding
+an active assertion to one of those historical test methods fails collection.
+
 The session requires a byte-exact clean repository and binds the repository
 HEAD, canonical inventory and evidence registries, required assertion ids,
 tracked source/project/Directory/NuGet inputs, the MSBuild-evaluated

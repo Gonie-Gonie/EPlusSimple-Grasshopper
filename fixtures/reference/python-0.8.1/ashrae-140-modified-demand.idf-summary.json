@@ -32,8 +32,8 @@
     "OutputControl:Table:Style": 1,
     "Meter:Custom": 2
   },
-  "canonical_idf_sha256": "3c58b2891f02896077a14ca9e9adc3ff3225cb61f097aeccdc8c17d2b09355a2",
+  "canonical_idf_sha256": "88b6c4e9a609f45948e54f91e8a3bd8c8367c8fc9ccecfd336a0e113193af0b3",
   "canonical_idf_bytes": 51290,
-  "normalized_runtime_address_count": 3,
-  "normalization": "first-occurrence mapping of 0x[0-9a-fA-F]{7,16} to 0xAUTO####"
+  "normalized_runtime_address_count": 7,
+  "normalization": "first-occurrence address mapping to 0xAUTO#### within each complete IDF field template"
 }

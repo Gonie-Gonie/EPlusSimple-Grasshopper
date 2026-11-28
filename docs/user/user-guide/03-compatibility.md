@@ -105,6 +105,13 @@ The following are not compatibility promises for the Grasshopper products:
 
 ## Verified compatibility coverage
 
+The native IDF writer accepts additional entries in extensible equipment
+and branch lists automatically. A list of 81 zone equipment entries or
+1,201 branch names needs a larger allocation in the Python implementation.
+Both counts have been checked through native IDF validation, writing and
+reopening. Extra fields on a fixed-length object such as `Version` are
+still rejected.
+
 `SD Model Summary` includes current-regulation floors in the area-weighted
 exterior floor U-value. It uses the construction prescribed for the model's
 current climate region. The corresponding EPlusSimple 0.8.1 summary property

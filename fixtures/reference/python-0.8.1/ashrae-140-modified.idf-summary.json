@@ -67,8 +67,8 @@
     "Output:Table:Monthly": 2,
     "OutputControl:Table:Style": 1
   },
-  "canonical_idf_sha256": "28e7cd06a992502bfc0be210fe734f0106a750efbafd0565b1153b8144d168ab",
+  "canonical_idf_sha256": "02cb6acb9e62a0b107d41ffaa7fdc1ed75e3bc1d47b16205122077a1c91e1953",
   "canonical_idf_bytes": 102606,
-  "normalized_runtime_address_count": 3,
-  "normalization": "first-occurrence mapping of 0x[0-9a-fA-F]{7,16} to 0xAUTO####"
+  "normalized_runtime_address_count": 7,
+  "normalization": "first-occurrence address mapping to 0xAUTO#### within each complete IDF field template"
 }

@@ -94,6 +94,9 @@ _MAX_RECORD_BYTES = 8 * 1024 * 1024
 _MAX_TRX_BYTES = 128 * 1024 * 1024
 _COLLECTOR_PATH = "tools/upstream-tracker/dragons_upstream_tracker/trusted_collector.py"
 _COLLECTOR_SYMBOL = "collect_trusted_evidence"
+_HISTORICAL_EVIDENCE_PATH = "upstream/symbol-evidence.json"
+_HISTORICAL_EVIDENCE_SHA256 = "sha256:5f56b56860dce94748674c26f212f3244fa545a1b85636b140bb9185df477db4"
+_HISTORICAL_UPSTREAM_COMMIT = "847b01f68f438f560a986072bcaa7768fbf67897"
 
 
 class TrustedCollectorError(ConfigurationError):
@@ -370,6 +373,8 @@ def _collect_unsealed_evidence(
             _COLLECTOR_PATH,
         }
     )
+    if _HISTORICAL_EVIDENCE_PATH in snapshot[1]:
+        input_paths.add(_HISTORICAL_EVIDENCE_PATH)
     inputs = tuple(
         {"path": path, "sha256": _hash_repository_file(root, path)}
         for path in sorted(input_paths)
@@ -1189,6 +1194,42 @@ def _dotnet_restore_command(
     ]
 
 
+def _historical_test_filter(request: Mapping[str, Any], project: Mapping[str, Any]) -> list[str]:
+    """Exclude only the frozen 0.7 receipt methods belonging to this project."""
+    root = Path(request["source"]["root"])
+    path = root / _HISTORICAL_EVIDENCE_PATH
+    descriptor = next(
+        (item for item in request["source"]["files"] if item["path"] == _HISTORICAL_EVIDENCE_PATH), None,
+    )
+    if descriptor is None:
+        if path.exists() or any(item["path"] == _HISTORICAL_EVIDENCE_PATH for item in request.get("inputs", ())):
+            raise TrustedCollectorError("historical evidence registry is absent from the source manifest")
+        return []
+    if descriptor["sha256"] != _HISTORICAL_EVIDENCE_SHA256 or descriptor not in request["inputs"]:
+        raise TrustedCollectorError("historical evidence registry is not pinned in the request inputs")
+    _require_safe_ancestors(root, path)
+    _require_regular_unlinked_file(path, "frozen historical evidence registry")
+    raw = path.read_bytes()
+    if _sha256_bytes(raw) != _HISTORICAL_EVIDENCE_SHA256:
+        raise TrustedCollectorError("historical evidence registry bytes do not match the frozen 0.7 registry")
+    registry = _json_loads(raw)
+    if (registry["schema"] != "dragons.upstream-symbol-evidence.v1"
+            or registry["upstream_commit"] != _HISTORICAL_UPSTREAM_COMMIT):
+        raise TrustedCollectorError("historical evidence registry identity does not match the 0.7 pin")
+    if request["evidence_binding"]["upstream_commit"] == _HISTORICAL_UPSTREAM_COMMIT:
+        return []
+    prefix = PurePosixPath(project["path"]).parent.as_posix() + "/"
+    methods = {
+        receipt["test_symbol"] for entry in registry["entries"] for receipt in entry["receipts"]
+        if receipt["test_path"].startswith(prefix)
+    }
+    if methods.intersection(item["test_symbol"] for item in project["assertions"]):
+        raise TrustedCollectorError("an active assertion was bound to an excluded historical test method")
+    if not methods:
+        return []
+    return ["--filter", "&".join("FullyQualifiedName!=" + name for name in sorted(methods))]
+
+
 def _dotnet_test_command(
     request: Mapping[str, Any],
     project: Mapping[str, Any],
@@ -1285,6 +1326,7 @@ def _dotnet_test_command(
                 f"-p:DirectoryPackagesPropsPath={directory_packages_props}",
             )
         )
+    command.extend(_historical_test_filter(request, project))
     return command
 
 
@@ -1966,25 +2008,16 @@ def _validate_request(request: Mapping[str, Any]) -> Mapping[str, Any]:
         "target_framework": target_framework,
     }
     for project in projects:
-        base = session / "p" / project["slug"]
-        if project["arguments"] != _dotnet_test_command(
-            normalized,
-            project,
-            base / "b",
-            base / "o",
-            base / "t",
-        ):
-            raise TrustedCollectorError(
-                "request project dotnet arguments are not independently reproducible"
-            )
-        if project["restore_arguments"] != _dotnet_restore_command(
-            normalized,
-            project,
-        ):
-            raise TrustedCollectorError(
-                "request project restore arguments are not independently reproducible"
-            )
+        _verify_project_commands(normalized, project)
     return normalized
+
+
+def _verify_project_commands(request: Mapping[str, Any], project: Mapping[str, Any]) -> None:
+    base = Path(request["session_directory"]) / "p" / project["slug"]
+    if project["arguments"] != _dotnet_test_command(request, project, base / "b", base / "o", base / "t"):
+        raise TrustedCollectorError("request project dotnet arguments are not independently reproducible")
+    if project["restore_arguments"] != _dotnet_restore_command(request, project):
+        raise TrustedCollectorError("request project restore arguments are not independently reproducible")
 
 
 def _normalize_inputs(value: Any) -> list[Mapping[str, str]]:

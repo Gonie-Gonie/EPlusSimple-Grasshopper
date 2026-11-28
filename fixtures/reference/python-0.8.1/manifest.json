@@ -5,27 +5,32 @@
     {
       "path": "ashrae-140-modified-demand.idf",
       "bytes": 51290,
-      "sha256": "3c58b2891f02896077a14ca9e9adc3ff3225cb61f097aeccdc8c17d2b09355a2"
+      "sha256": "88b6c4e9a609f45948e54f91e8a3bd8c8367c8fc9ccecfd336a0e113193af0b3"
     },
     {
       "path": "ashrae-140-modified-demand.idf-summary.json",
-      "bytes": 1220,
-      "sha256": "4c8e4f5021ac99dec083730f3376cd6db3fd31025aadf2d5fe9e99e687aedebb"
+      "bytes": 1245,
+      "sha256": "130abbf4bb25100e1b9e63929cce6c7af58032486fc0550c6bc662598ba14120"
     },
     {
       "path": "ashrae-140-modified.idf",
       "bytes": 102606,
-      "sha256": "28e7cd06a992502bfc0be210fe734f0106a750efbafd0565b1153b8144d168ab"
+      "sha256": "02cb6acb9e62a0b107d41ffaa7fdc1ed75e3bc1d47b16205122077a1c91e1953"
     },
     {
       "path": "ashrae-140-modified.idf-summary.json",
-      "bytes": 2457,
-      "sha256": "39c06cf1fdc6eedb1eeeda27177d34892b12203e63f222b00b06f4180ee0b5fc"
+      "bytes": 2482,
+      "sha256": "a196ac20f164eb617fec0a8ecea30d75b37901c93085ec05e1c215456fb955c0"
     },
     {
       "path": "ashrae-140-modified.model.json",
       "bytes": 4580,
       "sha256": "09c80859506a705dabef56f3c08dd601b5bfe10bb3df9d776706af45ef6df0d2"
+    },
+    {
+      "path": "capacity-boundaries.idd.gz",
+      "bytes": 4100,
+      "sha256": "4c5a7f4ae93ef5fead7a345f6515070028605dd734aae36a423b261aad40163a"
     },
     {
       "path": "database-query-oracle.json",
@@ -36,6 +41,11 @@
       "path": "day-schedule-metrics-oracle.json",
       "bytes": 20347,
       "sha256": "bf30a6f000d6321e8a9f853160aac600e0d2e6db9d7bc6da41cd0a845266abbf"
+    },
+    {
+      "path": "epsimple-constant-values.json",
+      "bytes": 16090,
+      "sha256": "8537318500452c410875dfa52c79b5b8d6f1f457461a445d4524611aa3f47133"
     },
     {
       "path": "exterior-floor-average-oracle.json",
@@ -53,6 +63,11 @@
       "sha256": "1c750fcf63d8777d629e4ce34f1c956afcb5a5623fcf1a369a875ce2029b6cd1"
     },
     {
+      "path": "idf-capacity-oracle.json",
+      "bytes": 2301,
+      "sha256": "72ce4538b09f110795b808f02d3f901a52c29a19d4e2d583b4fb89cf3dbe0b71"
+    },
+    {
       "path": "material-database.json",
       "bytes": 656,
       "sha256": "5cde67c45a63c2a42d326b1d50bc971e52e712d78e977a88b388fe51f49e9048"
@@ -66,6 +81,11 @@
       "path": "profile-database.json",
       "bytes": 13720,
       "sha256": "5fefa7f100cd65a29e8a28c1cd5aef78fbc38df099e67d17dd0cfdaf019feb84"
+    },
+    {
+      "path": "schedule-predicates-oracle.json.gz",
+      "bytes": 37205,
+      "sha256": "36cf08271cc6b69d05dd889bf83c785bf7d48356f6c02623a4dca999719107cb"
     },
     {
       "path": "surface-construction-database.json",

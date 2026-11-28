@@ -302,7 +302,7 @@ Schedule:Compact,
 
 
 Schedule:Compact,
-  $FROM_DB$:소규모사무실-Occupied:AND:0xAUTO0001:INVERTED:MUL:4.666666666666667, !- Name
+  $FROM_DB$:소규모사무실-Occupied:AND:0xAUTO0003:INVERTED:MUL:4.666666666666667, !- Name
   ScheduleTypeLimits:Real,       !- Schedule Type Limits Name
   Through: 12/31,                !- Field 1
   For: Monday,                   !- Field 2
@@ -349,7 +349,7 @@ Schedule:Compact,
 
 
 Schedule:Compact,
-  $FROM_DB$:소규모사무실-Occupied:AND:0xAUTO0001:INVERTED:MUL:0.08333333333333334, !- Name
+  $FROM_DB$:소규모사무실-Occupied:AND:0xAUTO0004:INVERTED:MUL:0.08333333333333334, !- Name
   ScheduleTypeLimits:Real,       !- Schedule Type Limits Name
   Through: 12/31,                !- Field 1
   For: Monday,                   !- Field 2
@@ -396,7 +396,7 @@ Schedule:Compact,
 
 
 Schedule:Compact,
-  $FROM_DB$:소규모사무실-Occupied:AND:0xAUTO0001:INVERTED:MUL:4.666666666666667_normalized:for:ZONE-0x000000:equipment, !- Name
+  $FROM_DB$:소규모사무실-Occupied:AND:0xAUTO0005:INVERTED:MUL:4.666666666666667_normalized:for:ZONE-0x000000:equipment, !- Name
   ScheduleTypeLimits:Real,       !- Schedule Type Limits Name
   Through: 12/31,                !- Field 1
   For: Monday,                   !- Field 2
@@ -443,7 +443,7 @@ Schedule:Compact,
 
 
 Schedule:Compact,
-  $FROM_DB$:소규모사무실-Occupied:AND:0xAUTO0001:INVERTED:MUL:0.04761904761904762_normalized:for:ZONE-0x000000:occupant, !- Name
+  $FROM_DB$:소규모사무실-Occupied:AND:0xAUTO0006:INVERTED:MUL:0.04761904761904762_normalized:for:ZONE-0x000000:occupant, !- Name
   ScheduleTypeLimits:Real,       !- Schedule Type Limits Name
   Through: 12/31,                !- Field 1
   For: Monday,                   !- Field 2
@@ -955,7 +955,7 @@ Window,
 People,
   people:ZONE-0x000000,          !- Name
   ZONE-0x000000,                 !- Zone or ZoneList or Space or SpaceList Name
-  $FROM_DB$:소규모사무실-Occupied:AND:0xAUTO0001:INVERTED:MUL:0.04761904761904762_normalized:for:ZONE-0x000000:occupant, !- Number of People Schedule Name
+  $FROM_DB$:소규모사무실-Occupied:AND:0xAUTO0006:INVERTED:MUL:0.04761904761904762_normalized:for:ZONE-0x000000:occupant, !- Number of People Schedule Name
   People/Area,                   !- Number of People Calculation Method
   ,                              !- Number of People
   0.04761904761904762,           !- People per Floor Area
@@ -1008,7 +1008,7 @@ Lights,
 ElectricEquipment,
   electric_equipment:ZONE-0x000000, !- Name
   ZONE-0x000000,                 !- Zone or ZoneList or Space or SpaceList Name
-  $FROM_DB$:소규모사무실-Occupied:AND:0xAUTO0001:INVERTED:MUL:4.666666666666667_normalized:for:ZONE-0x000000:equipment, !- Schedule Name
+  $FROM_DB$:소규모사무실-Occupied:AND:0xAUTO0005:INVERTED:MUL:4.666666666666667_normalized:for:ZONE-0x000000:equipment, !- Schedule Name
   Watts/Area,                    !- Design Level Calculation Method
   ,                              !- Design Level
   4.666666666666667,             !- Watts per Floor Area
