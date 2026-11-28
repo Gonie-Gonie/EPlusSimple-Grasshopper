@@ -7,6 +7,8 @@ namespace Dragons.Tests;
 
 internal static class CurrentShapeOracle
 {
+    private static readonly char[] SymbolSeparators = { '.', '_' };
+
     internal static void Verify(string suite, string testCase, string upstreamCommit,
         Func<int, string, string, string[]> observe)
     {
@@ -33,7 +35,7 @@ internal static class CurrentShapeOracle
             string hash = target.GetProperty("sha256").GetString()!;
             IEnumerable<object> cases = target.GetProperty("cases").EnumerateArray()
                 .Select(index => comparisons[index.GetInt32()]);
-            string assertion = $"{suite}-{symbol.Replace('_', '-').Replace('.', '-').ToLowerInvariant()}-{hash.Substring(7, 8)}";
+            string assertion = $"{suite}-{string.Join("-", symbol.ToLowerInvariant().Split(SymbolSeparators, StringSplitOptions.RemoveEmptyEntries))}-{hash.Substring(7, 8)}";
             TrustedEvidenceRecorder.Record(assertion, testCase, "not_applicable",
                 new { upstream_commit = upstreamCommit, symbol, symbol_sha256 = hash, cases });
         }

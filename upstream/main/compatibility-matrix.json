@@ -1342,7 +1342,7 @@
     "needs_reverification",
     "needs_reverification"
   ],
-  "content_sha256": "sha256:d55298c036e89d5c271a98d83a8dba5e8a3189b4c52e539c061894d1e1e396ab",
+  "content_sha256": "sha256:035f8708f263394023a017b5b838d72af15d1bceed14e2b84b3faa2da2e40758",
   "details": [
     {
       "evidence": [
@@ -3175,7 +3175,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#grm-vocabulary-rather-than-native-enum-tostring-f40e4929",
-        "upstream/main/symbol-evidence.json#epsimple-shape-core-blindtype---str---f40e4929"
+        "upstream/main/symbol-evidence.json#epsimple-shape-core-blindtype-str-f40e4929"
       ],
       "exception_id": "grm-vocabulary-rather-than-native-enum-tostring-f40e4929",
       "index": 446,
@@ -3200,7 +3200,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#immutable-native-fenestration-explicit-reconstruction-a0dbc411",
-        "upstream/main/symbol-evidence.json#epsimple-shape-core-fenestration---deepcopy---a0dbc411"
+        "upstream/main/symbol-evidence.json#epsimple-shape-core-fenestration-deepcopy-a0dbc411"
       ],
       "exception_id": "immutable-native-fenestration-explicit-reconstruction-a0dbc411",
       "index": 453,
@@ -3216,7 +3216,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#deterministic-native-id-and-discriminated-constructor-1b22b2f1",
-        "upstream/main/symbol-evidence.json#epsimple-shape-core-fenestration---init---1b22b2f1"
+        "upstream/main/symbol-evidence.json#epsimple-shape-core-fenestration-init-1b22b2f1"
       ],
       "exception_id": "deterministic-native-id-and-discriminated-constructor-1b22b2f1",
       "index": 455,
@@ -3250,7 +3250,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#immutable-native-surface-explicit-reconstruction-0d951ae6",
-        "upstream/main/symbol-evidence.json#epsimple-shape-core-surface---deepcopy---0d951ae6"
+        "upstream/main/symbol-evidence.json#epsimple-shape-core-surface-deepcopy-0d951ae6"
       ],
       "exception_id": "immutable-native-surface-explicit-reconstruction-0d951ae6",
       "index": 462,
@@ -6784,7 +6784,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#permissive-python-blind-state-574e9b5a",
-        "upstream/main/symbol-evidence.json#dragon-shape-opening-adjacency-core-blind---init---574e9b5a"
+        "upstream/main/symbol-evidence.json#dragon-shape-opening-adjacency-core-blind-init-574e9b5a"
       ],
       "exception_id": "permissive-python-blind-state-574e9b5a",
       "index": 1114,
@@ -6802,7 +6802,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#permissive-python-door-state-efd71c81",
-        "upstream/main/symbol-evidence.json#dragon-shape-opening-adjacency-core-door---init---efd71c81"
+        "upstream/main/symbol-evidence.json#dragon-shape-opening-adjacency-core-door-init-efd71c81"
       ],
       "exception_id": "permissive-python-door-state-efd71c81",
       "index": 1117,
@@ -6820,7 +6820,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#permissive-python-shade-state-f76ed298",
-        "upstream/main/symbol-evidence.json#dragon-shape-opening-adjacency-core-shade---init---f76ed298"
+        "upstream/main/symbol-evidence.json#dragon-shape-opening-adjacency-core-shade-init-f76ed298"
       ],
       "exception_id": "permissive-python-shade-state-f76ed298",
       "index": 1119,
@@ -6838,7 +6838,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#aliased-python-surface-opening-inputs-ef349ef4",
-        "upstream/main/symbol-evidence.json#dragon-shape-opening-adjacency-core-surface---init---ef349ef4"
+        "upstream/main/symbol-evidence.json#dragon-shape-opening-adjacency-core-surface-init-ef349ef4"
       ],
       "exception_id": "aliased-python-surface-opening-inputs-ef349ef4",
       "index": 1123,
@@ -6942,7 +6942,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#lowercase-python-surface-boundary-enum-f40e4929",
-        "upstream/main/symbol-evidence.json#dragon-shape-opening-adjacency-core-surfaceboundarycondition---str---f40e4929"
+        "upstream/main/symbol-evidence.json#dragon-shape-opening-adjacency-core-surfaceboundarycondition-str-f40e4929"
       ],
       "exception_id": "lowercase-python-surface-boundary-enum-f40e4929",
       "index": 1142,
@@ -6981,7 +6981,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#lowercase-python-surface-type-enum-f40e4929",
-        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-surfacetype---str---f40e4929"
+        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-surfacetype-str-f40e4929"
       ],
       "exception_id": "lowercase-python-surface-type-enum-f40e4929",
       "index": 1147,
@@ -6990,7 +6990,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#untyped-python-vertex-algebra-a5c7ecea",
-        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-vertex---add---a5c7ecea"
+        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-vertex-add-a5c7ecea"
       ],
       "exception_id": "untyped-python-vertex-algebra-a5c7ecea",
       "index": 1149,
@@ -6999,7 +6999,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#python-vertex-copy-iteration-zero-addition-2c79da1a",
-        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-vertex---deepcopy---2c79da1a"
+        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-vertex-deepcopy-2c79da1a"
       ],
       "exception_id": "python-vertex-copy-iteration-zero-addition-2c79da1a",
       "index": 1150,
@@ -7015,7 +7015,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#permissive-mutable-python-vertex-state-be3c69c5",
-        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-vertex---init---be3c69c5"
+        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-vertex-init-be3c69c5"
       ],
       "exception_id": "permissive-mutable-python-vertex-state-be3c69c5",
       "index": 1152,
@@ -7024,7 +7024,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#python-vertex-copy-iteration-zero-addition-e95d7ce5",
-        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-vertex---iter---e95d7ce5"
+        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-vertex-iter-e95d7ce5"
       ],
       "exception_id": "python-vertex-copy-iteration-zero-addition-e95d7ce5",
       "index": 1153,
@@ -7033,7 +7033,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#untyped-python-vertex-algebra-323878e1",
-        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-vertex---mul---323878e1"
+        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-vertex-mul-323878e1"
       ],
       "exception_id": "untyped-python-vertex-algebra-323878e1",
       "index": 1154,
@@ -7042,7 +7042,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#python-vertex-copy-iteration-zero-addition-a473d0f3",
-        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-vertex---radd---a473d0f3"
+        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-vertex-radd-a473d0f3"
       ],
       "exception_id": "python-vertex-copy-iteration-zero-addition-a473d0f3",
       "index": 1155,
@@ -7058,7 +7058,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#untyped-python-vertex-algebra-1dbe33d3",
-        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-vertex---rmul---1dbe33d3"
+        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-vertex-rmul-1dbe33d3"
       ],
       "exception_id": "untyped-python-vertex-algebra-1dbe33d3",
       "index": 1157,
@@ -7074,7 +7074,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#untyped-python-vertex-algebra-4ee38e65",
-        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-vertex---sub---4ee38e65"
+        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-vertex-sub-4ee38e65"
       ],
       "exception_id": "untyped-python-vertex-algebra-4ee38e65",
       "index": 1159,
@@ -7083,7 +7083,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#untyped-python-vertex-algebra-94f397b8",
-        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-vertex---truediv---94f397b8"
+        "upstream/main/symbol-evidence.json#dragon-shape-geometry-core-vertex-truediv-94f397b8"
       ],
       "exception_id": "untyped-python-vertex-algebra-94f397b8",
       "index": 1160,
@@ -7173,7 +7173,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#permissive-python-window-state-3ce851bd",
-        "upstream/main/symbol-evidence.json#dragon-shape-opening-adjacency-core-window---init---3ce851bd"
+        "upstream/main/symbol-evidence.json#dragon-shape-opening-adjacency-core-window-init-3ce851bd"
       ],
       "exception_id": "permissive-python-window-state-3ce851bd",
       "index": 1171,
@@ -7191,7 +7191,7 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#unchecked-aliased-python-zone-construction",
-        "upstream/main/symbol-evidence.json#dragon-shape-zone-core-zone---init---fad03092"
+        "upstream/main/symbol-evidence.json#dragon-shape-zone-core-zone-init-fad03092"
       ],
       "exception_id": "unchecked-aliased-python-zone-construction",
       "index": 1173,
