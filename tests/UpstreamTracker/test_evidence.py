@@ -113,6 +113,28 @@ public sealed class Schedule
             )
         )
 
+    def test_csharp_binding_recognizes_block_bodied_instance_tuple_method(self) -> None:
+        source = """namespace N;
+public class Result
+{
+    public (IReadOnlyList<double> Heating, IReadOnlyList<double> Cooling)
+        GetDemandMonthly(int expectedSystemCount)
+    {
+        return default;
+    }
+}
+public class Caller
+{
+    public void Run(Result result)
+    {
+        (int Heating, int Cooling) GetDemandMonthly(int n) => (n, n);
+        _ = result.GetDemandMonthly(1);
+    }
+}
+"""
+        self.assertTrue(_csharp_declares_symbol(source, "N.Result.GetDemandMonthly"))
+        self.assertFalse(_csharp_declares_symbol(source, "N.Caller.GetDemandMonthly"))
+
     def test_csharp_tuple_return_binding_rejects_calls_locals_and_forgeries(
         self,
     ) -> None:

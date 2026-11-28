@@ -1699,11 +1699,9 @@ def _csharp_tuple_return_method_prefix_is_declaration(prefix: str) -> bool:
     modifier_text = candidate[:opening].strip()
     if not modifier_text or re.search(r"[^A-Za-z0-9_\s]", modifier_text):
         return False
-    modifiers = modifier_text.split()
-    # Keep the exception at the two declaration shapes required by current
-    # evidence. Other valid tuple-return forms remain false negatives until a
-    # full C# syntax inspector replaces this fail-closed recognizer.
-    if tuple(modifiers) != ("public", "static"):
+    # The registered tuple-return methods are public instance or static
+    # methods. Other modifier combinations require explicit syntax support.
+    if tuple(modifier_text.split()) not in (("public",), ("public", "static")):
         return False
 
     closing = _matching_csharp_delimiter(candidate, opening, "(", ")")
