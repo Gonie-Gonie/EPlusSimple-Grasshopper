@@ -144,7 +144,7 @@ public sealed class SimpleDragonHvacComponentContractTests
         Assert.Contains("m³/s", erv.Params.Input[1].Description, StringComparison.Ordinal);
         GH_Component panel = Component(assembly, "SimpleDragonPhotovoltaicPanelComponent");
         Assert.Contains("m²", panel.Params.Input[1].Description, StringComparison.Ordinal);
-        Assert.Contains("[0, 360)", panel.Params.Input[3].Description, StringComparison.Ordinal);
+        Assert.Contains("(-360, 360)", panel.Params.Input[3].Description, StringComparison.Ordinal);
         Assert.Contains("[0, 90]", panel.Params.Input[4].Description, StringComparison.Ordinal);
     }
 
