@@ -1,0 +1,777 @@
+{
+  "schema": "dragons.python-reference.epsimple-sources.v1",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "symbols": {
+    "src/epsimple/core/hvac.py": {
+      "AbsorptionChiller": "sha256:c44e12f95a00cb5962ca8ad7d437ef2d161ff1771e6a511f01099e697f58c288",
+      "AbsorptionChiller.__init__": "sha256:e396be560bccc058740861a020dd485c075acc82d03d56f8b69dbce26bc0bb66",
+      "AbsorptionChiller.to_dragon": "sha256:7a12c01556ae0ebb7acf661b54ff67ba16eaf12ea14800bda8686ce8dd79f08c",
+      "Boiler": "sha256:8d52ff9e56a001d640fab8decad6c2c1b288c561c5243756d8fcbe09ea018528",
+      "Boiler.__eq__": "sha256:9bd9d1701c205c9130d46074aec1c40d0253cccf73a7be403bd8defdad6af1e8",
+      "Boiler.__init__": "sha256:b60defc4e18bee5819eb2dab5f9dbc2843a111730a382969938fc2f2b77f9fdb",
+      "Boiler.__str__": "sha256:6a420f570e3a494d1bce6a9f8ce3979d5ada2b3f19c4077f2c120d54c894e23f",
+      "Boiler.to_dragon": "sha256:86b77a933c317b02f06d37995f37906562c3a9d9f59fc36b3cda3f7369b333c7",
+      "Chiller": "sha256:8baa00de497b53a61086ec3f181c1b3550b7a14763dcbd79b2d7334b3c837229",
+      "Chiller.__init__": "sha256:9c5215c4ec2ee276bb72b874e53ad5da5867fb1b2c0f0426f0235b67cd13a553",
+      "Chiller.__str__": "sha256:35064dc37cbdeec00a7ff00db1869d9194bb7470bddae4ec885615e932410b0c",
+      "Chiller.to_dragon": "sha256:b3b58ae8b0cd495b6f402aeab79f8b73009b1bf71a772fb47e015eeec26551b4",
+      "CompressorType.__str__": "sha256:f40e4929e52296ef884601b57579680f005907a223f96e12fc07cce3d637265e",
+      "CompressorType.to_dragon": "sha256:bff3a12f1d60fb8759d0c55825daa39375c624fb86ce31c03545d045fa2933fd",
+      "CoolingTowerControl.__str__": "sha256:f40e4929e52296ef884601b57579680f005907a223f96e12fc07cce3d637265e",
+      "CoolingTowerType.__str__": "sha256:f40e4929e52296ef884601b57579680f005907a223f96e12fc07cce3d637265e",
+      "DistrictCooling": "sha256:03f21f7bbc7393a359c523d2e5e4e12f76326e8e7603cb982c62360bfd66bcfa",
+      "DistrictCooling.__eq__": "sha256:25ba007aa82890439c2ff262571a72cb08a0f669fcc985df8f7cb9cf54a9ea7c",
+      "DistrictCooling.__hash__": "sha256:60007ac6f6ff93642af22c6affa7e2d91ac81564499568cf87b6de5f9e73a0c9",
+      "DistrictCooling.__init__": "sha256:63e6333e31aea480baeb087ac686ad9bdae8377cc08746d0e6fcdae2954f7be1",
+      "DistrictCooling.__repr__": "sha256:a46a08627c35e224410fbc9cd3c7972576ad8b066de6306a0dbee2f7fcb09b0f",
+      "DistrictCooling.__str__": "sha256:3e074eeaaf6f4e2165b2b329701b8a5d77cf06c8214e8fbc4181989d5d36d28d",
+      "DistrictCooling.to_dragon": "sha256:1b979d8d01f145038c42028c0a2411a8dbdca0908a6ca990e6280f49affb5e3d",
+      "DistrictHeating": "sha256:a0c34c196c1498e489da4a7d524e5e2038329e52f847c032743b5c359f7917ce",
+      "DistrictHeating.__eq__": "sha256:0c3bcd32a2822da39f39b50bac56ebcc1f06b7d1981565d28f4116cb3fd73d2d",
+      "DistrictHeating.__init__": "sha256:63e6333e31aea480baeb087ac686ad9bdae8377cc08746d0e6fcdae2954f7be1",
+      "DistrictHeating.__str__": "sha256:bb90e147260076c6d80f87f8b54c1d23e57c59fa0c52898d8d7367b07eac5827",
+      "DistrictHeating.to_dragon": "sha256:0b62da1126da0f1456e04d5ef2838465db4bde69aef2e858cddec8c8c054f95d",
+      "Fuel": "sha256:66a9b58b66331699893ea17fec4d94a5b9cd95e109774f0d31464255e1e445f9",
+      "Fuel.__str__": "sha256:f40e4929e52296ef884601b57579680f005907a223f96e12fc07cce3d637265e",
+      "Fuel.to_dragon": "sha256:232c2ff31f5033e85f6a372fcfc05b19471d1007f6c5dc113175b270066f4a45",
+      "HeatPump": "sha256:3872db3154378456d1ab86ab5dd8ee1e8473ece56ce3c5e3c5d21c4aab3db56d",
+      "HeatPump.__init__": "sha256:eeb9706473c1aa61e85c1b271f647ddee3e5dd639cd2da2463619125f3e963d7",
+      "HeatPump.to_dragon": "sha256:4d8555fde041242d8fe9c0212d3805a66672857f73f4573e2dbf4f60d2fb8940",
+      "NoneSource": "sha256:8824a756e9240d1b2cf967300a6e1aee791ed895e490f57170f11c08dbdeea63",
+      "NoneSource.ID": "sha256:dbf0ef4b5a6dc77c2fafe0a6f5a56b533834750ecceab47d8894e9c7d0b4ba1d",
+      "NoneSource.__new__": "sha256:758d9c0bdcfdb11bb00e2fdade1b60d96bfe5ec0b21e2ccb0dae7939c32e0af4",
+      "NoneSource.to_dragon": "sha256:c8347dc8847f80d58fe6883b055d22c24b5a42fa39582bf034a427e2ca9c5237",
+      "SourceSystem": "sha256:9b6905f8f1fdfe2d10a2933b067e9b01d4213cee0e024433dfcbd4fb862ceaf1",
+      "SourceSystem.TYPE_MAPPER": "sha256:813567e31e57909cf80e52fba5cba56108f28f3d594203f3b1ab67212ecb4ca2",
+      "SteamBoiler": "sha256:8ba8cced7216d5e98cb49efc454e65dd2d3235e112978d5e1da41cb97c8cec78",
+      "SteamBoiler.__eq__": "sha256:f71c1fce8df169a7c082569f8c4566a778aa78feec3a598801fa808bf15aed1f",
+      "SteamBoiler.__hash__": "sha256:60007ac6f6ff93642af22c6affa7e2d91ac81564499568cf87b6de5f9e73a0c9",
+      "SteamBoiler.__init__": "sha256:117cec4cf0c60c82f1ad88dd7b4a3887817af1d185ec7aecfae23f7f0b7580e1",
+      "SteamBoiler.__repr__": "sha256:ff146497e5ccfdd1d355638aea1112c8fcea57db241ea03c8c9aa1b49e214743",
+      "SteamBoiler.__str__": "sha256:01ad17d4cbe9acb2bbf42487f3a25e24ae09dd02421d9235773c8a6f5c053275",
+      "SteamBoiler.to_dragon": "sha256:631bdbf353a08a9287b8155744d4f967eb6317d0ed141dbc27d59189a2fc2385"
+    }
+  },
+  "cases": [
+    {
+      "token": "district_cooling",
+      "record": {
+        "id": "SRCE-0x100000",
+        "name": "Test DistrictCooling"
+      },
+      "class": "DistrictCooling",
+      "name": "Test DistrictCooling",
+      "id": "SRCE-0x100000",
+      "dragon": {
+        "name": "SRCE-0x100000",
+        "capacity": null,
+        "pump_efficiency": 0.9,
+        "type": "DistrictCooling"
+      },
+      "fresh": true,
+      "same_properties_other_id_equal": true,
+      "hash_follows_id": true,
+      "automatic_ids_differ": true,
+      "automatic_dragon_name_is_id": true,
+      "address_repr": true,
+      "display": "District-cooling system Test DistrictCooling (ID=SRCE-0x100000)",
+      "shared_source_links": {
+        "names": [
+          "SRCE-0x100000",
+          "SRCE-0x100000"
+        ],
+        "shared": true
+      },
+      "distinct_source_links": {
+        "names": [
+          "SRCE-0x100000",
+          "SRCE-0x100003"
+        ],
+        "shared": false
+      }
+    },
+    {
+      "token": "district_heating",
+      "record": {
+        "id": "SRCE-0x100000",
+        "name": "Test DistrictHeating"
+      },
+      "class": "DistrictHeating",
+      "name": "Test DistrictHeating",
+      "id": "SRCE-0x100000",
+      "dragon": {
+        "name": "SRCE-0x100000",
+        "capacity": null,
+        "pump_efficiency": 0.9,
+        "type": "DistrictHeating"
+      },
+      "fresh": true,
+      "same_properties_other_id_equal": true,
+      "hash_follows_id": true,
+      "automatic_ids_differ": true,
+      "automatic_dragon_name_is_id": true,
+      "address_repr": true,
+      "display": "District-heating system Test DistrictHeating (ID=SRCE-0x100000)"
+    },
+    {
+      "token": "heatpump",
+      "record": {
+        "id": "SRCE-0x100000",
+        "name": "Test HeatPump",
+        "fuel_type": "electricity"
+      },
+      "class": "HeatPump",
+      "name": "Test HeatPump",
+      "id": "SRCE-0x100000",
+      "dragon": {
+        "name": "SRCE-0x100000",
+        "fuel": "Electricity",
+        "heating_cop": 3.0,
+        "cooling_cop": 3.0,
+        "heating_capacity": null,
+        "cooling_capacity": null,
+        "type": "HeatPump"
+      },
+      "fresh": true,
+      "same_properties_other_id_equal": true,
+      "hash_follows_id": true,
+      "automatic_ids_differ": true,
+      "automatic_dragon_name_is_id": true,
+      "address_repr": true,
+      "display": "electricity HeatPump Test HeatPump (ID=SRCE-0x100000)\n\t- heating capacity=autosize, COP=3.00\n\t- cooling capacity=autosize, COP=3.00"
+    },
+    {
+      "token": "heatpump",
+      "record": {
+        "id": "SRCE-0x100000",
+        "name": "Test HeatPump",
+        "fuel_type": "lpg",
+        "cop_heating": 3.7,
+        "cop_cooling": 3.4,
+        "capacity_heating": 17800,
+        "capacity_cooling": 13500
+      },
+      "class": "HeatPump",
+      "name": "Test HeatPump",
+      "id": "SRCE-0x100000",
+      "dragon": {
+        "name": "SRCE-0x100000",
+        "fuel": "Propane",
+        "heating_cop": 3.7,
+        "cooling_cop": 3.4,
+        "heating_capacity": 17800,
+        "cooling_capacity": 13500,
+        "type": "HeatPump"
+      },
+      "fresh": true,
+      "same_properties_other_id_equal": true,
+      "hash_follows_id": true,
+      "automatic_ids_differ": true,
+      "automatic_dragon_name_is_id": true,
+      "address_repr": true,
+      "display": "lpg HeatPump Test HeatPump (ID=SRCE-0x100000)\n\t- heating capacity=17.8kW, COP=3.70\n\t- cooling capacity=13.5kW, COP=3.40"
+    },
+    {
+      "token": "steam_boiler",
+      "record": {
+        "id": "SRCE-0x100000",
+        "name": "Test SteamBoiler",
+        "fuel_type": "natural_gas"
+      },
+      "class": "SteamBoiler",
+      "name": "Test SteamBoiler",
+      "id": "SRCE-0x100000",
+      "dragon": {
+        "name": "SRCE-0x100000",
+        "fuel": "NaturalGas",
+        "efficiency": 0.85,
+        "capacity": null,
+        "pump_efficiency": 0.9,
+        "setpoint_temperature": 100,
+        "maximum_operating_pressure": 160000,
+        "degree_of_subcooling": 5,
+        "type": "SteamBoiler"
+      },
+      "fresh": true,
+      "same_properties_other_id_equal": true,
+      "hash_follows_id": true,
+      "automatic_ids_differ": true,
+      "automatic_dragon_name_is_id": true,
+      "address_repr": true,
+      "display": "natural_gas SteamBoiler Test SteamBoiler (ID=SRCE-0x100000)\n\t- capacity=autosize, eff.=85.0%",
+      "shared_source_links": {
+        "names": [
+          "SRCE-0x100000",
+          "SRCE-0x100000"
+        ],
+        "shared": true
+      },
+      "distinct_source_links": {
+        "names": [
+          "SRCE-0x100000",
+          "SRCE-0x100003"
+        ],
+        "shared": false
+      }
+    },
+    {
+      "token": "steam_boiler",
+      "record": {
+        "id": "SRCE-0x100000",
+        "name": "Test SteamBoiler",
+        "fuel_type": "oil",
+        "efficiency": 0.83,
+        "capacity_heating": 12345
+      },
+      "class": "SteamBoiler",
+      "name": "Test SteamBoiler",
+      "id": "SRCE-0x100000",
+      "dragon": {
+        "name": "SRCE-0x100000",
+        "fuel": "Diesel",
+        "efficiency": 0.83,
+        "capacity": 12345,
+        "pump_efficiency": 0.9,
+        "setpoint_temperature": 100,
+        "maximum_operating_pressure": 160000,
+        "degree_of_subcooling": 5,
+        "type": "SteamBoiler"
+      },
+      "fresh": true,
+      "same_properties_other_id_equal": true,
+      "hash_follows_id": true,
+      "automatic_ids_differ": true,
+      "automatic_dragon_name_is_id": true,
+      "address_repr": true,
+      "display": "oil SteamBoiler Test SteamBoiler (ID=SRCE-0x100000)\n\t- capacity=12.3kW, eff.=83.0%",
+      "shared_source_links": {
+        "names": [
+          "SRCE-0x100000",
+          "SRCE-0x100000"
+        ],
+        "shared": true
+      },
+      "distinct_source_links": {
+        "names": [
+          "SRCE-0x100000",
+          "SRCE-0x100003"
+        ],
+        "shared": false
+      }
+    },
+    {
+      "token": "absorption_chiller",
+      "record": {
+        "id": "SRCE-0x100000",
+        "name": "Test AbsorptionChiller",
+        "fuel_type": "natural_gas"
+      },
+      "class": "AbsorptionChiller",
+      "name": "Test AbsorptionChiller",
+      "id": "SRCE-0x100000",
+      "dragon": {
+        "name": "SRCE-0x100000",
+        "cop": 0.9,
+        "capacity": null,
+        "pump_efficiency": 0.9,
+        "setpoint_temperature": 6,
+        "coolingtower": {
+          "name": "CoolingTower_for_SRCE-0x100000",
+          "capacity": null,
+          "pump_efficiency": 0.9,
+          "type": "OpenSingleSpeedCoolingTower"
+        },
+        "heatsource": {
+          "name": "Boiler_for_SRCE-0x100000",
+          "fuel": "NaturalGas",
+          "efficiency": 0.85,
+          "capacity": null,
+          "pump_efficiency": 0.9,
+          "setpoint_temperature": 60,
+          "type": "Boiler"
+        },
+        "type": "AbsorptionChiller"
+      },
+      "fresh": true,
+      "same_properties_other_id_equal": true,
+      "hash_follows_id": true,
+      "automatic_ids_differ": true,
+      "automatic_dragon_name_is_id": true,
+      "address_repr": true,
+      "display": "AbsorptionChiller Test AbsorptionChiller (ID=SRCE-0x100000)\n\t- capacity=autosize, COP=0.90\n\t- connected boiler efficiency=0.85"
+    },
+    {
+      "token": "absorption_chiller",
+      "record": {
+        "id": "SRCE-0x100000",
+        "name": "Test AbsorptionChiller",
+        "fuel_type": "lpg",
+        "cop_cooling": 1.2,
+        "capacity_cooling": 17500,
+        "boiler_efficiency": 0.91
+      },
+      "class": "AbsorptionChiller",
+      "name": "Test AbsorptionChiller",
+      "id": "SRCE-0x100000",
+      "dragon": {
+        "name": "SRCE-0x100000",
+        "cop": 1.2,
+        "capacity": 17500,
+        "pump_efficiency": 0.9,
+        "setpoint_temperature": 6,
+        "coolingtower": {
+          "name": "CoolingTower_for_SRCE-0x100000",
+          "capacity": 17500,
+          "pump_efficiency": 0.9,
+          "type": "OpenSingleSpeedCoolingTower"
+        },
+        "heatsource": {
+          "name": "Boiler_for_SRCE-0x100000",
+          "fuel": "Propane",
+          "efficiency": 0.91,
+          "capacity": null,
+          "pump_efficiency": 0.9,
+          "setpoint_temperature": 60,
+          "type": "Boiler"
+        },
+        "type": "AbsorptionChiller"
+      },
+      "fresh": true,
+      "same_properties_other_id_equal": true,
+      "hash_follows_id": true,
+      "automatic_ids_differ": true,
+      "automatic_dragon_name_is_id": true,
+      "address_repr": true,
+      "display": "AbsorptionChiller Test AbsorptionChiller (ID=SRCE-0x100000)\n\t- capacity=17.5kW, COP=1.20\n\t- connected boiler efficiency=0.91"
+    },
+    {
+      "token": "boiler",
+      "record": {
+        "id": "SRCE-0x100000",
+        "name": "Test Boiler",
+        "fuel_type": "electricity",
+        "efficiency": 0.91,
+        "capacity_heating": 15400
+      },
+      "class": "Boiler",
+      "name": "Test Boiler",
+      "id": "SRCE-0x100000",
+      "dragon": {
+        "name": "SRCE-0x100000",
+        "fuel": "Electricity",
+        "efficiency": 0.91,
+        "capacity": 15400,
+        "pump_efficiency": 0.9,
+        "setpoint_temperature": 60,
+        "type": "Boiler"
+      },
+      "fresh": true,
+      "same_properties_other_id_equal": true,
+      "hash_follows_id": true,
+      "automatic_ids_differ": true,
+      "automatic_dragon_name_is_id": true,
+      "address_repr": true,
+      "display": "electricity Boiler Test Boiler (ID=SRCE-0x100000)\n\t- capacity=15.4kW, eff.=91.0%"
+    },
+    {
+      "token": "boiler",
+      "record": {
+        "id": "SRCE-0x100000",
+        "name": "Test Boiler",
+        "fuel_type": "natural_gas",
+        "efficiency": 0.91,
+        "capacity_heating": 15400
+      },
+      "class": "Boiler",
+      "name": "Test Boiler",
+      "id": "SRCE-0x100000",
+      "dragon": {
+        "name": "SRCE-0x100000",
+        "fuel": "NaturalGas",
+        "efficiency": 0.91,
+        "capacity": 15400,
+        "pump_efficiency": 0.9,
+        "setpoint_temperature": 60,
+        "type": "Boiler"
+      },
+      "fresh": true,
+      "same_properties_other_id_equal": true,
+      "hash_follows_id": true,
+      "automatic_ids_differ": true,
+      "automatic_dragon_name_is_id": true,
+      "address_repr": true,
+      "display": "natural_gas Boiler Test Boiler (ID=SRCE-0x100000)\n\t- capacity=15.4kW, eff.=91.0%"
+    },
+    {
+      "token": "boiler",
+      "record": {
+        "id": "SRCE-0x100000",
+        "name": "Test Boiler",
+        "fuel_type": "lpg",
+        "efficiency": 0.91,
+        "capacity_heating": 15400
+      },
+      "class": "Boiler",
+      "name": "Test Boiler",
+      "id": "SRCE-0x100000",
+      "dragon": {
+        "name": "SRCE-0x100000",
+        "fuel": "Propane",
+        "efficiency": 0.91,
+        "capacity": 15400,
+        "pump_efficiency": 0.9,
+        "setpoint_temperature": 60,
+        "type": "Boiler"
+      },
+      "fresh": true,
+      "same_properties_other_id_equal": true,
+      "hash_follows_id": true,
+      "automatic_ids_differ": true,
+      "automatic_dragon_name_is_id": true,
+      "address_repr": true,
+      "display": "lpg Boiler Test Boiler (ID=SRCE-0x100000)\n\t- capacity=15.4kW, eff.=91.0%"
+    },
+    {
+      "token": "boiler",
+      "record": {
+        "id": "SRCE-0x100000",
+        "name": "Test Boiler",
+        "fuel_type": "oil",
+        "efficiency": 0.91,
+        "capacity_heating": 15400
+      },
+      "class": "Boiler",
+      "name": "Test Boiler",
+      "id": "SRCE-0x100000",
+      "dragon": {
+        "name": "SRCE-0x100000",
+        "fuel": "Diesel",
+        "efficiency": 0.91,
+        "capacity": 15400,
+        "pump_efficiency": 0.9,
+        "setpoint_temperature": 60,
+        "type": "Boiler"
+      },
+      "fresh": true,
+      "same_properties_other_id_equal": true,
+      "hash_follows_id": true,
+      "automatic_ids_differ": true,
+      "automatic_dragon_name_is_id": true,
+      "address_repr": true,
+      "display": "oil Boiler Test Boiler (ID=SRCE-0x100000)\n\t- capacity=15.4kW, eff.=91.0%"
+    },
+    {
+      "token": "boiler",
+      "record": {
+        "id": "SRCE-0x100000",
+        "name": "Test Boiler",
+        "fuel_type": "biomass",
+        "efficiency": 0.91,
+        "capacity_heating": 15400
+      },
+      "class": "Boiler",
+      "name": "Test Boiler",
+      "id": "SRCE-0x100000",
+      "dragon": {
+        "name": "SRCE-0x100000",
+        "fuel": "Coal",
+        "efficiency": 0.91,
+        "capacity": 15400,
+        "pump_efficiency": 0.9,
+        "setpoint_temperature": 60,
+        "type": "Boiler"
+      },
+      "fresh": true,
+      "same_properties_other_id_equal": true,
+      "hash_follows_id": true,
+      "automatic_ids_differ": true,
+      "automatic_dragon_name_is_id": true,
+      "address_repr": true,
+      "display": "biomass Boiler Test Boiler (ID=SRCE-0x100000)\n\t- capacity=15.4kW, eff.=91.0%"
+    },
+    {
+      "token": "chiller",
+      "record": {
+        "id": "SRCE-0x100000",
+        "name": "Test Chiller",
+        "compressor_type": "turbo",
+        "coolingtower_type": "open",
+        "coolingtower_control": "single-speed",
+        "cop_cooling": 3.7,
+        "capacity_cooling": 18000,
+        "coolingtower_capacity": 22000
+      },
+      "class": "Chiller",
+      "name": "Test Chiller",
+      "id": "SRCE-0x100000",
+      "dragon": {
+        "name": "SRCE-0x100000",
+        "cop": 3.7,
+        "capacity": 18000,
+        "pump_efficiency": 0.9,
+        "setpoint_temperature": 6,
+        "compressor": "turbo",
+        "coolingtower": {
+          "name": "CoolingTower_for_SRCE-0x100000",
+          "capacity": 22000,
+          "pump_efficiency": 0.9,
+          "type": "OpenSingleSpeedCoolingTower"
+        },
+        "type": "Chiller"
+      },
+      "fresh": true,
+      "same_properties_other_id_equal": true,
+      "hash_follows_id": true,
+      "automatic_ids_differ": true,
+      "automatic_dragon_name_is_id": true,
+      "address_repr": true,
+      "display": "Electric Chiller Test Chiller (ID=SRCE-0x100000)\n\t- capacity=18.0kW, COP=3.70\n\t- connected cooling tower (22.0kW): open type, single-speed controlled"
+    },
+    {
+      "token": "chiller",
+      "record": {
+        "id": "SRCE-0x100000",
+        "name": "Test Chiller",
+        "compressor_type": "screw",
+        "coolingtower_type": "open",
+        "coolingtower_control": "two-speed",
+        "cop_cooling": 3.7,
+        "capacity_cooling": 18000,
+        "coolingtower_capacity": 22000
+      },
+      "class": "Chiller",
+      "name": "Test Chiller",
+      "id": "SRCE-0x100000",
+      "dragon": {
+        "name": "SRCE-0x100000",
+        "cop": 3.7,
+        "capacity": 18000,
+        "pump_efficiency": 0.9,
+        "setpoint_temperature": 6,
+        "compressor": "screw",
+        "coolingtower": {
+          "name": "CoolingTower_for_SRCE-0x100000",
+          "capacity": 22000,
+          "pump_efficiency": 0.9,
+          "type": "OpenTwoSpeedCoolingTower"
+        },
+        "type": "Chiller"
+      },
+      "fresh": true,
+      "same_properties_other_id_equal": true,
+      "hash_follows_id": true,
+      "automatic_ids_differ": true,
+      "automatic_dragon_name_is_id": true,
+      "address_repr": true,
+      "display": "Electric Chiller Test Chiller (ID=SRCE-0x100000)\n\t- capacity=18.0kW, COP=3.70\n\t- connected cooling tower (22.0kW): open type, two-speed controlled"
+    },
+    {
+      "token": "chiller",
+      "record": {
+        "id": "SRCE-0x100000",
+        "name": "Test Chiller",
+        "compressor_type": "reciprocating",
+        "coolingtower_type": "closed",
+        "coolingtower_control": "single-speed",
+        "cop_cooling": 3.7,
+        "capacity_cooling": 18000,
+        "coolingtower_capacity": 22000
+      },
+      "class": "Chiller",
+      "name": "Test Chiller",
+      "id": "SRCE-0x100000",
+      "dragon": {
+        "name": "SRCE-0x100000",
+        "cop": 3.7,
+        "capacity": 18000,
+        "pump_efficiency": 0.9,
+        "setpoint_temperature": 6,
+        "compressor": "reciprocating",
+        "coolingtower": {
+          "name": "CoolingTower_for_SRCE-0x100000",
+          "capacity": 22000,
+          "pump_efficiency": 0.9,
+          "type": "ClosedSingleSpeedCoolingTower"
+        },
+        "type": "Chiller"
+      },
+      "fresh": true,
+      "same_properties_other_id_equal": true,
+      "hash_follows_id": true,
+      "automatic_ids_differ": true,
+      "automatic_dragon_name_is_id": true,
+      "address_repr": true,
+      "display": "Electric Chiller Test Chiller (ID=SRCE-0x100000)\n\t- capacity=18.0kW, COP=3.70\n\t- connected cooling tower (22.0kW): closed type, single-speed controlled"
+    },
+    {
+      "token": "chiller",
+      "record": {
+        "id": "SRCE-0x100000",
+        "name": "Test Chiller",
+        "compressor_type": "screw",
+        "coolingtower_type": "closed",
+        "coolingtower_control": "two-speed",
+        "cop_cooling": 3.7,
+        "capacity_cooling": 18000,
+        "coolingtower_capacity": 22000
+      },
+      "class": "Chiller",
+      "name": "Test Chiller",
+      "id": "SRCE-0x100000",
+      "dragon": {
+        "name": "SRCE-0x100000",
+        "cop": 3.7,
+        "capacity": 18000,
+        "pump_efficiency": 0.9,
+        "setpoint_temperature": 6,
+        "compressor": "screw",
+        "coolingtower": {
+          "name": "CoolingTower_for_SRCE-0x100000",
+          "capacity": 22000,
+          "pump_efficiency": 0.9,
+          "type": "ClosedTwoSpeedCoolingTower"
+        },
+        "type": "Chiller"
+      },
+      "fresh": true,
+      "same_properties_other_id_equal": true,
+      "hash_follows_id": true,
+      "automatic_ids_differ": true,
+      "automatic_dragon_name_is_id": true,
+      "address_repr": true,
+      "display": "Electric Chiller Test Chiller (ID=SRCE-0x100000)\n\t- capacity=18.0kW, COP=3.70\n\t- connected cooling tower (22.0kW): closed type, two-speed controlled"
+    }
+  ],
+  "source_map": {
+    "heatpump": "HeatPump",
+    "chiller": "Chiller",
+    "absorption_chiller": "AbsorptionChiller",
+    "district_cooling": "DistrictCooling",
+    "boiler": "Boiler",
+    "steam_boiler": "SteamBoiler",
+    "district_heating": "DistrictHeating"
+  },
+  "enums": {
+    "Fuel": [
+      {
+        "name": "ELECTRICITY",
+        "value": "electricity",
+        "str": "electricity",
+        "by_name": true,
+        "by_value": true,
+        "dragon": "Electricity"
+      },
+      {
+        "name": "NATURALGAS",
+        "value": "natural_gas",
+        "str": "natural_gas",
+        "by_name": true,
+        "by_value": true,
+        "dragon": "NaturalGas"
+      },
+      {
+        "name": "LPG",
+        "value": "lpg",
+        "str": "lpg",
+        "by_name": true,
+        "by_value": true,
+        "dragon": "Propane"
+      },
+      {
+        "name": "OIL",
+        "value": "oil",
+        "str": "oil",
+        "by_name": true,
+        "by_value": true,
+        "dragon": "Diesel"
+      },
+      {
+        "name": "BIOMASS",
+        "value": "biomass",
+        "str": "biomass",
+        "by_name": true,
+        "by_value": true,
+        "dragon": "Coal"
+      },
+      {
+        "name": "DISTRICTHEATING",
+        "value": "district_heating",
+        "str": "district_heating",
+        "by_name": true,
+        "by_value": true,
+        "error": "NotImplementedError"
+      },
+      {
+        "name": "DISTRICTCOOLING",
+        "value": "district_cooling",
+        "str": "district_cooling",
+        "by_name": true,
+        "by_value": true,
+        "error": "NotImplementedError"
+      }
+    ],
+    "CompressorType": [
+      {
+        "name": "TURBO",
+        "value": "turbo",
+        "str": "turbo",
+        "by_name": true,
+        "by_value": true,
+        "dragon": "turbo"
+      },
+      {
+        "name": "SCREW",
+        "value": "screw",
+        "str": "screw",
+        "by_name": true,
+        "by_value": true,
+        "dragon": "screw"
+      },
+      {
+        "name": "RECIPROCATING",
+        "value": "reciprocating",
+        "str": "reciprocating",
+        "by_name": true,
+        "by_value": true,
+        "dragon": "reciprocating"
+      }
+    ],
+    "CoolingTowerType": [
+      {
+        "name": "CLOSED",
+        "value": "closed",
+        "str": "closed",
+        "by_name": true,
+        "by_value": true
+      },
+      {
+        "name": "OPEN",
+        "value": "open",
+        "str": "open",
+        "by_name": true,
+        "by_value": true
+      }
+    ],
+    "CoolingTowerControl": [
+      {
+        "name": "SINGLESPEED",
+        "value": "single-speed",
+        "str": "single-speed",
+        "by_name": true,
+        "by_value": true
+      },
+      {
+        "name": "TWOSPEED",
+        "value": "two-speed",
+        "str": "two-speed",
+        "by_name": true,
+        "by_value": true
+      }
+    ]
+  },
+  "none": {
+    "id": "$SPECIAL$:SRCE--NONE",
+    "singleton": true,
+    "converted": null
+  }
+}

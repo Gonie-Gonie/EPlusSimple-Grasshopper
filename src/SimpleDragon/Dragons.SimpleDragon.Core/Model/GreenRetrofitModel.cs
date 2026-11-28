@@ -125,6 +125,38 @@ public sealed class GreenRetrofitModel
 
     public IReadOnlyList<Zone> UnconditionedZones => Zones.Where(zone => !zone.IsConditioned).ToArray();
 
+    /// <summary>Source equipment used by the zone supplies, in first-use order.</summary>
+    public IReadOnlyList<SourceSystem> AssignedSourceSystems => Zones.SelectMany(zone => zone.SupplySystems)
+        .Select(supply => supply.SourceSystem).OfType<SourceSystem>()
+        .GroupBy(source => source.Id.Value, StringComparer.Ordinal).Select(group => group.Last()).ToArray();
+
+    public IReadOnlyDictionary<string, FenestrationConstruction> GetUniqueFenestrationConstructions() =>
+        Zones.SelectMany(zone => zone.Surfaces).SelectMany(surface => surface.Fenestrations)
+            .Select(opening => opening.Construction).OfType<FenestrationConstruction>()
+            .GroupBy(construction => construction.Id.Value, StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.Last(), StringComparer.Ordinal);
+
+    /// <summary>Returns the assigned construction IDs. Reserved constructions have a null explicit definition.</summary>
+    public IReadOnlyDictionary<string, SurfaceConstruction?> GetUniqueSurfaceConstructions() =>
+        Zones.SelectMany(zone => zone.Surfaces).GroupBy(surface => surface.ConstructionReferenceKind switch
+        {
+            SurfaceConstructionReferenceKind.Unknown => SpecialTag.Special + "CTSF-VINTAGE_REGULATION",
+            SurfaceConstructionReferenceKind.CurrentRegulation => SpecialTag.Special + "CTSF-CURRENT_REGULATION",
+            SurfaceConstructionReferenceKind.Open => SpecialTag.Special + "CTSF-OPEN",
+            _ => surface.ConstructionId!,
+        }, StringComparer.Ordinal).ToDictionary(group => group.Key, group => group.Last().Construction, StringComparer.Ordinal);
+
+    public IReadOnlyDictionary<string, Material> GetUniqueMaterials() =>
+        GetUniqueSurfaceConstructions().Values.OfType<SurfaceConstruction>().SelectMany(construction => construction.Layers)
+            .Select(layer => layer.Material).GroupBy(material => material.Id.Value, StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.Last(), StringComparer.Ordinal);
+
+    public IReadOnlyDictionary<string, UsageProfile> GetUniqueProfiles() =>
+        Zones.Select(zone => zone.Profile).OfType<UsageProfile>()
+            .GroupBy(profile => profile.Source == UsageProfileSource.Custom ? profile.Id.Value : SpecialTag.Database + profile.Name,
+                StringComparer.Ordinal)
+            .ToDictionary(group => group.Key, group => group.Last(), StringComparer.Ordinal);
+
     public double Area => Zones.Sum(zone => zone.GetArea(this));
 
     public IReadOnlyList<Surface> ExteriorWalls => Zones

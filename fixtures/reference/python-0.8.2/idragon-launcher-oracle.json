@@ -1,0 +1,1285 @@
+{
+  "schema": "dragons.python-reference.idragon-launcher.v1",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "symbols": {
+    "src/idragon/launcher.py": {
+      "EnergyPlusResult": "sha256:eab88d95447b32529789bf2881a5d4d3e13651c4e10d9bd732a6a647f1a1f597",
+      "EnergyPlusResult.SUPPORTED_EXTENSIONS": "sha256:049c7194011c9b173789c58a2dfa7cd7b5badbe55c16875d5776b866cf27fc60",
+      "EnergyPlusResult.__init__": "sha256:369ecbed772968dbe0b87d9d7be285a1c3a7b662942d55beeadbb7962052b587",
+      "EnergyPlusResult.get_demand_monthly": "sha256:7dc1fbc8fc4d155d6fca5707fc4c393d3fdfc46fade625048fe740f3e2bca029",
+      "EnergyPlusResult.get_monthly_table": "sha256:019da2d5d6300c273b4add833564d5a10798e7f2af9cada073eb83dc2233fd9c",
+      "EnergyPlusResult.parse_audit": "sha256:7315fbc33d50d14f5dfcab78401ef66838a9e2c3760bea72e6b3b3d3aea59fce",
+      "EnergyPlusResult.parse_bnd": "sha256:631c7884e2ca51b8410312a506edf7fbf79928a5c49d13c132e3dc897a325ac9",
+      "EnergyPlusResult.parse_err": "sha256:f578930710efdaf9f65ec2ec992fc1fcadb22270c26b788a2513125e029e0561",
+      "EnergyPlusResult.parse_table": "sha256:eaf18f211cbe4342c5c5be02cf6ccf1ea10f6604cbf199051bacac03bcabea3a",
+      "ExecutableEnergyPlusNotFoundError": "sha256:76d795db5a0292d2af780a00ee53760a1ab5bd07d50cdf144cf6863c3b08b3d3",
+      "find_executable_dir": "sha256:6de563f4cfe228449e3c29866c9e432c7cf0f9ffc49dad4e7558d9b0addebf1b",
+      "run": "sha256:abf4a5162d661146087670130ed9a00d3182be1a6175302e1868d928c5195762",
+      "run_single": "sha256:68e8a14b430610b0299ef904ca106a1a051756c0439f5ff265c09e9ca880cc98"
+    }
+  },
+  "monthly": [
+    {
+      "id": "valid",
+      "csv": "\nREPORT:,EPS_DEMAND_MONTHLY\nFOR:,Meter\nCustom Monthly Report\n\n,,EPS_DEMAND_HEATING [kWh],EPS_DEMAND_COOLING [kWh],UNUSED_COLUMN\n,December,15.0,88,-4\n,November,13.75,89,-4\n,October,12.5,90,-4\n,September,11.25,91,-4\n,August,10.0,92,-4\n,July,8.75,93,-4\n,June,7.5,94,-4\n,May,6.25,95,-4\n,April,5.0,96,-4\n,March,3.75,97,-4\n,February,2.5,98,-4\n,January,1.25,99,-4\n\n",
+      "queries": [
+        {
+          "id": "normal",
+          "columns": {
+            "cold": "eps_demand_cooling [kwh]",
+            "warm": "  EPS_DEMAND_HEATING [kWh]  "
+          },
+          "outcome": {
+            "values": {
+              "cold": [
+                99.0,
+                98.0,
+                97.0,
+                96.0,
+                95.0,
+                94.0,
+                93.0,
+                92.0,
+                91.0,
+                90.0,
+                89.0,
+                88.0
+              ],
+              "warm": [
+                1.25,
+                2.5,
+                3.75,
+                5.0,
+                6.25,
+                7.5,
+                8.75,
+                10.0,
+                11.25,
+                12.5,
+                13.75,
+                15.0
+              ]
+            },
+            "index": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "attrs": {}
+          }
+        },
+        {
+          "id": "empty",
+          "columns": {},
+          "outcome": {
+            "values": {},
+            "index": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "attrs": {}
+          }
+        },
+        {
+          "id": "same_column",
+          "columns": {
+            "warm": "EPS_DEMAND_HEATING [kWh]",
+            "also_warm": "EPS_DEMAND_HEATING [kWh]"
+          },
+          "outcome": {
+            "values": {
+              "warm": [
+                1.25,
+                2.5,
+                3.75,
+                5.0,
+                6.25,
+                7.5,
+                8.75,
+                10.0,
+                11.25,
+                12.5,
+                13.75,
+                15.0
+              ],
+              "also_warm": [
+                1.25,
+                2.5,
+                3.75,
+                5.0,
+                6.25,
+                7.5,
+                8.75,
+                10.0,
+                11.25,
+                12.5,
+                13.75,
+                15.0
+              ]
+            },
+            "index": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "attrs": {}
+          }
+        }
+      ],
+      "demand": {
+        "-1": {
+          "error": "ValueError"
+        },
+        "0": {
+          "error": "ValueError"
+        },
+        "2": {
+          "values": {
+            "heating": [
+              1.25,
+              2.5,
+              3.75,
+              5.0,
+              6.25,
+              7.5,
+              8.75,
+              10.0,
+              11.25,
+              12.5,
+              13.75,
+              15.0
+            ],
+            "cooling": [
+              99.0,
+              98.0,
+              97.0,
+              96.0,
+              95.0,
+              94.0,
+              93.0,
+              92.0,
+              91.0,
+              90.0,
+              89.0,
+              88.0
+            ]
+          },
+          "index": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "attrs": {
+            "unit": "kWh",
+            "basis": "building_total"
+          }
+        }
+      }
+    },
+    {
+      "id": "missing_month",
+      "csv": "\nREPORT:,EPS_DEMAND_MONTHLY\nFOR:,Meter\nCustom Monthly Report\n\n,,EPS_DEMAND_HEATING [kWh],EPS_DEMAND_COOLING [kWh],UNUSED_COLUMN\n,December,15.0,88,-4\n,November,13.75,89,-4\n,October,12.5,90,-4\n,September,11.25,91,-4\n,August,10.0,92,-4\n,July,8.75,93,-4\n,June,7.5,94,-4\n,April,5.0,96,-4\n,March,3.75,97,-4\n,February,2.5,98,-4\n,January,1.25,99,-4\n\n",
+      "queries": [
+        {
+          "id": "normal",
+          "columns": {
+            "cold": "eps_demand_cooling [kwh]",
+            "warm": "  EPS_DEMAND_HEATING [kWh]  "
+          },
+          "outcome": {
+            "error": "ValueError"
+          }
+        },
+        {
+          "id": "empty",
+          "columns": {},
+          "outcome": {
+            "error": "ValueError"
+          }
+        }
+      ],
+      "demand": {
+        "-1": {
+          "error": "ValueError"
+        },
+        "0": {
+          "error": "ValueError"
+        },
+        "2": {
+          "error": "ValueError"
+        }
+      }
+    },
+    {
+      "id": "missing_column",
+      "csv": "\nREPORT:,EPS_DEMAND_MONTHLY\nFOR:,Meter\nCustom Monthly Report\n\n,,EPS_DEMAND_HEATING [kWh],unused,UNUSED_COLUMN\n,December,15.0,88,-4\n,November,13.75,89,-4\n,October,12.5,90,-4\n,September,11.25,91,-4\n,August,10.0,92,-4\n,July,8.75,93,-4\n,June,7.5,94,-4\n,May,6.25,95,-4\n,April,5.0,96,-4\n,March,3.75,97,-4\n,February,2.5,98,-4\n,January,1.25,99,-4\n\n",
+      "queries": [
+        {
+          "id": "normal",
+          "columns": {
+            "cold": "eps_demand_cooling [kwh]",
+            "warm": "  EPS_DEMAND_HEATING [kWh]  "
+          },
+          "outcome": {
+            "error": "ValueError"
+          }
+        },
+        {
+          "id": "empty",
+          "columns": {},
+          "outcome": {
+            "values": {},
+            "index": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "attrs": {}
+          }
+        }
+      ],
+      "demand": {
+        "-1": {
+          "error": "ValueError"
+        },
+        "0": {
+          "error": "ValueError"
+        },
+        "2": {
+          "error": "ValueError"
+        }
+      }
+    },
+    {
+      "id": "duplicate_month",
+      "csv": "\nREPORT:,EPS_DEMAND_MONTHLY\nFOR:,Meter\nCustom Monthly Report\n\n,,EPS_DEMAND_HEATING [kWh],EPS_DEMAND_COOLING [kWh],UNUSED_COLUMN\n, february ,1,2,0\n,December,15.0,88,-4\n,November,13.75,89,-4\n,October,12.5,90,-4\n,September,11.25,91,-4\n,August,10.0,92,-4\n,July,8.75,93,-4\n,June,7.5,94,-4\n,May,6.25,95,-4\n,April,5.0,96,-4\n,March,3.75,97,-4\n,February,2.5,98,-4\n,January,1.25,99,-4\n\n",
+      "queries": [
+        {
+          "id": "normal",
+          "columns": {
+            "cold": "eps_demand_cooling [kwh]",
+            "warm": "  EPS_DEMAND_HEATING [kWh]  "
+          },
+          "outcome": {
+            "error": "ValueError"
+          }
+        },
+        {
+          "id": "empty",
+          "columns": {},
+          "outcome": {
+            "error": "ValueError"
+          }
+        }
+      ],
+      "demand": {
+        "-1": {
+          "error": "ValueError"
+        },
+        "0": {
+          "error": "ValueError"
+        },
+        "2": {
+          "error": "ValueError"
+        }
+      }
+    },
+    {
+      "id": "duplicate_unused_label",
+      "csv": "\nREPORT:,EPS_DEMAND_MONTHLY\nFOR:,Meter\nCustom Monthly Report\n\n,,EPS_DEMAND_HEATING [kWh],EPS_DEMAND_COOLING [kWh],UNUSED_COLUMN\n,TOTAL,3,4,0\n,Total,1,2,0\n,December,15.0,88,-4\n,November,13.75,89,-4\n,October,12.5,90,-4\n,September,11.25,91,-4\n,August,10.0,92,-4\n,July,8.75,93,-4\n,June,7.5,94,-4\n,May,6.25,95,-4\n,April,5.0,96,-4\n,March,3.75,97,-4\n,February,2.5,98,-4\n,January,1.25,99,-4\n\n",
+      "queries": [
+        {
+          "id": "normal",
+          "columns": {
+            "cold": "eps_demand_cooling [kwh]",
+            "warm": "  EPS_DEMAND_HEATING [kWh]  "
+          },
+          "outcome": {
+            "error": "ValueError"
+          }
+        },
+        {
+          "id": "empty",
+          "columns": {},
+          "outcome": {
+            "error": "ValueError"
+          }
+        }
+      ],
+      "demand": {
+        "-1": {
+          "error": "ValueError"
+        },
+        "0": {
+          "error": "ValueError"
+        },
+        "2": {
+          "error": "ValueError"
+        }
+      }
+    },
+    {
+      "id": "duplicate_unused_column",
+      "csv": "\nREPORT:,EPS_DEMAND_MONTHLY\nFOR:,Meter\nCustom Monthly Report\n\n,,EPS_DEMAND_HEATING [kWh],EPS_DEMAND_COOLING [kWh],UNUSED_COLUMN, unused_column \n,December,15.0,88,-4,0\n,November,13.75,89,-4,0\n,October,12.5,90,-4,0\n,September,11.25,91,-4,0\n,August,10.0,92,-4,0\n,July,8.75,93,-4,0\n,June,7.5,94,-4,0\n,May,6.25,95,-4,0\n,April,5.0,96,-4,0\n,March,3.75,97,-4,0\n,February,2.5,98,-4,0\n,January,1.25,99,-4,0\n\n",
+      "queries": [
+        {
+          "id": "normal",
+          "columns": {
+            "cold": "eps_demand_cooling [kwh]",
+            "warm": "  EPS_DEMAND_HEATING [kWh]  "
+          },
+          "outcome": {
+            "error": "ValueError"
+          }
+        },
+        {
+          "id": "empty",
+          "columns": {},
+          "outcome": {
+            "error": "ValueError"
+          }
+        }
+      ],
+      "demand": {
+        "-1": {
+          "error": "ValueError"
+        },
+        "0": {
+          "error": "ValueError"
+        },
+        "2": {
+          "error": "ValueError"
+        }
+      }
+    },
+    {
+      "id": "nonfinite",
+      "csv": "\nREPORT:,EPS_DEMAND_MONTHLY\nFOR:,Meter\nCustom Monthly Report\n\n,,EPS_DEMAND_HEATING [kWh],EPS_DEMAND_COOLING [kWh],UNUSED_COLUMN\n,December,15.0,88,-4\n,November,13.75,89,-4\n,October,12.5,90,-4\n,September,11.25,91,-4\n,August,10.0,92,-4\n,July,8.75,93,-4\n,June,7.5,94,-4\n,May,6.25,95,-4\n,April,inf,96,-4\n,March,3.75,97,-4\n,February,2.5,98,-4\n,January,1.25,99,-4\n\n",
+      "queries": [
+        {
+          "id": "normal",
+          "columns": {
+            "cold": "eps_demand_cooling [kwh]",
+            "warm": "  EPS_DEMAND_HEATING [kWh]  "
+          },
+          "outcome": {
+            "error": "ValueError"
+          }
+        },
+        {
+          "id": "empty",
+          "columns": {},
+          "outcome": {
+            "values": {},
+            "index": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "attrs": {}
+          }
+        }
+      ],
+      "demand": {
+        "-1": {
+          "error": "ValueError"
+        },
+        "0": {
+          "error": "ValueError"
+        },
+        "2": {
+          "error": "ValueError"
+        }
+      }
+    },
+    {
+      "id": "nonnumeric",
+      "csv": "\nREPORT:,EPS_DEMAND_MONTHLY\nFOR:,Meter\nCustom Monthly Report\n\n,,EPS_DEMAND_HEATING [kWh],EPS_DEMAND_COOLING [kWh],UNUSED_COLUMN\n,December,15.0,88,-4\n,November,13.75,89,-4\n,October,12.5,90,-4\n,September,11.25,91,-4\n,August,10.0,92,-4\n,July,8.75,93,-4\n,June,7.5,94,-4\n,May,6.25,95,-4\n,April,none,96,-4\n,March,3.75,97,-4\n,February,2.5,98,-4\n,January,1.25,99,-4\n\n",
+      "queries": [
+        {
+          "id": "normal",
+          "columns": {
+            "cold": "eps_demand_cooling [kwh]",
+            "warm": "  EPS_DEMAND_HEATING [kWh]  "
+          },
+          "outcome": {
+            "error": "ValueError"
+          }
+        },
+        {
+          "id": "empty",
+          "columns": {},
+          "outcome": {
+            "values": {},
+            "index": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "attrs": {}
+          }
+        }
+      ],
+      "demand": {
+        "-1": {
+          "error": "ValueError"
+        },
+        "0": {
+          "error": "ValueError"
+        },
+        "2": {
+          "error": "ValueError"
+        }
+      }
+    },
+    {
+      "id": "negative",
+      "csv": "\nREPORT:,EPS_DEMAND_MONTHLY\nFOR:,Meter\nCustom Monthly Report\n\n,,EPS_DEMAND_HEATING [kWh],EPS_DEMAND_COOLING [kWh],UNUSED_COLUMN\n,December,15.0,88,-4\n,November,13.75,89,-4\n,October,12.5,90,-4\n,September,11.25,91,-4\n,August,10.0,92,-4\n,July,8.75,93,-4\n,June,7.5,94,-4\n,May,6.25,95,-4\n,April,-1,96,-4\n,March,3.75,97,-4\n,February,2.5,98,-4\n,January,1.25,99,-4\n\n",
+      "queries": [
+        {
+          "id": "normal",
+          "columns": {
+            "cold": "eps_demand_cooling [kwh]",
+            "warm": "  EPS_DEMAND_HEATING [kWh]  "
+          },
+          "outcome": {
+            "values": {
+              "cold": [
+                99.0,
+                98.0,
+                97.0,
+                96.0,
+                95.0,
+                94.0,
+                93.0,
+                92.0,
+                91.0,
+                90.0,
+                89.0,
+                88.0
+              ],
+              "warm": [
+                1.25,
+                2.5,
+                3.75,
+                -1.0,
+                6.25,
+                7.5,
+                8.75,
+                10.0,
+                11.25,
+                12.5,
+                13.75,
+                15.0
+              ]
+            },
+            "index": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "attrs": {}
+          }
+        },
+        {
+          "id": "empty",
+          "columns": {},
+          "outcome": {
+            "values": {},
+            "index": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12
+            ],
+            "attrs": {}
+          }
+        }
+      ],
+      "demand": {
+        "-1": {
+          "error": "ValueError"
+        },
+        "0": {
+          "error": "ValueError"
+        },
+        "2": {
+          "error": "ValueError"
+        }
+      }
+    },
+    {
+      "id": "other_report",
+      "csv": "\nREPORT:,OTHER\nFOR:,Meter\nCustom Monthly Report\n\n,,EPS_DEMAND_HEATING [kWh],EPS_DEMAND_COOLING [kWh],UNUSED_COLUMN\n,December,15.0,88,-4\n,November,13.75,89,-4\n,October,12.5,90,-4\n,September,11.25,91,-4\n,August,10.0,92,-4\n,July,8.75,93,-4\n,June,7.5,94,-4\n,May,6.25,95,-4\n,April,5.0,96,-4\n,March,3.75,97,-4\n,February,2.5,98,-4\n,January,1.25,99,-4\n\n",
+      "queries": [
+        {
+          "id": "normal",
+          "columns": {
+            "cold": "eps_demand_cooling [kwh]",
+            "warm": "  EPS_DEMAND_HEATING [kWh]  "
+          },
+          "outcome": {
+            "error": "ValueError"
+          }
+        },
+        {
+          "id": "empty",
+          "columns": {},
+          "outcome": {
+            "error": "ValueError"
+          }
+        }
+      ],
+      "demand": {
+        "-1": {
+          "error": "ValueError"
+        },
+        "0": {
+          "values": {
+            "heating": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "cooling": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "index": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "attrs": {
+            "unit": "kWh",
+            "basis": "building_total"
+          }
+        },
+        "2": {
+          "error": "ValueError"
+        }
+      }
+    },
+    {
+      "id": "empty",
+      "csv": "",
+      "queries": [
+        {
+          "id": "normal",
+          "columns": {
+            "cold": "eps_demand_cooling [kwh]",
+            "warm": "  EPS_DEMAND_HEATING [kWh]  "
+          },
+          "outcome": {
+            "error": "ValueError"
+          }
+        },
+        {
+          "id": "empty",
+          "columns": {},
+          "outcome": {
+            "error": "ValueError"
+          }
+        }
+      ],
+      "demand": {
+        "-1": {
+          "error": "ValueError"
+        },
+        "0": {
+          "values": {
+            "heating": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "cooling": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "index": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "attrs": {
+            "unit": "kWh",
+            "basis": "building_total"
+          }
+        },
+        "2": {
+          "error": "ValueError"
+        }
+      }
+    },
+    {
+      "id": "absent",
+      "csv": null,
+      "queries": [
+        {
+          "id": "normal",
+          "columns": {
+            "cold": "eps_demand_cooling [kwh]",
+            "warm": "  EPS_DEMAND_HEATING [kWh]  "
+          },
+          "outcome": {
+            "error": "ValueError"
+          }
+        },
+        {
+          "id": "empty",
+          "columns": {},
+          "outcome": {
+            "error": "ValueError"
+          }
+        }
+      ],
+      "demand": {
+        "-1": {
+          "error": "ValueError"
+        },
+        "0": {
+          "error": "ValueError"
+        },
+        "2": {
+          "error": "ValueError"
+        }
+      }
+    }
+  ],
+  "files": {
+    "eplusout.audit": "Count= 1\nCount= 3\nScale= 1.25\n",
+    "eplusout.err": "** Warning ** First\n** Severe ** Second\n** Fatal ** Third\nElapsed Time=1hr 2min 3.25sec\n",
+    "eplusout.bnd": "! <Node>,<Number>,<Name>\nNode,7,Supply\nNode,8\n"
+  },
+  "parser": {
+    "audit": {
+      "Count": 3,
+      "Scale": 1
+    },
+    "elapsed": 3723.25,
+    "errors": [
+      {
+        "type": "Warning",
+        "title": "First"
+      },
+      {
+        "type": "Severe",
+        "title": "Second"
+      }
+    ],
+    "columns": [
+      "Number",
+      "Name"
+    ],
+    "rows": [
+      [
+        "7",
+        "Supply"
+      ],
+      [
+        "8",
+        null
+      ]
+    ],
+    "table_names": [
+      "EPS_DEMAND_MONTHLY"
+    ],
+    "default": {
+      "audit": null,
+      "err": null,
+      "bnd": null,
+      "tbl": null
+    },
+    "formats": {
+      "html": "UnboundLocalError",
+      "xml": "UnboundLocalError"
+    }
+  },
+  "extensions": [
+    ".err",
+    ".audit",
+    ".bnd",
+    "tbl.csv",
+    "tbl.html",
+    "tbl.xml"
+  ],
+  "runtime": [
+    {
+      "id": "launcher-runtime.executable-error-class",
+      "symbol": "ExecutableEnergyPlusNotFoundError",
+      "facts": {
+        "base_names": [
+          "Exception"
+        ],
+        "direct_dictionary_keys": [
+          "__doc__",
+          "__module__",
+          "__weakref__"
+        ],
+        "inspect_signature": {
+          "error_category": "value",
+          "exception_type": "ValueError",
+          "label": "class-signature",
+          "message": "no signature found for builtin type <class 'idragon.launcher.ExecutableEnergyPlusNotFoundError'>",
+          "outcome": "raised"
+        },
+        "module": "idragon.launcher",
+        "name": "ExecutableEnergyPlusNotFoundError"
+      }
+    },
+    {
+      "id": "launcher-runtime.executable-error-instance",
+      "symbol": "ExecutableEnergyPlusNotFoundError",
+      "facts": {
+        "observations": [
+          {
+            "args": [],
+            "dictionary": {},
+            "label": "empty",
+            "repr": "ExecutableEnergyPlusNotFoundError()",
+            "str": ""
+          },
+          {
+            "args": [
+              "runtime missing"
+            ],
+            "dictionary": {},
+            "label": "single",
+            "repr": "ExecutableEnergyPlusNotFoundError('runtime missing')",
+            "str": "runtime missing"
+          },
+          {
+            "args": [
+              "runtime missing",
+              24
+            ],
+            "dictionary": {},
+            "label": "multiple",
+            "repr": "ExecutableEnergyPlusNotFoundError('runtime missing', 24)",
+            "str": "('runtime missing', 24)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-runtime.executable-error-raise",
+      "symbol": "ExecutableEnergyPlusNotFoundError",
+      "facts": {
+        "caught_as_exception": true,
+        "caught_as_exact_type": true,
+        "child_caught_as_parent": true,
+        "dynamic_marker": 7,
+        "separate_instances_equal": false,
+        "subclassable": true
+      }
+    },
+    {
+      "id": "launcher-runtime.find-executable-failure",
+      "symbol": "find_executable_dir",
+      "facts": {
+        "observations": [
+          {
+            "error_category": "other",
+            "exception_type": "ExecutableEnergyPlusNotFoundError",
+            "label": "not-found",
+            "message": "EnergyPlus 버전 맞는걸로 안깔려있는듯",
+            "outcome": "raised",
+            "listdir_calls": [
+              "package-root",
+              "system-root"
+            ]
+          },
+          {
+            "error_category": "file-not-found",
+            "exception_type": "FileNotFoundError",
+            "label": "package-listing-error",
+            "message": "package runtime unavailable",
+            "outcome": "raised",
+            "listdir_calls": [
+              "package-root"
+            ]
+          },
+          {
+            "error_category": "value",
+            "exception_type": "ValueError",
+            "label": "invalid-version",
+            "message": "Expected three integers, but got 0 in invalid",
+            "outcome": "raised",
+            "listdir_calls": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-runtime.find-executable-package-precedence",
+      "symbol": "find_executable_dir",
+      "facts": {
+        "observations": [
+          {
+            "label": "string",
+            "outcome": "returned",
+            "result": "package-root/EnergyPlusV24-2-0",
+            "listdir_calls": [
+              "package-root"
+            ]
+          },
+          {
+            "label": "list",
+            "outcome": "returned",
+            "result": "package-root/EnergyPlusV24-2-0",
+            "listdir_calls": [
+              "package-root"
+            ]
+          },
+          {
+            "label": "version-instance",
+            "outcome": "returned",
+            "result": "package-root/EnergyPlusV24-2-0",
+            "listdir_calls": [
+              "package-root"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-runtime.find-executable-system-fallback",
+      "symbol": "find_executable_dir",
+      "facts": {
+        "observations": [
+          {
+            "label": "tuple",
+            "outcome": "returned",
+            "result": "system-root/EnergyPlusV9-6-0",
+            "listdir_calls": [
+              "package-root",
+              "system-root"
+            ]
+          },
+          {
+            "label": "string",
+            "outcome": "returned",
+            "result": "system-root/EnergyPlusV8-9-0",
+            "listdir_calls": [
+              "package-root",
+              "system-root"
+            ]
+          }
+        ],
+        "verification": "name-membership-only"
+      }
+    },
+    {
+      "id": "launcher-runtime.run-broadcast",
+      "symbol": "run",
+      "facts": {
+        "caller_lists_after": {
+          "idfs": [
+            "model.idf",
+            "model.idf"
+          ],
+          "one_weather": [
+            "only.epw",
+            "only.epw"
+          ]
+        },
+        "calls": [
+          {
+            "idf": "model.idf",
+            "kwargs": {
+              "verbose": false,
+              "ep_dir": "runtime-token",
+              "delete": false
+            },
+            "weather": "first.epw"
+          },
+          {
+            "idf": "model.idf",
+            "kwargs": {
+              "verbose": false,
+              "ep_dir": "runtime-token",
+              "delete": false
+            },
+            "weather": "second.epw"
+          },
+          {
+            "idf": "a.idf",
+            "kwargs": {
+              "verbose": false,
+              "ep_dir": null,
+              "delete": true
+            },
+            "weather": "only.epw"
+          },
+          {
+            "idf": "b.idf",
+            "kwargs": {
+              "verbose": false,
+              "ep_dir": null,
+              "delete": true
+            },
+            "weather": "only.epw"
+          }
+        ],
+        "progress": [
+          {
+            "ncols": 100,
+            "desc": "Running IDF files"
+          },
+          {
+            "ncols": 100,
+            "desc": "Running IDF files"
+          }
+        ],
+        "returns": [
+          [
+            "result:model.idf:first.epw",
+            "result:model.idf:second.epw"
+          ],
+          [
+            "result:a.idf:only.epw",
+            "result:b.idf:only.epw"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "launcher-runtime.run-cardinality",
+      "symbol": "run",
+      "facts": {
+        "calls": [
+          {
+            "idf": "ok.idf",
+            "kwargs": {
+              "verbose": false,
+              "ep_dir": null,
+              "delete": true
+            },
+            "weather": "1.epw"
+          },
+          {
+            "idf": "fail.idf",
+            "kwargs": {
+              "verbose": false,
+              "ep_dir": null,
+              "delete": true
+            },
+            "weather": "2.epw"
+          }
+        ],
+        "observations": [
+          {
+            "error_category": "value",
+            "exception_type": "ValueError",
+            "label": "mismatch",
+            "message": "",
+            "outcome": "raised"
+          },
+          {
+            "error_category": "index",
+            "exception_type": "IndexError",
+            "label": "one-idf-no-weather",
+            "message": "list index out of range",
+            "outcome": "raised"
+          },
+          {
+            "label": "no-idf-one-weather",
+            "outcome": "returned",
+            "result": []
+          },
+          {
+            "error_category": "runtime",
+            "exception_type": "RuntimeError",
+            "label": "short-circuit",
+            "message": "closed fake stopped",
+            "outcome": "raised"
+          }
+        ],
+        "progress": [
+          {
+            "ncols": 100,
+            "desc": "Running IDF files"
+          },
+          {
+            "ncols": 100,
+            "desc": "Running IDF files"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-runtime.run-scalar",
+      "symbol": "run",
+      "facts": {
+        "calls": [
+          {
+            "idf": "model.idf",
+            "kwargs": {
+              "verbose": false,
+              "ep_dir": "runtime-token",
+              "output_dir": "output-token",
+              "delete": false
+            },
+            "weather": "weather.epw"
+          },
+          {
+            "idf": "listed.idf",
+            "kwargs": {
+              "verbose": true,
+              "ep_dir": null,
+              "output_dir": null,
+              "delete": true
+            },
+            "weather": "listed.epw"
+          }
+        ],
+        "progress": [],
+        "returns": [
+          "result:model.idf:weather.epw",
+          "result:listed.idf:listed.epw"
+        ]
+      }
+    },
+    {
+      "id": "launcher-runtime.run-single-explicit-retain",
+      "symbol": "run_single",
+      "facts": {
+        "audit": {
+          "A": 1
+        },
+        "copied_files": [
+          "case.audit",
+          "case.err"
+        ],
+        "elapsed_binary64": "1.8000000000000p+0",
+        "launch_calls": [
+          {
+            "ep_dir": "explicit-runtime",
+            "idf": "inputs/explicit.idf",
+            "run_dir": "work-0",
+            "verbose": true,
+            "weather": "weather-token.epw"
+          }
+        ],
+        "launch_status_ignored": 73,
+        "process_attempt_count": 0,
+        "resolver_calls": [],
+        "run_dir_exists_after": false,
+        "warnings": [
+          {
+            "type": "Warning",
+            "title": "retained warning"
+          }
+        ]
+      }
+    },
+    {
+      "id": "launcher-runtime.run-single-inferred-delete",
+      "symbol": "run_single",
+      "facts": {
+        "audit": {
+          "B": 2
+        },
+        "copied_audit_exists_after": false,
+        "launch_calls": [
+          {
+            "ep_dir": "resolved-runtime",
+            "run_dir": "work-0",
+            "verbose": false,
+            "weather": "weather-token.epw"
+          }
+        ],
+        "launch_status_ignored": -9,
+        "process_attempt_count": 0,
+        "resolver_calls": [
+          "23.2.0"
+        ],
+        "run_dir_exists_after": false
+      }
+    },
+    {
+      "id": "launcher-runtime.run-single-transactionality",
+      "symbol": "run_single",
+      "facts": {
+        "observations": [
+          {
+            "error_category": "runtime",
+            "exception_type": "RuntimeError",
+            "label": "missing-version",
+            "message": "Cannot determine the EnergyPlus version from the IDF text",
+            "outcome": "raised"
+          },
+          {
+            "error_category": "runtime",
+            "exception_type": "RuntimeError",
+            "label": "launch-failure",
+            "message": "closed launch failure",
+            "outcome": "raised"
+          },
+          {
+            "error_category": "file-not-found",
+            "exception_type": "FileNotFoundError",
+            "label": "copy-failure",
+            "message": "[Errno 2] No such file or directory: '<controlled-temp>//work-1//missing.audit'",
+            "outcome": "raised"
+          },
+          {
+            "error_category": "other",
+            "exception_type": "AttributeError",
+            "label": "parse-failure",
+            "message": "'NoneType' object has no attribute 'group'",
+            "outcome": "raised"
+          }
+        ],
+        "process_attempt_count": 0,
+        "side_effects": {
+          "copy_failure_run_dir_exists": true,
+          "launch_failure_run_dir_exists": true,
+          "missing_version_created_run_dir": false,
+          "parse_failure_copied_output_exists": true,
+          "parse_failure_run_dir_exists": false
+        }
+      }
+    }
+  ]
+}

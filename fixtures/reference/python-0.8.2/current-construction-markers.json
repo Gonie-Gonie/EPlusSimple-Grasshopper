@@ -1,0 +1,112 @@
+{
+  "cases": [
+    {
+      "direct": {
+        "ach": 0.5,
+        "name": "DefaultAirBoundary",
+        "type": "AirBoundary"
+      },
+      "empty_materials": true,
+      "id": "$SPECIAL$:CTSF-OPEN",
+      "marker": "@open",
+      "model": "Kitchen-Sink example.grm",
+      "model_sha256": "sha256:5d27b31550675ab9786580e30d8b4392746a7b98846d1f8f63f3aeb0da74d7b1",
+      "resolved": {
+        "ach": 0.5,
+        "name": "DefaultAirBoundary",
+        "type": "AirBoundary"
+      },
+      "reversed_is_same": true,
+      "same": true,
+      "special": true,
+      "surface": "SURF-0x000008",
+      "type": "OpenConstruction"
+    },
+    {
+      "direct": null,
+      "empty_materials": true,
+      "id": "$SPECIAL$:CTSF-VINTAGE_REGULATION",
+      "marker": "@vintage_regulation",
+      "model": "ASHRAE 140 modified.grm",
+      "model_sha256": "sha256:c074c2267672ee1ea2f6a2fa9df17cb7d205ee373d3436f3dbc7a67fb8b760be",
+      "resolved": {
+        "layers": [
+          {
+            "conductivity": 2.5,
+            "id": "$FROM_DB$:concrete",
+            "thickness": 0.095
+          },
+          {
+            "conductivity": 0.05,
+            "id": "$FROM_DB$:insulation",
+            "thickness": 0.07475689655172414
+          },
+          {
+            "conductivity": 2.5,
+            "id": "$FROM_DB$:concrete",
+            "thickness": 0.095
+          }
+        ],
+        "name": "$FROM_DB$:19960209&바닥난방인 최하층 바닥&외기 직접&공동주택 외&중부",
+        "type": "Construction"
+      },
+      "reversed_is_same": true,
+      "same": true,
+      "special": true,
+      "surface": "SURF-0x000000",
+      "type": "VintageConstruction"
+    },
+    {
+      "direct": null,
+      "empty_materials": true,
+      "id": "$SPECIAL$:CTSF-CURRENT_REGULATION",
+      "marker": "@current_regulation",
+      "model": "ASHRAE 140 modified.grm",
+      "model_sha256": "sha256:c074c2267672ee1ea2f6a2fa9df17cb7d205ee373d3436f3dbc7a67fb8b760be",
+      "resolved": {
+        "layers": [
+          {
+            "conductivity": 2.5,
+            "id": "$FROM_DB$:concrete",
+            "thickness": 0.095
+          },
+          {
+            "conductivity": 0.05,
+            "id": "$FROM_DB$:insulation",
+            "thickness": 0.2826676470588235
+          },
+          {
+            "conductivity": 2.5,
+            "id": "$FROM_DB$:concrete",
+            "thickness": 0.095
+          }
+        ],
+        "name": "$FROM_DB$:20180901&바닥난방인 최하층 바닥&외기 직접&공동주택 외&중부2",
+        "type": "Construction"
+      },
+      "reversed_is_same": true,
+      "same": true,
+      "special": true,
+      "surface": "SURF-0x000000",
+      "type": "CurrentConstruction"
+    }
+  ],
+  "schema": "dragons.python-reference.current-construction-markers.v1",
+  "source": "src/epsimple/core/construction.py",
+  "symbols": {
+    "CurrentConstruction": "sha256:71ee412ce375c523382cb4f3c3350099bc0c6c308ef8b255b79401391f23e216",
+    "CurrentConstruction.ID": "sha256:880471e71487a584956069547741d30cd4f6e0df26d2743a175e072009f2db3a",
+    "CurrentConstruction.to_dragon": "sha256:558da4a73ac95566184dff797ab97cb6d72cd53eaef97e48dae0c3aabba72ebe",
+    "OpenConstruction": "sha256:3257fd04fbfc06a4079ac1074912360608ad08cadc63a7cbf58c5ebcad62710c",
+    "OpenConstruction.ID": "sha256:45236b5bd550caab28fcc2fdb4cda2c86f21e964e743baf6921dc64f400ded4c",
+    "OpenConstruction.to_dragon": "sha256:3f5ae9f074a1243720c69d1cfa0d773a82a68d01bbefd33060ad8f00f3117830",
+    "SpecialConstruction": "sha256:9f4492878f22d68d01a9b58b74a8ed1f95c0b5e4ddd5b524a4b750ca1ba975c1",
+    "SpecialConstruction.__new__": "sha256:758d9c0bdcfdb11bb00e2fdade1b60d96bfe5ec0b21e2ccb0dae7939c32e0af4",
+    "SpecialConstruction.get_unique_materials": "sha256:4f9ce2c08bca6b6b6660b8787c64282ce0f759674d3eb83e665ab6d8ad93a338",
+    "SpecialConstruction.reversed": "sha256:119ed204a617dc0b9cfb033f6a01e59b2bc8724b78fc17464815352cb92ec5a5",
+    "VintageConstruction": "sha256:ef8482e53c61c5f486cf84f872bf5c2049233f396289897166f2b28e524659cc",
+    "VintageConstruction.ID": "sha256:eadd8ded2fdd15fa0d63cd8ec5f0ed2d97d452afa82a7ff7f7a58d75cd1cc183",
+    "VintageConstruction.to_dragon": "sha256:558da4a73ac95566184dff797ab97cb6d72cd53eaef97e48dae0c3aabba72ebe"
+  },
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b"
+}

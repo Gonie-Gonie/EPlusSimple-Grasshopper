@@ -31,6 +31,8 @@ public class AirHandlingUnit : SupplySystem
 
     public double MotorEfficiency { get; }
 
+    public virtual string IdfObjectType => "ZoneHVAC:TerminalUnit:VariableRefrigerantFlow";
+
     public override bool CanHeat => true;
 
     public override bool CanCool => true;
@@ -89,7 +91,7 @@ public class AirHandlingUnit : SupplySystem
                 IdfGenerationContext.Field(8, "Air Inlet Node Name", fanMiddle),
                 IdfGenerationContext.Field(9, "Air Outlet Node Name", outlet)),
             context.Create(
-                "ZoneHVAC:TerminalUnit:VariableRefrigerantFlow",
+                IdfObjectType,
                 IdfGenerationContext.Field(0, "Zone Terminal Unit Name", name),
                 IdfGenerationContext.Field(1, "Terminal Unit Availability Schedule", availabilityScheduleName),
                 IdfGenerationContext.Field(2, "Terminal Unit Air Inlet Node Name", inlet),
@@ -112,7 +114,7 @@ public class AirHandlingUnit : SupplySystem
 
         return new SupplyIdfFragment(
             objects,
-            new ZoneEquipmentDescriptor("ZoneHVAC:TerminalUnit:VariableRefrigerantFlow", name, 1, 1, outlet, inlet),
+            new ZoneEquipmentDescriptor(IdfObjectType, name, 1, 1, outlet, inlet),
             terminalUnitName: name);
     }
 
@@ -126,6 +128,17 @@ public sealed class DXIndoorUnit : AirHandlingUnit
         double fanPressureRisePascals = 100, double motorEfficiency = 0.9)
         : base(id, name, source, fanTotalEfficiency, fanPressureRisePascals, motorEfficiency)
     {
+    }
+
+    public DXIndoorUnit DeepCopy(IDictionary<DXIndoorUnit, DXIndoorUnit>? memo = null)
+    {
+        if (memo is not null && memo.TryGetValue(this, out DXIndoorUnit? previous))
+            return previous;
+
+        var copy = new DXIndoorUnit(new EntityId(Id.Value + ":COPY"), Name + ":COPY", (HeatPump)Source!,
+            FanTotalEfficiency, FanPressureRisePascals, MotorEfficiency);
+        if (memo is not null) memo.Add(this, copy);
+        return copy;
     }
 }
 
@@ -214,8 +227,11 @@ public sealed class RadiantFloor : SupplySystem
                 outlet));
     }
 
-    internal static IReadOnlyList<Surface> GetTargetSurfaces(Zone zone) =>
+    public static IReadOnlyList<Surface> GetTargetSurfaces(Zone zone) =>
         zone.FloorSurfaces.Where(surface => surface.GrossArea > zone.FloorArea * 0.001).ToArray();
+
+    public string UpperLayerNameFor(Zone zone) => UpperLayerName(ObjectNameFor(zone));
+    public string LowerLayerNameFor(Zone zone) => LowerLayerName(ObjectNameFor(zone));
 
     internal static string UpperLayerName(string equipment) => $"upper mortar layer for {equipment}";
     internal static string LowerLayerName(string equipment) => $"lower mortar layer for {equipment}";
@@ -285,6 +301,11 @@ public sealed class ElectricRadiantFloor : SupplySystem
 
     public double ThrottlingRangeCelsius { get; }
 
+    public static IReadOnlyList<Surface> GetTargetSurfaces(Zone zone) => zone.FloorSurfaces;
+
+    public string UpperLayerNameFor(Zone zone) => RadiantFloor.UpperLayerName(ObjectNameFor(zone));
+    public string LowerLayerNameFor(Zone zone) => RadiantFloor.LowerLayerName(ObjectNameFor(zone));
+
     public override bool CanHeat => true;
 
     public override bool CanCool => false;
@@ -297,8 +318,9 @@ public sealed class ElectricRadiantFloor : SupplySystem
         string group = context.Options.UseLegacySimpleDragonHvacTopology
             ? $"RadiantFloorSurfaceGroup_for_{zone.Name}"
             : $"ElectricRadiantFloorSurfaceGroup_for_{zone.Name}";
-        List<IdfObject> objects = RadiantFloor.InternalHeatSourceObjects(context, zone.FloorSurfaces, name).ToList();
-        objects.Add(RadiantFloor.SurfaceGroup(context, zone.FloorSurfaces, group));
+        IReadOnlyList<Surface> targets = GetTargetSurfaces(zone);
+        List<IdfObject> objects = RadiantFloor.InternalHeatSourceObjects(context, targets, name).ToList();
+        objects.Add(RadiantFloor.SurfaceGroup(context, targets, group));
         objects.Add(context.Create(
             "ZoneHVAC:LowTemperatureRadiant:Electric",
             IdfGenerationContext.Field(0, "Name", name),

@@ -16,6 +16,8 @@ public sealed class WindTurbine : HvacSystem
     public double Capacity { get; }
     public string Type { get; }
 
+    public override string ToString() => FormattableString.Invariant($"{Capacity:F1}W WindTurbine {Name} ({Type})");
+
     public IReadOnlyList<IdfObject> ToIdfObjects(IdfGenerationContext context)
     {
         const double density = 1.225;

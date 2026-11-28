@@ -73,7 +73,7 @@ or development setup. `SHA256SUMS.txt` verifies the other three GitHub assets;
 the internal `release-assets-manifest.json` remains beside `github-assets` as
 candidate evidence and is not a fifth public asset.
 
-`packaging/package-spec.json` sets the local candidate version to `0.2.0`.
+`packaging/package-spec.json` sets the package version to `0.2.0`.
 The corresponding repository tag at publication is `v0.2.0`.
 The same specification is the machine-readable source for the MIT license,
 confirmed public support email, publication approval, and Climate.OneBuilding

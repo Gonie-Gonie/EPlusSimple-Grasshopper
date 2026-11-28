@@ -106,6 +106,20 @@ public sealed class SurfaceConstruction
             VintageLayerPosition switch { "inside" => "outside", "outside" => "inside", _ => null });
     }
 
+    /// <summary>Creates the standard interior wall with a glass wool layer between gypsum boards from the material database.</summary>
+    public static SurfaceConstruction CreateDefaultInnerWall(MaterialDatabase? materials = null)
+    {
+        materials ??= SimpleDragonDatabase.Default.Materials;
+        Material gypsum = materials.Find("gypsumboard").Require();
+        Material glassWool = materials.Find("glasswool").Require();
+        return new SurfaceConstruction(SpecialTag.Special + "DefaultInnerWallConstruction", new[]
+        {
+            new SurfaceConstructionLayer(gypsum, 0.0125d),
+            new SurfaceConstructionLayer(glassWool, 0.05d),
+            new SurfaceConstructionLayer(gypsum, 0.0125d),
+        });
+    }
+
     public static SurfaceConstruction CreateSimple(
         string name,
         double uValue,

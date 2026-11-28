@@ -6,6 +6,13 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\epsimple-sources-oracle.json" LogicalName="epsimple-sources-oracle.json" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\current-construction-markers.json" LogicalName="CurrentConstructionMarkers.json" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\current-physical-constructions.json.gz" LogicalName="CurrentPhysicalConstructions.gz" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\current-constant-families.json" LogicalName="CurrentConstantFamilies.json" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\current-utils.json" LogicalName="CurrentUtilsCases.json" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\current-grr.json.gz" LogicalName="CurrentGrrCases.gz" />
+    <EmbeddedResource Include="..\..\..\fixtures\simple-dragon\0.8.2\grm\ASHRAE 140 modified.grm" LogicalName="CurrentGrrAshrae.grm" />
     <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\current-usage-profile.json.gz" LogicalName="CurrentUsageProfiles.gz" />
     <EmbeddedResource Include="..\..\..\fixtures\simple-dragon\0.8.2\grm\Kitchen-Sink example.grm" LogicalName="CurrentUsageKitchen.grm" />
     <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\hvac-enums-oracle.json" LogicalName="main-hvac-enums.json" />

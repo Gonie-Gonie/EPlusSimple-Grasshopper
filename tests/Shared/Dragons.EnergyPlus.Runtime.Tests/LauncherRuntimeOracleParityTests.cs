@@ -649,6 +649,14 @@ public sealed class LauncherRuntimeOracleParityTests
         }
     }
 
+    internal static async Task<string[]> CompareRuntimeCaseAsync(string caseId, JsonElement python)
+    {
+        CaseBinding binding = Assert.Single(ExpectedCases, item => item.CaseId == caseId);
+        ValidatePythonFacts(caseId, python);
+        using var directory = new TestDirectory();
+        return await ExecuteCaseAsync(binding, new NativeContext(directory));
+    }
+
     private static Task<string[]> ExecuteCaseAsync(CaseBinding binding, NativeContext context)
     {
         return binding.CaseId switch

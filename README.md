@@ -128,10 +128,9 @@ command list.
 
 ## Current status
 
-InvisibleDragon and SimpleDragon share version **0.2.0** for local testing.
-This candidate targets EPlusSimple/IDragon 0.8.2 and EnergyPlus 26.2.0.
-Version 0.1.2 remains the published release. The release checklist covers
-the engineering, Rhino/Grasshopper, package and upstream evidence gates.
+InvisibleDragon and SimpleDragon **0.2.0** target EPlusSimple/IDragon 0.8.2
+and EnergyPlus 26.2.0. The Windows installer, user guides and checksums are
+distributed through [GitHub Releases](https://github.com/Gonie-Gonie/EPlusSimple-Grasshopper/releases).
 
 The [documentation index](docs/README.md) covers the end-user workflow,
 compatibility boundary, troubleshooting, examples, and maintainer release

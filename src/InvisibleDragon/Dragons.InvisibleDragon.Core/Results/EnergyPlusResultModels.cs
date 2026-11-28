@@ -479,7 +479,7 @@ public sealed class EnergyPlusTabularTable
         return false;
     }
 
-    private int InferRowLabelColumn()
+    internal int InferRowLabelColumn()
     {
         for (int index = 0; index < Header.Cells.Count; index++)
         {
@@ -594,44 +594,76 @@ public sealed class EnergyPlusResultSource
 
 public sealed class EnergyPlusSimulationResult
 {
-    /// <summary>Read a monthly meter column in calendar order, excluding annual totals.</summary>
-    public IReadOnlyList<double> GetMonthlyValues(string reportName, string columnName)
+    /// <summary>Output suffixes recognized by the upstream launcher. The tabular reader consumes CSV.</summary>
+    public static IReadOnlyList<string> SupportedExtensions { get; } =
+        Array.AsReadOnly(new[] { ".err", ".audit", ".bnd", "tbl.csv", "tbl.html", "tbl.xml" });
+
+    /// <summary>Read a named projection of monthly columns in calendar order.</summary>
+    public IReadOnlyDictionary<string, IReadOnlyList<double>> GetMonthlyTable(
+        string reportName, IReadOnlyDictionary<string, string> columns)
     {
-        // The tabular CSV can repeat the report name for explanatory sections.
-        EnergyPlusTabularTable[] matches = Tables.Where(table =>
-            string.Equals(table.ReportName, reportName, StringComparison.OrdinalIgnoreCase)
-            && table.Header.Cells.Any(cell => string.Equals(cell.Text, columnName, StringComparison.OrdinalIgnoreCase))).ToArray();
-        if (matches.Length != 1)
+        Guard.NotNull(reportName, nameof(reportName));
+        Guard.NotNull(columns, nameof(columns));
+        string name = reportName.Trim();
+        string[] requested = columns.Values.Select(value => value.Trim()).ToArray();
+        // EnergyPlus may repeat the report title for explanatory sections.
+        var candidates = Tables.Where(table => string.Equals(table.ReportName, name, StringComparison.OrdinalIgnoreCase)
+            && requested.All(column => table.Header.Cells.Any(c => string.Equals(c.Text, column, StringComparison.OrdinalIgnoreCase)))).ToArray();
+        if (candidates.Length != 1)
         {
-            throw new InvalidDataException($"Expected one monthly report '{reportName}', found {matches.Length}.");
+            throw new InvalidDataException($"Expected one monthly report '{name}', found {candidates.Length}.");
         }
 
-        EnergyPlusTabularTable report = matches[0];
-        int[] columns = report.Header.Cells.Select((cell, index) => (cell, index))
-            .Where(item => string.Equals(item.cell.Text, columnName, StringComparison.OrdinalIgnoreCase))
-            .Select(item => item.index).ToArray();
-        if (columns.Length != 1)
+        var table = candidates[0];
+        int labelIndex = table.InferRowLabelColumn();
+        var headers = table.Header.Cells.Select((cell, index) => (cell.Text, index))
+            .Where(c => c.index > labelIndex)
+            .GroupBy(c => c.Text, StringComparer.OrdinalIgnoreCase).ToArray();
+        var labels = table.Rows.GroupBy(row => labelIndex >= 0 && row.Cells.Count > labelIndex
+            ? row[labelIndex].Text : string.Empty, StringComparer.OrdinalIgnoreCase).ToArray();
+        if (headers.Any(group => group.Count() != 1) || labels.Any(group => group.Count() != 1))
         {
-            throw new InvalidDataException($"Expected one '{columnName}' column in '{reportName}'.");
+            throw new InvalidDataException($"Duplicate rows or columns in '{name}'.");
         }
 
-        var values = new double[12];
-        for (int month = 0; month < values.Length; month++)
+        var byHeader = headers.ToDictionary(group => group.Key, group => group.Single().index, StringComparer.OrdinalIgnoreCase);
+        var byLabel = labels.ToDictionary(group => group.Key, group => group.Single(), StringComparer.OrdinalIgnoreCase);
+        var monthRows = new EnergyPlusTabularRow[12];
+        for (int month = 0; month < monthRows.Length; month++)
         {
             string label = System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat.GetMonthName(month + 1);
-            EnergyPlusTabularRow[] rows = report.FindRows(label).ToArray();
-            if (rows.Length != 1 || rows[0].Cells.Count <= columns[0]
-                || rows[0][columns[0]].NumericValue is not double value
-                || double.IsNaN(value) || double.IsInfinity(value))
+            if (!byLabel.TryGetValue(label, out var row))
             {
-                throw new InvalidDataException($"Expected one numeric {label} value for '{columnName}' in '{reportName}'.");
+                throw new InvalidDataException($"Missing {label} in '{name}'.");
             }
-
-            values[month] = value;
+            monthRows[month] = row;
         }
 
-        return Array.AsReadOnly(values);
+        var result = new Dictionary<string, IReadOnlyList<double>>(StringComparer.Ordinal);
+        foreach (var projection in columns)
+        {
+            if (!byHeader.TryGetValue(projection.Value.Trim(), out int index))
+            {
+                throw new InvalidDataException($"Missing '{projection.Value}' column in '{name}'.");
+            }
+            var values = new double[12];
+            for (int month = 0; month < values.Length; month++)
+            {
+                var row = monthRows[month];
+                if (index >= row.Cells.Count || row[index].NumericValue is not double value || double.IsNaN(value) || double.IsInfinity(value))
+                {
+                    throw new InvalidDataException($"Expected a finite number in '{projection.Value}' in '{name}', month {month + 1}.");
+                }
+                values[month] = value;
+            }
+            result.Add(projection.Key, Array.AsReadOnly(values));
+        }
+        return new ReadOnlyDictionary<string, IReadOnlyList<double>>(result);
     }
+
+    /// <summary>Read a single monthly meter column in calendar order.</summary>
+    public IReadOnlyList<double> GetMonthlyValues(string reportName, string columnName) =>
+        GetMonthlyTable(reportName, new Dictionary<string, string> { [columnName] = columnName })[columnName];
 
     /// <summary>Measure building-total monthly sensible demand in kWh.</summary>
     public (IReadOnlyList<double> Heating, IReadOnlyList<double> Cooling) GetDemandMonthly(int expectedSystemCount)
@@ -639,7 +671,7 @@ public sealed class EnergyPlusSimulationResult
         DomainGuard.NonNegative(expectedSystemCount, nameof(expectedSystemCount));
 
         const string report = "EPS_DEMAND_MONTHLY";
-        if (Tables.Count == 0)
+        if (Tables.Count == 0 && !Sources.Any(source => source.Kind == EnergyPlusResultSourceKind.TabularCsv))
         {
             throw new InvalidDataException("Demand simulation has no parsed monthly tables.");
         }
@@ -654,8 +686,13 @@ public sealed class EnergyPlusSimulationResult
             return (new double[12], new double[12]);
         }
 
-        IReadOnlyList<double> heating = GetMonthlyValues(report, "EPS_DEMAND_HEATING [kWh]");
-        IReadOnlyList<double> cooling = GetMonthlyValues(report, "EPS_DEMAND_COOLING [kWh]");
+        var monthly = GetMonthlyTable(report, new Dictionary<string, string>
+        {
+            ["heating"] = "EPS_DEMAND_HEATING [kWh]",
+            ["cooling"] = "EPS_DEMAND_COOLING [kWh]",
+        });
+        IReadOnlyList<double> heating = monthly["heating"];
+        IReadOnlyList<double> cooling = monthly["cooling"];
         if (heating.Concat(cooling).Any(value => value < 0d))
         {
             throw new InvalidDataException("Heating and cooling demand must be nonnegative.");

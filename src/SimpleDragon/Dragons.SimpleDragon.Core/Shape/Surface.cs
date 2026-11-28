@@ -105,15 +105,6 @@ public sealed class Surface
                 "Cool-roof reflectance must be in (0, 1].");
         }
 
-        if (coolRoofReflectance.HasValue
-            && (type != SurfaceType.Ceiling
-                || boundaryCondition != SurfaceBoundaryCondition.Outdoors))
-        {
-            throw new ArgumentException(
-                "Cool-roof reflectance is only valid on an outdoor ceiling.",
-                nameof(coolRoofReflectance));
-        }
-
         CoolRoofReflectance = coolRoofReflectance;
         if (boundaryCondition == SurfaceBoundaryCondition.Zone)
         {

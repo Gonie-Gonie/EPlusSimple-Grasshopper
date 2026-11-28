@@ -58,7 +58,8 @@ public static class GrrWriter
                 foreach (EnergyEndUse use in GreenRetrofitDemand.EndUses)
                 {
                     writer.WritePropertyName(GrrVocabulary.EndUseName(use));
-                    WriteMonthly(writer, result.Demand.Monthly[use]);
+                    WriteMonthly(writer, result.Demand.Monthly[use].Select(value =>
+                        Math.Round(value, GreenRetrofitResult.ValidDigits, MidpointRounding.ToEven)));
                 }
 
                 writer.WriteEndObject();
@@ -180,7 +181,7 @@ public static class GrrWriter
         writer.WriteEndObject();
     }
 
-    private static void WriteMonthly(Utf8JsonWriter writer, MonthlySeries monthly)
+    private static void WriteMonthly(Utf8JsonWriter writer, IEnumerable<double> monthly)
     {
         writer.WriteStartArray();
         foreach (double value in monthly)

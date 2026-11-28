@@ -1,0 +1,910 @@
+{
+  "schema": "dragons.python-reference.main-hvac-terminals.v1",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "source": "src/idragon/dragon/hvac.py",
+  "source_sha256": "sha256:9f847c96c896e7d7586acb4acc450a381f295c079687eb88c389f5cc0112f66a",
+  "grm": "fixtures/simple-dragon/0.8.2/grm/ASHRAE 140 modified.grm",
+  "grm_sha256": "c074c2267672ee1ea2f6a2fa9df17cb7d205ee373d3436f3dbc7a67fb8b760be",
+  "zone": "ZONE-0x000000",
+  "symbols": {
+    "DXIndoorUnit": "sha256:9bd5b1157fa69e1f5d9a52f5b79f29a25859c5bbebf442051e17482f11de5de4",
+    "DXIndoorUnit.__deepcopy__": "sha256:49a11aeb54640dda2c53c7f89bc9aa2cb6fb8d9cc80193c72c44f7305a386942",
+    "DXIndoorUnit.__init__": "sha256:613f0db31794614f9caf37919cb05b7f89be5db2481d962f37b4066e30b4eee2",
+    "DXIndoorUnit.coolable": "sha256:0b60e64a309323590a641eb4ac517d15891d836f48176947c1f7a8df43d244db",
+    "DXIndoorUnit.heatable": "sha256:0b60e64a309323590a641eb4ac517d15891d836f48176947c1f7a8df43d244db",
+    "DXIndoorUnit.idf_objtypename": "sha256:0845568f05ccaf9cc73c6fa6f8dc56166527245cf42b47e10feaac9d5705ad88",
+    "ElectricRadiantFloor": "sha256:16e58394a533fffaa611babbcd04ca4099b58e5bfb650536ced8dd558726a1fe",
+    "ElectricRadiantFloor.__init__": "sha256:da1996945b3335573ed6a4a903997b5e97950f59f0e19da2cb57abc57dac04f5",
+    "ElectricRadiantFloor.coolable": "sha256:b81ea250ac6244b33580b16bb18b30bf835ce33f4b947ae01243d866f94d9795",
+    "ElectricRadiantFloor.get_target_surfaces": "sha256:41c267fee77d9f139adb7209e694c24c11836543583f962637c4827ee0cc1f25",
+    "ElectricRadiantFloor.heatable": "sha256:0b60e64a309323590a641eb4ac517d15891d836f48176947c1f7a8df43d244db",
+    "ElectricRadiantFloor.idf_get_lowerlayername": "sha256:efe91659ed91d947cfe90864e406ae21f6ffe730977ac0580bb6fe40ad586530",
+    "ElectricRadiantFloor.idf_get_upperlayername": "sha256:a9a86cdfe3887db2d04f7286d559c107756b6de031d1313948ffd28ed1abd47b",
+    "ElectricRadiantFloor.idf_objtypename": "sha256:068b2c4586afd184de3e090cb9db089a186ac1e5b05d65e70a7547383594f4c5",
+    "ElectricRadiantFloor.source": "sha256:0b3b6343593c8c54b99ac82389147b686fbf461011b3dac7e73c97fd512bbc78",
+    "ElectricRadiator": "sha256:6e4ce6d4489fd995f5cf5ebfd4ca8a96db68c7b5d0bb271fbf37a9ea01dbdf33",
+    "ElectricRadiator.__init__": "sha256:07f43ff08d4fb608d661c8399fbf11db4f1d8c7c504e81a6e8b8e9e223772ba5",
+    "ElectricRadiator.coolable": "sha256:b81ea250ac6244b33580b16bb18b30bf835ce33f4b947ae01243d866f94d9795",
+    "ElectricRadiator.heatable": "sha256:0b60e64a309323590a641eb4ac517d15891d836f48176947c1f7a8df43d244db",
+    "ElectricRadiator.idf_objtypename": "sha256:ad7100cedd4c1714558ea86974be894db62f45a56e5f567ca30542f73775ab69",
+    "ElectricRadiator.source": "sha256:0b3b6343593c8c54b99ac82389147b686fbf461011b3dac7e73c97fd512bbc78",
+    "FanCoilUnit": "sha256:0e1ac21dcd08a80f9680490d923aee8606a25058b69396099b1379c38440e6c8",
+    "FanCoilUnit.__init__": "sha256:613f0db31794614f9caf37919cb05b7f89be5db2481d962f37b4066e30b4eee2",
+    "FanCoilUnit.coolable": "sha256:e2b2419560621994a7dfa9793b1e6785f796e7be6913197a40bb044f3bfeec11",
+    "FanCoilUnit.heatable": "sha256:c6b7e03b943e393fc634edb2b2d61348aaff3889e89a511de9493b9710be4b59",
+    "FanCoilUnit.idf_objtypename": "sha256:efb4de9d2381a1d947e222042ef668067bf17a29a519c6181b9e3185378cc65b",
+    "RadiantFloor": "sha256:e5d2eab0925e5f6a43c5c926c23f441024ac7644de91815cf665a4ce8cb34aa0",
+    "RadiantFloor.__init__": "sha256:dac554316222a52df56835df5bc12e1a13c2cd5778a72f4b831fbf7bd2e5226f",
+    "RadiantFloor.coolable": "sha256:b81ea250ac6244b33580b16bb18b30bf835ce33f4b947ae01243d866f94d9795",
+    "RadiantFloor.get_target_surfaces": "sha256:a4538c70d27dbd0472c9ee13114fe3097cbf639a583433652ee0d615c26f5420",
+    "RadiantFloor.heatable": "sha256:0b60e64a309323590a641eb4ac517d15891d836f48176947c1f7a8df43d244db",
+    "RadiantFloor.idf_get_lowerlayername": "sha256:efe91659ed91d947cfe90864e406ae21f6ffe730977ac0580bb6fe40ad586530",
+    "RadiantFloor.idf_get_upperlayername": "sha256:a9a86cdfe3887db2d04f7286d559c107756b6de031d1313948ffd28ed1abd47b",
+    "RadiantFloor.idf_objtypename": "sha256:18cc149ba20da831a7a4514281ef9a1bfd72ba3e60a65038977de69552645fc6",
+    "Radiator": "sha256:abc2c799006b9f22100106607e3b93bc2096281112eef9b24aff294409f76685",
+    "Radiator.__init__": "sha256:5a989318588944c57958250dd329ce17ac2a12115e6576344222055e7a9b6c93",
+    "Radiator.coolable": "sha256:b81ea250ac6244b33580b16bb18b30bf835ce33f4b947ae01243d866f94d9795",
+    "Radiator.heatable": "sha256:0b60e64a309323590a641eb4ac517d15891d836f48176947c1f7a8df43d244db",
+    "Radiator.idf_objtypename": "sha256:c0f7251998a69b48b437005096d5e7700ed435441a822f663dbe997bcb574575",
+    "SupplyGroup": "sha256:f22147d1bab44415fda473980799cb75dc4ce6c57693b5d9ec0a5faaf131fe69",
+    "SupplyGroup.__init__": "sha256:02b3c43aa048fd31a3ffc31fea96f5086a599d3245847e217dc0c99a9cf5fddd",
+    "SupplyGroup.coolable": "sha256:0f6f3f1afaac0b5144d7a4f3af1857e2d5d6ca2e02baf98d0427cd1a317abd36",
+    "SupplyGroup.cooling_systems": "sha256:e2ee9492964b6c3eeaa5d54700d66a010198413a3c006edd46427c126150221c",
+    "SupplyGroup.heatable": "sha256:ab11abdd7afeb3b7fde0805ce2697af2df49ad6e874691b164bb5674ae9ac655",
+    "SupplyGroup.heating_systems": "sha256:1fdfba66763618fe1880c3d0354b764e551c8a7747eb4a1dedac24d375f87dc2",
+    "SupplyGroup.sources": "sha256:482d0fa2c4cc9f732bc33911ae01ea857e3042ff4cf60e680583f2abefdab423",
+    "SupplySystem": "sha256:13ed08986e2e8b8e9b6a3f9b9a1f387ad8075a99a5f79e6df18b2fd0280cfdc1",
+    "SupplySystem.idf_get_airinletnodename": "sha256:6a1a2503acd718c95c230511ed28dfa09ed7edcf75a93c9505776e3c1a99352e",
+    "SupplySystem.idf_get_airoutletnodename": "sha256:20339b80aa3e3f04fa2d841d355aa70da912ad0c2b3a2f2ab56be0a265b65c91",
+    "SupplySystem.idf_get_demandbranchname": "sha256:0160401c31bffbd2b31fc9b00a7e220c414642b10814a4f5eb1a0012d7969ded",
+    "SupplySystem.idf_get_objname": "sha256:f99114cd508825d71dceac2c8cf415e7307215266946dcb779b74cddb9f5532f",
+    "SupplySystem.idf_objtypename": "sha256:658520082df92fc4c03d549af63dad643ecb1962a52d7ce52cc27db4c5486918"
+  },
+  "products": [
+    {
+      "class": "DXIndoorUnit",
+      "source": "HP",
+      "explicit": false,
+      "state": {
+        "fan_efficiency": 0.7,
+        "fan_pressure": 100,
+        "motor_efficiency": 0.9,
+        "name": "DXIndoorUnit HP basic",
+        "source": "HP"
+      },
+      "heatable": true,
+      "coolable": true,
+      "idf_objtypename": "ZoneHVAC:TerminalUnit:VariableRefrigerantFlow",
+      "names": {
+        "idf_get_objname": "DXIndoorUnit_named_DXIndoorUnit HP basic_for_ZONE-0x000000",
+        "idf_get_airinletnodename": "DXIndoorUnit_named_DXIndoorUnit HP basic_for_ZONE-0x000000 Air InletNode",
+        "idf_get_airoutletnodename": "DXIndoorUnit_named_DXIndoorUnit HP basic_for_ZONE-0x000000 Air OutletNode"
+      },
+      "floor": null,
+      "copy": {
+        "name": "DXIndoorUnit HP basic:COPY",
+        "new_instance": true,
+        "same_source": true,
+        "memo_reuses_clone": true,
+        "fan_efficiency": 0.7,
+        "fan_pressure": 100,
+        "motor_efficiency": 0.9
+      }
+    },
+    {
+      "class": "FanCoilUnit",
+      "source": "District heat",
+      "explicit": false,
+      "state": {
+        "fan_efficiency": 0.7,
+        "fan_pressure": 100,
+        "motor_efficiency": 0.9,
+        "name": "FanCoilUnit District heat basic",
+        "source": "District heat"
+      },
+      "heatable": true,
+      "coolable": false,
+      "idf_objtypename": "ZoneHVAC:FourPipeFanCoil",
+      "names": {
+        "idf_get_objname": "FanCoilUnit_named_FanCoilUnit District heat basic_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_District heat Demand Main_FanCoilUnit_named_FanCoilUnit District heat basic_for_ZONE-0x000000_for_ZONE-0x000000",
+        "idf_get_airinletnodename": "FanCoilUnit_named_FanCoilUnit District heat basic_for_ZONE-0x000000 Air InletNode",
+        "idf_get_airoutletnodename": "FanCoilUnit_named_FanCoilUnit District heat basic_for_ZONE-0x000000 Air OutletNode"
+      },
+      "floor": null,
+      "copy": null
+    },
+    {
+      "class": "FanCoilUnit",
+      "source": "District cool",
+      "explicit": false,
+      "state": {
+        "fan_efficiency": 0.7,
+        "fan_pressure": 100,
+        "motor_efficiency": 0.9,
+        "name": "FanCoilUnit District cool basic",
+        "source": "District cool"
+      },
+      "heatable": false,
+      "coolable": true,
+      "idf_objtypename": "ZoneHVAC:FourPipeFanCoil",
+      "names": {
+        "idf_get_objname": "FanCoilUnit_named_FanCoilUnit District cool basic_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_District cool Demand Main_FanCoilUnit_named_FanCoilUnit District cool basic_for_ZONE-0x000000_for_ZONE-0x000000",
+        "idf_get_airinletnodename": "FanCoilUnit_named_FanCoilUnit District cool basic_for_ZONE-0x000000 Air InletNode",
+        "idf_get_airoutletnodename": "FanCoilUnit_named_FanCoilUnit District cool basic_for_ZONE-0x000000 Air OutletNode"
+      },
+      "floor": null,
+      "copy": null
+    },
+    {
+      "class": "FanCoilUnit",
+      "source": "Boiler",
+      "explicit": false,
+      "state": {
+        "fan_efficiency": 0.7,
+        "fan_pressure": 100,
+        "motor_efficiency": 0.9,
+        "name": "FanCoilUnit Boiler basic",
+        "source": "Boiler"
+      },
+      "heatable": true,
+      "coolable": false,
+      "idf_objtypename": "ZoneHVAC:FourPipeFanCoil",
+      "names": {
+        "idf_get_objname": "FanCoilUnit_named_FanCoilUnit Boiler basic_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_Boiler Demand Main_FanCoilUnit_named_FanCoilUnit Boiler basic_for_ZONE-0x000000_for_ZONE-0x000000",
+        "idf_get_airinletnodename": "FanCoilUnit_named_FanCoilUnit Boiler basic_for_ZONE-0x000000 Air InletNode",
+        "idf_get_airoutletnodename": "FanCoilUnit_named_FanCoilUnit Boiler basic_for_ZONE-0x000000 Air OutletNode"
+      },
+      "floor": null,
+      "copy": null
+    },
+    {
+      "class": "FanCoilUnit",
+      "source": "Chiller",
+      "explicit": false,
+      "state": {
+        "fan_efficiency": 0.7,
+        "fan_pressure": 100,
+        "motor_efficiency": 0.9,
+        "name": "FanCoilUnit Chiller basic",
+        "source": "Chiller"
+      },
+      "heatable": false,
+      "coolable": true,
+      "idf_objtypename": "ZoneHVAC:FourPipeFanCoil",
+      "names": {
+        "idf_get_objname": "FanCoilUnit_named_FanCoilUnit Chiller basic_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_Chiller Demand Main_FanCoilUnit_named_FanCoilUnit Chiller basic_for_ZONE-0x000000_for_ZONE-0x000000",
+        "idf_get_airinletnodename": "FanCoilUnit_named_FanCoilUnit Chiller basic_for_ZONE-0x000000 Air InletNode",
+        "idf_get_airoutletnodename": "FanCoilUnit_named_FanCoilUnit Chiller basic_for_ZONE-0x000000 Air OutletNode"
+      },
+      "floor": null,
+      "copy": null
+    },
+    {
+      "class": "FanCoilUnit",
+      "source": "Absorption",
+      "explicit": false,
+      "state": {
+        "fan_efficiency": 0.7,
+        "fan_pressure": 100,
+        "motor_efficiency": 0.9,
+        "name": "FanCoilUnit Absorption basic",
+        "source": "Absorption"
+      },
+      "heatable": false,
+      "coolable": true,
+      "idf_objtypename": "ZoneHVAC:FourPipeFanCoil",
+      "names": {
+        "idf_get_objname": "FanCoilUnit_named_FanCoilUnit Absorption basic_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_Absorption Demand Main_FanCoilUnit_named_FanCoilUnit Absorption basic_for_ZONE-0x000000_for_ZONE-0x000000",
+        "idf_get_airinletnodename": "FanCoilUnit_named_FanCoilUnit Absorption basic_for_ZONE-0x000000 Air InletNode",
+        "idf_get_airoutletnodename": "FanCoilUnit_named_FanCoilUnit Absorption basic_for_ZONE-0x000000 Air OutletNode"
+      },
+      "floor": null,
+      "copy": null
+    },
+    {
+      "class": "Radiator",
+      "source": "Boiler",
+      "explicit": false,
+      "state": {
+        "capacity": null,
+        "radiant_fraction": 0,
+        "name": "Radiator Boiler basic",
+        "source": "Boiler"
+      },
+      "heatable": true,
+      "coolable": false,
+      "idf_objtypename": "ZoneHVAC:Baseboard:RadiantConvective:Water",
+      "names": {
+        "idf_get_objname": "Radiator_named_Radiator Boiler basic_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_Boiler Demand Main_Radiator_named_Radiator Boiler basic_for_ZONE-0x000000_for_ZONE-0x000000"
+      },
+      "floor": null,
+      "copy": null
+    },
+    {
+      "class": "Radiator",
+      "source": "District heat",
+      "explicit": false,
+      "state": {
+        "capacity": null,
+        "radiant_fraction": 0,
+        "name": "Radiator District heat basic",
+        "source": "District heat"
+      },
+      "heatable": true,
+      "coolable": false,
+      "idf_objtypename": "ZoneHVAC:Baseboard:RadiantConvective:Water",
+      "names": {
+        "idf_get_objname": "Radiator_named_Radiator District heat basic_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_District heat Demand Main_Radiator_named_Radiator District heat basic_for_ZONE-0x000000_for_ZONE-0x000000"
+      },
+      "floor": null,
+      "copy": null
+    },
+    {
+      "class": "Radiator",
+      "source": "Steam",
+      "explicit": false,
+      "state": {
+        "capacity": null,
+        "radiant_fraction": 0,
+        "name": "Radiator Steam basic",
+        "source": "Steam"
+      },
+      "heatable": true,
+      "coolable": false,
+      "idf_objtypename": "ZoneHVAC:Baseboard:RadiantConvective:Steam",
+      "names": {
+        "idf_get_objname": "Radiator_named_Radiator Steam basic_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_Steam Demand Main_Radiator_named_Radiator Steam basic_for_ZONE-0x000000_for_ZONE-0x000000"
+      },
+      "floor": null,
+      "copy": null
+    },
+    {
+      "class": "ElectricRadiator",
+      "source": null,
+      "explicit": false,
+      "state": {
+        "capacity": null,
+        "efficiency": 1.0,
+        "radiant_fraction": 0,
+        "name": "ElectricRadiator electric basic",
+        "source": null
+      },
+      "heatable": true,
+      "coolable": false,
+      "idf_objtypename": "ZoneHVAC:Baseboard:RadiantConvective:Electric",
+      "names": {
+        "idf_get_objname": "ElectricRadiator_named_ElectricRadiator electric basic_for_ZONE-0x000000"
+      },
+      "floor": null,
+      "copy": null
+    },
+    {
+      "class": "RadiantFloor",
+      "source": "Boiler",
+      "explicit": false,
+      "state": {
+        "throttling_range": 2,
+        "name": "RadiantFloor Boiler basic",
+        "source": "Boiler"
+      },
+      "heatable": true,
+      "coolable": false,
+      "idf_objtypename": "ZoneHVAC:LowTemperatureRadiant:VariableFlow",
+      "names": {
+        "idf_get_objname": "RadiantFloor_named_RadiantFloor Boiler basic_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_Boiler Demand Main_RadiantFloor_named_RadiantFloor Boiler basic_for_ZONE-0x000000_for_ZONE-0x000000"
+      },
+      "floor": {
+        "get_target_surfaces": [
+          "SURF-0x000000"
+        ],
+        "idf_get_upperlayername": "upper mortar layer for RadiantFloor_named_RadiantFloor Boiler basic_for_ZONE-0x000000",
+        "idf_get_lowerlayername": "lower mortar layer for RadiantFloor_named_RadiantFloor Boiler basic_for_ZONE-0x000000"
+      },
+      "copy": null
+    },
+    {
+      "class": "RadiantFloor",
+      "source": "District heat",
+      "explicit": false,
+      "state": {
+        "throttling_range": 2,
+        "name": "RadiantFloor District heat basic",
+        "source": "District heat"
+      },
+      "heatable": true,
+      "coolable": false,
+      "idf_objtypename": "ZoneHVAC:LowTemperatureRadiant:VariableFlow",
+      "names": {
+        "idf_get_objname": "RadiantFloor_named_RadiantFloor District heat basic_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_District heat Demand Main_RadiantFloor_named_RadiantFloor District heat basic_for_ZONE-0x000000_for_ZONE-0x000000"
+      },
+      "floor": {
+        "get_target_surfaces": [
+          "SURF-0x000000"
+        ],
+        "idf_get_upperlayername": "upper mortar layer for RadiantFloor_named_RadiantFloor District heat basic_for_ZONE-0x000000",
+        "idf_get_lowerlayername": "lower mortar layer for RadiantFloor_named_RadiantFloor District heat basic_for_ZONE-0x000000"
+      },
+      "copy": null
+    },
+    {
+      "class": "ElectricRadiantFloor",
+      "source": null,
+      "explicit": false,
+      "state": {
+        "throttling_range": 2,
+        "name": "ElectricRadiantFloor electric basic",
+        "source": null
+      },
+      "heatable": true,
+      "coolable": false,
+      "idf_objtypename": "ZoneHVAC:LowTemperatureRadiant:Electric",
+      "names": {
+        "idf_get_objname": "ElectricRadiantFloor_named_ElectricRadiantFloor electric basic_for_ZONE-0x000000"
+      },
+      "floor": {
+        "get_target_surfaces": [
+          "SURF-0x000000"
+        ],
+        "idf_get_upperlayername": "upper mortar layer for ElectricRadiantFloor_named_ElectricRadiantFloor electric basic_for_ZONE-0x000000",
+        "idf_get_lowerlayername": "lower mortar layer for ElectricRadiantFloor_named_ElectricRadiantFloor electric basic_for_ZONE-0x000000"
+      },
+      "copy": null
+    },
+    {
+      "class": "DXIndoorUnit",
+      "source": "HP",
+      "explicit": true,
+      "state": {
+        "fan_efficiency": 0.81,
+        "fan_pressure": 130,
+        "motor_efficiency": 0.92,
+        "name": "DXIndoorUnit HP custom",
+        "source": "HP"
+      },
+      "heatable": true,
+      "coolable": true,
+      "idf_objtypename": "ZoneHVAC:TerminalUnit:VariableRefrigerantFlow",
+      "names": {
+        "idf_get_objname": "DXIndoorUnit_named_DXIndoorUnit HP custom_for_ZONE-0x000000",
+        "idf_get_airinletnodename": "DXIndoorUnit_named_DXIndoorUnit HP custom_for_ZONE-0x000000 Air InletNode",
+        "idf_get_airoutletnodename": "DXIndoorUnit_named_DXIndoorUnit HP custom_for_ZONE-0x000000 Air OutletNode"
+      },
+      "floor": null,
+      "copy": {
+        "name": "DXIndoorUnit HP custom:COPY",
+        "new_instance": true,
+        "same_source": true,
+        "memo_reuses_clone": true,
+        "fan_efficiency": 0.81,
+        "fan_pressure": 130,
+        "motor_efficiency": 0.92
+      }
+    },
+    {
+      "class": "FanCoilUnit",
+      "source": "District heat",
+      "explicit": true,
+      "state": {
+        "fan_efficiency": 0.81,
+        "fan_pressure": 130,
+        "motor_efficiency": 0.92,
+        "name": "FanCoilUnit District heat custom",
+        "source": "District heat"
+      },
+      "heatable": true,
+      "coolable": false,
+      "idf_objtypename": "ZoneHVAC:FourPipeFanCoil",
+      "names": {
+        "idf_get_objname": "FanCoilUnit_named_FanCoilUnit District heat custom_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_District heat Demand Main_FanCoilUnit_named_FanCoilUnit District heat custom_for_ZONE-0x000000_for_ZONE-0x000000",
+        "idf_get_airinletnodename": "FanCoilUnit_named_FanCoilUnit District heat custom_for_ZONE-0x000000 Air InletNode",
+        "idf_get_airoutletnodename": "FanCoilUnit_named_FanCoilUnit District heat custom_for_ZONE-0x000000 Air OutletNode"
+      },
+      "floor": null,
+      "copy": null
+    },
+    {
+      "class": "FanCoilUnit",
+      "source": "District cool",
+      "explicit": true,
+      "state": {
+        "fan_efficiency": 0.81,
+        "fan_pressure": 130,
+        "motor_efficiency": 0.92,
+        "name": "FanCoilUnit District cool custom",
+        "source": "District cool"
+      },
+      "heatable": false,
+      "coolable": true,
+      "idf_objtypename": "ZoneHVAC:FourPipeFanCoil",
+      "names": {
+        "idf_get_objname": "FanCoilUnit_named_FanCoilUnit District cool custom_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_District cool Demand Main_FanCoilUnit_named_FanCoilUnit District cool custom_for_ZONE-0x000000_for_ZONE-0x000000",
+        "idf_get_airinletnodename": "FanCoilUnit_named_FanCoilUnit District cool custom_for_ZONE-0x000000 Air InletNode",
+        "idf_get_airoutletnodename": "FanCoilUnit_named_FanCoilUnit District cool custom_for_ZONE-0x000000 Air OutletNode"
+      },
+      "floor": null,
+      "copy": null
+    },
+    {
+      "class": "FanCoilUnit",
+      "source": "Boiler",
+      "explicit": true,
+      "state": {
+        "fan_efficiency": 0.81,
+        "fan_pressure": 130,
+        "motor_efficiency": 0.92,
+        "name": "FanCoilUnit Boiler custom",
+        "source": "Boiler"
+      },
+      "heatable": true,
+      "coolable": false,
+      "idf_objtypename": "ZoneHVAC:FourPipeFanCoil",
+      "names": {
+        "idf_get_objname": "FanCoilUnit_named_FanCoilUnit Boiler custom_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_Boiler Demand Main_FanCoilUnit_named_FanCoilUnit Boiler custom_for_ZONE-0x000000_for_ZONE-0x000000",
+        "idf_get_airinletnodename": "FanCoilUnit_named_FanCoilUnit Boiler custom_for_ZONE-0x000000 Air InletNode",
+        "idf_get_airoutletnodename": "FanCoilUnit_named_FanCoilUnit Boiler custom_for_ZONE-0x000000 Air OutletNode"
+      },
+      "floor": null,
+      "copy": null
+    },
+    {
+      "class": "FanCoilUnit",
+      "source": "Chiller",
+      "explicit": true,
+      "state": {
+        "fan_efficiency": 0.81,
+        "fan_pressure": 130,
+        "motor_efficiency": 0.92,
+        "name": "FanCoilUnit Chiller custom",
+        "source": "Chiller"
+      },
+      "heatable": false,
+      "coolable": true,
+      "idf_objtypename": "ZoneHVAC:FourPipeFanCoil",
+      "names": {
+        "idf_get_objname": "FanCoilUnit_named_FanCoilUnit Chiller custom_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_Chiller Demand Main_FanCoilUnit_named_FanCoilUnit Chiller custom_for_ZONE-0x000000_for_ZONE-0x000000",
+        "idf_get_airinletnodename": "FanCoilUnit_named_FanCoilUnit Chiller custom_for_ZONE-0x000000 Air InletNode",
+        "idf_get_airoutletnodename": "FanCoilUnit_named_FanCoilUnit Chiller custom_for_ZONE-0x000000 Air OutletNode"
+      },
+      "floor": null,
+      "copy": null
+    },
+    {
+      "class": "FanCoilUnit",
+      "source": "Absorption",
+      "explicit": true,
+      "state": {
+        "fan_efficiency": 0.81,
+        "fan_pressure": 130,
+        "motor_efficiency": 0.92,
+        "name": "FanCoilUnit Absorption custom",
+        "source": "Absorption"
+      },
+      "heatable": false,
+      "coolable": true,
+      "idf_objtypename": "ZoneHVAC:FourPipeFanCoil",
+      "names": {
+        "idf_get_objname": "FanCoilUnit_named_FanCoilUnit Absorption custom_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_Absorption Demand Main_FanCoilUnit_named_FanCoilUnit Absorption custom_for_ZONE-0x000000_for_ZONE-0x000000",
+        "idf_get_airinletnodename": "FanCoilUnit_named_FanCoilUnit Absorption custom_for_ZONE-0x000000 Air InletNode",
+        "idf_get_airoutletnodename": "FanCoilUnit_named_FanCoilUnit Absorption custom_for_ZONE-0x000000 Air OutletNode"
+      },
+      "floor": null,
+      "copy": null
+    },
+    {
+      "class": "Radiator",
+      "source": "Boiler",
+      "explicit": true,
+      "state": {
+        "capacity": 2450.5,
+        "radiant_fraction": 0.21,
+        "name": "Radiator Boiler custom",
+        "source": "Boiler"
+      },
+      "heatable": true,
+      "coolable": false,
+      "idf_objtypename": "ZoneHVAC:Baseboard:RadiantConvective:Water",
+      "names": {
+        "idf_get_objname": "Radiator_named_Radiator Boiler custom_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_Boiler Demand Main_Radiator_named_Radiator Boiler custom_for_ZONE-0x000000_for_ZONE-0x000000"
+      },
+      "floor": null,
+      "copy": null
+    },
+    {
+      "class": "Radiator",
+      "source": "District heat",
+      "explicit": true,
+      "state": {
+        "capacity": 2450.5,
+        "radiant_fraction": 0.21,
+        "name": "Radiator District heat custom",
+        "source": "District heat"
+      },
+      "heatable": true,
+      "coolable": false,
+      "idf_objtypename": "ZoneHVAC:Baseboard:RadiantConvective:Water",
+      "names": {
+        "idf_get_objname": "Radiator_named_Radiator District heat custom_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_District heat Demand Main_Radiator_named_Radiator District heat custom_for_ZONE-0x000000_for_ZONE-0x000000"
+      },
+      "floor": null,
+      "copy": null
+    },
+    {
+      "class": "Radiator",
+      "source": "Steam",
+      "explicit": true,
+      "state": {
+        "capacity": 2450.5,
+        "radiant_fraction": 0.21,
+        "name": "Radiator Steam custom",
+        "source": "Steam"
+      },
+      "heatable": true,
+      "coolable": false,
+      "idf_objtypename": "ZoneHVAC:Baseboard:RadiantConvective:Steam",
+      "names": {
+        "idf_get_objname": "Radiator_named_Radiator Steam custom_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_Steam Demand Main_Radiator_named_Radiator Steam custom_for_ZONE-0x000000_for_ZONE-0x000000"
+      },
+      "floor": null,
+      "copy": null
+    },
+    {
+      "class": "ElectricRadiator",
+      "source": null,
+      "explicit": true,
+      "state": {
+        "capacity": 2450.5,
+        "efficiency": 0.95,
+        "radiant_fraction": 0.21,
+        "name": "ElectricRadiator electric custom",
+        "source": null
+      },
+      "heatable": true,
+      "coolable": false,
+      "idf_objtypename": "ZoneHVAC:Baseboard:RadiantConvective:Electric",
+      "names": {
+        "idf_get_objname": "ElectricRadiator_named_ElectricRadiator electric custom_for_ZONE-0x000000"
+      },
+      "floor": null,
+      "copy": null
+    },
+    {
+      "class": "RadiantFloor",
+      "source": "Boiler",
+      "explicit": true,
+      "state": {
+        "throttling_range": 2.75,
+        "name": "RadiantFloor Boiler custom",
+        "source": "Boiler"
+      },
+      "heatable": true,
+      "coolable": false,
+      "idf_objtypename": "ZoneHVAC:LowTemperatureRadiant:VariableFlow",
+      "names": {
+        "idf_get_objname": "RadiantFloor_named_RadiantFloor Boiler custom_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_Boiler Demand Main_RadiantFloor_named_RadiantFloor Boiler custom_for_ZONE-0x000000_for_ZONE-0x000000"
+      },
+      "floor": {
+        "get_target_surfaces": [
+          "SURF-0x000000"
+        ],
+        "idf_get_upperlayername": "upper mortar layer for RadiantFloor_named_RadiantFloor Boiler custom_for_ZONE-0x000000",
+        "idf_get_lowerlayername": "lower mortar layer for RadiantFloor_named_RadiantFloor Boiler custom_for_ZONE-0x000000"
+      },
+      "copy": null
+    },
+    {
+      "class": "RadiantFloor",
+      "source": "District heat",
+      "explicit": true,
+      "state": {
+        "throttling_range": 2.75,
+        "name": "RadiantFloor District heat custom",
+        "source": "District heat"
+      },
+      "heatable": true,
+      "coolable": false,
+      "idf_objtypename": "ZoneHVAC:LowTemperatureRadiant:VariableFlow",
+      "names": {
+        "idf_get_objname": "RadiantFloor_named_RadiantFloor District heat custom_for_ZONE-0x000000",
+        "idf_get_demandbranchname": "Loop_for_District heat Demand Main_RadiantFloor_named_RadiantFloor District heat custom_for_ZONE-0x000000_for_ZONE-0x000000"
+      },
+      "floor": {
+        "get_target_surfaces": [
+          "SURF-0x000000"
+        ],
+        "idf_get_upperlayername": "upper mortar layer for RadiantFloor_named_RadiantFloor District heat custom_for_ZONE-0x000000",
+        "idf_get_lowerlayername": "lower mortar layer for RadiantFloor_named_RadiantFloor District heat custom_for_ZONE-0x000000"
+      },
+      "copy": null
+    },
+    {
+      "class": "ElectricRadiantFloor",
+      "source": null,
+      "explicit": true,
+      "state": {
+        "throttling_range": 2.75,
+        "name": "ElectricRadiantFloor electric custom",
+        "source": null
+      },
+      "heatable": true,
+      "coolable": false,
+      "idf_objtypename": "ZoneHVAC:LowTemperatureRadiant:Electric",
+      "names": {
+        "idf_get_objname": "ElectricRadiantFloor_named_ElectricRadiantFloor electric custom_for_ZONE-0x000000"
+      },
+      "floor": {
+        "get_target_surfaces": [
+          "SURF-0x000000"
+        ],
+        "idf_get_upperlayername": "upper mortar layer for ElectricRadiantFloor_named_ElectricRadiantFloor electric custom_for_ZONE-0x000000",
+        "idf_get_lowerlayername": "lower mortar layer for ElectricRadiantFloor_named_ElectricRadiantFloor electric custom_for_ZONE-0x000000"
+      },
+      "copy": null
+    }
+  ],
+  "groups": [
+    {
+      "input": [
+        "DXIndoorUnit HP basic",
+        "FanCoilUnit District heat basic",
+        "FanCoilUnit District cool basic",
+        "FanCoilUnit Boiler basic",
+        "FanCoilUnit Chiller basic",
+        "FanCoilUnit Absorption basic",
+        "Radiator Boiler basic",
+        "Radiator District heat basic",
+        "Radiator Steam basic",
+        "ElectricRadiator electric basic",
+        "RadiantFloor Boiler basic",
+        "RadiantFloor District heat basic",
+        "ElectricRadiantFloor electric basic"
+      ],
+      "heating_systems": [
+        "DXIndoorUnit HP basic",
+        "FanCoilUnit District heat basic",
+        "FanCoilUnit Boiler basic",
+        "Radiator Boiler basic",
+        "Radiator District heat basic",
+        "Radiator Steam basic",
+        "ElectricRadiator electric basic",
+        "RadiantFloor Boiler basic",
+        "RadiantFloor District heat basic",
+        "ElectricRadiantFloor electric basic"
+      ],
+      "cooling_systems": [
+        "DXIndoorUnit HP basic",
+        "FanCoilUnit District cool basic",
+        "FanCoilUnit Chiller basic",
+        "FanCoilUnit Absorption basic"
+      ],
+      "heatable": true,
+      "coolable": true,
+      "sources": [
+        "HP",
+        "District heat",
+        "District cool",
+        "Boiler",
+        "Chiller",
+        "Absorption",
+        "Steam"
+      ],
+      "availabilities": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "input": [
+        "ElectricRadiantFloor electric basic",
+        "RadiantFloor District heat basic",
+        "RadiantFloor Boiler basic",
+        "ElectricRadiator electric basic",
+        "Radiator Steam basic",
+        "Radiator District heat basic",
+        "Radiator Boiler basic",
+        "FanCoilUnit Absorption basic",
+        "FanCoilUnit Chiller basic",
+        "FanCoilUnit Boiler basic",
+        "FanCoilUnit District cool basic",
+        "FanCoilUnit District heat basic",
+        "DXIndoorUnit HP basic"
+      ],
+      "heating_systems": [
+        "ElectricRadiantFloor electric basic",
+        "RadiantFloor District heat basic",
+        "RadiantFloor Boiler basic",
+        "ElectricRadiator electric basic",
+        "Radiator Steam basic",
+        "Radiator District heat basic",
+        "Radiator Boiler basic",
+        "FanCoilUnit Boiler basic",
+        "FanCoilUnit District heat basic",
+        "DXIndoorUnit HP basic"
+      ],
+      "cooling_systems": [
+        "FanCoilUnit Absorption basic",
+        "FanCoilUnit Chiller basic",
+        "FanCoilUnit District cool basic",
+        "DXIndoorUnit HP basic"
+      ],
+      "heatable": true,
+      "coolable": true,
+      "sources": [
+        "District heat",
+        "Boiler",
+        "Steam",
+        "Absorption",
+        "Chiller",
+        "District cool",
+        "HP"
+      ],
+      "availabilities": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "input": [
+        "DXIndoorUnit HP basic"
+      ],
+      "heating_systems": [
+        "DXIndoorUnit HP basic"
+      ],
+      "cooling_systems": [
+        "DXIndoorUnit HP basic"
+      ],
+      "heatable": true,
+      "coolable": true,
+      "sources": [
+        "HP"
+      ],
+      "availabilities": [
+        null
+      ]
+    },
+    {
+      "input": [
+        "ElectricRadiator electric basic"
+      ],
+      "heating_systems": [
+        "ElectricRadiator electric basic"
+      ],
+      "cooling_systems": [],
+      "heatable": true,
+      "coolable": false,
+      "sources": [],
+      "availabilities": [
+        null
+      ]
+    },
+    {
+      "input": [
+        "FanCoilUnit District cool basic"
+      ],
+      "heating_systems": [],
+      "cooling_systems": [
+        "FanCoilUnit District cool basic"
+      ],
+      "heatable": false,
+      "coolable": true,
+      "sources": [
+        "District cool"
+      ],
+      "availabilities": [
+        null
+      ]
+    },
+    {
+      "input": [
+        "FanCoilUnit Boiler basic",
+        "Radiator Boiler basic",
+        "RadiantFloor Boiler basic",
+        "FanCoilUnit Boiler custom",
+        "Radiator Boiler custom",
+        "RadiantFloor Boiler custom"
+      ],
+      "heating_systems": [
+        "FanCoilUnit Boiler basic",
+        "Radiator Boiler basic",
+        "RadiantFloor Boiler basic",
+        "FanCoilUnit Boiler custom",
+        "Radiator Boiler custom",
+        "RadiantFloor Boiler custom"
+      ],
+      "cooling_systems": [],
+      "heatable": true,
+      "coolable": false,
+      "sources": [
+        "Boiler"
+      ],
+      "availabilities": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  ],
+  "group_boundaries": {
+    "empty": "ValueError",
+    "availability_length": "ValueError",
+    "repeated_terminal": [
+      "DXIndoorUnit HP basic",
+      "DXIndoorUnit HP basic"
+    ]
+  },
+  "floor_boundary": {
+    "areas": [
+      0.5,
+      1,
+      1.5,
+      997
+    ],
+    "target_names": {
+      "RadiantFloor": [
+        "Floor 2",
+        "Floor 3"
+      ],
+      "ElectricRadiantFloor": [
+        "Floor 0",
+        "Floor 1",
+        "Floor 2",
+        "Floor 3"
+      ]
+    }
+  },
+  "distinct_sources_same_name": [
+    "Same source",
+    "Same source"
+  ],
+  "negative_inputs": {
+    "DXIndoorUnit": -1,
+    "FanCoilUnit": -1,
+    "Radiator": -1,
+    "ElectricRadiator": -1,
+    "RadiantFloor": -1,
+    "ElectricRadiantFloor": -1
+  }
+}

@@ -884,41 +884,13 @@ internal static class EnergyModelIdfAssembler
                 continue;
             }
 
-            SupplyGroup supply = model.HvacAssignments.First(item => item.ZoneId.Equals(zone.Id)).Supply;
-            string heating = AppendDemandAvailability(document, context, zone, supply, heating: true);
-            string cooling = AppendDemandAvailability(document, context, zone, supply, heating: false);
-            document.Append(context.CreateRaw("HVACTemplate:Thermostat", thermostat,
-                zone.Profile.HeatingSetpoint!.Name, null, zone.Profile.CoolingSetpoint!.Name));
-            document.Append(context.CreateRaw("HVACTemplate:Zone:IdealLoadsAirSystem",
-                zone.Name, thermostat, "ALLON", 50, 13, 0.0156, 0.0077,
-                "NoLimit", null, null, "NoLimit", null, null, heating, cooling,
-                "None", null, null, "None", null, "None", null, null, null, null,
-                "None", "NoEconomizer", "None"));
-            equipmentNames.Add($"{zone.Name} Ideal Loads Air System");
+            equipmentNames.Add(EnergyModelDemand.AddDemandSystem(model, document, zone, options));
         }
 
-        if (equipmentNames.Count == 0)
-        {
-            return;
-        }
-
-        foreach (string mode in new[] { "Heating", "Cooling" })
-        {
-            var fields = new List<object?> { "EPS_DEMAND_" + mode.ToUpperInvariant(), "Generic" };
-            foreach (string equipmentName in equipmentNames)
-            {
-                fields.Add(equipmentName);
-                fields.Add($"Zone Ideal Loads Zone Sensible {mode} Energy");
-            }
-
-            document.Append(context.CreateRaw("Meter:Custom", fields.ToArray()));
-        }
-
-        document.Append(context.CreateRaw("Output:Table:Monthly", "EPS_DEMAND_MONTHLY", 6,
-            "EPS_DEMAND_HEATING", "SumOrAverage", "EPS_DEMAND_COOLING", "SumOrAverage"));
+        EnergyModelDemand.AddDemandOutputs(document, equipmentNames);
     }
 
-    private static string AppendDemandAvailability(
+    internal static string AppendDemandAvailability(
         IdfDocument document, IdfGenerationContext context, Zone zone, SupplyGroup supply, bool heating)
     {
         string name = $"EPS_DEMAND_AVAIL_{(heating ? "HEATING" : "COOLING")}:{zone.Name}";
@@ -1356,7 +1328,7 @@ internal static class EnergyModelIdfAssembler
             IdfGenerationContext.Field(9, "Design Specification Outdoor Air Object Name", outdoorAir),
             IdfGenerationContext.Field(10, "Zone Heating Sizing Factor", 1.25),
             IdfGenerationContext.Field(11, "Zone Cooling Sizing Factor", 1.15),
-            IdfGenerationContext.Field(13, "Design Specification Zone Air Distribution Object Name", distribution),
+            IdfGenerationContext.Field(22, "Design Specification Zone Air Distribution Object Name", distribution),
             IdfGenerationContext.Field(36, "Type of Space Sum to Use", "Coincident")));
     }
 

@@ -12,8 +12,26 @@ public static class GrmFormat
 
     private static readonly int[] LegacyVintage = { 1900, 1, 1 };
 
+    /// <summary>Creates a fresh immutable copy of the current upstream GRJSON_FORMAT template.</summary>
+    public static OrderedMap<object> CreateInputTemplate()
+    {
+        return Template(new OrderedMap<object>(new[]
+        {
+            Entry("name", string.Empty),
+            Entry("north_axis", 0),
+            Entry("address", string.Empty),
+            Entry("vintage", Vintage()),
+            Entry("is_multifamily_housing", false),
+            Entry("floors", EmptyList()),
+            Entry("supply_systems", new OrderedMap<object>()),
+            Entry("source_systems", new OrderedMap<object>()),
+            Entry("ventilation_systems", EmptyList()),
+            Entry("photovoltaic_systems", EmptyList()),
+        }));
+    }
+
     /// <summary>
-    /// Creates a fresh, deeply immutable copy of the pinned upstream
+    /// Creates a fresh, deeply immutable copy of the historical 0.7.0 upstream
     /// <c>GRJSON_FORMAT</c> input template.
     /// </summary>
     /// <remarks>
@@ -38,6 +56,11 @@ public static class GrmFormat
             Entry("photovoltaic_systems", EmptyList()),
         });
 
+        return Template(building);
+    }
+
+    private static OrderedMap<object> Template(OrderedMap<object> building)
+    {
         return new OrderedMap<object>(new[]
         {
             Entry("building", building),

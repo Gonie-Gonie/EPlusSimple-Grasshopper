@@ -27,9 +27,7 @@ public sealed class GreenRetrofitDemand
     internal static GreenRetrofitDemand FromBuildingTotals(Dictionary<EnergyEndUse, MonthlySeries> totals, double area)
     {
         var perArea = totals.ToDictionary(pair => pair.Key, pair => new MonthlySeries(pair.Value.Select(v => v / area)));
-        var rounded = perArea.ToDictionary(pair => pair.Key,
-            pair => new MonthlySeries(pair.Value.Select(v => Math.Round(v, GreenRetrofitResult.ValidDigits, MidpointRounding.ToEven))));
-        return new GreenRetrofitDemand(rounded, Summarize(perArea), Summarize(totals));
+        return new GreenRetrofitDemand(perArea, Summarize(perArea), Summarize(totals));
     }
 
     private static GreenRetrofitDemandSummary Summarize(Dictionary<EnergyEndUse, MonthlySeries> series)

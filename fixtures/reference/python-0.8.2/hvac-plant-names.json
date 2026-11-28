@@ -1,0 +1,487 @@
+{
+  "schema": "dragons.python-reference.main-hvac-plant-names.v1",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "source": "src/idragon/dragon/hvac.py",
+  "source_sha256": "sha256:9f847c96c896e7d7586acb4acc450a381f295c079687eb88c389f5cc0112f66a",
+  "symbols": {
+    "AbsorptionChiller.idf_objtypename": "sha256:3e4cd4b3f17d040ec081cd1d6ebf3e59b539c8188a8446d4269f11366296cd29",
+    "Boiler.idf_objtypename": "sha256:b97f159095ba80d380fd70a1d735db08fdb83da939fb4273c7cda45d4c001df6",
+    "Chiller.idf_objtypename": "sha256:4ab109ff13801e565f0e5285a21f50ebce51520e6da0ab5ebe99007c10f0c30f",
+    "ClosedSingleSpeedCoolingTower.idf_objtypename": "sha256:4b2767cd5505cc19de3e55c5e0c69384085c1e4335d59a9229483c28ebc6f8c9",
+    "ClosedTwoSpeedCoolingTower.idf_objtypename": "sha256:648bc45c813a9dd7a30b8b208a28280ce1622b4e6bfff2d4ce18015478a194e8",
+    "CoolingTower.idf_get_demandbranchlistname": "sha256:b754f9c4ddad8ea422f8dfbac050ce72067b4dc8e161e481514609b4d4bf4ca9",
+    "CoolingTower.idf_get_demandmixername": "sha256:482bcce0f0d8304f5018a64754f118fd03336f0b91cb398131759f65403f7acb",
+    "CoolingTower.idf_get_demandsplittername": "sha256:bc43234be143f4d9b9a13d297cf9c5413eff9793a1fb172e8c7ab727016d4cad",
+    "CoolingTower.idf_get_loopname": "sha256:7da2b9077a15684e7573478a6451fecffc745fae53b91ed7bbf6a6adb93027cc",
+    "CoolingTower.idf_get_objname": "sha256:53dba42f6de8f01d61a04e5f2804912ff1f5c13e1c32b26a5e5c947e168534d9",
+    "CoolingTower.idf_get_supplybranchlistname": "sha256:87efb2b8ab4fa2d7d10fce0880d7a9f2d35bd25da86f2f0923ce61da30c48cd1",
+    "CoolingTower.idf_get_supplymixername": "sha256:8200f079bcae2560862cb1bd0756c46c834b73bf3a170027d9522a4c6c9ec783",
+    "CoolingTower.idf_get_supplysplittername": "sha256:c1e5599b4e23f4f4618b33da0dd19926268f0a4935d21171ea85c555e4b5a5de",
+    "CoolingTower.idf_objtypename": "sha256:658520082df92fc4c03d549af63dad643ecb1962a52d7ce52cc27db4c5486918",
+    "DistrictCooling.SETPOINT_TEMPERATURE_DEFAULT": "sha256:d01f161f791caeb02aebfc2e124cbd40a0da63c48c1c7217c9944fac9312efaa",
+    "DistrictCooling.idf_inletnodename": "sha256:6bc18aaf470d4bcb952627829acb6e71ff008b04bffe98a0cd8272042a94d833",
+    "DistrictCooling.idf_objtypename": "sha256:099382e990340b55f38eb3a2788141263033a0a51b11321d25b89c4f9b8f9f5a",
+    "DistrictCooling.idf_outletnodename": "sha256:89f1c69082bd39940ab978bc932fd6341d2336d71292f8a150363969d382b296",
+    "DistrictHeating.RETURN_TEMPERATURE_DEFAULT": "sha256:dfa32263a1a7fcdbc5a97ad6ba0ba18e5d49cec671e5012031411dbd40fb2de7",
+    "DistrictHeating.SETPOINT_TEMPERATURE_DEFAULT": "sha256:b8f252a615dea5e22fa6dbfd14f3502d5de3e63de30e4501a988d9c6237dcc3b",
+    "DistrictHeating.idf_inletnodename": "sha256:6bc18aaf470d4bcb952627829acb6e71ff008b04bffe98a0cd8272042a94d833",
+    "DistrictHeating.idf_objtypename": "sha256:374c218d3b990f5dad8d20fc9730ac1936efc7f7320af3eb7efd5673a3f7e55f",
+    "DistrictHeating.idf_outletnodename": "sha256:89f1c69082bd39940ab978bc932fd6341d2336d71292f8a150363969d382b296",
+    "HeatPump.idf_objtypename": "sha256:66eef7768b8efdb0ddbcdca9ccca873d1391a838e43d0977df4f52fd122bc470",
+    "OpenSingleSpeedCoolingTower.idf_objtypename": "sha256:7ba0b88b8fd9a61d633fff97af4d3da82634c0cd451305dd8c3c62a3fd36c5d2",
+    "OpenTwoSpeedCoolingTower.idf_objtypename": "sha256:3692dbe4cc80479cda75dd46bb5edff91601c3c917439896c4797a27839e8098",
+    "SourceSystem.idf_demandbranchlistname": "sha256:491d3dccb08bac8d9f22634d7fee5fac5e68f913dcc8ab5a0048467407757be3",
+    "SourceSystem.idf_demandmixername": "sha256:dd1f2652fc2496130f64e5281f339a30ca9427039482c20368bbc3e7e0021ead",
+    "SourceSystem.idf_demandsplittername": "sha256:9fcd3f6db502c2fff61e9d3b8306f3bd71aa4e85bfd0d700c1f81568c060b510",
+    "SourceSystem.idf_loopname": "sha256:ee8dc7f9161e86ea57abf1d785b3312eba0d18317270dbb826925fcb15e06b7a",
+    "SourceSystem.idf_objname": "sha256:5b92cad77b3a11eb139bb45e16c9a8f379f69ab6b6e15ebf7afa3ca4c8a07818",
+    "SourceSystem.idf_objtypename": "sha256:658520082df92fc4c03d549af63dad643ecb1962a52d7ce52cc27db4c5486918",
+    "SourceSystem.idf_supplybranchlistname": "sha256:6cd0d3362215336fee43d17a3c45ed28f758c423d13bb374c078f2e81a644aa6",
+    "SourceSystem.idf_supplymixername": "sha256:b62cdf0b36dd2e9492495b30d20614c190bf107b3e4acd729bbcf817f0cb82fd",
+    "SourceSystem.idf_supplysplittername": "sha256:8ad08f5751bf023685adda28575f2a3f773ddc4da379348836e9159b516482de",
+    "SourceSystem.idf_terminalunitlistname": "sha256:14bb746e8cd2994b3d52d6d3aacf9d39347352b6e62da56a0653f6415dca6e64",
+    "SteamBoiler.idf_objtypename": "sha256:ea68ba464bb4e216c7e198b7627d1190e2a6a51e56d1a28ebb8eea057c819d8d"
+  },
+  "sources": [
+    {
+      "class": "HeatPump",
+      "name": "Library A",
+      "capacity": null,
+      "compressor": null,
+      "state": {
+        "idf_objtypename": "AirConditioner:VariableRefrigerantFlow",
+        "idf_objname": "HeatPump_named_Library A",
+        "idf_loopname": "Loop_for_Library A",
+        "idf_terminalunitlistname": "Terminal_Units_for_HeatPump_named_Library A"
+      }
+    },
+    {
+      "class": "Boiler",
+      "name": "Library A",
+      "capacity": null,
+      "compressor": null,
+      "state": {
+        "idf_objtypename": "Boiler:HotWater",
+        "idf_objname": "Boiler_named_Library A",
+        "idf_loopname": "Loop_for_Library A",
+        "idf_demandbranchlistname": "Loop_for_Library A Demand BranchList",
+        "idf_demandsplittername": "Loop_for_Library A Demand Splitter",
+        "idf_demandmixername": "Loop_for_Library A Demand Mixer",
+        "idf_supplybranchlistname": "Loop_for_Library A Supply BranchList",
+        "idf_supplysplittername": "Loop_for_Library A Supply Splitter",
+        "idf_supplymixername": "Loop_for_Library A Supply Mixer"
+      }
+    },
+    {
+      "class": "SteamBoiler",
+      "name": "Library A",
+      "capacity": null,
+      "compressor": null,
+      "state": {
+        "idf_objtypename": "Boiler:Steam",
+        "idf_objname": "SteamBoiler_named_Library A",
+        "idf_loopname": "Loop_for_Library A",
+        "idf_demandbranchlistname": "Loop_for_Library A Demand BranchList",
+        "idf_demandsplittername": "Loop_for_Library A Demand Splitter",
+        "idf_demandmixername": "Loop_for_Library A Demand Mixer",
+        "idf_supplybranchlistname": "Loop_for_Library A Supply BranchList",
+        "idf_supplysplittername": "Loop_for_Library A Supply Splitter",
+        "idf_supplymixername": "Loop_for_Library A Supply Mixer"
+      }
+    },
+    {
+      "class": "DistrictHeating",
+      "name": "Library A",
+      "capacity": null,
+      "compressor": null,
+      "state": {
+        "idf_objtypename": "DistrictHeating:Water",
+        "idf_objname": "DistrictHeating_named_Library A",
+        "idf_loopname": "Loop_for_Library A",
+        "idf_demandbranchlistname": "Loop_for_Library A Demand BranchList",
+        "idf_demandsplittername": "Loop_for_Library A Demand Splitter",
+        "idf_demandmixername": "Loop_for_Library A Demand Mixer",
+        "idf_supplybranchlistname": "Loop_for_Library A Supply BranchList",
+        "idf_supplysplittername": "Loop_for_Library A Supply Splitter",
+        "idf_supplymixername": "Loop_for_Library A Supply Mixer",
+        "idf_inletnodename": "DistrictHeating_named_Library A Supply Outlet Pipe OutletNode",
+        "idf_outletnodename": "DistrictHeating_named_Library A Demand Inlet Pipe InletNode",
+        "SETPOINT_TEMPERATURE_DEFAULT": 120,
+        "RETURN_TEMPERATURE_DEFAULT": 65
+      }
+    },
+    {
+      "class": "DistrictCooling",
+      "name": "Library A",
+      "capacity": null,
+      "compressor": null,
+      "state": {
+        "idf_objtypename": "DistrictCooling",
+        "idf_objname": "DistrictCooling_named_Library A",
+        "idf_loopname": "Loop_for_Library A",
+        "idf_demandbranchlistname": "Loop_for_Library A Demand BranchList",
+        "idf_demandsplittername": "Loop_for_Library A Demand Splitter",
+        "idf_demandmixername": "Loop_for_Library A Demand Mixer",
+        "idf_supplybranchlistname": "Loop_for_Library A Supply BranchList",
+        "idf_supplysplittername": "Loop_for_Library A Supply Splitter",
+        "idf_supplymixername": "Loop_for_Library A Supply Mixer",
+        "idf_inletnodename": "DistrictCooling_named_Library A Supply Outlet Pipe OutletNode",
+        "idf_outletnodename": "DistrictCooling_named_Library A Demand Inlet Pipe InletNode",
+        "SETPOINT_TEMPERATURE_DEFAULT": 3
+      }
+    },
+    {
+      "class": "Chiller",
+      "name": "Library A",
+      "capacity": null,
+      "compressor": "turbo",
+      "state": {
+        "idf_objtypename": "Chiller:Electric:EIR",
+        "idf_objname": "Chiller_named_Library A",
+        "idf_loopname": "Loop_for_Library A",
+        "idf_demandbranchlistname": "Loop_for_Library A Demand BranchList",
+        "idf_demandsplittername": "Loop_for_Library A Demand Splitter",
+        "idf_demandmixername": "Loop_for_Library A Demand Mixer",
+        "idf_supplybranchlistname": "Loop_for_Library A Supply BranchList",
+        "idf_supplysplittername": "Loop_for_Library A Supply Splitter",
+        "idf_supplymixername": "Loop_for_Library A Supply Mixer"
+      }
+    },
+    {
+      "class": "Chiller",
+      "name": "Library A",
+      "capacity": null,
+      "compressor": "screw",
+      "state": {
+        "idf_objtypename": "Chiller:Electric:EIR",
+        "idf_objname": "Chiller_named_Library A",
+        "idf_loopname": "Loop_for_Library A",
+        "idf_demandbranchlistname": "Loop_for_Library A Demand BranchList",
+        "idf_demandsplittername": "Loop_for_Library A Demand Splitter",
+        "idf_demandmixername": "Loop_for_Library A Demand Mixer",
+        "idf_supplybranchlistname": "Loop_for_Library A Supply BranchList",
+        "idf_supplysplittername": "Loop_for_Library A Supply Splitter",
+        "idf_supplymixername": "Loop_for_Library A Supply Mixer"
+      }
+    },
+    {
+      "class": "Chiller",
+      "name": "Library A",
+      "capacity": null,
+      "compressor": "reciprocating",
+      "state": {
+        "idf_objtypename": "Chiller:Electric:EIR",
+        "idf_objname": "Chiller_named_Library A",
+        "idf_loopname": "Loop_for_Library A",
+        "idf_demandbranchlistname": "Loop_for_Library A Demand BranchList",
+        "idf_demandsplittername": "Loop_for_Library A Demand Splitter",
+        "idf_demandmixername": "Loop_for_Library A Demand Mixer",
+        "idf_supplybranchlistname": "Loop_for_Library A Supply BranchList",
+        "idf_supplysplittername": "Loop_for_Library A Supply Splitter",
+        "idf_supplymixername": "Loop_for_Library A Supply Mixer"
+      }
+    },
+    {
+      "class": "AbsorptionChiller",
+      "name": "Library A",
+      "capacity": null,
+      "compressor": null,
+      "state": {
+        "idf_objtypename": "Chiller:Absorption",
+        "idf_objname": "AbsorptionChiller_named_Library A",
+        "idf_loopname": "Loop_for_Library A",
+        "idf_demandbranchlistname": "Loop_for_Library A Demand BranchList",
+        "idf_demandsplittername": "Loop_for_Library A Demand Splitter",
+        "idf_demandmixername": "Loop_for_Library A Demand Mixer",
+        "idf_supplybranchlistname": "Loop_for_Library A Supply BranchList",
+        "idf_supplysplittername": "Loop_for_Library A Supply Splitter",
+        "idf_supplymixername": "Loop_for_Library A Supply Mixer"
+      }
+    },
+    {
+      "class": "HeatPump",
+      "name": "East-Wing_2",
+      "capacity": 42000.75,
+      "compressor": null,
+      "state": {
+        "idf_objtypename": "AirConditioner:VariableRefrigerantFlow",
+        "idf_objname": "HeatPump_named_East-Wing_2",
+        "idf_loopname": "Loop_for_East-Wing_2",
+        "idf_terminalunitlistname": "Terminal_Units_for_HeatPump_named_East-Wing_2"
+      }
+    },
+    {
+      "class": "Boiler",
+      "name": "East-Wing_2",
+      "capacity": 42000.75,
+      "compressor": null,
+      "state": {
+        "idf_objtypename": "Boiler:HotWater",
+        "idf_objname": "Boiler_named_East-Wing_2",
+        "idf_loopname": "Loop_for_East-Wing_2",
+        "idf_demandbranchlistname": "Loop_for_East-Wing_2 Demand BranchList",
+        "idf_demandsplittername": "Loop_for_East-Wing_2 Demand Splitter",
+        "idf_demandmixername": "Loop_for_East-Wing_2 Demand Mixer",
+        "idf_supplybranchlistname": "Loop_for_East-Wing_2 Supply BranchList",
+        "idf_supplysplittername": "Loop_for_East-Wing_2 Supply Splitter",
+        "idf_supplymixername": "Loop_for_East-Wing_2 Supply Mixer"
+      }
+    },
+    {
+      "class": "SteamBoiler",
+      "name": "East-Wing_2",
+      "capacity": 42000.75,
+      "compressor": null,
+      "state": {
+        "idf_objtypename": "Boiler:Steam",
+        "idf_objname": "SteamBoiler_named_East-Wing_2",
+        "idf_loopname": "Loop_for_East-Wing_2",
+        "idf_demandbranchlistname": "Loop_for_East-Wing_2 Demand BranchList",
+        "idf_demandsplittername": "Loop_for_East-Wing_2 Demand Splitter",
+        "idf_demandmixername": "Loop_for_East-Wing_2 Demand Mixer",
+        "idf_supplybranchlistname": "Loop_for_East-Wing_2 Supply BranchList",
+        "idf_supplysplittername": "Loop_for_East-Wing_2 Supply Splitter",
+        "idf_supplymixername": "Loop_for_East-Wing_2 Supply Mixer"
+      }
+    },
+    {
+      "class": "DistrictHeating",
+      "name": "East-Wing_2",
+      "capacity": 42000.75,
+      "compressor": null,
+      "state": {
+        "idf_objtypename": "DistrictHeating:Water",
+        "idf_objname": "DistrictHeating_named_East-Wing_2",
+        "idf_loopname": "Loop_for_East-Wing_2",
+        "idf_demandbranchlistname": "Loop_for_East-Wing_2 Demand BranchList",
+        "idf_demandsplittername": "Loop_for_East-Wing_2 Demand Splitter",
+        "idf_demandmixername": "Loop_for_East-Wing_2 Demand Mixer",
+        "idf_supplybranchlistname": "Loop_for_East-Wing_2 Supply BranchList",
+        "idf_supplysplittername": "Loop_for_East-Wing_2 Supply Splitter",
+        "idf_supplymixername": "Loop_for_East-Wing_2 Supply Mixer",
+        "idf_inletnodename": "DistrictHeating_named_East-Wing_2 Supply Outlet Pipe OutletNode",
+        "idf_outletnodename": "DistrictHeating_named_East-Wing_2 Demand Inlet Pipe InletNode",
+        "SETPOINT_TEMPERATURE_DEFAULT": 120,
+        "RETURN_TEMPERATURE_DEFAULT": 65
+      }
+    },
+    {
+      "class": "DistrictCooling",
+      "name": "East-Wing_2",
+      "capacity": 42000.75,
+      "compressor": null,
+      "state": {
+        "idf_objtypename": "DistrictCooling",
+        "idf_objname": "DistrictCooling_named_East-Wing_2",
+        "idf_loopname": "Loop_for_East-Wing_2",
+        "idf_demandbranchlistname": "Loop_for_East-Wing_2 Demand BranchList",
+        "idf_demandsplittername": "Loop_for_East-Wing_2 Demand Splitter",
+        "idf_demandmixername": "Loop_for_East-Wing_2 Demand Mixer",
+        "idf_supplybranchlistname": "Loop_for_East-Wing_2 Supply BranchList",
+        "idf_supplysplittername": "Loop_for_East-Wing_2 Supply Splitter",
+        "idf_supplymixername": "Loop_for_East-Wing_2 Supply Mixer",
+        "idf_inletnodename": "DistrictCooling_named_East-Wing_2 Supply Outlet Pipe OutletNode",
+        "idf_outletnodename": "DistrictCooling_named_East-Wing_2 Demand Inlet Pipe InletNode",
+        "SETPOINT_TEMPERATURE_DEFAULT": 3
+      }
+    },
+    {
+      "class": "Chiller",
+      "name": "East-Wing_2",
+      "capacity": 42000.75,
+      "compressor": "turbo",
+      "state": {
+        "idf_objtypename": "Chiller:Electric:EIR",
+        "idf_objname": "Chiller_named_East-Wing_2",
+        "idf_loopname": "Loop_for_East-Wing_2",
+        "idf_demandbranchlistname": "Loop_for_East-Wing_2 Demand BranchList",
+        "idf_demandsplittername": "Loop_for_East-Wing_2 Demand Splitter",
+        "idf_demandmixername": "Loop_for_East-Wing_2 Demand Mixer",
+        "idf_supplybranchlistname": "Loop_for_East-Wing_2 Supply BranchList",
+        "idf_supplysplittername": "Loop_for_East-Wing_2 Supply Splitter",
+        "idf_supplymixername": "Loop_for_East-Wing_2 Supply Mixer"
+      }
+    },
+    {
+      "class": "Chiller",
+      "name": "East-Wing_2",
+      "capacity": 42000.75,
+      "compressor": "screw",
+      "state": {
+        "idf_objtypename": "Chiller:Electric:EIR",
+        "idf_objname": "Chiller_named_East-Wing_2",
+        "idf_loopname": "Loop_for_East-Wing_2",
+        "idf_demandbranchlistname": "Loop_for_East-Wing_2 Demand BranchList",
+        "idf_demandsplittername": "Loop_for_East-Wing_2 Demand Splitter",
+        "idf_demandmixername": "Loop_for_East-Wing_2 Demand Mixer",
+        "idf_supplybranchlistname": "Loop_for_East-Wing_2 Supply BranchList",
+        "idf_supplysplittername": "Loop_for_East-Wing_2 Supply Splitter",
+        "idf_supplymixername": "Loop_for_East-Wing_2 Supply Mixer"
+      }
+    },
+    {
+      "class": "Chiller",
+      "name": "East-Wing_2",
+      "capacity": 42000.75,
+      "compressor": "reciprocating",
+      "state": {
+        "idf_objtypename": "Chiller:Electric:EIR",
+        "idf_objname": "Chiller_named_East-Wing_2",
+        "idf_loopname": "Loop_for_East-Wing_2",
+        "idf_demandbranchlistname": "Loop_for_East-Wing_2 Demand BranchList",
+        "idf_demandsplittername": "Loop_for_East-Wing_2 Demand Splitter",
+        "idf_demandmixername": "Loop_for_East-Wing_2 Demand Mixer",
+        "idf_supplybranchlistname": "Loop_for_East-Wing_2 Supply BranchList",
+        "idf_supplysplittername": "Loop_for_East-Wing_2 Supply Splitter",
+        "idf_supplymixername": "Loop_for_East-Wing_2 Supply Mixer"
+      }
+    },
+    {
+      "class": "AbsorptionChiller",
+      "name": "East-Wing_2",
+      "capacity": 42000.75,
+      "compressor": null,
+      "state": {
+        "idf_objtypename": "Chiller:Absorption",
+        "idf_objname": "AbsorptionChiller_named_East-Wing_2",
+        "idf_loopname": "Loop_for_East-Wing_2",
+        "idf_demandbranchlistname": "Loop_for_East-Wing_2 Demand BranchList",
+        "idf_demandsplittername": "Loop_for_East-Wing_2 Demand Splitter",
+        "idf_demandmixername": "Loop_for_East-Wing_2 Demand Mixer",
+        "idf_supplybranchlistname": "Loop_for_East-Wing_2 Supply BranchList",
+        "idf_supplysplittername": "Loop_for_East-Wing_2 Supply Splitter",
+        "idf_supplymixername": "Loop_for_East-Wing_2 Supply Mixer"
+      }
+    }
+  ],
+  "towers": [
+    {
+      "class": "OpenSingleSpeedCoolingTower",
+      "name": "Library A",
+      "capacity": null,
+      "state": {
+        "idf_objtypename": "CoolingTower:SingleSpeed",
+        "idf_get_objname": "CT_for_Chiller_named_Library A",
+        "idf_get_loopname": "Loop_for_CT_for_Chiller_named_Library A",
+        "idf_get_demandbranchlistname": "Loop_for_CT_for_Chiller_named_Library A Demand BranchList",
+        "idf_get_demandsplittername": "Loop_for_CT_for_Chiller_named_Library A Demand Splitter",
+        "idf_get_demandmixername": "Loop_for_CT_for_Chiller_named_Library A Demand Mixer",
+        "idf_get_supplybranchlistname": "Loop_for_CT_for_Chiller_named_Library A Supply BranchList",
+        "idf_get_supplysplittername": "Loop_for_CT_for_Chiller_named_Library A Supply Splitter",
+        "idf_get_supplymixername": "Loop_for_CT_for_Chiller_named_Library A Supply Mixer"
+      }
+    },
+    {
+      "class": "OpenTwoSpeedCoolingTower",
+      "name": "Library A",
+      "capacity": null,
+      "state": {
+        "idf_objtypename": "CoolingTower:TwoSpeed",
+        "idf_get_objname": "CT_for_Chiller_named_Library A",
+        "idf_get_loopname": "Loop_for_CT_for_Chiller_named_Library A",
+        "idf_get_demandbranchlistname": "Loop_for_CT_for_Chiller_named_Library A Demand BranchList",
+        "idf_get_demandsplittername": "Loop_for_CT_for_Chiller_named_Library A Demand Splitter",
+        "idf_get_demandmixername": "Loop_for_CT_for_Chiller_named_Library A Demand Mixer",
+        "idf_get_supplybranchlistname": "Loop_for_CT_for_Chiller_named_Library A Supply BranchList",
+        "idf_get_supplysplittername": "Loop_for_CT_for_Chiller_named_Library A Supply Splitter",
+        "idf_get_supplymixername": "Loop_for_CT_for_Chiller_named_Library A Supply Mixer"
+      }
+    },
+    {
+      "class": "ClosedSingleSpeedCoolingTower",
+      "name": "Library A",
+      "capacity": null,
+      "state": {
+        "idf_objtypename": "FluidCooler:SingleSpeed",
+        "idf_get_objname": "CT_for_Chiller_named_Library A",
+        "idf_get_loopname": "Loop_for_CT_for_Chiller_named_Library A",
+        "idf_get_demandbranchlistname": "Loop_for_CT_for_Chiller_named_Library A Demand BranchList",
+        "idf_get_demandsplittername": "Loop_for_CT_for_Chiller_named_Library A Demand Splitter",
+        "idf_get_demandmixername": "Loop_for_CT_for_Chiller_named_Library A Demand Mixer",
+        "idf_get_supplybranchlistname": "Loop_for_CT_for_Chiller_named_Library A Supply BranchList",
+        "idf_get_supplysplittername": "Loop_for_CT_for_Chiller_named_Library A Supply Splitter",
+        "idf_get_supplymixername": "Loop_for_CT_for_Chiller_named_Library A Supply Mixer"
+      }
+    },
+    {
+      "class": "ClosedTwoSpeedCoolingTower",
+      "name": "Library A",
+      "capacity": null,
+      "state": {
+        "idf_objtypename": "FluidCooler:TwoSpeed",
+        "idf_get_objname": "CT_for_Chiller_named_Library A",
+        "idf_get_loopname": "Loop_for_CT_for_Chiller_named_Library A",
+        "idf_get_demandbranchlistname": "Loop_for_CT_for_Chiller_named_Library A Demand BranchList",
+        "idf_get_demandsplittername": "Loop_for_CT_for_Chiller_named_Library A Demand Splitter",
+        "idf_get_demandmixername": "Loop_for_CT_for_Chiller_named_Library A Demand Mixer",
+        "idf_get_supplybranchlistname": "Loop_for_CT_for_Chiller_named_Library A Supply BranchList",
+        "idf_get_supplysplittername": "Loop_for_CT_for_Chiller_named_Library A Supply Splitter",
+        "idf_get_supplymixername": "Loop_for_CT_for_Chiller_named_Library A Supply Mixer"
+      }
+    },
+    {
+      "class": "OpenSingleSpeedCoolingTower",
+      "name": "East-Wing_2",
+      "capacity": 42000.75,
+      "state": {
+        "idf_objtypename": "CoolingTower:SingleSpeed",
+        "idf_get_objname": "CT_for_Chiller_named_East-Wing_2",
+        "idf_get_loopname": "Loop_for_CT_for_Chiller_named_East-Wing_2",
+        "idf_get_demandbranchlistname": "Loop_for_CT_for_Chiller_named_East-Wing_2 Demand BranchList",
+        "idf_get_demandsplittername": "Loop_for_CT_for_Chiller_named_East-Wing_2 Demand Splitter",
+        "idf_get_demandmixername": "Loop_for_CT_for_Chiller_named_East-Wing_2 Demand Mixer",
+        "idf_get_supplybranchlistname": "Loop_for_CT_for_Chiller_named_East-Wing_2 Supply BranchList",
+        "idf_get_supplysplittername": "Loop_for_CT_for_Chiller_named_East-Wing_2 Supply Splitter",
+        "idf_get_supplymixername": "Loop_for_CT_for_Chiller_named_East-Wing_2 Supply Mixer"
+      }
+    },
+    {
+      "class": "OpenTwoSpeedCoolingTower",
+      "name": "East-Wing_2",
+      "capacity": 42000.75,
+      "state": {
+        "idf_objtypename": "CoolingTower:TwoSpeed",
+        "idf_get_objname": "CT_for_Chiller_named_East-Wing_2",
+        "idf_get_loopname": "Loop_for_CT_for_Chiller_named_East-Wing_2",
+        "idf_get_demandbranchlistname": "Loop_for_CT_for_Chiller_named_East-Wing_2 Demand BranchList",
+        "idf_get_demandsplittername": "Loop_for_CT_for_Chiller_named_East-Wing_2 Demand Splitter",
+        "idf_get_demandmixername": "Loop_for_CT_for_Chiller_named_East-Wing_2 Demand Mixer",
+        "idf_get_supplybranchlistname": "Loop_for_CT_for_Chiller_named_East-Wing_2 Supply BranchList",
+        "idf_get_supplysplittername": "Loop_for_CT_for_Chiller_named_East-Wing_2 Supply Splitter",
+        "idf_get_supplymixername": "Loop_for_CT_for_Chiller_named_East-Wing_2 Supply Mixer"
+      }
+    },
+    {
+      "class": "ClosedSingleSpeedCoolingTower",
+      "name": "East-Wing_2",
+      "capacity": 42000.75,
+      "state": {
+        "idf_objtypename": "FluidCooler:SingleSpeed",
+        "idf_get_objname": "CT_for_Chiller_named_East-Wing_2",
+        "idf_get_loopname": "Loop_for_CT_for_Chiller_named_East-Wing_2",
+        "idf_get_demandbranchlistname": "Loop_for_CT_for_Chiller_named_East-Wing_2 Demand BranchList",
+        "idf_get_demandsplittername": "Loop_for_CT_for_Chiller_named_East-Wing_2 Demand Splitter",
+        "idf_get_demandmixername": "Loop_for_CT_for_Chiller_named_East-Wing_2 Demand Mixer",
+        "idf_get_supplybranchlistname": "Loop_for_CT_for_Chiller_named_East-Wing_2 Supply BranchList",
+        "idf_get_supplysplittername": "Loop_for_CT_for_Chiller_named_East-Wing_2 Supply Splitter",
+        "idf_get_supplymixername": "Loop_for_CT_for_Chiller_named_East-Wing_2 Supply Mixer"
+      }
+    },
+    {
+      "class": "ClosedTwoSpeedCoolingTower",
+      "name": "East-Wing_2",
+      "capacity": 42000.75,
+      "state": {
+        "idf_objtypename": "FluidCooler:TwoSpeed",
+        "idf_get_objname": "CT_for_Chiller_named_East-Wing_2",
+        "idf_get_loopname": "Loop_for_CT_for_Chiller_named_East-Wing_2",
+        "idf_get_demandbranchlistname": "Loop_for_CT_for_Chiller_named_East-Wing_2 Demand BranchList",
+        "idf_get_demandsplittername": "Loop_for_CT_for_Chiller_named_East-Wing_2 Demand Splitter",
+        "idf_get_demandmixername": "Loop_for_CT_for_Chiller_named_East-Wing_2 Demand Mixer",
+        "idf_get_supplybranchlistname": "Loop_for_CT_for_Chiller_named_East-Wing_2 Supply BranchList",
+        "idf_get_supplysplittername": "Loop_for_CT_for_Chiller_named_East-Wing_2 Supply Splitter",
+        "idf_get_supplymixername": "Loop_for_CT_for_Chiller_named_East-Wing_2 Supply Mixer"
+      }
+    }
+  ]
+}

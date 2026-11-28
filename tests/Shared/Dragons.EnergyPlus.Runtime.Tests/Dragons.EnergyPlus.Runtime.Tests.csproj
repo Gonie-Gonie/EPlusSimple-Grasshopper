@@ -8,6 +8,8 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\idragon-model-oracle.json" LogicalName="idragon-model-oracle.json" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\idragon-launcher-oracle.json" LogicalName="idragon-launcher-oracle.json" />
     <Compile Include="..\..\..\tools\upstream-tracker\csharp\TrustedEvidenceRecorder.cs" Link="TrustedEvidenceRecorder.cs" />
   </ItemGroup>
 

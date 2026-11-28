@@ -1,0 +1,758 @@
+{
+  "adjacency": {
+    "reciprocal": true,
+    "self_link": true,
+    "stale_reverse": true,
+    "unlinked": true
+  },
+  "coplanarity": [
+    {
+      "input": [],
+      "name": "empty",
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "input": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          3
+        ]
+      ],
+      "name": "triangle",
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "input": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "name": "plane",
+      "result": {
+        "value": true
+      }
+    },
+    {
+      "input": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          0.001
+        ]
+      ],
+      "name": "warped",
+      "result": {
+        "value": false
+      }
+    },
+    {
+      "input": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          1,
+          1e-09
+        ]
+      ],
+      "name": "threshold",
+      "result": {
+        "value": false
+      }
+    },
+    {
+      "input": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          0
+        ],
+        [
+          1,
+          2,
+          1
+        ]
+      ],
+      "name": "collinear-first",
+      "result": {
+        "value": true
+      }
+    }
+  ],
+  "polygons": [
+    {
+      "input": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "name": "rectangle",
+      "result": {
+        "value": {
+          "area": 12.0,
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "points": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              3
+            ],
+            [
+              0,
+              0,
+              3
+            ]
+          ],
+          "same_coordinates": true
+        }
+      }
+    },
+    {
+      "input": [
+        [
+          0,
+          0,
+          3
+        ],
+        [
+          4,
+          0,
+          3
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "name": "reverse",
+      "result": {
+        "value": {
+          "area": 12.0,
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "points": [
+            [
+              0,
+              0,
+              3
+            ],
+            [
+              4,
+              0,
+              3
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          "same_coordinates": true
+        }
+      }
+    },
+    {
+      "input": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          1
+        ]
+      ],
+      "name": "concave",
+      "result": {
+        "value": {
+          "area": 4.0,
+          "normal": [
+            0.0,
+            -1.0,
+            0.0
+          ],
+          "points": [
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              1
+            ]
+          ],
+          "same_coordinates": true
+        }
+      }
+    },
+    {
+      "input": [
+        [
+          3,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          0,
+          0
+        ]
+      ],
+      "name": "reflex",
+      "result": {
+        "value": {
+          "area": -4.0,
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "points": [
+            [
+              3,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              1
+            ],
+            [
+              1,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              2
+            ],
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              3,
+              0,
+              0
+            ]
+          ],
+          "same_coordinates": true
+        }
+      }
+    },
+    {
+      "input": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          3
+        ],
+        [
+          0,
+          0.02,
+          3
+        ]
+      ],
+      "name": "warped",
+      "result": {
+        "error": "ValueError"
+      }
+    },
+    {
+      "input": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          0
+        ]
+      ],
+      "name": "two",
+      "result": {
+        "error": "ValueError"
+      }
+    },
+    {
+      "input": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          0,
+          3
+        ],
+        [
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "name": "crossed",
+      "result": {
+        "value": {
+          "area": 0.0,
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ],
+          "points": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              3
+            ],
+            [
+              4,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              3
+            ]
+          ],
+          "same_coordinates": true
+        }
+      }
+    },
+    {
+      "input": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "name": "collinear",
+      "result": {
+        "value": {
+          "area": 0.0,
+          "normal": [
+            0,
+            0,
+            0
+          ],
+          "points": [
+            [
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              0,
+              0
+            ]
+          ],
+          "same_coordinates": true
+        }
+      }
+    }
+  ],
+  "schema": "dragons.python-reference.current-polygon-boundaries.v1",
+  "source": "src/idragon/dragon/shape.py",
+  "subsurfaces": [
+    {
+      "area": -1,
+      "result": {
+        "error": "ValueError"
+      }
+    },
+    {
+      "area": 0,
+      "result": {
+        "value": [
+          [
+            2.0,
+            0.0,
+            1.5
+          ],
+          [
+            2.0,
+            0.0,
+            1.5
+          ],
+          [
+            2.0,
+            0.0,
+            1.5
+          ],
+          [
+            2.0,
+            0.0,
+            1.5
+          ]
+        ]
+      }
+    },
+    {
+      "area": 0.75,
+      "result": {
+        "value": [
+          [
+            1.5,
+            0.0,
+            1.125
+          ],
+          [
+            2.5,
+            0.0,
+            1.125
+          ],
+          [
+            2.5,
+            0.0,
+            1.875
+          ],
+          [
+            1.5,
+            0.0,
+            1.875
+          ]
+        ]
+      }
+    },
+    {
+      "area": 3,
+      "result": {
+        "value": [
+          [
+            1.0,
+            0.0,
+            0.75
+          ],
+          [
+            3.0,
+            0.0,
+            0.75
+          ],
+          [
+            3.0,
+            0.0,
+            2.25
+          ],
+          [
+            1.0,
+            0.0,
+            2.25
+          ]
+        ]
+      }
+    },
+    {
+      "area": 6,
+      "result": {
+        "value": [
+          [
+            0.5857864376269049,
+            0.0,
+            0.4393398282201786
+          ],
+          [
+            3.414213562373095,
+            0.0,
+            0.4393398282201786
+          ],
+          [
+            3.414213562373095,
+            0.0,
+            2.5606601717798214
+          ],
+          [
+            0.5857864376269049,
+            0.0,
+            2.5606601717798214
+          ]
+        ]
+      }
+    },
+    {
+      "area": 12,
+      "result": {
+        "value": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            4.0,
+            0.0,
+            0.0
+          ],
+          [
+            4.0,
+            0.0,
+            3.0
+          ],
+          [
+            0.0,
+            0.0,
+            3.0
+          ]
+        ]
+      }
+    },
+    {
+      "area": 13,
+      "result": {
+        "error": "ValueError"
+      }
+    }
+  ],
+  "symbols": {
+    "Surface": "sha256:edca4bd99f62546b46e93dd9d1981a20a5a74d5efbf29dabae8cda00b7b8ff3e",
+    "Surface.adjacent": "sha256:91aecf96129d212b754a2bce396d6cdd94269387d70ac941c9a6164f5d299781",
+    "Surface.area": "sha256:f254ab666c61170d9ea16598a4182e7f49526eb4e0eaff0af293499695cbd9fa",
+    "Surface.boundary": "sha256:7753d96736d6410917d1eb131f747db5f1e5538aa51e5f00bcf68ee34c084316",
+    "Surface.get_subsurface": "sha256:1801b73d0b9b9717294f4957cea2cc2257c34615c277fdbd001ea37d4f52b075",
+    "Surface.normal": "sha256:3f089c8c429d26cd3ee65ff085dea58b961a0ec0c4b9b757172f65bf42a8b7e7",
+    "Surface.vertex": "sha256:4fde867235a72033cad9704a859b370458e7ba1670f1599e5562b334c34c941e",
+    "Vertex": "sha256:e64996982688aa70a7d0af11dd1c19f60a96714355e272398d4e6afab3036d5a",
+    "Vertex.are_coplanar": "sha256:fe4939ff70ebb53f50cc367d11554fa358b171ec4af92267c03edfc2f4188eaa"
+  },
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "vertex": {
+    "after": [
+      9,
+      -2,
+      3
+    ],
+    "before": [
+      0.1,
+      -2,
+      3
+    ]
+  }
+}

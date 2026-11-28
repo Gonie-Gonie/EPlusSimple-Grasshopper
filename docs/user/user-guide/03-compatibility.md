@@ -4,7 +4,7 @@ This chapter describes compatibility guarantees and limitations relevant to plug
 
 ## Supported host matrix
 
-The 0.2.0 candidate targets Grasshopper on Windows x64.
+Version 0.2.0 targets Grasshopper on Windows x64.
 
 | Rhino host | Plugin target selected for that host | Status |
 | --- | --- | --- |

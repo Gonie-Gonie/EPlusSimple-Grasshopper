@@ -47,5 +47,5 @@ postflights its PDF metadata, headings, field values, provenance, and copy
 blocks. Temporary catalog and log files remain under `temp\documentation` and
 are not part of either deliverable.
 
-Both filenames use the version in `packaging/package-spec.json`. The local
-0.2.0 candidates correspond to the future repository tag `v0.2.0`.
+Both filenames use the version in `packaging/package-spec.json`. The release tag for version
+0.2.0 is `v0.2.0`.

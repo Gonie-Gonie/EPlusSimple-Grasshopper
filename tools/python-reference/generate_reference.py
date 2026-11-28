@@ -657,6 +657,8 @@ def generate() -> None:
         ("generate_main_imugi_oracle.py", "imugi-definitions-oracle.json"),
         ("generate_main_imugi_schema_oracle.py", "imugi-schema-oracle.json"),
         ("generate_main_imugi_append_oracle.py", "imugi-append-oracle.json"),
+        ("generate_main_epsimple_sources.py", "epsimple-sources-oracle.json"),
+        ("generate_main_idragon_launcher.py", "idragon-launcher-oracle.json"),
         ("generate_main_idragon_fundamentals.py", "idragon-fundamentals-oracle.json"),
         ("generate_main_imugi_objects_oracle.py", "imugi-objects-oracle.json"),
     ):
@@ -770,6 +772,10 @@ def generate() -> None:
     write_model_idf(output, "ashrae-140-modified", model.to_idf("use"))
     write_model_idf(output, "ashrae-140-modified-demand", model.to_idf("demand"))
     write_idf_capacity_cases(repository_root, upstream_root, actual_commit, args.idd, output)
+    capacity = runpy.run_path(str(Path(__file__).with_name("generate_main_idragon_capacity.py")))
+    write_json(output / "idragon-capacity-oracle.json", capacity["generate"](repository_root, upstream_root, actual_commit, args.idd, output))
+    energy_model = runpy.run_path(str(Path(__file__).with_name("generate_main_idragon_model.py")))
+    write_json(output / "idragon-model-oracle.json", energy_model["generate"](repository_root, upstream_root, actual_commit, args.idd))
 
     files = []
     for path in sorted(output.glob("*"), key=lambda candidate: candidate.name):

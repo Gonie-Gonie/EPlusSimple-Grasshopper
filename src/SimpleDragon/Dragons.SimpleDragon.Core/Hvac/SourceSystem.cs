@@ -150,6 +150,23 @@ public sealed class SourceSystem
         return _grmFields.Contains(name);
     }
 
+    public override string ToString()
+    {
+        if (Type == SourceSystemType.DistrictCooling)
+        {
+            return $"District-cooling system {Name} (ID={Id})";
+        }
+        if (Type == SourceSystemType.SteamBoiler)
+        {
+            string capacity = HeatingCapacity.HasValue
+                ? (HeatingCapacity.Value / 1000d).ToString("N1", System.Globalization.CultureInfo.InvariantCulture).PadLeft(4) + "kW"
+                : "autosize";
+            string efficiency = ((Efficiency ?? 0.85) * 100d).ToString("F1", System.Globalization.CultureInfo.InvariantCulture);
+            return $"{GrmVocabulary.ToGrm(FuelType!.Value)} SteamBoiler {Name} (ID={Id})\n\t- capacity={capacity}, eff.={efficiency}%";
+        }
+        return base.ToString()!;
+    }
+
     private void ValidateRequiredValues()
     {
         if ((Type == SourceSystemType.HeatPump

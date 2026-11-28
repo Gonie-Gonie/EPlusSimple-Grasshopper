@@ -1,0 +1,452 @@
+{
+  "cases": [
+    {
+      "executor": "grjson-format",
+      "expected_dotnet": {
+        "adaptation": "immutable-validated-grm-template",
+        "outcome": "returned"
+      },
+      "id": "grjson-format.copy-isolation",
+      "python": {
+        "facts": {
+          "building_is_distinct": true,
+          "copy_mutation_isolated": true,
+          "floors_is_distinct": true,
+          "root_is_distinct": true,
+          "vintage_is_distinct": true
+        },
+        "outcome": "returned"
+      },
+      "symbol": "GRJSON_FORMAT"
+    },
+    {
+      "executor": "grjson-format",
+      "expected_dotnet": {
+        "adaptation": "immutable-validated-grm-template",
+        "outcome": "returned"
+      },
+      "id": "grjson-format.exact-defaults",
+      "python": {
+        "facts": {
+          "building_key_order": [
+            "name",
+            "north_axis",
+            "address",
+            "vintage",
+            "is_multifamily_housing",
+            "floors",
+            "supply_systems",
+            "source_systems",
+            "ventilation_systems",
+            "photovoltaic_systems"
+          ],
+          "root_key_order": [
+            "building",
+            "materials",
+            "surface_constructions",
+            "fenestration_constructions"
+          ],
+          "snapshot": {
+            "building": {
+              "address": "",
+              "floors": [],
+              "is_multifamily_housing": false,
+              "name": "",
+              "north_axis": 0,
+              "photovoltaic_systems": [],
+              "source_systems": {},
+              "supply_systems": {},
+              "ventilation_systems": [],
+              "vintage": [
+                1900,
+                1,
+                1
+              ]
+            },
+            "fenestration_constructions": [],
+            "materials": [],
+            "surface_constructions": []
+          }
+        },
+        "outcome": "returned"
+      },
+      "symbol": "GRJSON_FORMAT"
+    },
+    {
+      "executor": "grjson-format",
+      "expected_dotnet": {
+        "adaptation": "immutable-validated-grm-template",
+        "outcome": "returned"
+      },
+      "id": "grjson-format.shared-global-mutation",
+      "python": {
+        "facts": {
+          "alias_is_same": true,
+          "mutation_visible": true,
+          "nested_alias_is_same": true,
+          "restored_exactly": true
+        },
+        "outcome": "returned"
+      },
+      "symbol": "GRJSON_FORMAT"
+    },
+    {
+      "executor": "validate-enum",
+      "expected_dotnet": {
+        "adaptation": "strongly-typed-native-enum-validation",
+        "outcome": "returned"
+      },
+      "id": "validate-enum.accepted-members-and-raw-values",
+      "python": {
+        "facts": {
+          "observations": [
+            {
+              "outcome": "returned",
+              "result": {
+                "python_type": "StringMode",
+                "value": "alpha"
+              }
+            },
+            {
+              "outcome": "returned",
+              "result": {
+                "python_type": "str",
+                "value": "alpha"
+              }
+            },
+            {
+              "outcome": "returned",
+              "result": {
+                "python_type": "StringMode",
+                "value": "beta"
+              }
+            },
+            {
+              "outcome": "returned",
+              "result": {
+                "python_type": "str",
+                "value": "beta"
+              }
+            }
+          ]
+        },
+        "outcome": "returned"
+      },
+      "symbol": "validate_enum"
+    },
+    {
+      "executor": "validate-enum",
+      "expected_dotnet": {
+        "adaptation": "strongly-typed-native-enum-validation",
+        "outcome": "returned"
+      },
+      "id": "validate-enum.none-and-wraps",
+      "python": {
+        "facts": {
+          "metadata": {
+            "doc": "Optional enum probe.",
+            "has_wrapped": true,
+            "name": "optional"
+          },
+          "observations": [
+            {
+              "outcome": "returned",
+              "result": {
+                "python_type": "NoneType",
+                "value": null
+              }
+            },
+            {
+              "outcome": "returned",
+              "result": {
+                "python_type": "StringMode",
+                "value": "alpha"
+              }
+            }
+          ]
+        },
+        "outcome": "returned"
+      },
+      "symbol": "validate_enum"
+    },
+    {
+      "executor": "validate-enum",
+      "expected_dotnet": {
+        "adaptation": "strongly-typed-native-enum-validation",
+        "outcome": "returned"
+      },
+      "id": "validate-enum.rejection-surface",
+      "python": {
+        "facts": {
+          "observations": [
+            {
+              "error_category": "domain",
+              "exception_type": "ValueError",
+              "message": "Invalid value 'unknown' for mode. Allowed values: StringMode.Alpha,StringMode.Beta",
+              "outcome": "raised"
+            },
+            {
+              "error_category": "domain",
+              "exception_type": "ValueError",
+              "message": "Invalid value 'unknown' for optional. Allowed values: StringMode.Alpha,StringMode.Beta,None",
+              "outcome": "raised"
+            },
+            {
+              "error_category": "domain",
+              "exception_type": "ValueError",
+              "message": "Invalid value '3' for number. Allowed values: NumberMode.One,NumberMode.Two",
+              "outcome": "raised"
+            }
+          ]
+        },
+        "outcome": "returned"
+      },
+      "symbol": "validate_enum"
+    },
+    {
+      "executor": "validate-range",
+      "expected_dotnet": {
+        "adaptation": "finite-native-range-validation",
+        "outcome": "returned"
+      },
+      "id": "validate-range.inclusive-boundaries",
+      "python": {
+        "facts": {
+          "metadata": {
+            "doc": "Inclusive range probe.",
+            "has_wrapped": true,
+            "name": "fraction"
+          },
+          "observations": [
+            {
+              "outcome": "returned",
+              "result": {
+                "python_type": "int",
+                "value": 0
+              }
+            },
+            {
+              "outcome": "returned",
+              "result": {
+                "python_type": "int",
+                "value": 1
+              }
+            },
+            {
+              "outcome": "returned",
+              "result": {
+                "python_type": "float",
+                "value": {
+                  "hex_without_prefix": "1.0000000000000p-1",
+                  "kind": "binary64"
+                }
+              }
+            }
+          ]
+        },
+        "outcome": "returned"
+      },
+      "symbol": "validate_range"
+    },
+    {
+      "executor": "validate-range",
+      "expected_dotnet": {
+        "adaptation": "finite-native-range-validation",
+        "outcome": "returned"
+      },
+      "id": "validate-range.none-and-nonfinite",
+      "python": {
+        "facts": {
+          "observations": [
+            {
+              "outcome": "returned",
+              "result": {
+                "python_type": "NoneType",
+                "value": null
+              }
+            },
+            {
+              "outcome": "returned",
+              "result": {
+                "python_type": "float",
+                "value": {
+                  "hex_without_prefix": "nan",
+                  "kind": "binary64"
+                }
+              }
+            },
+            {
+              "error_category": "domain",
+              "exception_type": "ValueError",
+              "message": "Value 'inf' for fraction is above the maximum 1.",
+              "outcome": "raised"
+            },
+            {
+              "error_category": "domain",
+              "exception_type": "ValueError",
+              "message": "Value '-inf' for fraction is below the minimum 0.",
+              "outcome": "raised"
+            }
+          ]
+        },
+        "outcome": "returned"
+      },
+      "symbol": "validate_range"
+    },
+    {
+      "executor": "validate-range",
+      "expected_dotnet": {
+        "adaptation": "finite-native-range-validation",
+        "outcome": "returned"
+      },
+      "id": "validate-range.rejection-surface",
+      "python": {
+        "facts": {
+          "observations": [
+            {
+              "error_category": "domain",
+              "exception_type": "ValueError",
+              "message": "Value '-1' for fraction is below the minimum 0.",
+              "outcome": "raised"
+            },
+            {
+              "error_category": "domain",
+              "exception_type": "ValueError",
+              "message": "Value '2' for fraction is above the maximum 1.",
+              "outcome": "raised"
+            },
+            {
+              "error_category": "type",
+              "exception_type": "TypeError",
+              "message": "'<' not supported between instances of 'str' and 'int'",
+              "outcome": "raised"
+            }
+          ]
+        },
+        "outcome": "returned"
+      },
+      "symbol": "validate_range"
+    },
+    {
+      "executor": "validate-type",
+      "expected_dotnet": {
+        "adaptation": "strongly-typed-native-type-validation",
+        "outcome": "returned"
+      },
+      "id": "validate-type.allow-none-and-wraps",
+      "python": {
+        "facts": {
+          "metadata": {
+            "doc": "Optional type probe.",
+            "has_wrapped": true,
+            "name": "optional"
+          },
+          "observations": [
+            {
+              "outcome": "returned",
+              "result": {
+                "python_type": "NoneType",
+                "value": null
+              }
+            },
+            {
+              "outcome": "returned",
+              "result": {
+                "python_type": "int",
+                "value": 4
+              }
+            }
+          ]
+        },
+        "outcome": "returned"
+      },
+      "symbol": "validate_type"
+    },
+    {
+      "executor": "validate-type",
+      "expected_dotnet": {
+        "adaptation": "strongly-typed-native-type-validation",
+        "outcome": "returned"
+      },
+      "id": "validate-type.rejection-surface",
+      "python": {
+        "facts": {
+          "observations": [
+            {
+              "error_category": "type",
+              "exception_type": "TypeError",
+              "message": "Invalid type for union: expected (<class 'int'>, <class 'str'>), got <class 'float'>",
+              "outcome": "raised"
+            },
+            {
+              "error_category": "type",
+              "exception_type": "TypeError",
+              "message": "Invalid type for union: expected (<class 'int'>, <class 'str'>), got <class 'NoneType'>",
+              "outcome": "raised"
+            },
+            {
+              "error_category": "type",
+              "exception_type": "TypeError",
+              "message": "Invalid type for union: expected (<class 'int'>, <class 'str'>), got <class 'list'>",
+              "outcome": "raised"
+            }
+          ]
+        },
+        "outcome": "returned"
+      },
+      "symbol": "validate_type"
+    },
+    {
+      "executor": "validate-type",
+      "expected_dotnet": {
+        "adaptation": "strongly-typed-native-type-validation",
+        "outcome": "returned"
+      },
+      "id": "validate-type.union-subclass-and-bool",
+      "python": {
+        "facts": {
+          "observations": [
+            {
+              "outcome": "returned",
+              "result": {
+                "python_type": "int",
+                "value": 7
+              }
+            },
+            {
+              "outcome": "returned",
+              "result": {
+                "python_type": "str",
+                "value": "seven"
+              }
+            },
+            {
+              "outcome": "returned",
+              "result": {
+                "python_type": "bool",
+                "value": true
+              }
+            },
+            {
+              "outcome": "returned",
+              "result": {
+                "python_type": "IntChild",
+                "value": 8
+              }
+            }
+          ]
+        },
+        "outcome": "returned"
+      },
+      "symbol": "validate_type"
+    }
+  ],
+  "schema": "dragons.python-reference.current-utils.v1",
+  "symbols": {
+    "GRJSON_FORMAT": "sha256:be17991d7c93764ed01e844af404885a70b45059843247a3041e3a4f4a9ad3d6",
+    "validate_enum": "sha256:bd06446c5b5864cfbc6e3311aeebec41e6a815bc9ecf59d831f2e68d68930807",
+    "validate_range": "sha256:8ee5c777b530d28a9199c9073629715d7f35a70f662d58a90ec085af366161f9",
+    "validate_type": "sha256:d2d6da05e97ccf6815cd924a3c8e4502fcb9055aa771281f95f609cd11c6eb26"
+  },
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b"
+}

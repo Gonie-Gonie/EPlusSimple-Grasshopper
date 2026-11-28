@@ -28,6 +28,11 @@
       "sha256": "09c80859506a705dabef56f3c08dd601b5bfe10bb3df9d776706af45ef6df0d2"
     },
     {
+      "path": "building-geometry-routes.json.gz",
+      "bytes": 4663,
+      "sha256": "c214b5772fe14bd8c499b1bd7eede4687f199aa2359990a84d4394c4e4e0ae35"
+    },
+    {
       "path": "capacity-boundaries.idd.gz",
       "bytes": 4100,
       "sha256": "4c5a7f4ae93ef5fead7a345f6515070028605dd734aae36a423b261aad40163a"
@@ -43,9 +48,44 @@
       "sha256": "94282cb3e306a26857ecec51249e34a6cad2d643164fd2d4bc75beba2f900b2d"
     },
     {
+      "path": "current-constant-families.json",
+      "bytes": 14676,
+      "sha256": "2997617fe346bb5c00fe26c820d30db7963c7f68f36f2796d4fc6015031995ec"
+    },
+    {
+      "path": "current-construction-markers.json",
+      "bytes": 4319,
+      "sha256": "798208720441d82c3e8a7f317f01abe9af1c2245e296180c7e52ee5cdeb4573e"
+    },
+    {
+      "path": "current-grr.json.gz",
+      "bytes": 8024,
+      "sha256": "8fc04c481de6b48217d1466054b49a5406caeffaf6d93359c57cf32bd8ca6d9d"
+    },
+    {
+      "path": "current-physical-constructions.json.gz",
+      "bytes": 12012,
+      "sha256": "05f4da4f6acf364775160a48ee4acc145cc2ae32083be3496582e94d387da85a"
+    },
+    {
+      "path": "current-polygon-boundaries.json",
+      "bytes": 11547,
+      "sha256": "bba5ceec8afb8e3e900988ff96156135dc71abdf9c786847d49751797e9c68d2"
+    },
+    {
+      "path": "current-shape-idf.json.gz",
+      "bytes": 6808,
+      "sha256": "d8848d271411837cb52a3a95fcd9ef58e30c8b8d1c417d868ec45b4eb9a96377"
+    },
+    {
       "path": "current-usage-profile.json.gz",
       "bytes": 17724,
       "sha256": "0b4a6bd5df2c56ba0b909dbb5a398d692ce78fe7cf2d4345c8df7466e3e4f521"
+    },
+    {
+      "path": "current-utils.json",
+      "bytes": 12856,
+      "sha256": "758772b942ad5eb802c5a6e06550c89f5c5e04cfe48100209ef4898fa8e44263"
     },
     {
       "path": "database-query-oracle.json",
@@ -61,6 +101,11 @@
       "path": "epsimple-constant-values.json",
       "bytes": 16090,
       "sha256": "cec8f2ba0fafcdec17e3faa70c7a033dba0785b4945ea6ac461242c78137e957"
+    },
+    {
+      "path": "epsimple-sources-oracle.json",
+      "bytes": 25873,
+      "sha256": "0cba374f79edcf479663d39cab27da316a9a6292299b4ed2961cb7ee4d92a41e"
     },
     {
       "path": "exterior-floor-average-oracle.json",
@@ -83,9 +128,29 @@
       "sha256": "779c2cefe64644c5de860790a5bd736ddbe25d85a825bd1ab308b2e5d1eb1b84"
     },
     {
+      "path": "hvac-generation.json",
+      "bytes": 39641,
+      "sha256": "23e2a07759abad08c9dabf660c983617908a7a1a6b7ae72e58ce68e34849d181"
+    },
+    {
+      "path": "hvac-plant-names.json",
+      "bytes": 25456,
+      "sha256": "c1c6965c0e418349481b2b086642b2ccbe12e71b61bac5f1dc157ef4677cc21b"
+    },
+    {
+      "path": "hvac-resources-oracle.json",
+      "bytes": 54910,
+      "sha256": "a75e45101fdd32a52421cf64f4ad265731a8a40f25fc53185e68b7cea5ed5fb6"
+    },
+    {
       "path": "hvac-sources-oracle.json",
       "bytes": 77151,
       "sha256": "a9f22a3864506ff28ae7798996a7bf9aabd1ba74bc43b2383e39f4bee05a01ff"
+    },
+    {
+      "path": "hvac-terminals.json",
+      "bytes": 34231,
+      "sha256": "96f5e2509fa3e649a49f5e511443ed12fea59b2bb3a0052d52f2489e154b4d08"
     },
     {
       "path": "idd-26.2.0.schema.json.gz",
@@ -98,9 +163,29 @@
       "sha256": "b6e9116ce3c9eb55e1b8a0bbd286016224aeaf04b81e795d545139486fd44a30"
     },
     {
+      "path": "idragon-capacity-oracle.json",
+      "bytes": 6240,
+      "sha256": "cbabfd0582ebe4df809e2a1aefb7f903034c61e0f52cfb7f3de35a5c968a8ec5"
+    },
+    {
+      "path": "idragon-capacity-profile.idd.gz",
+      "bytes": 35721,
+      "sha256": "337b3931c284220a48ddd4212ea0e2b0188de5aca810f4eb24c55814c1bb488a"
+    },
+    {
       "path": "idragon-fundamentals-oracle.json",
       "bytes": 21569,
       "sha256": "512b7a175607ba45fb4146223ed29402af9b92ac1cbc42cd610493292fc4f39d"
+    },
+    {
+      "path": "idragon-launcher-oracle.json",
+      "bytes": 33209,
+      "sha256": "cb59dd5a2e146e39be6415aa869c374f6bad42a8706ca4607d68f6ba2caf4603"
+    },
+    {
+      "path": "idragon-model-oracle.json",
+      "bytes": 10070,
+      "sha256": "871b8493fed7b5c444e42c0230355b9004cf5de514606a6866c8fc3d2a083491"
     },
     {
       "path": "imugi-append-oracle.json",
@@ -131,6 +216,11 @@
       "path": "metadata.json",
       "bytes": 509,
       "sha256": "52acec6e9ac7cee6690396f878e4a2c96a8cb25e4af3845c40537d414ff5aa0e"
+    },
+    {
+      "path": "model-execution-routes.json",
+      "bytes": 2656,
+      "sha256": "56eafbce0d157c81700430f762c2df66aac63ac02669e5efa207b1092cc4f2e5"
     },
     {
       "path": "model-summaries.json",

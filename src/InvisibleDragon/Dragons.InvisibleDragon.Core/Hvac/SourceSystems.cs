@@ -286,12 +286,15 @@ public sealed class Boiler : SourceSystem
 /// </summary>
 public sealed class DistrictHeating : SourceSystem
 {
+    public const double DefaultSetpointTemperatureCelsius = 120d;
+    public const double DefaultReturnTemperatureCelsius = 65d;
+
     public DistrictHeating(
         EntityId id,
         string name,
         double? nominalCapacityWatts = null,
         double pumpMotorEfficiency = 0.9,
-        double setpointTemperatureCelsius = 120)
+        double setpointTemperatureCelsius = DefaultSetpointTemperatureCelsius)
         : base(id, name)
     {
         NominalCapacityWatts = nominalCapacityWatts is null ? null : DomainGuard.Positive(nominalCapacityWatts.Value, nameof(nominalCapacityWatts));
@@ -337,8 +340,10 @@ public sealed class DistrictHeating : SourceSystem
 /// <summary>A purchased chilled-water supply on a cooling plant loop.</summary>
 public sealed class DistrictCooling : SourceSystem
 {
+    public const double DefaultSetpointTemperatureCelsius = 3d;
+
     public DistrictCooling(EntityId id, string name, double? nominalCapacityWatts = null,
-        double pumpMotorEfficiency = 0.9, double setpointTemperatureCelsius = 3,
+        double pumpMotorEfficiency = 0.9, double setpointTemperatureCelsius = DefaultSetpointTemperatureCelsius,
         string? capacityFractionSchedule = null) : base(id, name)
     {
         NominalCapacityWatts = nominalCapacityWatts is null ? null : DomainGuard.Positive(nominalCapacityWatts.Value, nameof(nominalCapacityWatts));
@@ -351,6 +356,8 @@ public sealed class DistrictCooling : SourceSystem
     public double PumpMotorEfficiency { get; }
     public double SetpointTemperatureCelsius { get; }
     public string? CapacityFractionSchedule { get; }
+    public string InletNodeName => $"{IdfObjectName} Supply Outlet Pipe OutletNode";
+    public string OutletNodeName => $"{IdfObjectName} Demand Inlet Pipe InletNode";
     public override string IdfObjectType => "DistrictCooling";
     public override string IdfObjectName => $"DistrictCooling_named_{Name}";
 
@@ -359,15 +366,13 @@ public sealed class DistrictCooling : SourceSystem
         IReadOnlyList<string>? terminalUnitNames = null)
     {
         DomainGuard.NotNull(context, nameof(context));
-        string inlet = $"{IdfObjectName} Supply Outlet Pipe OutletNode";
-        string outlet = $"{IdfObjectName} Demand Inlet Pipe InletNode";
-        IdfObject component = context.CreateRaw(IdfObjectType, IdfObjectName, inlet, outlet,
+        IdfObject component = context.CreateRaw(IdfObjectType, IdfObjectName, InletNodeName, OutletNodeName,
             NominalCapacityWatts ?? (object)"autosize");
         if (CapacityFractionSchedule is not null)
         {
             component.Add(CapacityFractionSchedule);
         }
-        return CoolingPlantLoopAssembler.CreateCoolingLoop(context, this, component, inlet, outlet,
+        return CoolingPlantLoopAssembler.CreateCoolingLoop(context, this, component, InletNodeName, OutletNodeName,
             PumpMotorEfficiency, SetpointTemperatureCelsius, demandConnections ?? Array.Empty<PlantDemandConnection>());
     }
 }

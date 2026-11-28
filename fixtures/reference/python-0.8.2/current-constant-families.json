@@ -1,0 +1,522 @@
+{
+  "cases": {
+    "AUTOID_PREFIX": {
+      "base": "str",
+      "iteration": [
+        "MATERIAL",
+        "SURFACE_CONSTRUCTION",
+        "FENESTRATION_CONSTRUCTION",
+        "SOURCE_SYSTEM",
+        "SUPPLY_SYSTEM",
+        "HEAT_EXCHANGER",
+        "PV_PANEL",
+        "WIND_TURBINE",
+        "SURFACE",
+        "FENESTRATION",
+        "ZONE",
+        "DAY_SCHEDULE",
+        "RULESET",
+        "SCHEDULE",
+        "PROFILE"
+      ],
+      "members": [
+        {
+          "canonical": "MATERIAL",
+          "name": "MATERIAL",
+          "round_trip": true,
+          "value": "MTRL"
+        },
+        {
+          "canonical": "SURFACE_CONSTRUCTION",
+          "name": "SURFACE_CONSTRUCTION",
+          "round_trip": true,
+          "value": "CTSF"
+        },
+        {
+          "canonical": "FENESTRATION_CONSTRUCTION",
+          "name": "FENESTRATION_CONSTRUCTION",
+          "round_trip": true,
+          "value": "CTFN"
+        },
+        {
+          "canonical": "SOURCE_SYSTEM",
+          "name": "SOURCE_SYSTEM",
+          "round_trip": true,
+          "value": "SRCE"
+        },
+        {
+          "canonical": "SUPPLY_SYSTEM",
+          "name": "SUPPLY_SYSTEM",
+          "round_trip": true,
+          "value": "SUPL"
+        },
+        {
+          "canonical": "HEAT_EXCHANGER",
+          "name": "HEAT_EXCHANGER",
+          "round_trip": true,
+          "value": "ERVT"
+        },
+        {
+          "canonical": "PV_PANEL",
+          "name": "PV_PANEL",
+          "round_trip": true,
+          "value": "PVPN"
+        },
+        {
+          "canonical": "WIND_TURBINE",
+          "name": "WIND_TURBINE",
+          "round_trip": true,
+          "value": "WDTB"
+        },
+        {
+          "canonical": "SURFACE",
+          "name": "SURFACE",
+          "round_trip": true,
+          "value": "SURF"
+        },
+        {
+          "canonical": "FENESTRATION",
+          "name": "FENESTRATION",
+          "round_trip": true,
+          "value": "FNST"
+        },
+        {
+          "canonical": "ZONE",
+          "name": "ZONE",
+          "round_trip": true,
+          "value": "ZONE"
+        },
+        {
+          "canonical": "DAY_SCHEDULE",
+          "name": "DAY_SCHEDULE",
+          "round_trip": true,
+          "value": "DYSC"
+        },
+        {
+          "canonical": "RULESET",
+          "name": "RULESET",
+          "round_trip": true,
+          "value": "RLST"
+        },
+        {
+          "canonical": "SCHEDULE",
+          "name": "SCHEDULE",
+          "round_trip": true,
+          "value": "SCHE"
+        },
+        {
+          "canonical": "PROFILE",
+          "name": "PROFILE",
+          "round_trip": true,
+          "value": "PRFL"
+        }
+      ],
+      "unknown": "ValueError"
+    },
+    "ConvectionHeatTransfer": {
+      "base": "float",
+      "iteration": [
+        "IN",
+        "OUT"
+      ],
+      "members": [
+        {
+          "canonical": "IN",
+          "name": "IN",
+          "round_trip": true,
+          "value": 9.090909090909092
+        },
+        {
+          "canonical": "OUT",
+          "name": "OUT",
+          "round_trip": true,
+          "value": 23.255813953488374
+        }
+      ],
+      "unknown": "ValueError"
+    },
+    "Directory": {
+      "mutable_instance": true,
+      "roles": {
+        "CONSTRUCTION_DIR": {
+          "files": {
+            "construction/construction_regulation_fenestration.csv": "sha256:5b452e853be1c2743f187d151fa424af049584a0968a60839d657e10e391b0c7",
+            "construction/construction_regulation_surface.csv": "sha256:b1c23887ef182f05518570150fd6281b4631fa6ae4fab540625b20a3fd3cb454",
+            "construction/material.csv": "sha256:e7186c4a29ddf1b91195ba86829e4ca49af1f4ee07c59377f6df3b83676614c8"
+          },
+          "role": "src/epsimple/_data/construction"
+        },
+        "PROFILE_DIR": {
+          "files": {
+            "profile/KoreanHoliday.csv": "sha256:edb1742c80d38f1fb704a8f1525aa2578f359a51d4c51143fb0f49280d814fc2",
+            "profile/KoreanUsageProfile.csv": "sha256:7cfdca43321136fe43449772029a860905e7f47d4f625620f3d52115289e0c31",
+            "profile/KoreanUsageProfileExtended.csv": "sha256:585d2a6505596af0d8102397775d46db4983326013810ca59e52043fb1fb08db"
+          },
+          "role": "src/epsimple/_data/profile"
+        },
+        "WEATHER_DATA_DIR": {
+          "files": {},
+          "role": "runtime/Weather/TMY"
+        },
+        "WEATHER_META_DIR": {
+          "files": {
+            "weather/기후지역.csv": "sha256:96d5b26b6ac08bb9b3fa6d3edd89764a13998fa683be2e5ef358a3b0599995c8",
+            "weather/행정구역별기상데이터.csv": "sha256:162af81ee777027500501e18be957261981d798dcc5375e0378a8bb3f1acc0ed"
+          },
+          "role": "src/epsimple/_data/weather"
+        }
+      }
+    },
+    "Directory.CONSTRUCTION_DIR": {
+      "files": {
+        "construction/construction_regulation_fenestration.csv": "sha256:5b452e853be1c2743f187d151fa424af049584a0968a60839d657e10e391b0c7",
+        "construction/construction_regulation_surface.csv": "sha256:b1c23887ef182f05518570150fd6281b4631fa6ae4fab540625b20a3fd3cb454",
+        "construction/material.csv": "sha256:e7186c4a29ddf1b91195ba86829e4ca49af1f4ee07c59377f6df3b83676614c8"
+      },
+      "role": "src/epsimple/_data/construction"
+    },
+    "Directory.PROFILE_DIR": {
+      "files": {
+        "profile/KoreanHoliday.csv": "sha256:edb1742c80d38f1fb704a8f1525aa2578f359a51d4c51143fb0f49280d814fc2",
+        "profile/KoreanUsageProfile.csv": "sha256:7cfdca43321136fe43449772029a860905e7f47d4f625620f3d52115289e0c31",
+        "profile/KoreanUsageProfileExtended.csv": "sha256:585d2a6505596af0d8102397775d46db4983326013810ca59e52043fb1fb08db"
+      },
+      "role": "src/epsimple/_data/profile"
+    },
+    "Directory.WEATHER_DATA_DIR": {
+      "files": {},
+      "role": "runtime/Weather/TMY"
+    },
+    "Directory.WEATHER_META_DIR": {
+      "files": {
+        "weather/기후지역.csv": "sha256:96d5b26b6ac08bb9b3fa6d3edd89764a13998fa683be2e5ef358a3b0599995c8",
+        "weather/행정구역별기상데이터.csv": "sha256:162af81ee777027500501e18be957261981d798dcc5375e0378a8bb3f1acc0ed"
+      },
+      "role": "src/epsimple/_data/weather"
+    },
+    "PackageInfo": {
+      "mutable_instance": true,
+      "name": "epsimple",
+      "runtime": [
+        3,
+        12
+      ],
+      "version": [
+        0,
+        8,
+        2
+      ]
+    },
+    "PackageInfo.NAME": {
+      "name": "epsimple"
+    },
+    "PackageInfo.REQUIRED_PYTHON": {
+      "runtime_meets_requirement": true,
+      "version": [
+        3,
+        12
+      ]
+    },
+    "Site2CO2": {
+      "base": "float",
+      "iteration": [
+        "ELECTRICITY",
+        "NATURALGAS",
+        "LPG",
+        "OIL",
+        "BIOMASS",
+        "DISTRICTHEATING",
+        "DISTRICTCOOLING"
+      ],
+      "members": [
+        {
+          "canonical": "ELECTRICITY",
+          "name": "ELECTRICITY",
+          "round_trip": true,
+          "value": 0.4541
+        },
+        {
+          "canonical": "NATURALGAS",
+          "name": "NATURALGAS",
+          "round_trip": true,
+          "value": 0.2024
+        },
+        {
+          "canonical": "LPG",
+          "name": "LPG",
+          "round_trip": true,
+          "value": 0.2326
+        },
+        {
+          "canonical": "OIL",
+          "name": "OIL",
+          "round_trip": true,
+          "value": 0.2603
+        },
+        {
+          "canonical": "BIOMASS",
+          "name": "BIOMASS",
+          "round_trip": true,
+          "value": 0.0271
+        },
+        {
+          "canonical": "DISTRICTHEATING",
+          "name": "DISTRICTHEATING",
+          "round_trip": true,
+          "value": 0.1358
+        },
+        {
+          "canonical": "DISTRICTCOOLING",
+          "name": "DISTRICTCOOLING",
+          "round_trip": true,
+          "value": 0.1054
+        }
+      ],
+      "unknown": "ValueError"
+    },
+    "Site2Cost": {
+      "base": "float",
+      "iteration": [
+        "ELECTRICITY",
+        "NATURALGAS",
+        "LPG",
+        "OIL",
+        "BIOMASS",
+        "DISTRICTHEATING",
+        "DISTRICTCOOLING"
+      ],
+      "members": [
+        {
+          "canonical": "ELECTRICITY",
+          "name": "ELECTRICITY",
+          "round_trip": true,
+          "value": 162.92
+        },
+        {
+          "canonical": "NATURALGAS",
+          "name": "NATURALGAS",
+          "round_trip": true,
+          "value": 78.12
+        },
+        {
+          "canonical": "LPG",
+          "name": "LPG",
+          "round_trip": true,
+          "value": 184.89
+        },
+        {
+          "canonical": "OIL",
+          "name": "OIL",
+          "round_trip": true,
+          "value": 141.92
+        },
+        {
+          "canonical": "BIOMASS",
+          "name": "BIOMASS",
+          "round_trip": true,
+          "value": 212.78
+        },
+        {
+          "canonical": "DISTRICTHEATING",
+          "name": "DISTRICTHEATING",
+          "round_trip": true,
+          "value": 94.98
+        },
+        {
+          "canonical": "DISTRICTCOOLING",
+          "name": "DISTRICTCOOLING",
+          "round_trip": true,
+          "value": 89.58
+        }
+      ],
+      "unknown": "ValueError"
+    },
+    "Site2Source": {
+      "base": "float",
+      "iteration": [
+        "ELECTRICITY",
+        "NATURALGAS",
+        "DISTRICTHEATING",
+        "DISTRICTCOOLING"
+      ],
+      "members": [
+        {
+          "canonical": "ELECTRICITY",
+          "name": "ELECTRICITY",
+          "round_trip": true,
+          "value": 2.75
+        },
+        {
+          "canonical": "NATURALGAS",
+          "name": "NATURALGAS",
+          "round_trip": true,
+          "value": 1.1
+        },
+        {
+          "canonical": "NATURALGAS",
+          "name": "LPG",
+          "round_trip": true,
+          "value": 1.1
+        },
+        {
+          "canonical": "NATURALGAS",
+          "name": "OIL",
+          "round_trip": true,
+          "value": 1.1
+        },
+        {
+          "canonical": "NATURALGAS",
+          "name": "BIOMASS",
+          "round_trip": true,
+          "value": 1.1
+        },
+        {
+          "canonical": "DISTRICTHEATING",
+          "name": "DISTRICTHEATING",
+          "round_trip": true,
+          "value": 0.728
+        },
+        {
+          "canonical": "DISTRICTCOOLING",
+          "name": "DISTRICTCOOLING",
+          "round_trip": true,
+          "value": 0.937
+        }
+      ],
+      "unknown": "ValueError"
+    },
+    "SpecialTag": {
+      "base": "str",
+      "iteration": [
+        "RESERVED",
+        "SPECIAL",
+        "DB",
+        "CLONE",
+        "FLIP",
+        "COOLROOF"
+      ],
+      "members": [
+        {
+          "canonical": "RESERVED",
+          "name": "RESERVED",
+          "round_trip": true,
+          "value": "@"
+        },
+        {
+          "canonical": "SPECIAL",
+          "name": "SPECIAL",
+          "round_trip": true,
+          "value": "SPECIAL"
+        },
+        {
+          "canonical": "DB",
+          "name": "DB",
+          "round_trip": true,
+          "value": "FROM_DB"
+        },
+        {
+          "canonical": "CLONE",
+          "name": "CLONE",
+          "round_trip": true,
+          "value": "CLONE_OF"
+        },
+        {
+          "canonical": "FLIP",
+          "name": "FLIP",
+          "round_trip": true,
+          "value": "REVERSED"
+        },
+        {
+          "canonical": "COOLROOF",
+          "name": "COOLROOF",
+          "round_trip": true,
+          "value": "FOR_COOLROOF"
+        }
+      ],
+      "unknown": "ValueError"
+    },
+    "Unit": {
+      "base": "float",
+      "iteration": [
+        "MM_TO_M",
+        "M_TO_MM",
+        "FRACTION_TO_PERCENT",
+        "PERCENT_TO_FRACTION",
+        "ACH50_TO_ACH",
+        "M3_PER_S_TO_CMH",
+        "CMH_TO_M3_PER_S"
+      ],
+      "members": [
+        {
+          "canonical": "MM_TO_M",
+          "name": "MM_TO_M",
+          "round_trip": true,
+          "value": 0.001
+        },
+        {
+          "canonical": "M_TO_MM",
+          "name": "M_TO_MM",
+          "round_trip": true,
+          "value": 1000.0
+        },
+        {
+          "canonical": "FRACTION_TO_PERCENT",
+          "name": "FRACTION_TO_PERCENT",
+          "round_trip": true,
+          "value": 100.0
+        },
+        {
+          "canonical": "PERCENT_TO_FRACTION",
+          "name": "PERCENT_TO_FRACTION",
+          "round_trip": true,
+          "value": 0.01
+        },
+        {
+          "canonical": "MM_TO_M",
+          "name": "W_TO_KW",
+          "round_trip": true,
+          "value": 0.001
+        },
+        {
+          "canonical": "ACH50_TO_ACH",
+          "name": "ACH50_TO_ACH",
+          "round_trip": true,
+          "value": 0.07
+        },
+        {
+          "canonical": "M3_PER_S_TO_CMH",
+          "name": "M3_PER_S_TO_CMH",
+          "round_trip": true,
+          "value": 3600.0
+        },
+        {
+          "canonical": "CMH_TO_M3_PER_S",
+          "name": "CMH_TO_M3_PER_S",
+          "round_trip": true,
+          "value": 0.0002777777777777778
+        }
+      ],
+      "unknown": "ValueError"
+    }
+  },
+  "schema": "dragons.python-reference.current-constant-families.v1",
+  "source": "src/epsimple/constants.py",
+  "symbols": {
+    "AUTOID_PREFIX": "sha256:9a7c270abf554af2ac0d3455101382eca02debe8c0b23e6f8c3f8a465bb32355",
+    "ConvectionHeatTransfer": "sha256:2d68c0fd189f85734d82a18e0312c03fda9f734cdcf7b3d72bf2d3e356c29577",
+    "Directory": "sha256:5b876ad7fd9b11f66cc01ecb6c43d4e143b6f0258ba070c02551d968dd68aaf6",
+    "Directory.CONSTRUCTION_DIR": "sha256:91c573a02d0e3b2d93a1271fbe1c3ddb5d4d10c04083707c799fa1503f5b3dea",
+    "Directory.PROFILE_DIR": "sha256:f65d5eaefa2bc1cbb6f0c9b5904624194a1551f48e7966c7973d35526bad4fa6",
+    "Directory.WEATHER_DATA_DIR": "sha256:8a5bf6543c4f0db98ee0169deb7dfddd4c126e34d52aa67b512136dc3e8bcd01",
+    "Directory.WEATHER_META_DIR": "sha256:15e81d1d4205ffe651af323c3cc7352255847972301ad1753fd3d8d5098dc260",
+    "PackageInfo": "sha256:aaf5b98d4a7dc29f83b698f1fb2881b7bb258885bd2aaf17a53b6da902d1eda1",
+    "PackageInfo.NAME": "sha256:537c8c3bc3c2d48105e8e6c453208e725f985ac9d84f87e5f66c094ea5696cad",
+    "PackageInfo.REQUIRED_PYTHON": "sha256:cf74d0eb707a3668aa515bdd31d767109337841bcf28f03b96c6e9264d9407a4",
+    "Site2CO2": "sha256:9ff40d942ec30fa90a8b95e5d24205d33eea26afc4e143ee8457bf440b0a6270",
+    "Site2Cost": "sha256:0f8750781047825eb5c4eea60e058821a61701bf39a930e8a78f9a31e2c9566e",
+    "Site2Source": "sha256:763a14c74718b1386a9ddc7a5c0f06ebb769ac08391365d917d1042965292e9d",
+    "SpecialTag": "sha256:b850c5eb503a78db6ad47db684f0b1bbd9d531b6de97596c497d42508fa9636f",
+    "Unit": "sha256:82eeceb9e427512d5ed45c6139c5fb92859289547ded26e7e410b3be3f591b70"
+  },
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b"
+}

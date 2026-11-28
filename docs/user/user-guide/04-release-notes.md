@@ -1,6 +1,6 @@
 # Release notes
 
-## 0.2.0 — Local test candidate
+## 0.2.0
 
 Both Dragon products target EPlusSimple/IDragon 0.8.2 at upstream commit
 `36bdd95b`. EnergyPlus moves from 24.2.0 to 26.2.0, build `4bd7a1f26f`.
@@ -10,6 +10,8 @@ Both Dragon products target EPlusSimple/IDragon 0.8.2 at upstream commit
   It continues to read earlier GRM and GRR files.
 - `Run SimpleDragon` can calculate ideal-load demand alongside energy use.
   GRR output includes monthly demand, district energy and biomass.
+- Monthly demand retains its original precision until GRR serialization. Domestic
+  hot-water totals use the same accumulation and rounding order as EPlusSimple.
 - The components support wind turbines, district heating and cooling,
   steam boilers and DX indoor units. The revised model conversion includes
   radiant floor construction and solar orientation.

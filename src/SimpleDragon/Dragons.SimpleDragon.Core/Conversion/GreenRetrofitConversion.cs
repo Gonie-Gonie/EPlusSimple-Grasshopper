@@ -176,6 +176,14 @@ public sealed class GreenRetrofitConversionResult
 /// </summary>
 public static class GreenRetrofitConverter
 {
+    /// <summary>Convert one source specification independently of its consuming zones.</summary>
+    public static DragonHvacSource ToDragon(this SourceSystem source) =>
+        Converter.CreateSource(source ?? throw new ArgumentNullException(nameof(source)));
+
+    public static DragonFuel ToDragon(this FuelType fuel) => Converter.ConvertFuel(fuel);
+
+    public static DragonCompressorType ToDragon(this CompressorType compressor) => Converter.ConvertCompressor(compressor);
+
     public static GreenRetrofitConversionResult Convert(
         GreenRetrofitModel model,
         GreenRetrofitConversionOptions? options = null)
@@ -761,16 +769,11 @@ public static class GreenRetrofitConverter
                 return existing;
             }
 
-            Material gypsum = _options.Database.Materials.Find("gypsumboard").Require();
-            Material glassWool = _options.Database.Materials.Find("glasswool").Require();
+            SurfaceConstruction wall = SurfaceConstruction.CreateDefaultInnerWall(_options.Database.Materials);
+            string[] names = { "DefaultInnerWall:Gypsum:Outside", "DefaultInnerWall:GlassWool", "DefaultInnerWall:Gypsum:Inside" };
             var construction = new DragonConstruction(
                 DefaultInnerWallName,
-                new[]
-                {
-                    ConvertLayer(gypsum, 0.0125d, "DefaultInnerWall:Gypsum:Outside"),
-                    ConvertLayer(glassWool, 0.05d, "DefaultInnerWall:GlassWool"),
-                    ConvertLayer(gypsum, 0.0125d, "DefaultInnerWall:Gypsum:Inside"),
-                });
+                wall.Layers.Select((layer, index) => ConvertLayer(layer.Material, layer.Thickness, names[index])));
             _constructions.Add(DefaultInnerWallName, construction);
             return construction;
         }
@@ -1535,7 +1538,14 @@ public static class GreenRetrofitConverter
                 return existing;
             }
 
-            DragonHvacSource? converted;
+            DragonHvacSource converted = source.ToDragon();
+            _sources.Add(source.Id.Value, converted);
+            return converted;
+        }
+
+        internal static DragonHvacSource CreateSource(SourceSystem source)
+        {
+            DragonHvacSource converted;
             switch (source.Type)
             {
                 case SourceSystemType.HeatPump:
@@ -1613,11 +1623,10 @@ public static class GreenRetrofitConverter
                     throw new ArgumentOutOfRangeException(nameof(source));
             }
 
-            _sources.Add(source.Id.Value, converted);
             return converted;
         }
 
-        private static DragonCompressorType ConvertCompressor(CompressorType? compressor)
+        internal static DragonCompressorType ConvertCompressor(CompressorType? compressor)
         {
             return compressor switch
             {
@@ -1714,7 +1723,7 @@ public static class GreenRetrofitConverter
                 panel.Efficiency);
         }
 
-        private static DragonFuel ConvertFuel(FuelType? fuel)
+        internal static DragonFuel ConvertFuel(FuelType? fuel)
         {
             return fuel switch
             {

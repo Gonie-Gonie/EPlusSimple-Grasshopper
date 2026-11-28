@@ -1,0 +1,120 @@
+{
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "file": "fixtures/simple-dragon/0.8.2/grm/ASHRAE 140 modified.grm",
+  "modes": {
+    "demand": {
+      "Zone": [
+        "ZONE-0x000000"
+      ],
+      "BuildingSurface:Detailed": [
+        "SURF-0x000000",
+        "SURF-0x000001",
+        "SURF-0x000002",
+        "SURF-0x000003",
+        "SURF-0x000004",
+        "SURF-0x000005"
+      ],
+      "FenestrationSurface:Detailed": [],
+      "Window": [
+        "FNST-0x000000",
+        "FNST-0x000001"
+      ],
+      "Door": [],
+      "ZoneHVAC:IdealLoadsAirSystem": [],
+      "ZoneHVAC:TerminalUnit:VariableRefrigerantFlow": [],
+      "Output:Table:Monthly": [
+        "ElectricityBalanceMonthly",
+        "EPS_DISTRICT_MONTHLY",
+        "EPS_DEMAND_MONTHLY"
+      ]
+    },
+    "use": {
+      "Zone": [
+        "ZONE-0x000000"
+      ],
+      "BuildingSurface:Detailed": [
+        "SURF-0x000000",
+        "SURF-0x000001",
+        "SURF-0x000002",
+        "SURF-0x000003",
+        "SURF-0x000004",
+        "SURF-0x000005"
+      ],
+      "FenestrationSurface:Detailed": [],
+      "Window": [
+        "FNST-0x000000",
+        "FNST-0x000001"
+      ],
+      "Door": [],
+      "ZoneHVAC:IdealLoadsAirSystem": [],
+      "ZoneHVAC:TerminalUnit:VariableRefrigerantFlow": [
+        "DXIndoorUnit_named_SUPL-0x000000_for_ZONE-0x000000"
+      ],
+      "Output:Table:Monthly": [
+        "ElectricityBalanceMonthly",
+        "EPS_DISTRICT_MONTHLY"
+      ]
+    }
+  },
+  "runs": [
+    {
+      "requested": true,
+      "calls": [
+        {
+          "mode": "demand",
+          "weather": "KOR_SO_Seoul.WS.471080_TMYx.2009-2023.epw"
+        },
+        {
+          "mode": "use",
+          "weather": "KOR_SO_Seoul.WS.471080_TMYx.2009-2023.epw"
+        }
+      ],
+      "has_demand": true,
+      "has_use": true
+    },
+    {
+      "requested": false,
+      "calls": [
+        {
+          "mode": "use",
+          "weather": "KOR_SO_Seoul.WS.471080_TMYx.2009-2023.epw"
+        }
+      ],
+      "has_demand": false,
+      "has_use": true
+    }
+  ],
+  "diagnostics": [
+    {
+      "rows": null,
+      "message": "EP ERROR파일조차 생성되지 않음."
+    },
+    {
+      "rows": [
+        [
+          "Warning",
+          "ignored"
+        ]
+      ],
+      "message": "===EnergyPlusError===\n"
+    },
+    {
+      "rows": [
+        [
+          "Warning",
+          "ignored"
+        ],
+        [
+          "Severe",
+          "load invalid"
+        ],
+        [
+          "Fatal",
+          "cannot continue"
+        ]
+      ],
+      "message": "===EnergyPlusError===\nload invalid\ncannot continue"
+    }
+  ],
+  "invalid_address": "InvalidAddressError"
+}

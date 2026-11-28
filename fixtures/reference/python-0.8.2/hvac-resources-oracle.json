@@ -1,0 +1,1669 @@
+{
+  "schema": "dragons.python-reference.main-hvac-resources.v1",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "source": "src/epsimple/core/hvac.py",
+  "source_sha256": "sha256:97b7e3e9caa698b1d965aecf96e1fd7913d54ea9250422866c7d7301552b99fb",
+  "source_resources": {
+    "heatpump": {
+      "name": "heatpump",
+      "id": "SRCE-resource-heatpump",
+      "fuel_type": "electricity"
+    },
+    "boiler": {
+      "name": "boiler",
+      "id": "SRCE-resource-boiler",
+      "fuel_type": "natural_gas"
+    },
+    "chiller": {
+      "name": "chiller",
+      "id": "SRCE-resource-chiller",
+      "compressor_type": "turbo",
+      "coolingtower_type": "open",
+      "coolingtower_control": "single-speed"
+    },
+    "absorption_chiller": {
+      "name": "absorption_chiller",
+      "id": "SRCE-resource-absorption_chiller",
+      "fuel_type": "oil"
+    },
+    "steam_boiler": {
+      "name": "steam_boiler",
+      "id": "SRCE-resource-steam_boiler",
+      "fuel_type": "natural_gas"
+    },
+    "district_heating": {
+      "name": "district_heating",
+      "id": "SRCE-resource-district_heating"
+    },
+    "district_cooling": {
+      "name": "district_cooling",
+      "id": "SRCE-resource-district_cooling"
+    }
+  },
+  "groups": [
+    {
+      "group": "supply_systems",
+      "tag": "dx_indoor_unit",
+      "class": "DXIndoorUnit",
+      "fields": [
+        "ID",
+        "source",
+        "heatable",
+        "coolable"
+      ],
+      "symbols": {
+        "DXIndoorUnit.from_json": "sha256:941cfc22dd61155802fe68ce687f9db8f5b283608f56fbc3c404af11b6ba246c",
+        "DXIndoorUnit.ID": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2",
+        "DXIndoorUnit.source": "sha256:ef79e1d5dc6f6eaf3bf77fb3dbc3448b90e7460cfac7d82976d7a78024e337a8"
+      },
+      "cases": [
+        {
+          "case": "heatpump",
+          "input": {
+            "id": "resource-dx_indoor_unit-heatpump",
+            "name": "Resource dx_indoor_unit heatpump",
+            "source_system_id": "SRCE-resource-heatpump"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource dx_indoor_unit heatpump",
+            "ID": "resource-dx_indoor_unit-heatpump",
+            "source": "SRCE-resource-heatpump",
+            "heatable": true,
+            "coolable": true
+          }
+        },
+        {
+          "case": "boiler",
+          "input": {
+            "id": "resource-dx_indoor_unit-boiler",
+            "name": "Resource dx_indoor_unit boiler",
+            "source_system_id": "SRCE-resource-boiler"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "chiller",
+          "input": {
+            "id": "resource-dx_indoor_unit-chiller",
+            "name": "Resource dx_indoor_unit chiller",
+            "source_system_id": "SRCE-resource-chiller"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "absorption_chiller",
+          "input": {
+            "id": "resource-dx_indoor_unit-absorption_chiller",
+            "name": "Resource dx_indoor_unit absorption_chiller",
+            "source_system_id": "SRCE-resource-absorption_chiller"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "steam_boiler",
+          "input": {
+            "id": "resource-dx_indoor_unit-steam_boiler",
+            "name": "Resource dx_indoor_unit steam_boiler",
+            "source_system_id": "SRCE-resource-steam_boiler"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "district_heating",
+          "input": {
+            "id": "resource-dx_indoor_unit-district_heating",
+            "name": "Resource dx_indoor_unit district_heating",
+            "source_system_id": "SRCE-resource-district_heating"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "district_cooling",
+          "input": {
+            "id": "resource-dx_indoor_unit-district_cooling",
+            "name": "Resource dx_indoor_unit district_cooling",
+            "source_system_id": "SRCE-resource-district_cooling"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "missing",
+          "input": {
+            "id": "resource-dx_indoor_unit-missing",
+            "name": "Resource dx_indoor_unit missing"
+          },
+          "accepted": false,
+          "error": "AttributeError"
+        },
+        {
+          "case": "unknown",
+          "input": {
+            "id": "resource-dx_indoor_unit-unknown",
+            "name": "Resource dx_indoor_unit unknown",
+            "source_system_id": "missing-source"
+          },
+          "accepted": false,
+          "error": "KeyError"
+        }
+      ]
+    },
+    {
+      "group": "supply_systems",
+      "tag": "fan_coil_unit",
+      "class": "FanCoilUnit",
+      "fields": [
+        "ID",
+        "source",
+        "heatable",
+        "coolable"
+      ],
+      "symbols": {
+        "FanCoilUnit.from_json": "sha256:4e773b8a6d49b9bc66097044489d7cd39d0c66cfea71b52b45c916c18a9e7b35",
+        "FanCoilUnit.ID": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2",
+        "FanCoilUnit.source": "sha256:ef79e1d5dc6f6eaf3bf77fb3dbc3448b90e7460cfac7d82976d7a78024e337a8"
+      },
+      "cases": [
+        {
+          "case": "heatpump",
+          "input": {
+            "id": "resource-fan_coil_unit-heatpump",
+            "name": "Resource fan_coil_unit heatpump",
+            "source_system_id": "SRCE-resource-heatpump"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "boiler",
+          "input": {
+            "id": "resource-fan_coil_unit-boiler",
+            "name": "Resource fan_coil_unit boiler",
+            "source_system_id": "SRCE-resource-boiler"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource fan_coil_unit boiler",
+            "ID": "resource-fan_coil_unit-boiler",
+            "source": "SRCE-resource-boiler",
+            "heatable": true,
+            "coolable": false
+          }
+        },
+        {
+          "case": "chiller",
+          "input": {
+            "id": "resource-fan_coil_unit-chiller",
+            "name": "Resource fan_coil_unit chiller",
+            "source_system_id": "SRCE-resource-chiller"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource fan_coil_unit chiller",
+            "ID": "resource-fan_coil_unit-chiller",
+            "source": "SRCE-resource-chiller",
+            "heatable": false,
+            "coolable": true
+          }
+        },
+        {
+          "case": "absorption_chiller",
+          "input": {
+            "id": "resource-fan_coil_unit-absorption_chiller",
+            "name": "Resource fan_coil_unit absorption_chiller",
+            "source_system_id": "SRCE-resource-absorption_chiller"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource fan_coil_unit absorption_chiller",
+            "ID": "resource-fan_coil_unit-absorption_chiller",
+            "source": "SRCE-resource-absorption_chiller",
+            "heatable": false,
+            "coolable": true
+          }
+        },
+        {
+          "case": "steam_boiler",
+          "input": {
+            "id": "resource-fan_coil_unit-steam_boiler",
+            "name": "Resource fan_coil_unit steam_boiler",
+            "source_system_id": "SRCE-resource-steam_boiler"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "district_heating",
+          "input": {
+            "id": "resource-fan_coil_unit-district_heating",
+            "name": "Resource fan_coil_unit district_heating",
+            "source_system_id": "SRCE-resource-district_heating"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource fan_coil_unit district_heating",
+            "ID": "resource-fan_coil_unit-district_heating",
+            "source": "SRCE-resource-district_heating",
+            "heatable": true,
+            "coolable": false
+          }
+        },
+        {
+          "case": "district_cooling",
+          "input": {
+            "id": "resource-fan_coil_unit-district_cooling",
+            "name": "Resource fan_coil_unit district_cooling",
+            "source_system_id": "SRCE-resource-district_cooling"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource fan_coil_unit district_cooling",
+            "ID": "resource-fan_coil_unit-district_cooling",
+            "source": "SRCE-resource-district_cooling",
+            "heatable": false,
+            "coolable": true
+          }
+        },
+        {
+          "case": "missing",
+          "input": {
+            "id": "resource-fan_coil_unit-missing",
+            "name": "Resource fan_coil_unit missing"
+          },
+          "accepted": false,
+          "error": "AttributeError"
+        },
+        {
+          "case": "unknown",
+          "input": {
+            "id": "resource-fan_coil_unit-unknown",
+            "name": "Resource fan_coil_unit unknown",
+            "source_system_id": "missing-source"
+          },
+          "accepted": false,
+          "error": "KeyError"
+        }
+      ]
+    },
+    {
+      "group": "supply_systems",
+      "tag": "radiator",
+      "class": "Radiator",
+      "fields": [
+        "ID",
+        "source",
+        "heatable",
+        "coolable",
+        "capacity"
+      ],
+      "symbols": {
+        "Radiator.from_json": "sha256:349b941b7fb11e3009624a5a75e0707deecd733bacc496f50312779251f5ddf8",
+        "Radiator.ID": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2",
+        "Radiator.source": "sha256:ef79e1d5dc6f6eaf3bf77fb3dbc3448b90e7460cfac7d82976d7a78024e337a8",
+        "Radiator.capacity": "sha256:d699d5f1b04af7405ec421c7c72d1c1425f40bd007065cbec301d1ea9c5bffcb"
+      },
+      "cases": [
+        {
+          "case": "heatpump",
+          "input": {
+            "id": "resource-radiator-heatpump",
+            "name": "Resource radiator heatpump",
+            "source_system_id": "SRCE-resource-heatpump"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "boiler",
+          "input": {
+            "id": "resource-radiator-boiler",
+            "name": "Resource radiator boiler",
+            "source_system_id": "SRCE-resource-boiler"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource radiator boiler",
+            "ID": "resource-radiator-boiler",
+            "source": "SRCE-resource-boiler",
+            "heatable": true,
+            "coolable": false,
+            "capacity": null
+          }
+        },
+        {
+          "case": "chiller",
+          "input": {
+            "id": "resource-radiator-chiller",
+            "name": "Resource radiator chiller",
+            "source_system_id": "SRCE-resource-chiller"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "absorption_chiller",
+          "input": {
+            "id": "resource-radiator-absorption_chiller",
+            "name": "Resource radiator absorption_chiller",
+            "source_system_id": "SRCE-resource-absorption_chiller"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "steam_boiler",
+          "input": {
+            "id": "resource-radiator-steam_boiler",
+            "name": "Resource radiator steam_boiler",
+            "source_system_id": "SRCE-resource-steam_boiler"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource radiator steam_boiler",
+            "ID": "resource-radiator-steam_boiler",
+            "source": "SRCE-resource-steam_boiler",
+            "heatable": true,
+            "coolable": false,
+            "capacity": null
+          }
+        },
+        {
+          "case": "district_heating",
+          "input": {
+            "id": "resource-radiator-district_heating",
+            "name": "Resource radiator district_heating",
+            "source_system_id": "SRCE-resource-district_heating"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource radiator district_heating",
+            "ID": "resource-radiator-district_heating",
+            "source": "SRCE-resource-district_heating",
+            "heatable": true,
+            "coolable": false,
+            "capacity": null
+          }
+        },
+        {
+          "case": "district_cooling",
+          "input": {
+            "id": "resource-radiator-district_cooling",
+            "name": "Resource radiator district_cooling",
+            "source_system_id": "SRCE-resource-district_cooling"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "missing",
+          "input": {
+            "id": "resource-radiator-missing",
+            "name": "Resource radiator missing"
+          },
+          "accepted": false,
+          "error": "AttributeError"
+        },
+        {
+          "case": "unknown",
+          "input": {
+            "id": "resource-radiator-unknown",
+            "name": "Resource radiator unknown",
+            "source_system_id": "missing-source"
+          },
+          "accepted": false,
+          "error": "KeyError"
+        },
+        {
+          "case": "capacity-0",
+          "input": {
+            "id": "resource-radiator-capacity-0",
+            "name": "Resource radiator capacity-0",
+            "source_system_id": "SRCE-resource-steam_boiler",
+            "capacity_heating": null
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource radiator capacity-0",
+            "ID": "resource-radiator-capacity-0",
+            "source": "SRCE-resource-steam_boiler",
+            "heatable": true,
+            "coolable": false,
+            "capacity": null
+          }
+        },
+        {
+          "case": "capacity-1",
+          "input": {
+            "id": "resource-radiator-capacity-1",
+            "name": "Resource radiator capacity-1",
+            "source_system_id": "SRCE-resource-steam_boiler",
+            "capacity_heating": 0
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "capacity-2",
+          "input": {
+            "id": "resource-radiator-capacity-2",
+            "name": "Resource radiator capacity-2",
+            "source_system_id": "SRCE-resource-steam_boiler",
+            "capacity_heating": -1.25
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "capacity-3",
+          "input": {
+            "id": "resource-radiator-capacity-3",
+            "name": "Resource radiator capacity-3",
+            "source_system_id": "SRCE-resource-steam_boiler",
+            "capacity_heating": 0.5
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource radiator capacity-3",
+            "ID": "resource-radiator-capacity-3",
+            "source": "SRCE-resource-steam_boiler",
+            "heatable": true,
+            "coolable": false,
+            "capacity": 0.5
+          }
+        },
+        {
+          "case": "capacity-4",
+          "input": {
+            "id": "resource-radiator-capacity-4",
+            "name": "Resource radiator capacity-4",
+            "source_system_id": "SRCE-resource-steam_boiler",
+            "capacity_heating": 4200.75
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource radiator capacity-4",
+            "ID": "resource-radiator-capacity-4",
+            "source": "SRCE-resource-steam_boiler",
+            "heatable": true,
+            "coolable": false,
+            "capacity": 4200.75
+          }
+        }
+      ]
+    },
+    {
+      "group": "supply_systems",
+      "tag": "electric_radiator",
+      "class": "ElectricRadiator",
+      "fields": [
+        "ID",
+        "source",
+        "heatable",
+        "coolable",
+        "capacity"
+      ],
+      "symbols": {
+        "ElectricRadiator.from_json": "sha256:20bd3338f7cc185c10800f70fd4ddb46812fc5c886d8f3538f6eeae20fba1567",
+        "ElectricRadiator.ID": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2",
+        "ElectricRadiator.source": "sha256:b14aeb3a49b0c8bd8dfbe0581a0b1f67b12b366048d074b52786dcd726847fc7",
+        "ElectricRadiator.capacity": "sha256:09cfea01a6a157d670e72cbe6db8f4f9d2dd5e6af6c77dd69c4cff1fe8f6d4e1"
+      },
+      "cases": [
+        {
+          "case": "standalone",
+          "input": {
+            "id": "resource-electric_radiator-standalone",
+            "name": "Resource electric_radiator standalone"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource electric_radiator standalone",
+            "ID": "resource-electric_radiator-standalone",
+            "source": null,
+            "heatable": true,
+            "coolable": false,
+            "capacity": null
+          }
+        },
+        {
+          "case": "second-product",
+          "input": {
+            "id": "resource-electric_radiator-second-product",
+            "name": "Resource electric_radiator second-product",
+            "description": "Independent electric terminal"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource electric_radiator second-product",
+            "ID": "resource-electric_radiator-second-product",
+            "source": null,
+            "heatable": true,
+            "coolable": false,
+            "capacity": null
+          }
+        },
+        {
+          "case": "capacity-0",
+          "input": {
+            "id": "resource-electric_radiator-capacity-0",
+            "name": "Resource electric_radiator capacity-0",
+            "capacity_heating": null
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource electric_radiator capacity-0",
+            "ID": "resource-electric_radiator-capacity-0",
+            "source": null,
+            "heatable": true,
+            "coolable": false,
+            "capacity": null
+          }
+        },
+        {
+          "case": "capacity-1",
+          "input": {
+            "id": "resource-electric_radiator-capacity-1",
+            "name": "Resource electric_radiator capacity-1",
+            "capacity_heating": 0
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "capacity-2",
+          "input": {
+            "id": "resource-electric_radiator-capacity-2",
+            "name": "Resource electric_radiator capacity-2",
+            "capacity_heating": -1.25
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "capacity-3",
+          "input": {
+            "id": "resource-electric_radiator-capacity-3",
+            "name": "Resource electric_radiator capacity-3",
+            "capacity_heating": 0.5
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource electric_radiator capacity-3",
+            "ID": "resource-electric_radiator-capacity-3",
+            "source": null,
+            "heatable": true,
+            "coolable": false,
+            "capacity": 0.5
+          }
+        },
+        {
+          "case": "capacity-4",
+          "input": {
+            "id": "resource-electric_radiator-capacity-4",
+            "name": "Resource electric_radiator capacity-4",
+            "capacity_heating": 4200.75
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource electric_radiator capacity-4",
+            "ID": "resource-electric_radiator-capacity-4",
+            "source": null,
+            "heatable": true,
+            "coolable": false,
+            "capacity": 4200.75
+          }
+        }
+      ]
+    },
+    {
+      "group": "supply_systems",
+      "tag": "radiant_floor",
+      "class": "RadiantFloor",
+      "fields": [
+        "ID",
+        "source",
+        "heatable",
+        "coolable"
+      ],
+      "symbols": {
+        "RadiantFloor.from_json": "sha256:a3c19218d4a8a9106ef202bc83d5344709b7e5935967766c107b2595dae20733",
+        "RadiantFloor.ID": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2",
+        "RadiantFloor.source": "sha256:ef79e1d5dc6f6eaf3bf77fb3dbc3448b90e7460cfac7d82976d7a78024e337a8",
+        "RadiantFloor.heatable": "sha256:0b60e64a309323590a641eb4ac517d15891d836f48176947c1f7a8df43d244db",
+        "RadiantFloor.coolable": "sha256:b81ea250ac6244b33580b16bb18b30bf835ce33f4b947ae01243d866f94d9795"
+      },
+      "cases": [
+        {
+          "case": "heatpump",
+          "input": {
+            "id": "resource-radiant_floor-heatpump",
+            "name": "Resource radiant_floor heatpump",
+            "source_system_id": "SRCE-resource-heatpump"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "boiler",
+          "input": {
+            "id": "resource-radiant_floor-boiler",
+            "name": "Resource radiant_floor boiler",
+            "source_system_id": "SRCE-resource-boiler"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource radiant_floor boiler",
+            "ID": "resource-radiant_floor-boiler",
+            "source": "SRCE-resource-boiler",
+            "heatable": true,
+            "coolable": false
+          }
+        },
+        {
+          "case": "chiller",
+          "input": {
+            "id": "resource-radiant_floor-chiller",
+            "name": "Resource radiant_floor chiller",
+            "source_system_id": "SRCE-resource-chiller"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "absorption_chiller",
+          "input": {
+            "id": "resource-radiant_floor-absorption_chiller",
+            "name": "Resource radiant_floor absorption_chiller",
+            "source_system_id": "SRCE-resource-absorption_chiller"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "steam_boiler",
+          "input": {
+            "id": "resource-radiant_floor-steam_boiler",
+            "name": "Resource radiant_floor steam_boiler",
+            "source_system_id": "SRCE-resource-steam_boiler"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "district_heating",
+          "input": {
+            "id": "resource-radiant_floor-district_heating",
+            "name": "Resource radiant_floor district_heating",
+            "source_system_id": "SRCE-resource-district_heating"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource radiant_floor district_heating",
+            "ID": "resource-radiant_floor-district_heating",
+            "source": "SRCE-resource-district_heating",
+            "heatable": true,
+            "coolable": false
+          }
+        },
+        {
+          "case": "district_cooling",
+          "input": {
+            "id": "resource-radiant_floor-district_cooling",
+            "name": "Resource radiant_floor district_cooling",
+            "source_system_id": "SRCE-resource-district_cooling"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "missing",
+          "input": {
+            "id": "resource-radiant_floor-missing",
+            "name": "Resource radiant_floor missing"
+          },
+          "accepted": false,
+          "error": "AttributeError"
+        },
+        {
+          "case": "unknown",
+          "input": {
+            "id": "resource-radiant_floor-unknown",
+            "name": "Resource radiant_floor unknown",
+            "source_system_id": "missing-source"
+          },
+          "accepted": false,
+          "error": "KeyError"
+        }
+      ]
+    },
+    {
+      "group": "supply_systems",
+      "tag": "electric_radiant_floor",
+      "class": "ElectricRadiantFloor",
+      "fields": [
+        "ID",
+        "source",
+        "heatable",
+        "coolable"
+      ],
+      "symbols": {
+        "ElectricRadiantFloor.from_json": "sha256:b13a953698a740ae6f0de057f21881cd97ade59b0fea0cc3c4af2fc28480c90c",
+        "ElectricRadiantFloor.ID": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2",
+        "ElectricRadiantFloor.source": "sha256:b14aeb3a49b0c8bd8dfbe0581a0b1f67b12b366048d074b52786dcd726847fc7"
+      },
+      "cases": [
+        {
+          "case": "standalone",
+          "input": {
+            "id": "resource-electric_radiant_floor-standalone",
+            "name": "Resource electric_radiant_floor standalone"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource electric_radiant_floor standalone",
+            "ID": "resource-electric_radiant_floor-standalone",
+            "source": null,
+            "heatable": true,
+            "coolable": false
+          }
+        },
+        {
+          "case": "second-product",
+          "input": {
+            "id": "resource-electric_radiant_floor-second-product",
+            "name": "Resource electric_radiant_floor second-product",
+            "description": "Independent electric terminal"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource electric_radiant_floor second-product",
+            "ID": "resource-electric_radiant_floor-second-product",
+            "source": null,
+            "heatable": true,
+            "coolable": false
+          }
+        }
+      ]
+    },
+    {
+      "group": "ventilation_systems",
+      "tag": "energy_recovery_ventilator",
+      "class": "VentilationSystem",
+      "fields": [
+        "ID",
+        "airflow_rate",
+        "heating_efficiency",
+        "cooling_efficiency"
+      ],
+      "symbols": {
+        "VentilationSystem.from_json": "sha256:c7e8105cbd4f9e646613e32e998d42f24810af9d0d57759dcc51ae442680e72f",
+        "VentilationSystem.ID": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2",
+        "VentilationSystem.airflow_rate": "sha256:08f3b6f0e55e6ed414a1c589449fe0cd760fe9af3217c40a9e5bef84ae7fc117",
+        "VentilationSystem.heating_efficiency": "sha256:76edd9cd644cad9e21d4c774207f921a253c93ffd5d10031c3650a66747a2924",
+        "VentilationSystem.cooling_efficiency": "sha256:839431378f98bb11537ad790591935959db0dabf46c58bf2ef2ce14db593605b"
+      },
+      "cases": [
+        {
+          "case": "defaults",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-defaults",
+            "name": "Resource energy_recovery_ventilator defaults"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource energy_recovery_ventilator defaults",
+            "ID": "resource-energy_recovery_ventilator-defaults",
+            "airflow_rate": null,
+            "heating_efficiency": 0.7,
+            "cooling_efficiency": 0.45
+          }
+        },
+        {
+          "case": "explicit",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-explicit",
+            "name": "Resource energy_recovery_ventilator explicit",
+            "airflow_rate": 0.3125,
+            "efficiency_heating": 0.875,
+            "efficiency_cooling": 0.625
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource energy_recovery_ventilator explicit",
+            "ID": "resource-energy_recovery_ventilator-explicit",
+            "airflow_rate": 0.3125,
+            "heating_efficiency": 0.875,
+            "cooling_efficiency": 0.625
+          }
+        },
+        {
+          "case": "airflow_rate-0",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-airflow_rate-0",
+            "name": "Resource energy_recovery_ventilator airflow_rate-0",
+            "airflow_rate": null,
+            "efficiency_heating": 0.875,
+            "efficiency_cooling": 0.625
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource energy_recovery_ventilator airflow_rate-0",
+            "ID": "resource-energy_recovery_ventilator-airflow_rate-0",
+            "airflow_rate": null,
+            "heating_efficiency": 0.875,
+            "cooling_efficiency": 0.625
+          }
+        },
+        {
+          "case": "airflow_rate-1",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-airflow_rate-1",
+            "name": "Resource energy_recovery_ventilator airflow_rate-1",
+            "airflow_rate": -0.5,
+            "efficiency_heating": 0.875,
+            "efficiency_cooling": 0.625
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "airflow_rate-2",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-airflow_rate-2",
+            "name": "Resource energy_recovery_ventilator airflow_rate-2",
+            "airflow_rate": 0,
+            "efficiency_heating": 0.875,
+            "efficiency_cooling": 0.625
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "airflow_rate-3",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-airflow_rate-3",
+            "name": "Resource energy_recovery_ventilator airflow_rate-3",
+            "airflow_rate": 0.25,
+            "efficiency_heating": 0.875,
+            "efficiency_cooling": 0.625
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource energy_recovery_ventilator airflow_rate-3",
+            "ID": "resource-energy_recovery_ventilator-airflow_rate-3",
+            "airflow_rate": 0.25,
+            "heating_efficiency": 0.875,
+            "cooling_efficiency": 0.625
+          }
+        },
+        {
+          "case": "airflow_rate-4",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-airflow_rate-4",
+            "name": "Resource energy_recovery_ventilator airflow_rate-4",
+            "airflow_rate": 1,
+            "efficiency_heating": 0.875,
+            "efficiency_cooling": 0.625
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource energy_recovery_ventilator airflow_rate-4",
+            "ID": "resource-energy_recovery_ventilator-airflow_rate-4",
+            "airflow_rate": 1,
+            "heating_efficiency": 0.875,
+            "cooling_efficiency": 0.625
+          }
+        },
+        {
+          "case": "airflow_rate-5",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-airflow_rate-5",
+            "name": "Resource energy_recovery_ventilator airflow_rate-5",
+            "airflow_rate": 1.5,
+            "efficiency_heating": 0.875,
+            "efficiency_cooling": 0.625
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource energy_recovery_ventilator airflow_rate-5",
+            "ID": "resource-energy_recovery_ventilator-airflow_rate-5",
+            "airflow_rate": 1.5,
+            "heating_efficiency": 0.875,
+            "cooling_efficiency": 0.625
+          }
+        },
+        {
+          "case": "efficiency_heating-0",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-efficiency_heating-0",
+            "name": "Resource energy_recovery_ventilator efficiency_heating-0",
+            "airflow_rate": 0.3125,
+            "efficiency_heating": null,
+            "efficiency_cooling": 0.625
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource energy_recovery_ventilator efficiency_heating-0",
+            "ID": "resource-energy_recovery_ventilator-efficiency_heating-0",
+            "airflow_rate": 0.3125,
+            "heating_efficiency": 0.7,
+            "cooling_efficiency": 0.625
+          }
+        },
+        {
+          "case": "efficiency_heating-1",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-efficiency_heating-1",
+            "name": "Resource energy_recovery_ventilator efficiency_heating-1",
+            "airflow_rate": 0.3125,
+            "efficiency_heating": -0.5,
+            "efficiency_cooling": 0.625
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency_heating-2",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-efficiency_heating-2",
+            "name": "Resource energy_recovery_ventilator efficiency_heating-2",
+            "airflow_rate": 0.3125,
+            "efficiency_heating": 0,
+            "efficiency_cooling": 0.625
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency_heating-3",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-efficiency_heating-3",
+            "name": "Resource energy_recovery_ventilator efficiency_heating-3",
+            "airflow_rate": 0.3125,
+            "efficiency_heating": 0.25,
+            "efficiency_cooling": 0.625
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource energy_recovery_ventilator efficiency_heating-3",
+            "ID": "resource-energy_recovery_ventilator-efficiency_heating-3",
+            "airflow_rate": 0.3125,
+            "heating_efficiency": 0.25,
+            "cooling_efficiency": 0.625
+          }
+        },
+        {
+          "case": "efficiency_heating-4",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-efficiency_heating-4",
+            "name": "Resource energy_recovery_ventilator efficiency_heating-4",
+            "airflow_rate": 0.3125,
+            "efficiency_heating": 1,
+            "efficiency_cooling": 0.625
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency_heating-5",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-efficiency_heating-5",
+            "name": "Resource energy_recovery_ventilator efficiency_heating-5",
+            "airflow_rate": 0.3125,
+            "efficiency_heating": 1.5,
+            "efficiency_cooling": 0.625
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency_cooling-0",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-efficiency_cooling-0",
+            "name": "Resource energy_recovery_ventilator efficiency_cooling-0",
+            "airflow_rate": 0.3125,
+            "efficiency_heating": 0.875,
+            "efficiency_cooling": null
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource energy_recovery_ventilator efficiency_cooling-0",
+            "ID": "resource-energy_recovery_ventilator-efficiency_cooling-0",
+            "airflow_rate": 0.3125,
+            "heating_efficiency": 0.875,
+            "cooling_efficiency": 0.45
+          }
+        },
+        {
+          "case": "efficiency_cooling-1",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-efficiency_cooling-1",
+            "name": "Resource energy_recovery_ventilator efficiency_cooling-1",
+            "airflow_rate": 0.3125,
+            "efficiency_heating": 0.875,
+            "efficiency_cooling": -0.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency_cooling-2",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-efficiency_cooling-2",
+            "name": "Resource energy_recovery_ventilator efficiency_cooling-2",
+            "airflow_rate": 0.3125,
+            "efficiency_heating": 0.875,
+            "efficiency_cooling": 0
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency_cooling-3",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-efficiency_cooling-3",
+            "name": "Resource energy_recovery_ventilator efficiency_cooling-3",
+            "airflow_rate": 0.3125,
+            "efficiency_heating": 0.875,
+            "efficiency_cooling": 0.25
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource energy_recovery_ventilator efficiency_cooling-3",
+            "ID": "resource-energy_recovery_ventilator-efficiency_cooling-3",
+            "airflow_rate": 0.3125,
+            "heating_efficiency": 0.875,
+            "cooling_efficiency": 0.25
+          }
+        },
+        {
+          "case": "efficiency_cooling-4",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-efficiency_cooling-4",
+            "name": "Resource energy_recovery_ventilator efficiency_cooling-4",
+            "airflow_rate": 0.3125,
+            "efficiency_heating": 0.875,
+            "efficiency_cooling": 1
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency_cooling-5",
+          "input": {
+            "id": "resource-energy_recovery_ventilator-efficiency_cooling-5",
+            "name": "Resource energy_recovery_ventilator efficiency_cooling-5",
+            "airflow_rate": 0.3125,
+            "efficiency_heating": 0.875,
+            "efficiency_cooling": 1.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        }
+      ]
+    },
+    {
+      "group": "renewable_energy_systems",
+      "tag": "photovoltaic_panel",
+      "class": "PhotoVoltaicSystem",
+      "fields": [
+        "ID",
+        "area",
+        "efficiency",
+        "azimuth",
+        "tilt"
+      ],
+      "symbols": {
+        "PhotoVoltaicSystem.from_json": "sha256:1571f37e4253739f52c4df3a7d23012ba84be42075a54cd701e56fc59aa12812",
+        "PhotoVoltaicSystem.ID": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2",
+        "PhotoVoltaicSystem.area": "sha256:aa93b96bd36a02c789e649c6beb5f1309eefbfa45fbc91d8318df3474ec06d7a",
+        "PhotoVoltaicSystem.efficiency": "sha256:80144f2f58577c9b96d6d6d012e949a459d23f8cfb4a3f77e5656154e80b6947",
+        "PhotoVoltaicSystem.azimuth": "sha256:3c20ac583797f6d3fcc9e9937a81f5ae35fdd4c20bbd9a9d8f8ba23d72f99641",
+        "PhotoVoltaicSystem.tilt": "sha256:abeb16e68a1dc65d3d43f76029e2824f9f73bd5351e65bb1c5b2f17348eb161d"
+      },
+      "cases": [
+        {
+          "case": "explicit",
+          "input": {
+            "id": "resource-photovoltaic_panel-explicit",
+            "name": "Resource photovoltaic_panel explicit",
+            "area": 1.25,
+            "efficiency": 0.125,
+            "azimuth": -12.5,
+            "tilt": 37.5
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource photovoltaic_panel explicit",
+            "ID": "resource-photovoltaic_panel-explicit",
+            "area": 1.25,
+            "efficiency": 0.125,
+            "azimuth": -12.5,
+            "tilt": 37.5
+          }
+        },
+        {
+          "case": "area-0",
+          "input": {
+            "id": "resource-photovoltaic_panel-area-0",
+            "name": "Resource photovoltaic_panel area-0",
+            "area": -1,
+            "efficiency": 0.125,
+            "azimuth": -12.5,
+            "tilt": 37.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "area-1",
+          "input": {
+            "id": "resource-photovoltaic_panel-area-1",
+            "name": "Resource photovoltaic_panel area-1",
+            "area": 0,
+            "efficiency": 0.125,
+            "azimuth": -12.5,
+            "tilt": 37.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "area-2",
+          "input": {
+            "id": "resource-photovoltaic_panel-area-2",
+            "name": "Resource photovoltaic_panel area-2",
+            "area": 100,
+            "efficiency": 0.125,
+            "azimuth": -12.5,
+            "tilt": 37.5
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource photovoltaic_panel area-2",
+            "ID": "resource-photovoltaic_panel-area-2",
+            "area": 100,
+            "efficiency": 0.125,
+            "azimuth": -12.5,
+            "tilt": 37.5
+          }
+        },
+        {
+          "case": "missing-area",
+          "input": {
+            "id": "resource-photovoltaic_panel-missing-area",
+            "name": "Resource photovoltaic_panel missing-area",
+            "efficiency": 0.125,
+            "azimuth": -12.5,
+            "tilt": 37.5
+          },
+          "accepted": false,
+          "error": "AttributeError"
+        },
+        {
+          "case": "efficiency-0",
+          "input": {
+            "id": "resource-photovoltaic_panel-efficiency-0",
+            "name": "Resource photovoltaic_panel efficiency-0",
+            "area": 1.25,
+            "efficiency": -0.5,
+            "azimuth": -12.5,
+            "tilt": 37.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency-1",
+          "input": {
+            "id": "resource-photovoltaic_panel-efficiency-1",
+            "name": "Resource photovoltaic_panel efficiency-1",
+            "area": 1.25,
+            "efficiency": 0,
+            "azimuth": -12.5,
+            "tilt": 37.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency-2",
+          "input": {
+            "id": "resource-photovoltaic_panel-efficiency-2",
+            "name": "Resource photovoltaic_panel efficiency-2",
+            "area": 1.25,
+            "efficiency": 1,
+            "azimuth": -12.5,
+            "tilt": 37.5
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource photovoltaic_panel efficiency-2",
+            "ID": "resource-photovoltaic_panel-efficiency-2",
+            "area": 1.25,
+            "efficiency": 1,
+            "azimuth": -12.5,
+            "tilt": 37.5
+          }
+        },
+        {
+          "case": "efficiency-3",
+          "input": {
+            "id": "resource-photovoltaic_panel-efficiency-3",
+            "name": "Resource photovoltaic_panel efficiency-3",
+            "area": 1.25,
+            "efficiency": 1.25,
+            "azimuth": -12.5,
+            "tilt": 37.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "missing-efficiency",
+          "input": {
+            "id": "resource-photovoltaic_panel-missing-efficiency",
+            "name": "Resource photovoltaic_panel missing-efficiency",
+            "area": 1.25,
+            "azimuth": -12.5,
+            "tilt": 37.5
+          },
+          "accepted": false,
+          "error": "AttributeError"
+        },
+        {
+          "case": "azimuth-0",
+          "input": {
+            "id": "resource-photovoltaic_panel-azimuth-0",
+            "name": "Resource photovoltaic_panel azimuth-0",
+            "area": 1.25,
+            "efficiency": 0.125,
+            "azimuth": -360,
+            "tilt": 37.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "azimuth-1",
+          "input": {
+            "id": "resource-photovoltaic_panel-azimuth-1",
+            "name": "Resource photovoltaic_panel azimuth-1",
+            "area": 1.25,
+            "efficiency": 0.125,
+            "azimuth": -359.5,
+            "tilt": 37.5
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource photovoltaic_panel azimuth-1",
+            "ID": "resource-photovoltaic_panel-azimuth-1",
+            "area": 1.25,
+            "efficiency": 0.125,
+            "azimuth": -359.5,
+            "tilt": 37.5
+          }
+        },
+        {
+          "case": "azimuth-2",
+          "input": {
+            "id": "resource-photovoltaic_panel-azimuth-2",
+            "name": "Resource photovoltaic_panel azimuth-2",
+            "area": 1.25,
+            "efficiency": 0.125,
+            "azimuth": 0,
+            "tilt": 37.5
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource photovoltaic_panel azimuth-2",
+            "ID": "resource-photovoltaic_panel-azimuth-2",
+            "area": 1.25,
+            "efficiency": 0.125,
+            "azimuth": 0,
+            "tilt": 37.5
+          }
+        },
+        {
+          "case": "azimuth-3",
+          "input": {
+            "id": "resource-photovoltaic_panel-azimuth-3",
+            "name": "Resource photovoltaic_panel azimuth-3",
+            "area": 1.25,
+            "efficiency": 0.125,
+            "azimuth": 359.5,
+            "tilt": 37.5
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource photovoltaic_panel azimuth-3",
+            "ID": "resource-photovoltaic_panel-azimuth-3",
+            "area": 1.25,
+            "efficiency": 0.125,
+            "azimuth": 359.5,
+            "tilt": 37.5
+          }
+        },
+        {
+          "case": "azimuth-4",
+          "input": {
+            "id": "resource-photovoltaic_panel-azimuth-4",
+            "name": "Resource photovoltaic_panel azimuth-4",
+            "area": 1.25,
+            "efficiency": 0.125,
+            "azimuth": 360,
+            "tilt": 37.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "missing-azimuth",
+          "input": {
+            "id": "resource-photovoltaic_panel-missing-azimuth",
+            "name": "Resource photovoltaic_panel missing-azimuth",
+            "area": 1.25,
+            "efficiency": 0.125,
+            "tilt": 37.5
+          },
+          "accepted": false,
+          "error": "AttributeError"
+        },
+        {
+          "case": "tilt-0",
+          "input": {
+            "id": "resource-photovoltaic_panel-tilt-0",
+            "name": "Resource photovoltaic_panel tilt-0",
+            "area": 1.25,
+            "efficiency": 0.125,
+            "azimuth": -12.5,
+            "tilt": -1
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "tilt-1",
+          "input": {
+            "id": "resource-photovoltaic_panel-tilt-1",
+            "name": "Resource photovoltaic_panel tilt-1",
+            "area": 1.25,
+            "efficiency": 0.125,
+            "azimuth": -12.5,
+            "tilt": 0
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource photovoltaic_panel tilt-1",
+            "ID": "resource-photovoltaic_panel-tilt-1",
+            "area": 1.25,
+            "efficiency": 0.125,
+            "azimuth": -12.5,
+            "tilt": 0
+          }
+        },
+        {
+          "case": "tilt-2",
+          "input": {
+            "id": "resource-photovoltaic_panel-tilt-2",
+            "name": "Resource photovoltaic_panel tilt-2",
+            "area": 1.25,
+            "efficiency": 0.125,
+            "azimuth": -12.5,
+            "tilt": 90
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource photovoltaic_panel tilt-2",
+            "ID": "resource-photovoltaic_panel-tilt-2",
+            "area": 1.25,
+            "efficiency": 0.125,
+            "azimuth": -12.5,
+            "tilt": 90
+          }
+        },
+        {
+          "case": "tilt-3",
+          "input": {
+            "id": "resource-photovoltaic_panel-tilt-3",
+            "name": "Resource photovoltaic_panel tilt-3",
+            "area": 1.25,
+            "efficiency": 0.125,
+            "azimuth": -12.5,
+            "tilt": 91
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "missing-tilt",
+          "input": {
+            "id": "resource-photovoltaic_panel-missing-tilt",
+            "name": "Resource photovoltaic_panel missing-tilt",
+            "area": 1.25,
+            "efficiency": 0.125,
+            "azimuth": -12.5
+          },
+          "accepted": false,
+          "error": "AttributeError"
+        }
+      ]
+    },
+    {
+      "group": "renewable_energy_systems",
+      "tag": "wind_turbine",
+      "class": "WindTurbineSystem",
+      "fields": [
+        "ID",
+        "capacity",
+        "type"
+      ],
+      "symbols": {
+        "WindTurbineSystem.from_json": "sha256:b7b12f253655e3fbaf46c0778a78ae91f0d69c35a2c112fab00242022ce3b342",
+        "WindTurbineSystem.ID": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2",
+        "WindTurbineSystem.capacity": "sha256:97a91169845939860ede5e67d2b1bc4d172e72566e9ff78ed889eb5de8c3a240",
+        "WindTurbineSystem.type": "sha256:b9a2a6499f6bd1816af54a0c2de8f2e799e67ac655aee4eef72f8a08dd405ed7"
+      },
+      "cases": [
+        {
+          "case": "explicit",
+          "input": {
+            "id": "resource-wind_turbine-explicit",
+            "name": "Resource wind_turbine explicit",
+            "capacity": 4000.25,
+            "type": "vertical"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource wind_turbine explicit",
+            "ID": "resource-wind_turbine-explicit",
+            "capacity": 4000.25,
+            "type": "vertical"
+          }
+        },
+        {
+          "case": "missing-capacity",
+          "input": {
+            "id": "resource-wind_turbine-missing-capacity",
+            "name": "Resource wind_turbine missing-capacity",
+            "type": "horizontal"
+          },
+          "accepted": false,
+          "error": "AttributeError"
+        },
+        {
+          "case": "missing-type",
+          "input": {
+            "id": "resource-wind_turbine-missing-type",
+            "name": "Resource wind_turbine missing-type",
+            "capacity": 1500
+          },
+          "accepted": false,
+          "error": "AttributeError"
+        },
+        {
+          "case": "capacity-0",
+          "input": {
+            "id": "resource-wind_turbine-capacity-0",
+            "name": "Resource wind_turbine capacity-0",
+            "capacity": false,
+            "type": "vertical"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "capacity-1",
+          "input": {
+            "id": "resource-wind_turbine-capacity-1",
+            "name": "Resource wind_turbine capacity-1",
+            "capacity": true,
+            "type": "vertical"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "capacity-2",
+          "input": {
+            "id": "resource-wind_turbine-capacity-2",
+            "name": "Resource wind_turbine capacity-2",
+            "capacity": null,
+            "type": "vertical"
+          },
+          "accepted": false,
+          "error": "TypeError"
+        },
+        {
+          "case": "capacity-3",
+          "input": {
+            "id": "resource-wind_turbine-capacity-3",
+            "name": "Resource wind_turbine capacity-3",
+            "capacity": -5,
+            "type": "vertical"
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "capacity-4",
+          "input": {
+            "id": "resource-wind_turbine-capacity-4",
+            "name": "Resource wind_turbine capacity-4",
+            "capacity": 0,
+            "type": "vertical"
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "capacity-5",
+          "input": {
+            "id": "resource-wind_turbine-capacity-5",
+            "name": "Resource wind_turbine capacity-5",
+            "capacity": 0.125,
+            "type": "vertical"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource wind_turbine capacity-5",
+            "ID": "resource-wind_turbine-capacity-5",
+            "capacity": 0.125,
+            "type": "vertical"
+          }
+        },
+        {
+          "case": "capacity-6",
+          "input": {
+            "id": "resource-wind_turbine-capacity-6",
+            "name": "Resource wind_turbine capacity-6",
+            "capacity": 5000,
+            "type": "vertical"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource wind_turbine capacity-6",
+            "ID": "resource-wind_turbine-capacity-6",
+            "capacity": 5000,
+            "type": "vertical"
+          }
+        },
+        {
+          "case": "type-0",
+          "input": {
+            "id": "resource-wind_turbine-type-0",
+            "name": "Resource wind_turbine type-0",
+            "capacity": 4000.25,
+            "type": "horizontal"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource wind_turbine type-0",
+            "ID": "resource-wind_turbine-type-0",
+            "capacity": 4000.25,
+            "type": "horizontal"
+          }
+        },
+        {
+          "case": "type-1",
+          "input": {
+            "id": "resource-wind_turbine-type-1",
+            "name": "Resource wind_turbine type-1",
+            "capacity": 4000.25,
+            "type": "vertical"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Resource wind_turbine type-1",
+            "ID": "resource-wind_turbine-type-1",
+            "capacity": 4000.25,
+            "type": "vertical"
+          }
+        },
+        {
+          "case": "type-2",
+          "input": {
+            "id": "resource-wind_turbine-type-2",
+            "name": "Resource wind_turbine type-2",
+            "capacity": 4000.25,
+            "type": "unknown"
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "type-3",
+          "input": {
+            "id": "resource-wind_turbine-type-3",
+            "name": "Resource wind_turbine type-3",
+            "capacity": 4000.25,
+            "type": "Vertical"
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "type-4",
+          "input": {
+            "id": "resource-wind_turbine-type-4",
+            "name": "Resource wind_turbine type-4",
+            "capacity": 4000.25,
+            "type": null
+          },
+          "accepted": false,
+          "error": "TypeError"
+        }
+      ]
+    }
+  ],
+  "base_symbols": {
+    "SupplySystem.heatable": "sha256:9d89b0d88c186efc0a1897ac3ad1658f6dc7d024b162188408a81461e13b7372",
+    "SupplySystem.coolable": "sha256:a658d7c48c13e1d67dd38898c56df5cabff584bd320d5dfe366247981fcde979"
+  }
+}

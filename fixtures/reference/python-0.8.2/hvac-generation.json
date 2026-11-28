@@ -1,0 +1,1418 @@
+{
+  "schema": "dragons.python-reference.main-hvac-generation.v1",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "source": "src/idragon/dragon/hvac.py",
+  "source_sha256": "sha256:9f847c96c896e7d7586acb4acc450a381f295c079687eb88c389f5cc0112f66a",
+  "groups": [
+    {
+      "class": "DomesticHotWater",
+      "symbols": {
+        "DomesticHotWater": "sha256:457365bf4f456d73a293453b3b34e5c50b7567621186e6a94f7308d3f72bc0e2",
+        "DomesticHotWater.__init__": "sha256:20c8ef6767c1709ca4fa34051879479a2040016ed0b14e743226b964683a7026",
+        "DomesticHotWater.efficiency": "sha256:80144f2f58577c9b96d6d6d012e949a459d23f8cfb4a3f77e5656154e80b6947",
+        "DomesticHotWater.fuel": "sha256:3742042244a97d39c02c78bc2f4951361dfc5122def303875aaeb7b97e02cc41",
+        "DomesticHotWater.to_idf_object": "sha256:266f0bb22b3292f9d766ec7971914232f43504e6b36a51253b460ede73f4d16e"
+      },
+      "cases": [
+        {
+          "case": "base",
+          "input": {
+            "name": "Domestic product",
+            "fuel": "NaturalGas",
+            "efficiency": 0.85
+          },
+          "accepted": true,
+          "state": {
+            "name": "Domestic product",
+            "fuel": "NaturalGas",
+            "efficiency": 0.85
+          },
+          "objects": []
+        },
+        {
+          "case": "fuel-0",
+          "input": {
+            "name": "Domestic product",
+            "fuel": "Electricity",
+            "efficiency": 0.85
+          },
+          "accepted": true,
+          "state": {
+            "name": "Domestic product",
+            "fuel": "Electricity",
+            "efficiency": 0.85
+          },
+          "objects": []
+        },
+        {
+          "case": "fuel-1",
+          "input": {
+            "name": "Domestic product",
+            "fuel": "NaturalGas",
+            "efficiency": 0.85
+          },
+          "accepted": true,
+          "state": {
+            "name": "Domestic product",
+            "fuel": "NaturalGas",
+            "efficiency": 0.85
+          },
+          "objects": []
+        },
+        {
+          "case": "fuel-2",
+          "input": {
+            "name": "Domestic product",
+            "fuel": "Propane",
+            "efficiency": 0.85
+          },
+          "accepted": true,
+          "state": {
+            "name": "Domestic product",
+            "fuel": "Propane",
+            "efficiency": 0.85
+          },
+          "objects": []
+        },
+        {
+          "case": "fuel-3",
+          "input": {
+            "name": "Domestic product",
+            "fuel": "FuelOilNo1",
+            "efficiency": 0.85
+          },
+          "accepted": true,
+          "state": {
+            "name": "Domestic product",
+            "fuel": "FuelOilNo1",
+            "efficiency": 0.85
+          },
+          "objects": []
+        },
+        {
+          "case": "fuel-4",
+          "input": {
+            "name": "Domestic product",
+            "fuel": "FuelOilNo2",
+            "efficiency": 0.85
+          },
+          "accepted": true,
+          "state": {
+            "name": "Domestic product",
+            "fuel": "FuelOilNo2",
+            "efficiency": 0.85
+          },
+          "objects": []
+        },
+        {
+          "case": "fuel-5",
+          "input": {
+            "name": "Domestic product",
+            "fuel": "Coal",
+            "efficiency": 0.85
+          },
+          "accepted": true,
+          "state": {
+            "name": "Domestic product",
+            "fuel": "Coal",
+            "efficiency": 0.85
+          },
+          "objects": []
+        },
+        {
+          "case": "fuel-6",
+          "input": {
+            "name": "Domestic product",
+            "fuel": "Diesel",
+            "efficiency": 0.85
+          },
+          "accepted": true,
+          "state": {
+            "name": "Domestic product",
+            "fuel": "Diesel",
+            "efficiency": 0.85
+          },
+          "objects": []
+        },
+        {
+          "case": "fuel-7",
+          "input": {
+            "name": "Domestic product",
+            "fuel": "Gasoline",
+            "efficiency": 0.85
+          },
+          "accepted": true,
+          "state": {
+            "name": "Domestic product",
+            "fuel": "Gasoline",
+            "efficiency": 0.85
+          },
+          "objects": []
+        },
+        {
+          "case": "fuel-8",
+          "input": {
+            "name": "Domestic product",
+            "fuel": "OtherFuel1",
+            "efficiency": 0.85
+          },
+          "accepted": true,
+          "state": {
+            "name": "Domestic product",
+            "fuel": "OtherFuel1",
+            "efficiency": 0.85
+          },
+          "objects": []
+        },
+        {
+          "case": "fuel-9",
+          "input": {
+            "name": "Domestic product",
+            "fuel": "OtherFuel2",
+            "efficiency": 0.85
+          },
+          "accepted": true,
+          "state": {
+            "name": "Domestic product",
+            "fuel": "OtherFuel2",
+            "efficiency": 0.85
+          },
+          "objects": []
+        },
+        {
+          "case": "fuel-10",
+          "input": {
+            "name": "Domestic product",
+            "fuel": "unknown",
+            "efficiency": 0.85
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency-0",
+          "input": {
+            "name": "Domestic product",
+            "fuel": "NaturalGas",
+            "efficiency": -0.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency-1",
+          "input": {
+            "name": "Domestic product",
+            "fuel": "NaturalGas",
+            "efficiency": 0
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency-2",
+          "input": {
+            "name": "Domestic product",
+            "fuel": "NaturalGas",
+            "efficiency": 1.25e-07
+          },
+          "accepted": true,
+          "state": {
+            "name": "Domestic product",
+            "fuel": "NaturalGas",
+            "efficiency": 1.25e-07
+          },
+          "objects": []
+        },
+        {
+          "case": "efficiency-3",
+          "input": {
+            "name": "Domestic product",
+            "fuel": "NaturalGas",
+            "efficiency": 0.5
+          },
+          "accepted": true,
+          "state": {
+            "name": "Domestic product",
+            "fuel": "NaturalGas",
+            "efficiency": 0.5
+          },
+          "objects": []
+        },
+        {
+          "case": "efficiency-4",
+          "input": {
+            "name": "Domestic product",
+            "fuel": "NaturalGas",
+            "efficiency": 1
+          },
+          "accepted": true,
+          "state": {
+            "name": "Domestic product",
+            "fuel": "NaturalGas",
+            "efficiency": 1
+          },
+          "objects": []
+        },
+        {
+          "case": "efficiency-5",
+          "input": {
+            "name": "Domestic product",
+            "fuel": "NaturalGas",
+            "efficiency": 1.01
+          },
+          "accepted": false,
+          "error": "ValueError"
+        }
+      ]
+    },
+    {
+      "class": "EnergyRecoveryVentilator",
+      "symbols": {
+        "EnergyRecoveryVentilator": "sha256:f233aecd2b66b406dfc965c85af77235d9f4ad038eaa7efa94ec58f2e4f4d3b5",
+        "EnergyRecoveryVentilator.__init__": "sha256:aec429110645f1b3e06b031984f676db5d879b53ef74d38c7ec9a249430e2d12",
+        "EnergyRecoveryVentilator.to_idf_object": "sha256:266f0bb22b3292f9d766ec7971914232f43504e6b36a51253b460ede73f4d16e"
+      },
+      "cases": [
+        {
+          "case": "base",
+          "input": {
+            "name": "Heat recovery",
+            "heating_efficiency": 0.78,
+            "cooling_efficiency": 0.62
+          },
+          "accepted": true,
+          "state": {
+            "name": "Heat recovery",
+            "heating_efficiency": 0.78,
+            "cooling_efficiency": 0.62
+          },
+          "objects": []
+        },
+        {
+          "case": "heating_efficiency-0",
+          "input": {
+            "name": "Heat recovery",
+            "heating_efficiency": -0.5,
+            "cooling_efficiency": 0.62
+          },
+          "accepted": true,
+          "state": {
+            "name": "Heat recovery",
+            "heating_efficiency": -0.5,
+            "cooling_efficiency": 0.62
+          },
+          "objects": []
+        },
+        {
+          "case": "heating_efficiency-1",
+          "input": {
+            "name": "Heat recovery",
+            "heating_efficiency": 0,
+            "cooling_efficiency": 0.62
+          },
+          "accepted": true,
+          "state": {
+            "name": "Heat recovery",
+            "heating_efficiency": 0,
+            "cooling_efficiency": 0.62
+          },
+          "objects": []
+        },
+        {
+          "case": "heating_efficiency-2",
+          "input": {
+            "name": "Heat recovery",
+            "heating_efficiency": 1,
+            "cooling_efficiency": 0.62
+          },
+          "accepted": true,
+          "state": {
+            "name": "Heat recovery",
+            "heating_efficiency": 1,
+            "cooling_efficiency": 0.62
+          },
+          "objects": []
+        },
+        {
+          "case": "heating_efficiency-3",
+          "input": {
+            "name": "Heat recovery",
+            "heating_efficiency": 1.5,
+            "cooling_efficiency": 0.62
+          },
+          "accepted": true,
+          "state": {
+            "name": "Heat recovery",
+            "heating_efficiency": 1.5,
+            "cooling_efficiency": 0.62
+          },
+          "objects": []
+        },
+        {
+          "case": "cooling_efficiency-0",
+          "input": {
+            "name": "Heat recovery",
+            "heating_efficiency": 0.78,
+            "cooling_efficiency": -0.5
+          },
+          "accepted": true,
+          "state": {
+            "name": "Heat recovery",
+            "heating_efficiency": 0.78,
+            "cooling_efficiency": -0.5
+          },
+          "objects": []
+        },
+        {
+          "case": "cooling_efficiency-1",
+          "input": {
+            "name": "Heat recovery",
+            "heating_efficiency": 0.78,
+            "cooling_efficiency": 0
+          },
+          "accepted": true,
+          "state": {
+            "name": "Heat recovery",
+            "heating_efficiency": 0.78,
+            "cooling_efficiency": 0
+          },
+          "objects": []
+        },
+        {
+          "case": "cooling_efficiency-2",
+          "input": {
+            "name": "Heat recovery",
+            "heating_efficiency": 0.78,
+            "cooling_efficiency": 1
+          },
+          "accepted": true,
+          "state": {
+            "name": "Heat recovery",
+            "heating_efficiency": 0.78,
+            "cooling_efficiency": 1
+          },
+          "objects": []
+        },
+        {
+          "case": "cooling_efficiency-3",
+          "input": {
+            "name": "Heat recovery",
+            "heating_efficiency": 0.78,
+            "cooling_efficiency": 1.5
+          },
+          "accepted": true,
+          "state": {
+            "name": "Heat recovery",
+            "heating_efficiency": 0.78,
+            "cooling_efficiency": 1.5
+          },
+          "objects": []
+        }
+      ]
+    },
+    {
+      "class": "PhotoVoltaicPanel",
+      "symbols": {
+        "PhotoVoltaicPanel": "sha256:5bbb7bf55de0727dba1afc5318aa6ad01693681428d5358de691f92e7889b74a",
+        "PhotoVoltaicPanel.__init__": "sha256:31bb27fead2069ec9da48c75df84376bdd4ec7744a754d62bd5fd1aace8e81fe",
+        "PhotoVoltaicPanel.area": "sha256:aa93b96bd36a02c789e649c6beb5f1309eefbfa45fbc91d8318df3474ec06d7a",
+        "PhotoVoltaicPanel.azimuth": "sha256:85179b4343be74cef5082ef838d2010ff71774146c34feb7e8ffe3fe325a69de",
+        "PhotoVoltaicPanel.effective_area_ratio": "sha256:334dc7b9a730fc22af97c84c8b20b815f6a2b8d3851cf2f17082badcc3ef961f",
+        "PhotoVoltaicPanel.efficiency": "sha256:80144f2f58577c9b96d6d6d012e949a459d23f8cfb4a3f77e5656154e80b6947",
+        "PhotoVoltaicPanel.tilt": "sha256:abeb16e68a1dc65d3d43f76029e2824f9f73bd5351e65bb1c5b2f17348eb161d",
+        "PhotoVoltaicPanel.to_idf_object": "sha256:4723273d4b77d9286d4a47c4d753f71049e87d146ff912b0aa6a8ab8ed911287"
+      },
+      "cases": [
+        {
+          "case": "base",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0.18
+          },
+          "accepted": true,
+          "state": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0.18,
+            "effective_area_ratio": 0.7
+          },
+          "objects": [
+            {
+              "type": "Shading:Site",
+              "fields": [
+                "Shading4PVpanel:Photovoltaic module",
+                180,
+                25,
+                0,
+                0,
+                10,
+                2.0,
+                2.0
+              ]
+            },
+            {
+              "type": "PhotovoltaicPerformance:Simple",
+              "fields": [
+                "Spec4PVpanel:Photovoltaic module",
+                0.7,
+                "Fixed",
+                0.18
+              ]
+            },
+            {
+              "type": "Generator:Photovoltaic",
+              "fields": [
+                "PVpanel:Photovoltaic module",
+                "Shading4PVpanel:Photovoltaic module",
+                "PhotovoltaicPerformance:Simple",
+                "Spec4PVpanel:Photovoltaic module",
+                "Decoupled",
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Generators",
+              "fields": [
+                "Generator4PVpanel:Photovoltaic module",
+                "PVpanel:Photovoltaic module",
+                "Generator:Photovoltaic",
+                1000000.0
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Inverter:Simple",
+              "fields": [
+                "Inverter4PVpanel:Photovoltaic module",
+                "ALLON",
+                "",
+                0,
+                1
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Distribution",
+              "fields": [
+                "Distribution4PVpanel:Photovoltaic module",
+                "Generator4PVpanel:Photovoltaic module",
+                "Baseload",
+                1000000.0,
+                "",
+                "",
+                "DirectCurrentWithInverter",
+                "Inverter4PVpanel:Photovoltaic module"
+              ]
+            }
+          ]
+        },
+        {
+          "case": "area-0",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": -1,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0.18
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "area-1",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 0,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0.18
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "area-2",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 16,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0.18
+          },
+          "accepted": true,
+          "state": {
+            "name": "Photovoltaic module",
+            "area": 16,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0.18,
+            "effective_area_ratio": 0.7
+          },
+          "objects": [
+            {
+              "type": "Shading:Site",
+              "fields": [
+                "Shading4PVpanel:Photovoltaic module",
+                180,
+                25,
+                0,
+                0,
+                10,
+                4.0,
+                4.0
+              ]
+            },
+            {
+              "type": "PhotovoltaicPerformance:Simple",
+              "fields": [
+                "Spec4PVpanel:Photovoltaic module",
+                0.7,
+                "Fixed",
+                0.18
+              ]
+            },
+            {
+              "type": "Generator:Photovoltaic",
+              "fields": [
+                "PVpanel:Photovoltaic module",
+                "Shading4PVpanel:Photovoltaic module",
+                "PhotovoltaicPerformance:Simple",
+                "Spec4PVpanel:Photovoltaic module",
+                "Decoupled",
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Generators",
+              "fields": [
+                "Generator4PVpanel:Photovoltaic module",
+                "PVpanel:Photovoltaic module",
+                "Generator:Photovoltaic",
+                1000000.0
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Inverter:Simple",
+              "fields": [
+                "Inverter4PVpanel:Photovoltaic module",
+                "ALLON",
+                "",
+                0,
+                1
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Distribution",
+              "fields": [
+                "Distribution4PVpanel:Photovoltaic module",
+                "Generator4PVpanel:Photovoltaic module",
+                "Baseload",
+                1000000.0,
+                "",
+                "",
+                "DirectCurrentWithInverter",
+                "Inverter4PVpanel:Photovoltaic module"
+              ]
+            }
+          ]
+        },
+        {
+          "case": "tilt-0",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": -1,
+            "azimuth": 180,
+            "efficiency": 0.18
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "tilt-1",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 0,
+            "azimuth": 180,
+            "efficiency": 0.18
+          },
+          "accepted": true,
+          "state": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 0,
+            "azimuth": 180,
+            "efficiency": 0.18,
+            "effective_area_ratio": 0.7
+          }
+        },
+        {
+          "case": "tilt-2",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 90,
+            "azimuth": 180,
+            "efficiency": 0.18
+          },
+          "accepted": true,
+          "state": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 90,
+            "azimuth": 180,
+            "efficiency": 0.18,
+            "effective_area_ratio": 0.7
+          }
+        },
+        {
+          "case": "tilt-3",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 91,
+            "azimuth": 180,
+            "efficiency": 0.18
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "azimuth-0",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": -1,
+            "efficiency": 0.18
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "azimuth-1",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 0,
+            "efficiency": 0.18
+          },
+          "accepted": true,
+          "state": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 0,
+            "efficiency": 0.18,
+            "effective_area_ratio": 0.7
+          }
+        },
+        {
+          "case": "azimuth-2",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 359.5,
+            "efficiency": 0.18
+          },
+          "accepted": true,
+          "state": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 359.5,
+            "efficiency": 0.18,
+            "effective_area_ratio": 0.7
+          }
+        },
+        {
+          "case": "azimuth-3",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 360,
+            "efficiency": 0.18
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency-0",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": -1
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency-1",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency-2",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 1.25e-07
+          },
+          "accepted": true,
+          "state": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 1.25e-07,
+            "effective_area_ratio": 0.7
+          }
+        },
+        {
+          "case": "efficiency-3",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0.25
+          },
+          "accepted": true,
+          "state": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0.25,
+            "effective_area_ratio": 0.7
+          },
+          "objects": [
+            {
+              "type": "Shading:Site",
+              "fields": [
+                "Shading4PVpanel:Photovoltaic module",
+                180,
+                25,
+                0,
+                0,
+                10,
+                2.0,
+                2.0
+              ]
+            },
+            {
+              "type": "PhotovoltaicPerformance:Simple",
+              "fields": [
+                "Spec4PVpanel:Photovoltaic module",
+                0.7,
+                "Fixed",
+                0.25
+              ]
+            },
+            {
+              "type": "Generator:Photovoltaic",
+              "fields": [
+                "PVpanel:Photovoltaic module",
+                "Shading4PVpanel:Photovoltaic module",
+                "PhotovoltaicPerformance:Simple",
+                "Spec4PVpanel:Photovoltaic module",
+                "Decoupled",
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Generators",
+              "fields": [
+                "Generator4PVpanel:Photovoltaic module",
+                "PVpanel:Photovoltaic module",
+                "Generator:Photovoltaic",
+                1000000.0
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Inverter:Simple",
+              "fields": [
+                "Inverter4PVpanel:Photovoltaic module",
+                "ALLON",
+                "",
+                0,
+                1
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Distribution",
+              "fields": [
+                "Distribution4PVpanel:Photovoltaic module",
+                "Generator4PVpanel:Photovoltaic module",
+                "Baseload",
+                1000000.0,
+                "",
+                "",
+                "DirectCurrentWithInverter",
+                "Inverter4PVpanel:Photovoltaic module"
+              ]
+            }
+          ]
+        },
+        {
+          "case": "efficiency-4",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 1
+          },
+          "accepted": true,
+          "state": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 1,
+            "effective_area_ratio": 0.7
+          }
+        },
+        {
+          "case": "efficiency-5",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 1.01
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency-6",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 5e-324
+          },
+          "accepted": true,
+          "state": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 5e-324,
+            "effective_area_ratio": 0.7
+          }
+        },
+        {
+          "case": "effective_area_ratio-0",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0.18,
+            "effective_area_ratio": -1
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "effective_area_ratio-1",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0.18,
+            "effective_area_ratio": 0
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "effective_area_ratio-2",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0.18,
+            "effective_area_ratio": 1.25e-07
+          },
+          "accepted": true,
+          "state": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0.18,
+            "effective_area_ratio": 1.25e-07
+          }
+        },
+        {
+          "case": "effective_area_ratio-3",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0.18,
+            "effective_area_ratio": 0.75
+          },
+          "accepted": true,
+          "state": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0.18,
+            "effective_area_ratio": 0.75
+          },
+          "objects": [
+            {
+              "type": "Shading:Site",
+              "fields": [
+                "Shading4PVpanel:Photovoltaic module",
+                180,
+                25,
+                0,
+                0,
+                10,
+                2.0,
+                2.0
+              ]
+            },
+            {
+              "type": "PhotovoltaicPerformance:Simple",
+              "fields": [
+                "Spec4PVpanel:Photovoltaic module",
+                0.75,
+                "Fixed",
+                0.18
+              ]
+            },
+            {
+              "type": "Generator:Photovoltaic",
+              "fields": [
+                "PVpanel:Photovoltaic module",
+                "Shading4PVpanel:Photovoltaic module",
+                "PhotovoltaicPerformance:Simple",
+                "Spec4PVpanel:Photovoltaic module",
+                "Decoupled",
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Generators",
+              "fields": [
+                "Generator4PVpanel:Photovoltaic module",
+                "PVpanel:Photovoltaic module",
+                "Generator:Photovoltaic",
+                1000000.0
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Inverter:Simple",
+              "fields": [
+                "Inverter4PVpanel:Photovoltaic module",
+                "ALLON",
+                "",
+                0,
+                1
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Distribution",
+              "fields": [
+                "Distribution4PVpanel:Photovoltaic module",
+                "Generator4PVpanel:Photovoltaic module",
+                "Baseload",
+                1000000.0,
+                "",
+                "",
+                "DirectCurrentWithInverter",
+                "Inverter4PVpanel:Photovoltaic module"
+              ]
+            }
+          ]
+        },
+        {
+          "case": "effective_area_ratio-4",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0.18,
+            "effective_area_ratio": 1
+          },
+          "accepted": true,
+          "state": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0.18,
+            "effective_area_ratio": 1
+          }
+        },
+        {
+          "case": "effective_area_ratio-5",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0.18,
+            "effective_area_ratio": 1.01
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "effective_area_ratio-6",
+          "input": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0.18,
+            "effective_area_ratio": 5e-324
+          },
+          "accepted": true,
+          "state": {
+            "name": "Photovoltaic module",
+            "area": 4,
+            "tilt": 25,
+            "azimuth": 180,
+            "efficiency": 0.18,
+            "effective_area_ratio": 5e-324
+          }
+        }
+      ]
+    },
+    {
+      "class": "WindTurbine",
+      "symbols": {
+        "WindTurbine": "sha256:e33b87923445895b58a8d3eb9e0c8ca06c984b916e696d79159d9152ab680029",
+        "WindTurbine.__init__": "sha256:87142086acbf66c085c64c2fe7e9fe58ef2c54b112e9a072d7cfb4abe7a40f56",
+        "WindTurbine.__str__": "sha256:e9684b43800592cd310f82198e60fa6fbebb75c3d7e1f16995ee83cc2dcb4da7",
+        "WindTurbine.capacity": "sha256:dc956c32c52d55a94aebed7f2c23dd4d8a44e7e00370b3d7c05e77e8051e0a04",
+        "WindTurbine.to_idf_object": "sha256:2a5957c208a7d5b32188aa04a45c0b8d8c1d997ffc57b34df07a987b6859b2b8",
+        "WindTurbine.type": "sha256:b9a2a6499f6bd1816af54a0c2de8f2e799e67ac655aee4eef72f8a08dd405ed7"
+      },
+      "cases": [
+        {
+          "case": "base",
+          "input": {
+            "name": "Roof wind",
+            "capacity": 2000,
+            "type": "horizontal"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Roof wind",
+            "capacity": 2000,
+            "type": "horizontal"
+          },
+          "text": "2000.0W WindTurbine Roof wind (horizontal)",
+          "objects": [
+            {
+              "type": "Generator:WindTurbine",
+              "fields": [
+                "WindTurbine:Roof wind",
+                "ALLON",
+                "HorizontalAxisWindTurbine",
+                "VariableSpeedFixedPitch",
+                271.5496993965901,
+                3.868251840236431,
+                10.0,
+                3,
+                2395.2095808383233,
+                11.0,
+                3.5,
+                25.0,
+                0.835,
+                5.0,
+                0.25
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Generators",
+              "fields": [
+                "Generator4WindTurbine:Roof wind",
+                "WindTurbine:Roof wind",
+                "Generator:WindTurbine",
+                2000.0,
+                "ALLON"
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Distribution",
+              "fields": [
+                "Distribution4WindTurbine:Roof wind",
+                "Generator4WindTurbine:Roof wind",
+                "Baseload",
+                "",
+                "",
+                "",
+                "AlternatingCurrent"
+              ]
+            }
+          ]
+        },
+        {
+          "case": "capacity-0",
+          "input": {
+            "name": "Roof wind",
+            "capacity": -1,
+            "type": "horizontal"
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "capacity-1",
+          "input": {
+            "name": "Roof wind",
+            "capacity": 0,
+            "type": "horizontal"
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "capacity-2",
+          "input": {
+            "name": "Roof wind",
+            "capacity": 125.25,
+            "type": "horizontal"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Roof wind",
+            "capacity": 125.25,
+            "type": "horizontal"
+          },
+          "text": "125.2W WindTurbine Roof wind (horizontal)",
+          "objects": [
+            {
+              "type": "Generator:WindTurbine",
+              "fields": [
+                "WindTurbine:Roof wind",
+                "ALLON",
+                "HorizontalAxisWindTurbine",
+                "VariableSpeedFixedPitch",
+                1085.114225376217,
+                0.9680295399706147,
+                10.0,
+                3,
+                150.0,
+                11.0,
+                3.5,
+                25.0,
+                0.835,
+                5.0,
+                0.25
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Generators",
+              "fields": [
+                "Generator4WindTurbine:Roof wind",
+                "WindTurbine:Roof wind",
+                "Generator:WindTurbine",
+                125.25,
+                "ALLON"
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Distribution",
+              "fields": [
+                "Distribution4WindTurbine:Roof wind",
+                "Generator4WindTurbine:Roof wind",
+                "Baseload",
+                "",
+                "",
+                "",
+                "AlternatingCurrent"
+              ]
+            }
+          ]
+        },
+        {
+          "case": "capacity-3",
+          "input": {
+            "name": "Roof wind",
+            "capacity": 5500.75,
+            "type": "horizontal"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Roof wind",
+            "capacity": 5500.75,
+            "type": "horizontal"
+          },
+          "text": "5500.8W WindTurbine Roof wind (horizontal)",
+          "objects": [
+            {
+              "type": "Generator:WindTurbine",
+              "fields": [
+                "WindTurbine:Roof wind",
+                "ALLON",
+                "HorizontalAxisWindTurbine",
+                "VariableSpeedFixedPitch",
+                163.73946629555348,
+                6.415207330103742,
+                10.0,
+                3,
+                6587.724550898204,
+                11.0,
+                3.5,
+                25.0,
+                0.835,
+                5.0,
+                0.25
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Generators",
+              "fields": [
+                "Generator4WindTurbine:Roof wind",
+                "WindTurbine:Roof wind",
+                "Generator:WindTurbine",
+                5500.75,
+                "ALLON"
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Distribution",
+              "fields": [
+                "Distribution4WindTurbine:Roof wind",
+                "Generator4WindTurbine:Roof wind",
+                "Baseload",
+                "",
+                "",
+                "",
+                "AlternatingCurrent"
+              ]
+            }
+          ]
+        },
+        {
+          "case": "type-0",
+          "input": {
+            "name": "Roof wind",
+            "capacity": 2000,
+            "type": "horizontal"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Roof wind",
+            "capacity": 2000,
+            "type": "horizontal"
+          },
+          "text": "2000.0W WindTurbine Roof wind (horizontal)"
+        },
+        {
+          "case": "type-1",
+          "input": {
+            "name": "Roof wind",
+            "capacity": 2000,
+            "type": "vertical"
+          },
+          "accepted": true,
+          "state": {
+            "name": "Roof wind",
+            "capacity": 2000,
+            "type": "vertical"
+          },
+          "text": "2000.0W WindTurbine Roof wind (vertical)",
+          "objects": [
+            {
+              "type": "Generator:WindTurbine",
+              "fields": [
+                "WindTurbine:Roof wind",
+                "ALLON",
+                "VerticalAxisWindTurbine",
+                "VariableSpeedFixedPitch",
+                201.3938754125853,
+                3.1294575038726347,
+                10.0,
+                3,
+                2395.2095808383233,
+                11.0,
+                3.0,
+                25.0,
+                0.835,
+                3.0,
+                "",
+                "",
+                "",
+                0.7120921655678127,
+                0.05,
+                0.9
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Generators",
+              "fields": [
+                "Generator4WindTurbine:Roof wind",
+                "WindTurbine:Roof wind",
+                "Generator:WindTurbine",
+                2000.0,
+                "ALLON"
+              ]
+            },
+            {
+              "type": "ElectricLoadCenter:Distribution",
+              "fields": [
+                "Distribution4WindTurbine:Roof wind",
+                "Generator4WindTurbine:Roof wind",
+                "Baseload",
+                "",
+                "",
+                "",
+                "AlternatingCurrent"
+              ]
+            }
+          ]
+        },
+        {
+          "case": "type-2",
+          "input": {
+            "name": "Roof wind",
+            "capacity": 2000,
+            "type": "unknown"
+          },
+          "accepted": false,
+          "error": "ValueError"
+        }
+      ]
+    }
+  ]
+}

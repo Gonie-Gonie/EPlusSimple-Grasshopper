@@ -1,0 +1,232 @@
+{
+  "schema": "dragons.python-reference.idragon-capacity.v1",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "symbols": {
+    "src/idragon/idd_capacity_hotfix.py": {
+      "CapacityError": "sha256:fd69917a45358bc959e5a06ff7fe5b48d37a2c33acc331148dd42306744c5159",
+      "DEFAULT_CAPACITIES": "sha256:60a767207641d86c53861ba02e03e531f124fda35f28e9fc1111773b10961dab",
+      "HOTFIX_REVISION": "sha256:aca64fcafaa6df7ac4ef5496383e7df626fc0e8eec9d119a447b0494e3b68b55",
+      "ensure_installed": "sha256:17e5ae1e78bbe4e5e8b5244eb2bfa89126ff923f5902c11eeb24cb3a18ad62b5",
+      "install": "sha256:f3a5657b31e037e8b8a5e0189053e4441af24de2b74ca53da73c37d9c1a429f3",
+      "load_saved": "sha256:694bef3e8da2a57d616abe36e54bc2d1e924586a6fbadee5f454abb8d14532ec",
+      "patch_appenders": "sha256:b9cd01b33f26cda25d91ceecd31443ab301db55d48b46a01d25f3d485ef2f606"
+    }
+  },
+  "official_idd_sha256": "c307d88afba83fba3603c04899b0ec063f7472879d80d5cfa75020202707d55f",
+  "excerpt_sha256": "058f527ed6699321883a9db1d03a71f4720a567084e06f799ee65b3f1e611303",
+  "revision": "rooms1000-equipment80-meter1200-r2",
+  "capacities": [
+    {
+      "object": "ZoneTerminalUnitList",
+      "maximum": 1200,
+      "start": 1,
+      "width": 1,
+      "original_groups": 20,
+      "capacity_groups": 1200,
+      "fields": 1201,
+      "anonymous_padding_removed": 0,
+      "first": [
+        "Zone Terminal Unit Name 1"
+      ],
+      "last": [
+        "Zone Terminal Unit Name 1200"
+      ]
+    },
+    {
+      "object": "BranchList",
+      "maximum": 1200,
+      "start": 1,
+      "width": 1,
+      "original_groups": 100,
+      "capacity_groups": 1200,
+      "fields": 1201,
+      "anonymous_padding_removed": 400,
+      "first": [
+        "Branch 1 Name"
+      ],
+      "last": [
+        "Branch 1200 Name"
+      ]
+    },
+    {
+      "object": "Connector:Splitter",
+      "maximum": 1200,
+      "start": 2,
+      "width": 1,
+      "original_groups": 100,
+      "capacity_groups": 1200,
+      "fields": 1202,
+      "anonymous_padding_removed": 400,
+      "first": [
+        "Outlet Branch 1 Name"
+      ],
+      "last": [
+        "Outlet Branch 1200 Name"
+      ]
+    },
+    {
+      "object": "Connector:Mixer",
+      "maximum": 1200,
+      "start": 2,
+      "width": 1,
+      "original_groups": 100,
+      "capacity_groups": 1200,
+      "fields": 1202,
+      "anonymous_padding_removed": 400,
+      "first": [
+        "Inlet Branch 1 Name"
+      ],
+      "last": [
+        "Inlet Branch 1200 Name"
+      ]
+    },
+    {
+      "object": "ZoneHVAC:EquipmentList",
+      "maximum": 80,
+      "start": 2,
+      "width": 6,
+      "original_groups": 18,
+      "capacity_groups": 80,
+      "fields": 482,
+      "anonymous_padding_removed": 0,
+      "first": [
+        "Zone Equipment 1 Object Type",
+        "Zone Equipment 1 Name",
+        "Zone Equipment 1 Cooling Sequence",
+        "Zone Equipment 1 Heating or No-Load Sequence",
+        "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+        "Zone Equipment 1 Sequential Heating Fraction Schedule Name"
+      ],
+      "last": [
+        "Zone Equipment 80 Object Type",
+        "Zone Equipment 80 Name",
+        "Zone Equipment 80 Cooling Sequence",
+        "Zone Equipment 80 Heating or No-Load Sequence",
+        "Zone Equipment 80 Sequential Cooling Fraction Schedule Name",
+        "Zone Equipment 80 Sequential Heating Fraction Schedule Name"
+      ]
+    },
+    {
+      "object": "ZoneHVAC:LowTemperatureRadiant:SurfaceGroup",
+      "maximum": 600,
+      "start": 1,
+      "width": 2,
+      "original_groups": 100,
+      "capacity_groups": 600,
+      "fields": 1201,
+      "anonymous_padding_removed": 0,
+      "first": [
+        "Surface 1 Name",
+        "Flow Fraction for Surface 1"
+      ],
+      "last": [
+        "Surface 600 Name",
+        "Flow Fraction for Surface 600"
+      ]
+    },
+    {
+      "object": "NodeList",
+      "maximum": 600,
+      "start": 1,
+      "width": 1,
+      "original_groups": 100,
+      "capacity_groups": 600,
+      "fields": 601,
+      "anonymous_padding_removed": 400,
+      "first": [
+        "Node 1 Name"
+      ],
+      "last": [
+        "Node 600 Name"
+      ]
+    },
+    {
+      "object": "OutdoorAir:NodeList",
+      "maximum": 600,
+      "start": 0,
+      "width": 1,
+      "original_groups": 100,
+      "capacity_groups": 600,
+      "fields": 600,
+      "anonymous_padding_removed": 400,
+      "first": [
+        "Node or NodeList Name 1"
+      ],
+      "last": [
+        "Node or NodeList Name 600"
+      ]
+    },
+    {
+      "object": "Schedule:Compact",
+      "maximum": 600,
+      "start": 2,
+      "width": 1,
+      "original_groups": 150,
+      "capacity_groups": 600,
+      "fields": 602,
+      "anonymous_padding_removed": 9848,
+      "first": [
+        "Field 1"
+      ],
+      "last": [
+        "Field 600"
+      ]
+    },
+    {
+      "object": "Meter:Custom",
+      "maximum": 1200,
+      "start": 2,
+      "width": 2,
+      "original_groups": 50,
+      "capacity_groups": 1200,
+      "fields": 2402,
+      "anonymous_padding_removed": 0,
+      "first": [
+        "Key Name 1",
+        "Output Variable or Meter Name 1"
+      ],
+      "last": [
+        "Key Name 1200",
+        "Output Variable or Meter Name 1200"
+      ]
+    }
+  ],
+  "installation": {
+    "stale": "CapacityError",
+    "fresh": true,
+    "repeat_same": true,
+    "same_profile": true,
+    "negative": "CapacityError",
+    "unknown": "CapacityError",
+    "fixed": "CapacityError",
+    "unchanged_after_rejection": true,
+    "refuse_overwrite": "FileExistsError",
+    "reject_unmarked": "CapacityError",
+    "restored": {
+      "ZoneTerminalUnitList": 1200,
+      "BranchList": 1200,
+      "Connector:Splitter": 1200,
+      "Connector:Mixer": 1200,
+      "ZoneHVAC:EquipmentList": 80,
+      "ZoneHVAC:LowTemperatureRadiant:SurfaceGroup": 600,
+      "NodeList": 600,
+      "OutdoorAir:NodeList": 600,
+      "Schedule:Compact": 600,
+      "Meter:Custom": 1200
+    },
+    "active_after_load": true
+  },
+  "appenders": {
+    "empty": 0,
+    "full": 80,
+    "positions": {
+      "Unit 1": 1,
+      "Unit 40": 40,
+      "Unit 80": 80
+    },
+    "missing": "ValueError",
+    "full_branch": "CapacityError",
+    "unchanged": true,
+    "branch_count": 1200
+  }
+}

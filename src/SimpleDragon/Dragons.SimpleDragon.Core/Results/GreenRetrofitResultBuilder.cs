@@ -295,21 +295,23 @@ public static class GreenRetrofitResultBuilder
     private static double[] DomesticHotWaterDemand(GreenRetrofitModel model)
     {
         var demand = new double[MonthlySeries.MonthCount];
-        DateTime date = new(Schedule.DefaultYear, 1, 1);
+        DateTime first = new(Schedule.DefaultYear, 1, 1);
         DateTime last = new(Schedule.DefaultYear, 12, 31);
-        while (date <= last)
+        foreach (Zone zone in model.Zones)
         {
-            foreach (Zone zone in model.Zones)
+            if (zone.Profile is null)
             {
-                if (zone.Profile is not null
-                    && OperatesOn(zone.Profile, date)
-                    && !IsVacation(zone.Profile, date))
-                {
-                    demand[date.Month - 1] += zone.Profile.DomesticHotWater * zone.GetArea(model) * 1e-3d;
-                }
+                continue;
             }
 
-            date = date.AddDays(1);
+            double dailyDemand = zone.Profile.DomesticHotWater * zone.GetArea(model) * 1e-3d;
+            for (DateTime date = first; date <= last; date = date.AddDays(1))
+            {
+                if (OperatesOn(zone.Profile, date) && !IsVacation(zone.Profile, date))
+                {
+                    demand[date.Month - 1] += dailyDemand;
+                }
+            }
         }
 
         return demand;

@@ -1,0 +1,341 @@
+{
+  "schema": "dragons.python-reference.idragon-model.v1",
+  "symbols": {
+    "src/idragon/dragon/model.py": {
+      "EnergyModel": "sha256:73926ff83fb55dd5b9958ae105a2048394b99860f18b3195bfad8cdeb528d43d",
+      "EnergyModel.__init__": "sha256:af2362f9bbdbccbfab2538df7ae30b2e2c4d6632c100a1f90da39e8a8df21fcd",
+      "EnergyModel.add_demand_outputs": "sha256:85ba935c8df36020f37329a8c3d77859f3f31c024e2f2ae4abf82c74387e052e",
+      "EnergyModel.add_demand_system": "sha256:6963d4ce46d515668078432f18783b797743aa12718f0d7f2bf8f2f7c57f66c7",
+      "EnergyModel.add_supply_system": "sha256:174532d0aa6b76826dd78f3d7020ba49eeba26494019da3fb361396e31c15a94",
+      "EnergyModel.conditioned_zones": "sha256:90ceddf7de437a59950e7081185fefbf1f56354a49662431452f11ac24bc6f24",
+      "EnergyModel.run": "sha256:2eb6988e72104fa79010ee714c7aec33f024712be3f24bb31be3c9c32270042e",
+      "EnergyModel.surfaces": "sha256:9bd40b3fbdc974f1f3a7550b2df6ec8f4c41ce9cb55ecbc07b3f2fce264834c0",
+      "EnergyModel.to_idf": "sha256:6028a79cc12a19ce8b80c7d3e8c43fcfac371e727f4264b96a3ae3f38c905044",
+      "EnergyModel.unconditioned_zones": "sha256:24b8c9a917df6c286d13dfb75c3ca04403b74cf0a70e6056cc933c9ed2822e08",
+      "EnergyModel.used_constructions": "sha256:b34dd26fdb9af00f053278e77ac3cc85394a646405e8e5e0b5c077342fd1bebd",
+      "EnergyModel.used_layers": "sha256:e15c8d38a7b918895bf399bc319bbb2caf2810d416cb4c8792fedb5cec3358f0",
+      "EnergyModel.used_profiles": "sha256:b8a8a5f692a0cbeeec4215cbab71e89291a3f96e68d7702853631dc454a695ab"
+    }
+  },
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "grm": "fixtures/compatibility/0.8.1/two-zone-one-sided-adjacency-shared-hp.grm",
+  "grm_sha256": "f9d091a6c069e0001f8de58b9bdc16fa7ce445fb01fa92166cf524a49ca05f8d",
+  "weather": "USA_IL_Chicago-OHare.Intl.AP.725300_TMY3.epw",
+  "weather_sha256": "c7d4efcf93ba316a1d874352e743df5cf137ba5c0e3459eb2dc4b5442d5b7f5c",
+  "class": {
+    "default_axis": 0,
+    "terrain": "Suburbs",
+    "zone_count": 0,
+    "pv_count": 0,
+    "wind_count": 0,
+    "name": "Dragons Two-Zone Shared Heat Pump",
+    "axis": 15,
+    "model_terrain": "Suburbs",
+    "blank_name": " ",
+    "supplied_count_after_mutation": 1
+  },
+  "projections": {
+    "surfaces": [
+      "SURF-0x100000",
+      "SURF-0x100001",
+      "SURF-0x100002",
+      "SURF-0x100003",
+      "SURF-0x100004",
+      "SURF-0x100005",
+      "SURF-0x100006",
+      "SURF-0x100007",
+      "SURF-0x100008",
+      "SURF-0x100009",
+      "SURF-0x100010",
+      "$CLONE_OF$:SURF-0x100004"
+    ],
+    "used_constructions": [
+      "$REVERSED$:CTSF-0x100001",
+      "CTSF-0x100000",
+      "CTSF-0x100001",
+      "CTSF-0x100002",
+      "CTSF-0x100003"
+    ],
+    "used_layers": [
+      "MTRL-0x100000_100.0mm",
+      "MTRL-0x100001_120.0mm",
+      "MTRL-0x100001_50.0mm",
+      "MTRL-0x100001_80.0mm",
+      "MTRL-0x100002_13.0mm",
+      "MTRL-0x100003_150.0mm",
+      "MTRL-0x100004_10.0mm"
+    ],
+    "used_profiles": [
+      "$FROM_DB$:소규모사무실"
+    ],
+    "conditioned_zones": [
+      "ZONE-0x100000",
+      "ZONE-0x100001"
+    ],
+    "unconditioned_zones": []
+  },
+  "modes": {
+    "use": {
+      "ZoneHVAC:EquipmentList": [
+        [
+          "EquipmentList_for_ZONE-0x100000",
+          "SequentialLoad",
+          "ZoneHVAC:TerminalUnit:VariableRefrigerantFlow",
+          "DXIndoorUnit_named_SUPL-0x100000_for_ZONE-0x100000",
+          1,
+          1,
+          "cooling_fraction_for_DXIndoorUnit_named_SUPL-0x100000_for_ZONE-0x100000",
+          "heating_fraction_for_DXIndoorUnit_named_SUPL-0x100000_for_ZONE-0x100000"
+        ],
+        [
+          "EquipmentList_for_ZONE-0x100001",
+          "SequentialLoad",
+          "ZoneHVAC:TerminalUnit:VariableRefrigerantFlow",
+          "DXIndoorUnit_named_SUPL-0x100001_for_ZONE-0x100001",
+          1,
+          1,
+          "cooling_fraction_for_DXIndoorUnit_named_SUPL-0x100001_for_ZONE-0x100001",
+          "heating_fraction_for_DXIndoorUnit_named_SUPL-0x100001_for_ZONE-0x100001"
+        ]
+      ],
+      "ZoneTerminalUnitList": [
+        [
+          "Terminal_Units_for_HeatPump_named_SRCE-0x100000",
+          "DXIndoorUnit_named_SUPL-0x100000_for_ZONE-0x100000",
+          "DXIndoorUnit_named_SUPL-0x100001_for_ZONE-0x100001"
+        ]
+      ],
+      "HVACTemplate:Thermostat": [],
+      "HVACTemplate:Zone:IdealLoadsAirSystem": [],
+      "Meter:Custom": [],
+      "Output:Table:Monthly": [
+        [
+          "ElectricityBalanceMonthly",
+          3,
+          "ElectricityProduced:Facility",
+          "SumOrAverage",
+          "ElectricitySurplusSold:Facility",
+          "SumOrAverage",
+          "ElectricityPurchased:Facility",
+          "SumOrAverage"
+        ],
+        [
+          "EPS_DISTRICT_MONTHLY",
+          3,
+          "DistrictHeatingWater:Plant",
+          "SumOrAverage",
+          "DistrictCooling:Plant",
+          "SumOrAverage"
+        ]
+      ],
+      "monthly_kwh": {
+        "purchased": [
+          338.253,
+          263.702,
+          263.283,
+          271.421,
+          256.462,
+          299.316,
+          397.614,
+          319.739,
+          283.71,
+          262.933,
+          244.042,
+          333.858
+        ]
+      }
+    },
+    "demand": {
+      "ZoneHVAC:EquipmentList": [],
+      "ZoneTerminalUnitList": [],
+      "HVACTemplate:Thermostat": [
+        [
+          "EPS_DEMAND_THERMOSTAT:ZONE-0x100000",
+          "$FROM_DB$:소규모사무실-HeatingSetpoint",
+          null,
+          "$FROM_DB$:소규모사무실-CoolingSetpoint"
+        ],
+        [
+          "EPS_DEMAND_THERMOSTAT:ZONE-0x100001",
+          "$FROM_DB$:소규모사무실-HeatingSetpoint",
+          null,
+          "$FROM_DB$:소규모사무실-CoolingSetpoint"
+        ]
+      ],
+      "HVACTemplate:Zone:IdealLoadsAirSystem": [
+        [
+          "ZONE-0x100000",
+          "EPS_DEMAND_THERMOSTAT:ZONE-0x100000",
+          "ALLON",
+          50.0,
+          13.0,
+          0.0156,
+          0.0077,
+          "NoLimit",
+          null,
+          null,
+          "NoLimit",
+          null,
+          null,
+          "EPS_DEMAND_AVAIL_HEATING:ZONE-0x100000",
+          "EPS_DEMAND_AVAIL_COOLING:ZONE-0x100000",
+          "None",
+          null,
+          null,
+          "None",
+          null,
+          "None",
+          null,
+          null,
+          null,
+          null,
+          "None",
+          "NoEconomizer",
+          "None"
+        ],
+        [
+          "ZONE-0x100001",
+          "EPS_DEMAND_THERMOSTAT:ZONE-0x100001",
+          "ALLON",
+          50.0,
+          13.0,
+          0.0156,
+          0.0077,
+          "NoLimit",
+          null,
+          null,
+          "NoLimit",
+          null,
+          null,
+          "EPS_DEMAND_AVAIL_HEATING:ZONE-0x100001",
+          "EPS_DEMAND_AVAIL_COOLING:ZONE-0x100001",
+          "None",
+          null,
+          null,
+          "None",
+          null,
+          "None",
+          null,
+          null,
+          null,
+          null,
+          "None",
+          "NoEconomizer",
+          "None"
+        ]
+      ],
+      "Meter:Custom": [
+        [
+          "EPS_DEMAND_HEATING",
+          "Generic",
+          "ZONE-0x100000 Ideal Loads Air System",
+          "Zone Ideal Loads Zone Sensible Heating Energy",
+          "ZONE-0x100001 Ideal Loads Air System",
+          "Zone Ideal Loads Zone Sensible Heating Energy"
+        ],
+        [
+          "EPS_DEMAND_COOLING",
+          "Generic",
+          "ZONE-0x100000 Ideal Loads Air System",
+          "Zone Ideal Loads Zone Sensible Cooling Energy",
+          "ZONE-0x100001 Ideal Loads Air System",
+          "Zone Ideal Loads Zone Sensible Cooling Energy"
+        ]
+      ],
+      "Output:Table:Monthly": [
+        [
+          "ElectricityBalanceMonthly",
+          3,
+          "ElectricityProduced:Facility",
+          "SumOrAverage",
+          "ElectricitySurplusSold:Facility",
+          "SumOrAverage",
+          "ElectricityPurchased:Facility",
+          "SumOrAverage"
+        ],
+        [
+          "EPS_DISTRICT_MONTHLY",
+          3,
+          "DistrictHeatingWater:Plant",
+          "SumOrAverage",
+          "DistrictCooling:Plant",
+          "SumOrAverage"
+        ],
+        [
+          "EPS_DEMAND_MONTHLY",
+          6,
+          "EPS_DEMAND_HEATING",
+          "SumOrAverage",
+          "EPS_DEMAND_COOLING",
+          "SumOrAverage"
+        ]
+      ],
+      "monthly_kwh": {
+        "heating": [
+          491.645826,
+          323.794404,
+          239.710414,
+          161.04397,
+          51.707171,
+          10.554098,
+          1.583003,
+          4.059065,
+          30.797871,
+          118.080981,
+          228.328481,
+          438.460589
+        ],
+        "cooling": [
+          3.184977,
+          14.258737,
+          56.85836,
+          117.172347,
+          174.384793,
+          239.410233,
+          350.665078,
+          272.97351,
+          234.194245,
+          142.459239,
+          35.554126,
+          3.012434
+        ]
+      }
+    }
+  },
+  "direct": {
+    "names": [
+      "ZONE-0x100000 Ideal Loads Air System",
+      "ZONE-0x100001 Ideal Loads Air System"
+    ],
+    "empty_delta": 0,
+    "duplicate": "IdealLoads template already exists for 'ZONE-0x100000'.",
+    "too_many": "Meter:Custom capacity is too small for 1201 systems; increase the startup hotfix capacity and regenerate the IDF.",
+    "partial": {
+      "conditioned": [
+        "ZONE-0x100001"
+      ],
+      "unconditioned": [
+        "ZONE-0x100000"
+      ],
+      "rejection": "Zone 'ZONE-0x100000' is not conditioned."
+    },
+    "meters": [
+      [
+        "EPS_DEMAND_HEATING",
+        "Generic",
+        "ZONE-0x100000 Ideal Loads Air System",
+        "Zone Ideal Loads Zone Sensible Heating Energy",
+        "ZONE-0x100001 Ideal Loads Air System",
+        "Zone Ideal Loads Zone Sensible Heating Energy"
+      ],
+      [
+        "EPS_DEMAND_COOLING",
+        "Generic",
+        "ZONE-0x100000 Ideal Loads Air System",
+        "Zone Ideal Loads Zone Sensible Cooling Energy",
+        "ZONE-0x100001 Ideal Loads Air System",
+        "Zone Ideal Loads Zone Sensible Cooling Energy"
+      ]
+    ]
+  }
+}

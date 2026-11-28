@@ -14,7 +14,7 @@ namespace Dragons.SimpleDragon.Tests;
     "Performance",
     "CA1861:Avoid constant arrays as arguments",
     Justification = "Inline arrays keep the synthetic EnergyPlus result fixture readable.")]
-public sealed class SimpleDragonSimulationExecutorTests
+public sealed partial class SimpleDragonSimulationExecutorTests
 {
     private static readonly string[] Months =
     {

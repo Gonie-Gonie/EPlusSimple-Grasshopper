@@ -138,7 +138,8 @@ internal static class PlantLoopAssembler
             IdfGenerationContext.Field(0, "Plant or Condenser Loop Name", loop),
             IdfGenerationContext.Field(1, "Loop Type", steam is null ? "Heating" : "Steam"),
             IdfGenerationContext.Field(2, "Design Loop Exit Temperature", setpointTemperature),
-            IdfGenerationContext.Field(3, "Loop Design Temperature Difference", steam is not null ? (object)steam.DegreeOfSubcooling : (source is DistrictHeating ? 55 : 10)),
+            IdfGenerationContext.Field(3, "Loop Design Temperature Difference", steam is not null ? (object)steam.DegreeOfSubcooling
+                : source is DistrictHeating ? DistrictHeating.DefaultSetpointTemperatureCelsius - DistrictHeating.DefaultReturnTemperatureCelsius : 10d),
             IdfGenerationContext.Field(4, "Sizing Option", "NonCoincident"),
             IdfGenerationContext.Field(5, "Zone Timesteps in Averaging Window", 1)));
         return objects;

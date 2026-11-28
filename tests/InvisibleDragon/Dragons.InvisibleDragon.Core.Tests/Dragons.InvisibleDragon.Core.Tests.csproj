@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\current-shape-idf.json.gz" LogicalName="CurrentShapeIdf.gz" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\current-polygon-boundaries.json" LogicalName="CurrentPolygonBoundaries.json" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\idragon-capacity-oracle.json" LogicalName="idragon-capacity-oracle.json" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\idragon-capacity-profile.idd.gz" LogicalName="idragon-capacity-profile.idd.gz" />
     <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\idragon-fundamentals-oracle.json" LogicalName="idragon-fundamentals-oracle.json" />
     <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\construction-idf-cases.json.gz" LogicalName="CurrentConstructionIdf.gz" />
     <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\imugi-objects-oracle.json" LogicalName="imugi-objects-oracle.json" />

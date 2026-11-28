@@ -1,5 +1,5 @@
 {
-  "content_sha256": "sha256:5a882a06332f1a3ca800ed7ed9cf8d6ae77a3738c9dd944cd01138773920f16a",
+  "content_sha256": "sha256:3733afca2a1016cebef3b561c64a97560fa082e58abc6422b112abbea13c7f97",
   "decisions": [
     {
       "approval": "approved",
@@ -312,6 +312,17 @@
     {
       "approval": "approved",
       "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-hvac-py-boiler-eq-9bd9d170",
+      "path": "src/epsimple/core/hvac.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The original compares source specifications irrespective of ID while hashing the ID string. Both real GRM conversions preserve explicit ID links for shared and separate sources. Python object protocol identity is outside the compiled product scope.",
+      "symbol": "Boiler.__eq__",
+      "upstream_symbol_hash": "sha256:9bd9d1701c205c9130d46074aec1c40d0253cccf73a7be403bd8defdad6af1e8"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
       "id": "scope-src-epsimple-core-hvac-py-boiler-hash-60007ac6",
       "path": "src/epsimple/core/hvac.py",
       "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
@@ -330,6 +341,17 @@
       "rationale": "Human/debug representation only. The body is not consumed by GRM/IDF writing or conversion; many variants include process memory addresses. Python representation syntax is outside the native Grasshopper interface.",
       "symbol": "Boiler.__repr__",
       "upstream_symbol_hash": "sha256:a6483d4a2f2c65bf347ae5ffe251e1cd5268186d2759bc81b3aa878c4fb60412"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-hvac-py-boiler-str-6a420f57",
+      "path": "src/epsimple/core/hvac.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The original source display is Python console output. Representation includes an ephemeral memory address where applicable. Current qualification captures the representation pattern and the actual typed source linking by stable GRM IDs.",
+      "symbol": "Boiler.__str__",
+      "upstream_symbol_hash": "sha256:6a420f570e3a494d1bce6a9f8ce3979d5ada2b3f19c4077f2c120d54c894e23f"
     },
     {
       "approval": "approved",
@@ -367,6 +389,105 @@
     {
       "approval": "approved",
       "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-hvac-py-chiller-str-35064dc3",
+      "path": "src/epsimple/core/hvac.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The original source display is Python console output. Representation includes an ephemeral memory address where applicable. Current qualification captures the representation pattern and the actual typed source linking by stable GRM IDs.",
+      "symbol": "Chiller.__str__",
+      "upstream_symbol_hash": "sha256:35064dc37cbdeec00a7ff00db1869d9194bb7470bddae4ec885615e932410b0c"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-hvac-py-dxindoorunit-eq-8735eac7",
+      "path": "src/epsimple/core/hvac.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "This Python object protocol compares source-object identity or hashes the runtime resource ID. Model conversion indexes these terminal resources by their explicit IDs and uses typed source references. The prior AirHandlingUnit and sibling FanCoilUnit equality and hash exclusions apply to the renamed DXIndoorUnit.",
+      "symbol": "DXIndoorUnit.__eq__",
+      "upstream_symbol_hash": "sha256:8735eac7ae213921d29f4091753a7d63f8a0ee2a83616dcbd45b24f84eb7c455"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-hvac-py-dxindoorunit-hash-60007ac6",
+      "path": "src/epsimple/core/hvac.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "This Python object protocol compares source-object identity or hashes the runtime resource ID. Model conversion indexes these terminal resources by their explicit IDs and uses typed source references. The prior AirHandlingUnit and sibling FanCoilUnit equality and hash exclusions apply to the renamed DXIndoorUnit.",
+      "symbol": "DXIndoorUnit.__hash__",
+      "upstream_symbol_hash": "sha256:60007ac6f6ff93642af22c6affa7e2d91ac81564499568cf87b6de5f9e73a0c9"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-hvac-py-dxindoorunit-repr-7ed3e34a",
+      "path": "src/epsimple/core/hvac.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "This Python display method produces a human-readable string containing object details or a runtime address. GRM and IDF conversion read the explicit resource ID and engineering properties directly. The existing display-method scope applies to this class.",
+      "symbol": "DXIndoorUnit.__repr__",
+      "upstream_symbol_hash": "sha256:7ed3e34aa8ec5b299ab22f31f623d3b4fe69a00bd5df917cf38ddefef218fed5"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-hvac-py-dxindoorunit-str-ac717111",
+      "path": "src/epsimple/core/hvac.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "This Python display method produces a human-readable string containing object details or a runtime address. GRM and IDF conversion read the explicit resource ID and engineering properties directly. The existing display-method scope applies to this class.",
+      "symbol": "DXIndoorUnit.__str__",
+      "upstream_symbol_hash": "sha256:ac7171116079c399e061cdcc26178393df0fd1e176acb85743f602459f59b193"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-hvac-py-districtcooling-eq-25ba007a",
+      "path": "src/epsimple/core/hvac.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The original compares source specifications irrespective of ID while hashing the ID string. Both real GRM conversions preserve explicit ID links for shared and separate sources. Python object protocol identity is outside the compiled product scope.",
+      "symbol": "DistrictCooling.__eq__",
+      "upstream_symbol_hash": "sha256:25ba007aa82890439c2ff262571a72cb08a0f669fcc985df8f7cb9cf54a9ea7c"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-hvac-py-districtcooling-hash-60007ac6",
+      "path": "src/epsimple/core/hvac.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The original compares source specifications irrespective of ID while hashing the ID string. Both real GRM conversions preserve explicit ID links for shared and separate sources. Python object protocol identity is outside the compiled product scope.",
+      "symbol": "DistrictCooling.__hash__",
+      "upstream_symbol_hash": "sha256:60007ac6f6ff93642af22c6affa7e2d91ac81564499568cf87b6de5f9e73a0c9"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-hvac-py-districtcooling-repr-a46a0862",
+      "path": "src/epsimple/core/hvac.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The original source display is Python console output. Representation includes an ephemeral memory address where applicable. Current qualification captures the representation pattern and the actual typed source linking by stable GRM IDs.",
+      "symbol": "DistrictCooling.__repr__",
+      "upstream_symbol_hash": "sha256:a46a08627c35e224410fbc9cd3c7972576ad8b066de6306a0dbee2f7fcb09b0f"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-hvac-py-districtheating-eq-0c3bcd32",
+      "path": "src/epsimple/core/hvac.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The original compares source specifications irrespective of ID while hashing the ID string. Both real GRM conversions preserve explicit ID links for shared and separate sources. Python object protocol identity is outside the compiled product scope.",
+      "symbol": "DistrictHeating.__eq__",
+      "upstream_symbol_hash": "sha256:0c3bcd32a2822da39f39b50bac56ebcc1f06b7d1981565d28f4116cb3fd73d2d"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
       "id": "scope-src-epsimple-core-hvac-py-districtheating-hash-60007ac6",
       "path": "src/epsimple/core/hvac.py",
       "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
@@ -385,6 +506,17 @@
       "rationale": "Human/debug representation only. The body is not consumed by GRM/IDF writing or conversion; many variants include process memory addresses. Python representation syntax is outside the native Grasshopper interface.",
       "symbol": "DistrictHeating.__repr__",
       "upstream_symbol_hash": "sha256:76dcce404e568ecd583766c4fdf9dbac0e1786a7b7f2aef1453c230d3cdba522"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-hvac-py-districtheating-str-bb90e147",
+      "path": "src/epsimple/core/hvac.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The original source display is Python console output. Representation includes an ephemeral memory address where applicable. Current qualification captures the representation pattern and the actual typed source linking by stable GRM IDs.",
+      "symbol": "DistrictHeating.__str__",
+      "upstream_symbol_hash": "sha256:bb90e147260076c6d80f87f8b54c1d23e57c59fa0c52898d8d7367b07eac5827"
     },
     {
       "approval": "approved",
@@ -462,6 +594,17 @@
       "rationale": "Human/debug representation only. The body is not consumed by GRM/IDF writing or conversion; many variants include process memory addresses. Python representation syntax is outside the native Grasshopper interface.",
       "symbol": "ElectricRadiator.__repr__",
       "upstream_symbol_hash": "sha256:6644ef1126e88408366f3ec4de55943aafba6c591c71a8a4c9743947f3d37ad8"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-hvac-py-electricradiator-str-7d3e3c67",
+      "path": "src/epsimple/core/hvac.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "This Python display method produces a human-readable string containing object details or a runtime address. GRM and IDF conversion read the explicit resource ID and engineering properties directly. The existing display-method scope applies to this class.",
+      "symbol": "ElectricRadiator.__str__",
+      "upstream_symbol_hash": "sha256:7d3e3c674939c787b1514862dbfda9db992004ce3a28340d054f01a67e012a57"
     },
     {
       "approval": "approved",
@@ -686,6 +829,39 @@
     {
       "approval": "approved",
       "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-hvac-py-steamboiler-eq-f71c1fce",
+      "path": "src/epsimple/core/hvac.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The original compares source specifications irrespective of ID while hashing the ID string. Both real GRM conversions preserve explicit ID links for shared and separate sources. Python object protocol identity is outside the compiled product scope.",
+      "symbol": "SteamBoiler.__eq__",
+      "upstream_symbol_hash": "sha256:f71c1fce8df169a7c082569f8c4566a778aa78feec3a598801fa808bf15aed1f"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-hvac-py-steamboiler-hash-60007ac6",
+      "path": "src/epsimple/core/hvac.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The original compares source specifications irrespective of ID while hashing the ID string. Both real GRM conversions preserve explicit ID links for shared and separate sources. Python object protocol identity is outside the compiled product scope.",
+      "symbol": "SteamBoiler.__hash__",
+      "upstream_symbol_hash": "sha256:60007ac6f6ff93642af22c6affa7e2d91ac81564499568cf87b6de5f9e73a0c9"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-hvac-py-steamboiler-repr-ff146497",
+      "path": "src/epsimple/core/hvac.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The original source display is Python console output. Representation includes an ephemeral memory address where applicable. Current qualification captures the representation pattern and the actual typed source linking by stable GRM IDs.",
+      "symbol": "SteamBoiler.__repr__",
+      "upstream_symbol_hash": "sha256:ff146497e5ccfdd1d355638aea1112c8fcea57db241ea03c8c9aa1b49e214743"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
       "id": "scope-src-epsimple-core-hvac-py-ventilationsystem-eq-9c28de4f",
       "path": "src/epsimple/core/hvac.py",
       "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
@@ -726,6 +902,28 @@
       "rationale": "The reviewed call sites use this result only for human summaries/errors (or do not call it at all); engineering tokens for this type are obtained through .value, explicit mapping, or a separately retained writer symbol. Console/display formatting is outside scope.",
       "symbol": "VentilationSystem.__str__",
       "upstream_symbol_hash": "sha256:5abb2e8f561eacdeeffeabe0b01b6a8c48ebca24823085df720cdc40afaf7561"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-hvac-py-windturbinesystem-repr-872589de",
+      "path": "src/epsimple/core/hvac.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "This Python display method produces a human-readable string containing object details or a runtime address. GRM and IDF conversion read the explicit resource ID and engineering properties directly. The existing display-method scope applies to this class.",
+      "symbol": "WindTurbineSystem.__repr__",
+      "upstream_symbol_hash": "sha256:872589de7ae7a0a57ea90819653bb784f9c4ef5ee35b7f0d338ccf4dd52befbd"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-hvac-py-windturbinesystem-str-4bebfa67",
+      "path": "src/epsimple/core/hvac.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "This Python display method produces a human-readable string containing object details or a runtime address. GRM and IDF conversion read the explicit resource ID and engineering properties directly. The existing display-method scope applies to this class.",
+      "symbol": "WindTurbineSystem.__str__",
+      "upstream_symbol_hash": "sha256:4bebfa67b82abb643f8c8fae60a43d91313eb851118fd744cf81c6b657b0f1af"
     },
     {
       "approval": "approved",
@@ -2777,9 +2975,9 @@
   "inventory_sha256": "sha256:fe2d1299447b65fa50c5d3816459be5345171e363966baf53697a7196df6a26c",
   "schema": "dragons.upstream-scope-decisions.v1",
   "summary": {
-    "approved_count": 252,
-    "decision_count": 252,
-    "out_of_scope_count": 252
+    "approved_count": 270,
+    "decision_count": 270,
+    "out_of_scope_count": 270
   },
   "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b"
 }
