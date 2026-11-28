@@ -2,18 +2,16 @@
 
 This is an internal maintainer checklist, not installation or usage guidance.
 
-This checklist is for maintainers preparing the first local InvisibleDragon and
-SimpleDragon 0.1.2 candidate for Rhino 7+. Building a candidate does not itself
-create a tag, GitHub Release, Yak publication, or Food4Rhino submission.
+Use this checklist to qualify the 0.2.0 candidates for InvisibleDragon and
+SimpleDragon on Rhino 7 and 8. Both products currently use locally built
+packages for test installation.
 
 ## Source and provenance
 
 - Work from a clean `main` commit already pushed to `origin/main`.
 - Confirm that `packaging/package-spec.json`, assembly metadata, both product
   manifests, both PDF filenames, and every package filename agree on the
-  deliberately fixed first-release version `0.1.2`. Make the final version
-  decision in source; the release tag must be exactly `v0.1.2`, not a runtime
-  override or a product-specific tag.
+  source version `0.2.0`. Both products share the tag `v0.2.0` when published.
 - Validate the upstream lock, symbol map, compatibility exceptions, and Python
   reference fixtures.
 - Recheck `LICENSE` and `NOTICE.md`; retain the pinned upstream MIT attribution.
@@ -46,7 +44,7 @@ For diagnosis, its constituent commands are:
 ```text
 .\dev.cmd setup -InstallEnergyPlus -RequireEnergyPlus -RequireRhino7 -RequireRhino8
 .\dev.cmd reference -Mode Verify
-.\dev.cmd upstream compatibility-gate --source-root temp/reference/upstream/eplussimple --collect-evidence
+.\dev.cmd upstream compatibility-gate --source-root temp/reference/upstream/main --collect-evidence
 .\dev.cmd build -NoRestore -RequireEnergyPlus
 .\dev.cmd docs
 .\dev.cmd compatibility -SkipReferencePreparation -NoRestore
@@ -99,7 +97,7 @@ For diagnosis, its constituent commands are:
   This runner executes Core and Runtime assemblies directly; it must not claim
   that a Grasshopper GHA was exercised by this evidence.
 - Require 66 executed stage receipts with no skips: all eight Chicago cases plus
-  `packaged-erv-pv-openings` under the pinned Tampa, Golden, and San Francisco
+  `dx-erv-pv-openings` under the pinned Tampa, Golden, and San Francisco
   EPWs. Track only runtime-relative paths, SHA-256 values, and `LOCATION` header
   receipts in engineering compatibility evidence and reports; those evidence
   artifacts must not contain EPW bytes. The SimpleDragon product package
@@ -130,17 +128,17 @@ For diagnosis, its constituent commands are:
   `artifacts` tree),
   `engineering-compatibility.json`, package index and compatibility report,
   build/test reports, both
-  `artifacts\documentation\Dragons-Grasshopper-User-Guide-0.1.2.pdf` and
-  `artifacts\documentation\Dragons-Grasshopper-Food4Rhino-Metadata-0.1.2.pdf`,
+  `artifacts\documentation\Dragons-Grasshopper-User-Guide-0.2.0.pdf` and
+  `artifacts\documentation\Dragons-Grasshopper-Food4Rhino-Metadata-0.2.0.pdf`,
   and all six copied real-host summaries. Confirm both PDFs appear in the
   release-gate asset inventory with their exact byte counts and SHA-256 values.
 - Confirm `artifacts\release\github-assets` contains exactly these four future
   GitHub release assets and nothing else:
 
   ```text
-  Dragons-Grasshopper-0.1.2-Windows-Installer.zip
-  Dragons-Grasshopper-User-Guide-0.1.2.pdf
-  Dragons-Grasshopper-Food4Rhino-Metadata-0.1.2.pdf
+  Dragons-Grasshopper-0.2.0-Windows-Installer.zip
+  Dragons-Grasshopper-User-Guide-0.2.0.pdf
+  Dragons-Grasshopper-Food4Rhino-Metadata-0.2.0.pdf
   SHA256SUMS.txt
   ```
 
@@ -181,8 +179,8 @@ and every required tool rather than trusting runner labels alone.
 Immediately before acting, confirm that the machine-readable state still
 records `publicPublicationApprovedByOwner: true` and the canonical
 Climate.OneBuilding weather source. Re-confirm that the chosen release version
-is still `0.1.2` and that tag
-`v0.1.2` equals it exactly. Tag creation, the GitHub Release with exactly the
+is still `0.2.0` and that tag
+`v0.2.0` equals it exactly. Tag creation, the GitHub Release with exactly the
 four staged assets, binary upload, Yak publication, and Food4Rhino submission
 remain distinct manual operations. Record each only after that action actually
 occurs; none is performed by this candidate workflow.

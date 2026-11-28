@@ -69,6 +69,21 @@ together in the matching C# method so future main changes can be reviewed there.
 | `dev.cmd release` | Build a clean, pushed, fully attested local release candidate |
 | `dev.cmd clean` | Remove disposable work while preserving reusable `.tools` state |
 
+### Test installation on a development PC
+
+After a successful build, close Rhino and run the following commands to
+replace both Dragon products in the detected Rhino 7 and 8 package folders.
+
+```powershell
+.\dev.cmd package -SkipBuild -NoRestore
+.\dev.cmd install -UseExistingPackages
+.\dev.cmd smoke -Source InstalledPackage -Target All -Scenario Both
+```
+
+The installer verifies each Yak against the package index and lists the
+installed products and version. For this candidate both entries should show
+`0.2.0`. Open Grasshopper in each target host to check the two Dragon tabs.
+
 ### Replaying the 0.7.0 compatibility receipts
 
 The normal build runs the current C# regression and integration tests. The 57

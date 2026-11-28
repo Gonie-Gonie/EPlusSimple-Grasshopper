@@ -47,10 +47,10 @@ is independent:
 ```text
 artifacts/packages/<product>/
 |-- yak/
-|   |-- <product>-0.1.2-rh7-win.yak
-|   `-- <product>-0.1.2-rh8-win.yak
+|   |-- <product>-0.2.0-rh7-win.yak
+|   `-- <product>-0.2.0-rh8-win.yak
 `-- portable/
-    `-- <product>-0.1.2-portable-plugin-win.zip
+    `-- <product>-0.2.0-portable-plugin-win.zip
 ```
 
 These per-product files are candidate inputs, not the GitHub release attachment
@@ -58,9 +58,9 @@ set. The local release gate assembles a separate end-user bundle below
 `artifacts/release/github-assets` with exactly four future public assets:
 
 ```text
-Dragons-Grasshopper-0.1.2-Windows-Installer.zip
-Dragons-Grasshopper-User-Guide-0.1.2.pdf
-Dragons-Grasshopper-Food4Rhino-Metadata-0.1.2.pdf
+Dragons-Grasshopper-0.2.0-Windows-Installer.zip
+Dragons-Grasshopper-User-Guide-0.2.0.pdf
+Dragons-Grasshopper-Food4Rhino-Metadata-0.2.0.pdf
 SHA256SUMS.txt
 ```
 
@@ -73,10 +73,8 @@ or development setup. `SHA256SUMS.txt` verifies the other three GitHub assets;
 the internal `release-assets-manifest.json` remains beside `github-assets` as
 candidate evidence and is not a fifth public asset.
 
-`packaging/package-spec.json` deliberately fixes the current first-release
-version at `0.1.2`. The final version decision must be made in source, and the
-repository tag must equal it exactly (`v0.1.2` for `0.1.2`). Assembling
-these files locally does not create a tag or perform a publication action.
+`packaging/package-spec.json` sets the local candidate version to `0.2.0`.
+The corresponding repository tag at publication is `v0.2.0`.
 The same specification is the machine-readable source for the MIT license,
 confirmed public support email, publication approval, and Climate.OneBuilding
 weather source. Packaging verifies the pinned archive and provenance values in

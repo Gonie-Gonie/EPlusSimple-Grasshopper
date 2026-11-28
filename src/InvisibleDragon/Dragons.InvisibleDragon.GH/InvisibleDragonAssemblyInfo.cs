@@ -1,6 +1,13 @@
+using Dragons.Shared;
 using Grasshopper.Kernel;
 
 namespace Dragons.InvisibleDragon.Grasshopper;
+
+public sealed class InvisibleDragonAssemblyPriority : GH_AssemblyPriority
+{
+    public override GH_LoadingInstruction PriorityLoad() =>
+        GrasshopperParameterRegistration.Load(typeof(Parameters.DragonMaterialParam).Assembly);
+}
 
 public sealed class InvisibleDragonAssemblyInfo : GH_AssemblyInfo
 {

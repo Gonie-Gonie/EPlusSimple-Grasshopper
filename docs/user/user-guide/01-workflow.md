@@ -27,10 +27,10 @@ Studio, or a machine-wide EnergyPlus installation. Python and OODocs in the
 repository are documentation-development tools; installed Grasshopper plugins
 do not load them.
 
-InvisibleDragon and SimpleDragon have separate package identities, but the
-`0.1.2` GitHub release provides one Windows Installer ZIP containing
-both products for Rhino 7 and Rhino 8. Download that ZIP and `SHA256SUMS.txt`
-from the same release, verify the ZIP hash, extract the complete directory, and
+InvisibleDragon and SimpleDragon 0.2.0 are available as local test packages.
+For published versions, the Windows Installer ZIP contains both products for
+Rhino 7 and Rhino 8. Download the ZIP and `SHA256SUMS.txt` from the same
+release, verify the ZIP hash, extract the complete directory, and
 close every Rhino process. From the extracted root, run
 `Install-Dragons.cmd --check` for a read-only preflight and then run
 `Install-Dragons.cmd` to install both products into every detected Rhino 7 and

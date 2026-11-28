@@ -1,8 +1,24 @@
 # Release notes
 
-These notes describe externally relevant behavior in the current release.
+## 0.2.0 — Local test candidate
 
-## 0.1.2 — Current release
+Both Dragon products target EPlusSimple/IDragon 0.8.1 at upstream commit
+`03183298`. EnergyPlus moves from 24.2.0 to 26.2.0, build `4bd7a1f26f`.
+
+- SimpleDragon reads resource-based GRM files, including custom usage
+  profiles, envelope regulation and building-level system assignments.
+  It continues to read earlier GRM and GRR files.
+- `Run SimpleDragon` can calculate ideal-load demand alongside energy use.
+  GRR output includes monthly demand, district energy and biomass.
+- The components support wind turbines, district heating and cooling,
+  steam boilers and DX indoor units. The revised model conversion includes
+  radiant floor construction and solar orientation.
+- Earlier Grasshopper definitions preserve their existing connections and
+  saved values when loading the newly appended optional inputs.
+- Grasshopper automatically registers the installed Dragon parameters when
+  it loads each product's components.
+
+## 0.1.2 — Published release
 
 Version 0.1.2 is the corrected public release line for both Dragon
 products. A package is part of this release only when its version, source

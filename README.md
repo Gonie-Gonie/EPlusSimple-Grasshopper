@@ -128,11 +128,10 @@ command list.
 
 ## Current status
 
-This repository defines the corrected lockstep
-`InvisibleDragon 0.1.2` and `SimpleDragon 0.1.2` release. A generated
-binary is not considered compatible until the algorithm, semantic IDF,
-EnergyPlus result, Rhino geometry, example round-trip, and isolated/co-loaded
-package gates applicable to it pass.
+InvisibleDragon and SimpleDragon share version **0.2.0** for local testing.
+This candidate targets EPlusSimple/IDragon 0.8.1 and EnergyPlus 26.2.0.
+Version 0.1.2 remains the published release. The release checklist covers
+the engineering, Rhino/Grasshopper, package and upstream evidence gates.
 
 The [documentation index](docs/README.md) covers the end-user workflow,
 compatibility boundary, troubleshooting, examples, and maintainer release

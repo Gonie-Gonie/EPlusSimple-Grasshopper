@@ -11,6 +11,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Include="..\..\Shared\GrasshopperParameterRegistration.cs" Link="GrasshopperParameterRegistration.cs" />
     <ProjectReference Include="..\Dragons.SimpleDragon.Core\Dragons.SimpleDragon.Core.csproj" />
     <ProjectReference Include="..\Dragons.SimpleDragon.Rhino\Dragons.SimpleDragon.Rhino.csproj" />
     <ProjectReference Include="..\Dragons.SimpleDragon.Grasshopper.Types\Dragons.SimpleDragon.Grasshopper.Types.csproj" />

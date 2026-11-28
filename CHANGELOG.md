@@ -2,10 +2,12 @@
 
 All notable changes to this project are documented here. Both products share
 one release version. A repository tag must equal the deliberately chosen source
-version exactly: source `0.1.2` maps only to `v0.1.2`.
+version exactly. The tag for a future `0.2.0` release is `v0.2.0`.
 
-## Unreleased
+## 0.2.0 — Unreleased
 
+- Register both products' companion parameter libraries during ordinary
+  Grasshopper startup so saved definitions resolve their typed parameters.
 - Target EPlusSimple/IDragon 0.8.1 at `03183298` and the official EnergyPlus
   26.2.0 Windows runtime (`4bd7a1f26f`). Refresh the developer SDK, Korean
   regulation/profile/weather data and the upstream reference workflow.
@@ -15,6 +17,8 @@ version exactly: source `0.1.2` maps only to `v0.1.2`.
   monthly demand, biomass and district energy in GRR results.
 - Port steam and district systems, wind turbines, and the revised radiant
   floor and solar geometry through the existing model conversion.
+- Preserve saved wires, parameter IDs and existing settings when earlier
+  Grasshopper definitions reopen with the new optional inputs.
 
 ### Added
 

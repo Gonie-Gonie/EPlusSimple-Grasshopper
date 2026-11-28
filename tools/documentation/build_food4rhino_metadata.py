@@ -38,7 +38,7 @@ render_pdf_only = _USER_GUIDE_HELPERS.render_pdf_only
 
 
 PACKAGE_SCHEMA = "dragons-grasshopper.package-spec.v3"
-EXPECTED_RELEASE_VERSION = "0.1.2"
+EXPECTED_RELEASE_VERSION = "0.2.0"
 SOURCE_PATH = Path("docs/development/publishing/food4rhino.md")
 EXPECTED_PRODUCT_IDENTITIES = {
     "invisible-dragon": "InvisibleDragon",
@@ -96,7 +96,7 @@ def _load_contract(repo_root: Path) -> tuple[str, Path, str, tuple[str, ...], tu
     version = spec.get("version")
     if version != EXPECTED_RELEASE_VERSION:
         raise Food4RhinoPdfError(
-            f"The first-release documentation guard requires {EXPECTED_RELEASE_VERSION}; "
+            f"The documentation guard requires {EXPECTED_RELEASE_VERSION}; "
             f"package-spec declares {version!r}. Make the final version decision in source first."
         )
     products = spec.get("products")

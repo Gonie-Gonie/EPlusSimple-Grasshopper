@@ -19,7 +19,7 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2.0
 
 $ExpectedSchema = 'dragons-grasshopper.windows-installer.v1'
-$ExpectedVersion = '0.1.2'
+$ExpectedVersion = '0.2.0'
 $ProductDefinitions = @(
     [pscustomobject] [ordered] @{
         id = 'invisible-dragon'

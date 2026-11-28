@@ -2,8 +2,9 @@
 
 This page is for people installing and loading released Dragon packages.
 
-The `v0.1.2` release keeps InvisibleDragon and SimpleDragon on one lockstep
-version. SimpleDragon includes hash-verified Korean TMYx weather data sourced from
+InvisibleDragon and SimpleDragon share a package version. The current public
+release is `v0.1.2`. Version `0.2.0` is being prepared in local test packages.
+SimpleDragon includes hash-verified Korean TMYx weather data sourced from
 Climate.OneBuilding. The MIT code license and public support address are
 confirmed.
 
@@ -50,8 +51,7 @@ shared `Dragons.*` assemblies remain identical.
 
 ## Installing the release bundle
 
-The `v0.1.2` GitHub release is intentionally limited to exactly four
-assets:
+The published `v0.1.2` bundle contains four assets.
 
 ```text
 Dragons-Grasshopper-0.1.2-Windows-Installer.zip
@@ -60,8 +60,7 @@ Dragons-Grasshopper-Food4Rhino-Metadata-0.1.2.pdf
 SHA256SUMS.txt
 ```
 
-The version is fixed by the release source, not chosen by the installer. The
-tag must equal the source version exactly: source `0.1.2` uses tag `v0.1.2`.
+The installer uses the version fixed in the release source.
 Use `SHA256SUMS.txt` from that same release to verify the Installer ZIP before
 opening it.
 

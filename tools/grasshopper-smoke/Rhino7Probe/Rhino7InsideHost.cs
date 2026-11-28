@@ -8,14 +8,20 @@ internal static class Rhino7InsideHost
 
     public static int Run(SmokeHostInputs inputs)
     {
-        GrasshopperSmokeGate.BlockInstalledDragonPackages();
+        if (!inputs.UseInstalledPackages)
+        {
+            GrasshopperSmokeGate.BlockInstalledDragonPackages();
+        }
         using var core = new Rhino.Runtime.InProcess.RhinoCore(CoreArguments);
         if (Rhino.RhinoApp.Version.Major != 7)
         {
             throw new InvalidOperationException("Rhino 7 runtime was not loaded.");
         }
 
-        GrasshopperSmokeGate.RestrictExternalLibraries(inputs.PluginPaths);
+        if (!inputs.UseInstalledPackages)
+        {
+            GrasshopperSmokeGate.RestrictExternalLibraries(inputs.PluginPaths);
+        }
         object grasshopper = Rhino.RhinoApp.GetPlugInObject("Grasshopper")
             ?? throw new InvalidOperationException(
                 "The installed Grasshopper plug-in could not be loaded by Rhino 7.");

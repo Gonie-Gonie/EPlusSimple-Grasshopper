@@ -24,6 +24,18 @@ module scenarios and the full three-scenario matrix are also available:
 .\dev.cmd smoke -Scenario All
 ```
 
+After installing the local Yak packages, verify normal Grasshopper discovery on
+both hosts:
+
+```powershell
+.\dev.cmd smoke -Source InstalledPackage -Target All -Scenario Both
+```
+
+This mode uses the current project version under the per-user Rhino package
+directories. It checks that every component and typed parameter was already
+registered by Grasshopper, verifies the assembly paths and GHA hashes, and
+saves and reopens a definition containing those objects.
+
 To gate the files users actually receive, first create packages and then run the
 explicit portable-package mode. It safely extracts the one unambiguous portable
 ZIP for each requested product below the run's `temp` directory and runs six fresh
@@ -54,7 +66,8 @@ Rhino 8 uses a .NET 8 STA process, `Rhino.Inside`, an in-process RhinoCore, and 
 For each selected host the gate:
 
 - loads the installed Rhino runtime and verifies its major version;
-- registers exactly the scenario's GHA paths as Grasshopper external libraries;
+- selects the scenario's GHA paths explicitly for isolated builds and portable
+  packages, or uses Rhino's normal Yak discovery for installed packages;
 - discovers every public component in each requested GHA and every public module
   parameter in its Types assembly, then verifies unique GUIDs, proxy origins, and
   emitted runtime types;
@@ -82,7 +95,10 @@ Core/Rhino DLLs are valid SimpleDragon implementation dependencies, but the
 InvisibleDragon Grasshopper Types DLL and GHA are forbidden from the
 SimpleDragon-only package.
 
-Grasshopper's targeted `ParseGHA` entry point is not public, so both runners invoke that one host API through reflection after RhinoCore is active. The public all-external-files scan is intentionally not used: it can load unrelated user plug-ins and is not a bounded repository gate.
+Each Dragon GHA registers its companion parameter assembly through Grasshopper's
+native library parser during priority loading. The isolated test modes may
+explicitly load the requested GHA. Installed-package tests use Grasshopper's
+normal component-server discovery for both components and parameters.
 
 A managed-only Rhino 7 substitute is not safe. Without RhinoCore, component-server/document initialization either waits indefinitely or fails while loading `rhcommon_c`. The Rhino.Inside 7 host is therefore a required part of the Rhino 7 gate.
 

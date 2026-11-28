@@ -78,8 +78,8 @@ internal static class GrasshopperSmokeGate
         Progress("loading only the requested Dragon Grasshopper libraries");
         foreach (ModuleCatalog catalog in catalogs)
         {
-            EnsureRegistered(server, catalog.Components, catalog.PluginAssembly, catalog.Spec.PluginPath);
-            EnsureRegistered(server, catalog.Parameters, catalog.TypesAssembly, catalog.Spec.TypesPath);
+            EnsureRegistered(server, catalog.Components, catalog.PluginAssembly, catalog.Spec.PluginPath, !inputs.UseInstalledPackages);
+            EnsureRegistered(server, catalog.Parameters, catalog.TypesAssembly, catalog.Spec.TypesPath, false);
         }
 
         AssertAbsentModuleProxies(server, catalogs);
@@ -251,7 +251,8 @@ internal static class GrasshopperSmokeGate
         GH_ComponentServer server,
         IReadOnlyList<ExpectedObject> expectedObjects,
         Assembly assembly,
-        string path)
+        string path,
+        bool allowExplicitLoad)
     {
         foreach (ExpectedObject expected in expectedObjects)
         {
@@ -262,7 +263,7 @@ internal static class GrasshopperSmokeGate
             }
         }
 
-        if (expectedObjects.Any(expected => server.EmitObjectProxy(expected.Id) is null))
+        if (allowExplicitLoad && expectedObjects.Any(expected => server.EmitObjectProxy(expected.Id) is null))
         {
             ParseExternalLibrary(server, assembly, path);
         }

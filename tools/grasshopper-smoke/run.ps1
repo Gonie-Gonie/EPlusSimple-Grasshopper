@@ -9,7 +9,7 @@ param(
     [ValidateSet("Both", "InvisibleOnly", "SimpleOnly", "All")]
     [string]$Scenario = "Both",
 
-    [ValidateSet("BuildOutput", "PortablePackage")]
+    [ValidateSet("BuildOutput", "PortablePackage", "InstalledPackage")]
     [string]$Source = "BuildOutput",
 
     [string]$PackagesRoot,
@@ -205,7 +205,7 @@ function Invoke-BoundedHost(
 }
 
 function Build-Plugin([string]$Project, [string]$Framework, [string]$Label) {
-    if ($SkipPluginBuild -or $Source -eq "PortablePackage") {
+    if ($SkipPluginBuild -or $Source -ne "BuildOutput") {
         return
     }
 
@@ -581,15 +581,16 @@ function Resolve-PortablePayload(
     }
 }
 
-function Resolve-BuildPayload([string]$ProductId, [string]$Framework) {
-    $assemblyName = if ($ProductId -eq "invisible-dragon") {
-        "Dragons.InvisibleDragon.GH"
+function Resolve-LocalPayload([string]$ProductId, [string]$Framework, [int]$RhinoMajor) {
+    if ($Source -eq "InstalledPackage") {
+        $packageRoot = Join-Path $env:APPDATA "McNeel\Rhinoceros\packages\$RhinoMajor.0\$ProductId\$installedVersion"
+        $payloadRoot = if ($RhinoMajor -eq 7) { $packageRoot } else { Join-Path $packageRoot $Framework }
     }
     else {
-        "Dragons.SimpleDragon.GH"
+        $assemblyName = [IO.Path]::GetFileNameWithoutExtension((Get-ProductGhaName $ProductId))
+        $buildFramework = if ($RhinoMajor -eq 8) { "$Framework-windows" } else { $Framework }
+        $payloadRoot = Join-Path $repoRoot "temp\build\bin\$assemblyName\Release\$buildFramework"
     }
-    $payloadRoot = Join-Path $repoRoot (
-        "temp\build\bin\$assemblyName\Release\$Framework")
     $pluginPath = Require-File (
         Join-Path $payloadRoot (Get-ProductGhaName $ProductId)
     ) "$ProductId $Framework GHA"
@@ -745,7 +746,7 @@ function Invoke-ScenarioHost(
         Select-Object -Unique)
     $environment = @{
         DRAGONS_SMOKE_SCENARIO = $ScenarioName
-        DRAGONS_SMOKE_SOURCE = if ($Source -eq "PortablePackage") { "portable-package" } else { "build-output" }
+        DRAGONS_SMOKE_SOURCE = $sourceLabel
         DRAGONS_PLUGIN_PATHS = $pluginPaths -join [IO.Path]::PathSeparator
         DRAGONS_PLUGIN_SHA256 = $pluginHashes -join [IO.Path]::PathSeparator
         DRAGONS_PORTABLE_ARCHIVE_PATHS = @($archives | ForEach-Object { $_.ArchivePath }) -join [IO.Path]::PathSeparator
@@ -763,10 +764,9 @@ function Invoke-ScenarioHost(
 
     Write-Host "Running $HostName $ScenarioName from $Source ($($pluginPaths.Count) GHA(s))..."
     Invoke-BoundedHost $Runner $RunnerArguments $scenarioOutput $environment
-    $expectedSource = if ($Source -eq "PortablePackage") { "portable-package" } else { "build-output" }
     Assert-HostSummary (
         Join-Path $scenarioOutput "summary.json"
-    ) $ScenarioName $expectedSource $Payloads
+    ) $ScenarioName $sourceLabel $Payloads
 }
 
 if ($ArchiveSafetySelfTest) {
@@ -788,6 +788,10 @@ if ($ArchiveSafetySelfTest) {
 try {
     Assert-NoReparseAncestors -Root $repoRoot -Candidate $runRoot
     $script:dotnet = Resolve-DotNet
+    $sourceLabel = @{ BuildOutput = "build-output"; PortablePackage = "portable-package"; InstalledPackage = "installed-package" }[$Source]
+    if ($Source -eq "InstalledPackage") {
+        $installedVersion = (Get-Content -LiteralPath (Join-Path $repoRoot "packaging\package-spec.json") -Raw | ConvertFrom-Json).version
+    }
     $scenarios = @(Get-RequestedScenarios)
     $requestedProducts = @($scenarios |
         ForEach-Object { Get-ScenarioProducts $_ } |
@@ -843,7 +847,7 @@ try {
                         $portableRoots[$productId].Archive
                 }
                 else {
-                    Resolve-BuildPayload $productId ($rhino8Framework + "-windows")
+                    Resolve-LocalPayload $productId $rhino8Framework 8
                 }
             })
             Invoke-ScenarioHost `
@@ -894,7 +898,7 @@ try {
                         $portableRoots[$productId].Archive
                 }
                 else {
-                    Resolve-BuildPayload $productId "net48"
+                    Resolve-LocalPayload $productId "net48" 7
                 }
             })
             Invoke-ScenarioHost `

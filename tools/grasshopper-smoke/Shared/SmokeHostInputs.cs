@@ -51,6 +51,8 @@ internal sealed class SmokeHostInputs
 
     internal string Source { get; }
 
+    internal bool UseInstalledPackages => Source == "installed-package";
+
     internal IReadOnlyList<string> PluginPaths { get; }
 
     internal IReadOnlyList<SmokeArtifactProvenance> PluginArtifacts { get; }
@@ -76,10 +78,11 @@ internal sealed class SmokeHostInputs
 
         string source = Environment.GetEnvironmentVariable(SourceVariable) ?? "build-output";
         if (!string.Equals(source, "build-output", StringComparison.Ordinal)
-            && !string.Equals(source, "portable-package", StringComparison.Ordinal))
+            && !string.Equals(source, "portable-package", StringComparison.Ordinal)
+            && !string.Equals(source, "installed-package", StringComparison.Ordinal))
         {
             throw new InvalidOperationException(
-                $"{SourceVariable} must be build-output or portable-package.");
+                $"{SourceVariable} must be build-output, portable-package or installed-package.");
         }
 
         var pluginPaths = ReadPathList(PluginPathsVariable);
