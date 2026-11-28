@@ -113,6 +113,8 @@ the complete disposable tree.
 
 ## Maintainer contracts
 
+The [upstream fix register](upstream-fix-register.md) records reproducible Python defects, their triggers, native handling and later upstream fixes.
+
 - [Compatibility policy](compatibility-policy.md): declared port scope,
   historical baseline, evidence boundaries, and current limitations.
 - [Building the documentation PDFs](documentation-build.md): repository-local

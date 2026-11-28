@@ -2090,7 +2090,7 @@
     dotnet: "The native library exposes binary64 constants or exhaustive typed energy-carrier lookups; equal numeric values remain independently addressable."
   effect:
     engineering_result: "Every named conversion factor agrees bit-for-bit, including aliases. Invalid energy carriers are rejected."
-    raw_grr: "the site2source constants group round-trips all five declared factors exactly, including all three 1.1 carriers, while source_uses and its summaries retain the distinct upstream Enum-iteration zip bug reproduced by FromSiteUses"
+    raw_grr: "The current seven named carriers round-trip their conversion factors. EPlusSimple 0.8.2 selects each factor by carrier name when constructing source uses, including carriers with equal factors."
     api_contract: "The native library exposes binary64 constants or exhaustive typed energy-carrier lookups; equal numeric values remain independently addressable."
     compatibility_evidence: "CurrentConstantFamiliesTests runs native code against the pinned current constant family observations; its recorder binds the per-symbol cases."
   approval: accepted-upstream-parity
