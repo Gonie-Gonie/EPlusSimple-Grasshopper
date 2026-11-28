@@ -2,8 +2,8 @@
 
 This page is for people installing and loading released Dragon packages.
 
-InvisibleDragon and SimpleDragon share a package version. The current public
-release is `v0.1.2`. Version `0.2.0` is being prepared in local test packages.
+The [v0.2.0 release](https://github.com/Gonie-Gonie/EPlusSimple-Grasshopper/releases/tag/v0.2.0)
+contains InvisibleDragon and SimpleDragon for Rhino 7 and Rhino 8 on Windows.
 SimpleDragon includes hash-verified Korean TMYx weather data sourced from
 Climate.OneBuilding. The MIT code license and public support address are
 confirmed.
@@ -51,12 +51,12 @@ shared `Dragons.*` assemblies remain identical.
 
 ## Installing the release bundle
 
-The published `v0.1.2` bundle contains four assets.
+The `v0.2.0` bundle contains four assets.
 
 ```text
-Dragons-Grasshopper-0.1.2-Windows-Installer.zip
-Dragons-Grasshopper-User-Guide-0.1.2.pdf
-Dragons-Grasshopper-Food4Rhino-Metadata-0.1.2.pdf
+Dragons-Grasshopper-0.2.0-Windows-Installer.zip
+Dragons-Grasshopper-User-Guide-0.2.0.pdf
+Dragons-Grasshopper-Food4Rhino-Metadata-0.2.0.pdf
 SHA256SUMS.txt
 ```
 

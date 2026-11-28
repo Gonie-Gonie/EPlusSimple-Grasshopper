@@ -2654,6 +2654,344 @@
     api_contract: "The native complete-model assembler emits actual geometry, schedules and equipment by object family and links them to the zone."
     compatibility_evidence: "CurrentShapeIdfTests compares current IDragon output and fresh native complete-model IDF observations, with the corresponding fixture hash and per-symbol receipt."
   approval: accepted-native-api-adaptation
+- id: typed-native-dxindoorunit-a22d38a7
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "DXIndoorUnit"
+    symbol_hash: "sha256:a22d38a7e8e0ca72cf5d16f104dc443289f69fc9b72d5b8e8e8a57ee32b143a9"
+  difference:
+    upstream: "The Python class exposes a mutable resource and a process-local identity when one is not supplied."
+    dotnet: "The native implementation is an immutable typed resource and accepts explicit persisted identities or computes a stable default."
+  effect:
+    engineering_result: "The current model resources and their direct physical equipment projections agree for the tested explicit identities and inputs."
+    api_contract: "The native implementation is an immutable typed resource and accepts explicit persisted identities or computes a stable default."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for DXIndoorUnit against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: typed-native-dxindoorunit-init-ea6e311c
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "DXIndoorUnit.__init__"
+    symbol_hash: "sha256:ea6e311cb7493ec68f0be403fc02f1eae98dac5ef2d3c7891dd30c4a9ba49df8"
+  difference:
+    upstream: "Python construction accepts an explicit resource ID or generates a process-local default ID for this mutable object."
+    dotnet: "The immutable native constructor accepts the explicit ID or deterministically derives an ID from the typed input values."
+  effect:
+    engineering_result: "The same declared name, identity and engineering inputs are retained. Repeated native inputs have identical default IDs."
+    api_contract: "The immutable native constructor accepts the explicit ID or deterministically derives an ID from the typed input values."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for DXIndoorUnit.__init__ against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: typed-native-dxindoorunit-to-dragon-85a95109
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "DXIndoorUnit.to_dragon"
+    symbol_hash: "sha256:85a9510954c7c7b363b4a064e99bbd7f9e296d9ceb94473efcd6eb39cd7b71c2"
+  difference:
+    upstream: "The Python terminal converts itself to a lower-level system with a supplied source dictionary."
+    dotnet: "The native model converter resolves typed source objects and creates the lower-level supply with its explicit product identity."
+  effect:
+    engineering_result: "Names, source references, applicable declared capacities, and the per-zone assigned order agree across the paired models."
+    api_contract: "The native model converter resolves typed source objects and creates the lower-level supply with its explicit product identity."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for DXIndoorUnit.to_dragon against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: reviewed-native-discriminated-supply-aggregate-and-conversion-route-f7f03ff5
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "ElectricRadiantFloor"
+    symbol_hash: "sha256:f7f03ff5a5f2cedccb30ad66919833a5b3ed346cf20d31a93123a814c3bda228"
+  difference:
+    upstream: "The Python class exposes a mutable resource and a process-local identity when one is not supplied."
+    dotnet: "The native implementation is an immutable typed resource and accepts explicit persisted identities or computes a stable default."
+  effect:
+    engineering_result: "The current model resources and their direct physical equipment projections agree for the tested explicit identities and inputs."
+    api_contract: "The native implementation is an immutable typed resource and accepts explicit persisted identities or computes a stable default."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for ElectricRadiantFloor against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: reviewed-native-discriminated-supply-aggregate-and-conversion-route-f8bde28f
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "ElectricRadiantFloor.__init__"
+    symbol_hash: "sha256:f8bde28f68306fd83c30c36a380bf2a2d0ab8f08ff696a8ba543bf2aa6e02abb"
+  difference:
+    upstream: "Python construction accepts an explicit resource ID or generates a process-local default ID for this mutable object."
+    dotnet: "The immutable native constructor accepts the explicit ID or deterministically derives an ID from the typed input values."
+  effect:
+    engineering_result: "The same declared name, identity and engineering inputs are retained. Repeated native inputs have identical default IDs."
+    api_contract: "The immutable native constructor accepts the explicit ID or deterministically derives an ID from the typed input values."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for ElectricRadiantFloor.__init__ against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: reviewed-native-discriminated-supply-aggregate-and-conversion-route-01ae7da4
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "ElectricRadiantFloor.to_dragon"
+    symbol_hash: "sha256:01ae7da4573343c5acf5ba2474c697b860f78f9fee67c8dddbf8f6e522a171ef"
+  difference:
+    upstream: "The Python terminal converts itself to a lower-level system with a supplied source dictionary."
+    dotnet: "The native model converter resolves typed source objects and creates the lower-level supply with its explicit product identity."
+  effect:
+    engineering_result: "Names, source references, applicable declared capacities, and the per-zone assigned order agree across the paired models."
+    api_contract: "The native model converter resolves typed source objects and creates the lower-level supply with its explicit product identity."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for ElectricRadiantFloor.to_dragon against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: reviewed-native-discriminated-supply-aggregate-and-conversion-route-6354666e
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "ElectricRadiator"
+    symbol_hash: "sha256:6354666eadd3e2751913c17acc82528be12be62265bbc12daf0376f7bf3ef44c"
+  difference:
+    upstream: "The Python class exposes a mutable resource and a process-local identity when one is not supplied."
+    dotnet: "The native implementation is an immutable typed resource and accepts explicit persisted identities or computes a stable default."
+  effect:
+    engineering_result: "The current model resources and their direct physical equipment projections agree for the tested explicit identities and inputs."
+    api_contract: "The native implementation is an immutable typed resource and accepts explicit persisted identities or computes a stable default."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for ElectricRadiator against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: reviewed-native-discriminated-supply-aggregate-and-conversion-route-3a47135f
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "ElectricRadiator.__init__"
+    symbol_hash: "sha256:3a47135f63f2cdb439eef5ed5f65dde63949f6a17a2c3d97f6be17106abfdcb4"
+  difference:
+    upstream: "Python construction accepts an explicit resource ID or generates a process-local default ID for this mutable object."
+    dotnet: "The immutable native constructor accepts the explicit ID or deterministically derives an ID from the typed input values."
+  effect:
+    engineering_result: "The same declared name, identity and engineering inputs are retained. Repeated native inputs have identical default IDs."
+    api_contract: "The immutable native constructor accepts the explicit ID or deterministically derives an ID from the typed input values."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for ElectricRadiator.__init__ against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: reviewed-native-discriminated-supply-aggregate-and-conversion-route-4b95c9d6
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "ElectricRadiator.to_dragon"
+    symbol_hash: "sha256:4b95c9d6e62b1dcc13813749df567fdbf471b577ef1f7573861d5ec67ca16ee6"
+  difference:
+    upstream: "The Python terminal converts itself to a lower-level system with a supplied source dictionary."
+    dotnet: "The native model converter resolves typed source objects and creates the lower-level supply with its explicit product identity."
+  effect:
+    engineering_result: "Names, source references, applicable declared capacities, and the per-zone assigned order agree across the paired models."
+    api_contract: "The native model converter resolves typed source objects and creates the lower-level supply with its explicit product identity."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for ElectricRadiator.to_dragon against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: reviewed-native-discriminated-supply-aggregate-and-conversion-route-618e77c4
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "FanCoilUnit"
+    symbol_hash: "sha256:50090f59cc8e36e489f336e138492552360e565179bc896306b40f52662e03a3"
+  difference:
+    upstream: "The Python class exposes a mutable resource and a process-local identity when one is not supplied."
+    dotnet: "The native implementation is an immutable typed resource and accepts explicit persisted identities or computes a stable default."
+  effect:
+    engineering_result: "The current model resources and their direct physical equipment projections agree for the tested explicit identities and inputs."
+    api_contract: "The native implementation is an immutable typed resource and accepts explicit persisted identities or computes a stable default."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for FanCoilUnit against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: fan-coil-unit-reviewed-native-discriminated-supply-aggregate-and-conversion-route-ea6e311c
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "FanCoilUnit.__init__"
+    symbol_hash: "sha256:ea6e311cb7493ec68f0be403fc02f1eae98dac5ef2d3c7891dd30c4a9ba49df8"
+  difference:
+    upstream: "Python construction accepts an explicit resource ID or generates a process-local default ID for this mutable object."
+    dotnet: "The immutable native constructor accepts the explicit ID or deterministically derives an ID from the typed input values."
+  effect:
+    engineering_result: "The same declared name, identity and engineering inputs are retained. Repeated native inputs have identical default IDs."
+    api_contract: "The immutable native constructor accepts the explicit ID or deterministically derives an ID from the typed input values."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for FanCoilUnit.__init__ against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: reviewed-native-discriminated-supply-aggregate-and-conversion-route-09f12474
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "FanCoilUnit.to_dragon"
+    symbol_hash: "sha256:09f124747387123277547f78b46e1c80651111dc6984dd26aa7adadd195b5ebf"
+  difference:
+    upstream: "The Python terminal converts itself to a lower-level system with a supplied source dictionary."
+    dotnet: "The native model converter resolves typed source objects and creates the lower-level supply with its explicit product identity."
+  effect:
+    engineering_result: "Names, source references, applicable declared capacities, and the per-zone assigned order agree across the paired models."
+    api_contract: "The native model converter resolves typed source objects and creates the lower-level supply with its explicit product identity."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for FanCoilUnit.to_dragon against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: reviewed-native-immutable-other-system-and-aggregate-route-5a79715b
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "PhotoVoltaicSystem"
+    symbol_hash: "sha256:5a79715b942d118595ac1f1169381d51cc3c070f7859fa6fbd16d20e1f0b8f92"
+  difference:
+    upstream: "The Python class exposes a mutable resource and a process-local identity when one is not supplied."
+    dotnet: "The native implementation is an immutable typed resource and accepts explicit persisted identities or computes a stable default."
+  effect:
+    engineering_result: "The current model resources and their direct physical equipment projections agree for the tested explicit identities and inputs."
+    api_contract: "The native implementation is an immutable typed resource and accepts explicit persisted identities or computes a stable default."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for PhotoVoltaicSystem against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: reviewed-native-immutable-other-system-and-aggregate-route-b0187462
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "PhotoVoltaicSystem.__init__"
+    symbol_hash: "sha256:b018746211f6b5223eb6dca39443c3e0e451421ec70cf9daad82a5499a60f8ad"
+  difference:
+    upstream: "Python construction accepts an explicit resource ID or generates a process-local default ID for this mutable object."
+    dotnet: "The immutable native constructor accepts the explicit ID or deterministically derives an ID from the typed input values."
+  effect:
+    engineering_result: "The same declared name, identity and engineering inputs are retained. Repeated native inputs have identical default IDs."
+    api_contract: "The immutable native constructor accepts the explicit ID or deterministically derives an ID from the typed input values."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for PhotoVoltaicSystem.__init__ against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: reviewed-native-discriminated-supply-aggregate-and-conversion-route-3a70e982
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "RadiantFloor"
+    symbol_hash: "sha256:3a70e982c106c5212623a10732007a9852064f5ad425395b6e45bc62500beed4"
+  difference:
+    upstream: "The Python class exposes a mutable resource and a process-local identity when one is not supplied."
+    dotnet: "The native implementation is an immutable typed resource and accepts explicit persisted identities or computes a stable default."
+  effect:
+    engineering_result: "The current model resources and their direct physical equipment projections agree for the tested explicit identities and inputs."
+    api_contract: "The native implementation is an immutable typed resource and accepts explicit persisted identities or computes a stable default."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for RadiantFloor against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: radiant-floor-reviewed-native-discriminated-supply-aggregate-and-conversion-route-ea6e311c
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "RadiantFloor.__init__"
+    symbol_hash: "sha256:ea6e311cb7493ec68f0be403fc02f1eae98dac5ef2d3c7891dd30c4a9ba49df8"
+  difference:
+    upstream: "Python construction accepts an explicit resource ID or generates a process-local default ID for this mutable object."
+    dotnet: "The immutable native constructor accepts the explicit ID or deterministically derives an ID from the typed input values."
+  effect:
+    engineering_result: "The same declared name, identity and engineering inputs are retained. Repeated native inputs have identical default IDs."
+    api_contract: "The immutable native constructor accepts the explicit ID or deterministically derives an ID from the typed input values."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for RadiantFloor.__init__ against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: reviewed-native-discriminated-supply-aggregate-and-conversion-route-db124859
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "RadiantFloor.to_dragon"
+    symbol_hash: "sha256:db1248599e13656a85a83bc3af1716b755819ce437af3a3f245a9b52d9c1c106"
+  difference:
+    upstream: "The Python terminal converts itself to a lower-level system with a supplied source dictionary."
+    dotnet: "The native model converter resolves typed source objects and creates the lower-level supply with its explicit product identity."
+  effect:
+    engineering_result: "Names, source references, applicable declared capacities, and the per-zone assigned order agree across the paired models."
+    api_contract: "The native model converter resolves typed source objects and creates the lower-level supply with its explicit product identity."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for RadiantFloor.to_dragon against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: reviewed-native-discriminated-supply-aggregate-and-conversion-route-8464a277
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "Radiator"
+    symbol_hash: "sha256:6ae29a22d87108230899b7e51fd64b7804b6b853964da66eceb965d7d5732ea8"
+  difference:
+    upstream: "The Python class exposes a mutable resource and a process-local identity when one is not supplied."
+    dotnet: "The native implementation is an immutable typed resource and accepts explicit persisted identities or computes a stable default."
+  effect:
+    engineering_result: "The current model resources and their direct physical equipment projections agree for the tested explicit identities and inputs."
+    api_contract: "The native implementation is an immutable typed resource and accepts explicit persisted identities or computes a stable default."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for Radiator against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: reviewed-native-discriminated-supply-aggregate-and-conversion-route-35304b6f
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "Radiator.__init__"
+    symbol_hash: "sha256:35304b6f549ec68ca020d5db6d8a8412a038c5a07c18825b25b5fe9ef775a9f4"
+  difference:
+    upstream: "Python construction accepts an explicit resource ID or generates a process-local default ID for this mutable object."
+    dotnet: "The immutable native constructor accepts the explicit ID or deterministically derives an ID from the typed input values."
+  effect:
+    engineering_result: "The same declared name, identity and engineering inputs are retained. Repeated native inputs have identical default IDs."
+    api_contract: "The immutable native constructor accepts the explicit ID or deterministically derives an ID from the typed input values."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for Radiator.__init__ against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: reviewed-native-discriminated-supply-aggregate-and-conversion-route-bb8edb65
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "Radiator.to_dragon"
+    symbol_hash: "sha256:bb8edb65b591e39b622c1569a5969446a150d5e5b0ea7f58d65d34176faabdea"
+  difference:
+    upstream: "The Python terminal converts itself to a lower-level system with a supplied source dictionary."
+    dotnet: "The native model converter resolves typed source objects and creates the lower-level supply with its explicit product identity."
+  effect:
+    engineering_result: "Names, source references, applicable declared capacities, and the per-zone assigned order agree across the paired models."
+    api_contract: "The native model converter resolves typed source objects and creates the lower-level supply with its explicit product identity."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for Radiator.to_dragon against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: reviewed-native-discriminated-supply-aggregate-and-conversion-route-d236c0a0
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "SupplySystem"
+    symbol_hash: "sha256:d236c0a04078304ea345cbd7c8c1869302365acb12658f8497b0826edc52332e"
+  difference:
+    upstream: "The mutable Python base class can be instantiated without a terminal type and determines heating and cooling based on the connected resource."
+    dotnet: "The immutable native SupplySystem has a required typed product discriminator and validated source references."
+  effect:
+    engineering_result: "The tested resources across all six supported terminal kinds agree in heating and cooling support and source identity."
+    api_contract: "The immutable native SupplySystem has a required typed product discriminator and validated source references."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for SupplySystem against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: reviewed-native-discriminated-supply-aggregate-and-conversion-route-3639f058
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "SupplySystem.TYPE_MAPPER"
+    symbol_hash: "sha256:3639f05812aac7d5fc787679da794f56e05943dc68307da0985c671386518022"
+  difference:
+    upstream: "Python exposes a mutable dictionary from the six GRM tags to terminal subclasses."
+    dotnet: "Native model parsing dispatches to a typed supply-system discriminator and writes the matching persisted GRM tag."
+  effect:
+    engineering_result: "Every tag mapped to the correct native product and survived a roundtrip using eight current paired GRMs."
+    api_contract: "Native model parsing dispatches to a typed supply-system discriminator and writes the matching persisted GRM tag."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for SupplySystem.TYPE_MAPPER against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: reviewed-native-immutable-other-system-and-aggregate-route-b4f22735
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "VentilationSystem"
+    symbol_hash: "sha256:b4f227351d8ab5efd177e61ec95a1ec8f5ff115abd3192cfb1d2f5d2956376b4"
+  difference:
+    upstream: "The Python class exposes a mutable resource and a process-local identity when one is not supplied."
+    dotnet: "The native implementation is an immutable typed resource and accepts explicit persisted identities or computes a stable default."
+  effect:
+    engineering_result: "The current model resources and their direct physical equipment projections agree for the tested explicit identities and inputs."
+    api_contract: "The native implementation is an immutable typed resource and accepts explicit persisted identities or computes a stable default."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for VentilationSystem against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: reviewed-native-immutable-other-system-and-aggregate-route-7d9d5173
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "VentilationSystem.__init__"
+    symbol_hash: "sha256:28d3f501372243783ba719cceea84bdf94fc98eec42bf3d73035b85930a5dec3"
+  difference:
+    upstream: "Python construction accepts an explicit resource ID or generates a process-local default ID for this mutable object."
+    dotnet: "The immutable native constructor accepts the explicit ID or deterministically derives an ID from the typed input values."
+  effect:
+    engineering_result: "The same declared name, identity and engineering inputs are retained. Repeated native inputs have identical default IDs."
+    api_contract: "The immutable native constructor accepts the explicit ID or deterministically derives an ID from the typed input values."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for VentilationSystem.__init__ against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: typed-native-windturbinesystem-0e33bf11
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "WindTurbineSystem"
+    symbol_hash: "sha256:0e33bf114e914219d2c11f6509033fe82a31f8ef56eda77b99de9edb9e452d1f"
+  difference:
+    upstream: "The Python class exposes a mutable resource and a process-local identity when one is not supplied."
+    dotnet: "The native implementation is an immutable typed resource and accepts explicit persisted identities or computes a stable default."
+  effect:
+    engineering_result: "The current model resources and their direct physical equipment projections agree for the tested explicit identities and inputs."
+    api_contract: "The native implementation is an immutable typed resource and accepts explicit persisted identities or computes a stable default."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for WindTurbineSystem against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
+- id: typed-native-windturbinesystem-init-abbd3473
+  upstream:
+    path: "src/epsimple/core/hvac.py"
+    symbol: "WindTurbineSystem.__init__"
+    symbol_hash: "sha256:abbd347386b050082001089d9d303057204d23e4c6cbb1c42681ada11bd15951"
+  difference:
+    upstream: "Python construction accepts an explicit resource ID or generates a process-local default ID for this mutable object."
+    dotnet: "The immutable native constructor accepts the explicit ID or deterministically derives an ID from the typed input values."
+  effect:
+    engineering_result: "The same declared name, identity and engineering inputs are retained. Repeated native inputs have identical default IDs."
+    api_contract: "The immutable native constructor accepts the explicit ID or deterministically derives an ID from the typed input values."
+    compatibility_evidence: "CurrentTerminalModelTests checks the retained resource and conversion semantics for WindTurbineSystem.__init__ against the current eight-model fixture."
+  approval: accepted-native-api-adaptation
 - id: typed-immutable-field-definition-1123
   upstream:
     path: src/idragon/imugi.py
@@ -5365,6 +5703,450 @@
   effect:
     scope: Only the current supported products and sources present in the terminal product matrix are covered.
     engineering_result: The actual equipment types agree, including the distinct steam and water radiator equipment.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-absorptionchiller-3a1dd026
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: AbsorptionChiller
+    symbol_hash: sha256:3a1dd02625e360d3868e7227c571e1209c39fde117de35d52e50f05b271bacfb
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only AbsorptionChiller and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-absorptionchiller-init-14ca97c1
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: AbsorptionChiller.__init__
+    symbol_hash: sha256:14ca97c14bb6467aac9221c08f2c3f7caa2072d19e2c846200bce0a2ef48efcf
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only AbsorptionChiller.__init__ and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-absorptionchiller-to-idf-object-17d5fb8a
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: AbsorptionChiller.to_idf_object
+    symbol_hash: sha256:17d5fb8afe2207a9772bc47b4f5424d740b3df76301f04c9155c0fbd725af969
+  difference:
+    upstream: The Python method returns its mutable list of IDD-backed objects from a standalone plant component.
+    dotnet: Native typed export accepts an IDF context, returns newly allocated objects, and can compact defaults or order independent named objects differently.
+  effect:
+    scope: Only AbsorptionChiller.to_idf_object in the current GRM compatibility export context across 2 exercised equipment/capacity selections is covered.
+    engineering_result: Every named output object is present, all effective fields compare equal against the official IDD and all numeric fields agree bit for bit. This emission test does not claim annual thermal performance.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-boiler-fef90e4c
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: Boiler
+    symbol_hash: sha256:fef90e4c92d2eb17dd0a218392ca4fb689b0bade715a616f739cd10e02305d27
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only Boiler and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-boiler-init-735f922d
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: Boiler.__init__
+    symbol_hash: sha256:735f922d328beb72ea28e73c79e7d7a4fafebd548e4d0b435a35a33707e3f3dc
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only Boiler.__init__ and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-boiler-to-idf-object-df30876d
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: Boiler.to_idf_object
+    symbol_hash: sha256:df30876dc09aa9d3ff512909262cb8676037a7a15b34b957eecbc381df307fdc
+  difference:
+    upstream: The Python method returns its mutable list of IDD-backed objects from a standalone plant component.
+    dotnet: Native typed export accepts an IDF context, returns newly allocated objects, and can compact defaults or order independent named objects differently.
+  effect:
+    scope: Only Boiler.to_idf_object in the current GRM compatibility export context across 2 exercised equipment/capacity selections is covered.
+    engineering_result: Every named output object is present, all effective fields compare equal against the official IDD and all numeric fields agree bit for bit. This emission test does not claim annual thermal performance.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-boiler-to-idf-object-as-generator-d239b10e
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: Boiler.to_idf_object_as_generator
+    symbol_hash: sha256:d239b10e14f899ec4f7d9d914e7322fd684d3cfe5096609119f32eef9dc79aa0
+  difference:
+    upstream: Python returns a standalone boiler loop with its absorption-generator branch inserted.
+    dotnet: The native absorption source emits this generator loop in its aggregate source export.
+  effect:
+    scope: The complete 32-object generator subloop is checked at each of two nominal capacities.
+    engineering_result: Every named boiler-loop object and effective field agrees, including the inserted generator branch and its connections.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-chiller-610bd83a
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: Chiller
+    symbol_hash: sha256:610bd83a3cb893234b6919415b1237cd17e7e8f5a0c9793295e174ef5b056fbd
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only Chiller and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-chiller-init-65f8043a
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: Chiller.__init__
+    symbol_hash: sha256:65f8043a581199d99d55e0a33ce8ace15eb535fe5dce9b14ac1c34f2b3ae710a
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only Chiller.__init__ and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-chiller-to-idf-object-54c1fa21
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: Chiller.to_idf_object
+    symbol_hash: sha256:54c1fa2160dc96db298a01f2a0ffb50da7d156ae92901acf3afee668aaa27227
+  difference:
+    upstream: The Python method returns its mutable list of IDD-backed objects from a standalone plant component.
+    dotnet: Native typed export accepts an IDF context, returns newly allocated objects, and can compact defaults or order independent named objects differently.
+  effect:
+    scope: Only Chiller.to_idf_object in the current GRM compatibility export context across 6 exercised equipment/capacity selections is covered.
+    engineering_result: Every named output object is present, all effective fields compare equal against the official IDD and all numeric fields agree bit for bit. This emission test does not claim annual thermal performance.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-closedsinglespeedcoolingtower-a4d512bc
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: ClosedSingleSpeedCoolingTower
+    symbol_hash: sha256:a4d512bcbdd707a16b374ecb473b4fd0e373d25b1f9f292f95632331a3fbe8e4
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only ClosedSingleSpeedCoolingTower and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-closedsinglespeedcoolingtower-to-idf-main-object-0e14065a
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: ClosedSingleSpeedCoolingTower.to_idf_main_object
+    symbol_hash: sha256:0e14065ae1ca788b3219a54f5d1ae41d7783e0dd6497667cf583e7387e0396d8
+  difference:
+    upstream: The Python tower method returns a list containing its main object.
+    dotnet: The native export provides the same main tower object within its complete typed condenser-loop export.
+  effect:
+    scope: The 2 applicable tower and capacity cases are checked independently at every emitted field.
+    engineering_result: The main tower type, connections, capacity and every effective EnergyPlus field agree.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-closedtwospeedcoolingtower-a365cc0a
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: ClosedTwoSpeedCoolingTower
+    symbol_hash: sha256:a365cc0a965a09a8443aa81dd6a6939c484604591d11c60ceb1cb22d47437e1f
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only ClosedTwoSpeedCoolingTower and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-closedtwospeedcoolingtower-to-idf-main-object-30402683
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: ClosedTwoSpeedCoolingTower.to_idf_main_object
+    symbol_hash: sha256:30402683c6a9db760ad1727995d72c8357b93cf5704625779e5ce43b907739ae
+  difference:
+    upstream: The Python tower method returns a list containing its main object.
+    dotnet: The native export provides the same main tower object within its complete typed condenser-loop export.
+  effect:
+    scope: The 2 applicable tower and capacity cases are checked independently at every emitted field.
+    engineering_result: The main tower type, connections, capacity and every effective EnergyPlus field agree.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-compressortype-to-idf-curve-object-8ca6c2d0
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: CompressorType.to_idf_curve_object
+    symbol_hash: sha256:8ca6c2d070a534718d90fe79dff5d8a1e015593a0551a5a53ec3bf1c3e932d81
+  difference:
+    upstream: The Python compressor enum directly produces three performance curves.
+    dotnet: Native chiller export emits the curves selected by its compressor and active export mode.
+  effect:
+    scope: Both nominal capacities and the turbo, screw and reciprocating compressors are covered.
+    engineering_result: All curve names, types, coefficients, ranges and units match in GRM-compatible export. Direct native screw component selection remains separately qualified.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-coolingtower-4b07da75
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: CoolingTower
+    symbol_hash: sha256:4b07da759a3f1c822091d85129bfc1ae89eafe125e27297e5c154c04e6abd5ce
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only CoolingTower and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-coolingtower-init-d388c8f3
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: CoolingTower.__init__
+    symbol_hash: sha256:d388c8f3e707db93101d6a5d0383a925d983e74027b50e7559c8642cbfb59002
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only CoolingTower.__init__ and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-coolingtower-to-idf-main-object-4615e08c
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: CoolingTower.to_idf_main_object
+    symbol_hash: sha256:4615e08c6ec284f9bac80d2a5f25beca2b9706f4c706e0b47cf27ab35c2c5915
+  difference:
+    upstream: The Python tower method returns a list containing its main object.
+    dotnet: The native export provides the same main tower object within its complete typed condenser-loop export.
+  effect:
+    scope: The 8 applicable tower and capacity cases are checked independently at every emitted field.
+    engineering_result: The main tower type, connections, capacity and every effective EnergyPlus field agree.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-coolingtower-to-idf-object-74287ab5
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: CoolingTower.to_idf_object
+    symbol_hash: sha256:74287ab5af4712528e239034183e43122280dcf9760ebece16161e93c629c762
+  difference:
+    upstream: The Python method returns its mutable list of IDD-backed objects from a standalone plant component.
+    dotnet: Native typed export accepts an IDF context, returns newly allocated objects, and can compact defaults or order independent named objects differently.
+  effect:
+    scope: Only CoolingTower.to_idf_object in the current GRM compatibility export context across 8 exercised equipment/capacity selections is covered.
+    engineering_result: Every named output object is present, all effective fields compare equal against the official IDD and all numeric fields agree bit for bit. This emission test does not claim annual thermal performance.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-districtcooling-1663d8c2
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: DistrictCooling
+    symbol_hash: sha256:1663d8c2871d1a2c29237824dfae5f2a8c51a14247adcd8910c3f507379eddc3
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only DistrictCooling and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-districtcooling-init-0fe512f1
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: DistrictCooling.__init__
+    symbol_hash: sha256:0fe512f13c8c899807cb7767656c9d6ef16a81d22ca519d395b75488b692e24d
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only DistrictCooling.__init__ and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-districtcooling-to-idf-object-5df46b51
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: DistrictCooling.to_idf_object
+    symbol_hash: sha256:5df46b515e22979f9170f4c3f8e8c701c51bbb1798d85a87fee1fb0a82ac2733
+  difference:
+    upstream: The Python method returns its mutable list of IDD-backed objects from a standalone plant component.
+    dotnet: Native typed export accepts an IDF context, returns newly allocated objects, and can compact defaults or order independent named objects differently.
+  effect:
+    scope: Only DistrictCooling.to_idf_object in the current GRM compatibility export context across 2 exercised equipment/capacity selections is covered.
+    engineering_result: Every named output object is present, all effective fields compare equal against the official IDD and all numeric fields agree bit for bit. This emission test does not claim annual thermal performance.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-districtheating-5f13cea5
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: DistrictHeating
+    symbol_hash: sha256:5f13cea53e05d1205f749232b4b3242e73246369d7fe70197529c2e904d95e65
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only DistrictHeating and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-districtheating-init-95957ce9
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: DistrictHeating.__init__
+    symbol_hash: sha256:95957ce93a6ac5f190692f0dc769f1e70f3506d9b74edfb5d9f2bf2ef0c59c61
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only DistrictHeating.__init__ and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-districtheating-to-idf-object-9909a3f2
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: DistrictHeating.to_idf_object
+    symbol_hash: sha256:9909a3f2d769abb0452a452332551666f6eb374018d4a03018cfd8c76e7ce1b3
+  difference:
+    upstream: The Python method returns its mutable list of IDD-backed objects from a standalone plant component.
+    dotnet: Native typed export accepts an IDF context, returns newly allocated objects, and can compact defaults or order independent named objects differently.
+  effect:
+    scope: Only DistrictHeating.to_idf_object in the current GRM compatibility export context across 2 exercised equipment/capacity selections is covered.
+    engineering_result: Every named output object is present, all effective fields compare equal against the official IDD and all numeric fields agree bit for bit. This emission test does not claim annual thermal performance.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-heatpump-f862c5a4
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: HeatPump
+    symbol_hash: sha256:f862c5a4167d1b8b65f47ec5b6b886f2619884c2b64b7502f6edc43b77a85012
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only HeatPump and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-heatpump-init-498d6fec
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: HeatPump.__init__
+    symbol_hash: sha256:498d6fecabd2d185628379e06c836ed6328eb0784102b1f716eecc60025ddd4d
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only HeatPump.__init__ and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-heatpump-to-idf-object-b8cb28ab
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: HeatPump.to_idf_object
+    symbol_hash: sha256:b8cb28ab0ec6d2775a69548b0b5d7983afa38e0f980ec1e1835d40ccd1edacb1
+  difference:
+    upstream: The Python method returns its mutable list of IDD-backed objects from a standalone plant component.
+    dotnet: Native typed export accepts an IDF context, returns newly allocated objects, and can compact defaults or order independent named objects differently.
+  effect:
+    scope: Only HeatPump.to_idf_object in the current GRM compatibility export context across 2 exercised equipment/capacity selections is covered.
+    engineering_result: Every named output object is present, all effective fields compare equal against the official IDD and all numeric fields agree bit for bit. This emission test does not claim annual thermal performance.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-opensinglespeedcoolingtower-219b5b22
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: OpenSingleSpeedCoolingTower
+    symbol_hash: sha256:219b5b22a3340c6e97289c67c0023c817823f91659f93dc6fb6dfa8f0e3c2b7d
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only OpenSingleSpeedCoolingTower and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-opensinglespeedcoolingtower-to-idf-main-object-102bccd9
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: OpenSingleSpeedCoolingTower.to_idf_main_object
+    symbol_hash: sha256:102bccd9091484e0f915dc24010d22c22a91c69b95a17e10f44ab7d6b189e61f
+  difference:
+    upstream: The Python tower method returns a list containing its main object.
+    dotnet: The native export provides the same main tower object within its complete typed condenser-loop export.
+  effect:
+    scope: The 2 applicable tower and capacity cases are checked independently at every emitted field.
+    engineering_result: The main tower type, connections, capacity and every effective EnergyPlus field agree.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-opentwospeedcoolingtower-3946064c
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: OpenTwoSpeedCoolingTower
+    symbol_hash: sha256:3946064cbcde8477bd5da01eb9820d633652638a34675a9f526b439667cc7038
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only OpenTwoSpeedCoolingTower and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-opentwospeedcoolingtower-to-idf-main-object-7fd75338
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: OpenTwoSpeedCoolingTower.to_idf_main_object
+    symbol_hash: sha256:7fd75338aa5a98323eb0d3cfeac729d921c00f95e91f7e03cfddf4b2b885e736
+  difference:
+    upstream: The Python tower method returns a list containing its main object.
+    dotnet: The native export provides the same main tower object within its complete typed condenser-loop export.
+  effect:
+    scope: The 2 applicable tower and capacity cases are checked independently at every emitted field.
+    engineering_result: The main tower type, connections, capacity and every effective EnergyPlus field agree.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-sourcesystem-d8fcbe86
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: SourceSystem
+    symbol_hash: sha256:d8fcbe86f017b859e628f37bcd2bd8af335fde9d52330c0344293184db847d6c
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only SourceSystem and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-sourcesystem-to-idf-object-63aa5eab
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: SourceSystem.to_idf_object
+    symbol_hash: sha256:63aa5eab420418dc4467359ae79d5b1b0b59f1a0501e6e5953039b3a3adfb57b
+  difference:
+    upstream: The Python method returns its mutable list of IDD-backed objects from a standalone plant component.
+    dotnet: Native typed export accepts an IDF context, returns newly allocated objects, and can compact defaults or order independent named objects differently.
+  effect:
+    scope: Only SourceSystem.to_idf_object in the current GRM compatibility export context across 18 exercised equipment/capacity selections is covered.
+    engineering_result: Every named output object is present, all effective fields compare equal against the official IDD and all numeric fields agree bit for bit. This emission test does not claim annual thermal performance.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-steamboiler-5cd13a3d
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: SteamBoiler
+    symbol_hash: sha256:5cd13a3d787c4a6ffab4f8fd595b745fed1e90760a5aa3d2cb1e0fa187205dd7
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only SteamBoiler and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-steamboiler-init-ac7d7198
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: SteamBoiler.__init__
+    symbol_hash: sha256:ac7d7198b0fa6dd698d74639078d8bdbbf343e0b382365dc008faf3675601370
+  difference:
+    upstream: Python uses mutable named products; concrete source and tower constructors accept negative nominal capacities on the probed boundary.
+    dotnet: Native products require stable EntityId values, expose read-only properties and reject the negative capacity.
+  effect:
+    scope: Only SteamBoiler.__init__ and the valid cases and negative-capacity boundary observed for this class family are covered.
+    engineering_result: The supported product fields agree. Invalid negative capacities cannot enter the typed native plant graph.
+  approval: accepted-native-api-adaptation
+- id: typed-plant-equipment-steamboiler-to-idf-object-af0083bf
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: SteamBoiler.to_idf_object
+    symbol_hash: sha256:af0083bf149c21c83b99fdeb273cdc9684d5b6f81144f575dd5c97056de880f6
+  difference:
+    upstream: The Python method returns its mutable list of IDD-backed objects from a standalone plant component.
+    dotnet: Native typed export accepts an IDF context, returns newly allocated objects, and can compact defaults or order independent named objects differently.
+  effect:
+    scope: Only SteamBoiler.to_idf_object in the current GRM compatibility export context across 2 exercised equipment/capacity selections is covered.
+    engineering_result: Every named output object is present, all effective fields compare equal against the official IDD and all numeric fields agree bit for bit. This emission test does not claim annual thermal performance.
   approval: accepted-native-api-adaptation
 - id: untyped-python-vertex-algebra-a5c7ecea
   upstream:

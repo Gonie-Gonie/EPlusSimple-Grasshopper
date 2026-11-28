@@ -941,9 +941,13 @@ def _run_test_project(
             "DOTNET_SKIP_FIRST_TIME_EXPERIENCE": "1",
             "DRAGONS_EVIDENCE_RECORDS_DIRECTORY": str(records_root),
             "DRAGONS_EVIDENCE_SESSION_NONCE": request["nonce"],
+            "DRAGONS_EVIDENCE_SOURCE_ROOT": str(root),
             "NUGET_PACKAGES": str(packages_root),
         }
     )
+    runtime_root = _configured_energyplus_root(Path(request["repository_root"]))
+    if runtime_root is not None:
+        environment["DRAGONS_EVIDENCE_ENERGYPLUS_ROOT"] = str(runtime_root)
     restore_command = _dotnet_restore_command(request, project)
     try:
         restore_completed = run_command(
@@ -1085,6 +1089,24 @@ def _nearest_tracked_project_file(
         if current.as_posix() == ".":
             return None
         current = current.parent
+
+
+def _configured_energyplus_root(repository_root: Path) -> Path | None:
+    """Resolve only the optional runtime configured by the setup command in the verified checkout."""
+    settings = repository_root / ".tools" / "state" / "local.settings.json"
+    if not settings.is_file():
+        return None
+    try:
+        config = json.loads(settings.read_text(encoding="utf-8-sig"))
+        if not isinstance(config, dict) or config.get("schema") != "dragons-grasshopper.local-settings.v1":
+            return None
+        energy = config.get("energyPlus")
+        if not isinstance(energy, dict) or energy.get("status") != "ready" or not isinstance(energy.get("root"), str):
+            return None
+        directory = Path(energy["root"])
+        return directory if directory.is_absolute() and directory.is_dir() else None
+    except (OSError, ValueError):
+        return None
 
 
 def _write_project_build_props(

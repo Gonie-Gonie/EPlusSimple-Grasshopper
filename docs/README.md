@@ -19,8 +19,8 @@ The PDF-only OODocs build creates two version-bound artifacts:
   It is not normal plugin-user guidance.
 
 The build procedure lives only in the [development tree](development/documentation-build.md).
-Version `0.2.0` is in local testing. On publication, the matching GitHub release
-will carry the public copies of both PDFs.
+Both PDFs are distributed with the matching installer and checksums on
+[GitHub Releases](https://github.com/Gonie-Gonie/EPlusSimple-Grasshopper/releases).
 
 Repository-wide legal and release records remain at the conventional root
 locations: [LICENSE](../LICENSE), [NOTICE](../NOTICE.md), and

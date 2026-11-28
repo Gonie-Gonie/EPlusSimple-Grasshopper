@@ -212,7 +212,7 @@ public sealed class MainHvacTerminalTests
         }
     }
 
-    private static Dictionary<string, Hvac.SourceSystem> Sources()
+    internal static Dictionary<string, Hvac.SourceSystem> Sources()
     {
         var tower = new Hvac.OpenSingleSpeedCoolingTower(new EntityId("tower"), "Tower", 10000);
         return new(StringComparer.Ordinal) {
@@ -226,7 +226,7 @@ public sealed class MainHvacTerminalTests
                 new Hvac.Boiler(new EntityId("gen"), "Gen", Hvac.Fuel.NaturalGas, 0.9), tower, 12000) };
     }
 
-    private static Hvac.SupplySystem Terminal(string family, string name, Hvac.SourceSystem? source, bool custom)
+    internal static Hvac.SupplySystem Terminal(string family, string name, Hvac.SourceSystem? source, bool custom)
     {
         var id = new EntityId(name);
         return family switch

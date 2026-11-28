@@ -59,12 +59,12 @@ through `ID Weather`. It does not infer weather from geometry or address.
 EnergyPlus, IDD, runtime-cache, and temporary-work paths remain internal in both
 products.
 
-This development build uses the pinned 26.2 engine. Published releases retain
+Version 0.2.0 uses EnergyPlus 26.2.0. Published releases retain
 their bundled engine version as documented in their release notes.
 
 ## Historical engineering baseline
 
-The current development target is EPlusSimple/IDragon 0.8.2 at `36bdd95b`.
+Version 0.2.0 follows EPlusSimple/IDragon 0.8.2 at `36bdd95b`.
 The port's historical behavior baseline is EPlusSimple/IDragon 0.7.0 at exact
 upstream commit:
 
@@ -76,7 +76,7 @@ The reference workflow can reproduce either baseline. The paired engineering
 tests run against the current target. The release tracker records which upstream
 functions have also been verified individually.
 
-The development compatibility suite covers these workflows.
+The compatibility suite covers these workflows.
 
 - GRM 0.8.2 resource references and existing GRM 0.7 files.
 - Packaged construction, profile, climate, and weather data used by supported
@@ -117,7 +117,7 @@ current-regulation floors it uses the construction prescribed for the model's
 current climate region. The explicit, vintage-regulation, and current-regulation
 floor cases all match the EPlusSimple 0.8.2 summary property.
 
-The 0.2.0 development suite compares 11 paired Python/C# engineering cases in
+The 0.2.0 compatibility suite compares 11 paired Python/C# engineering cases in
 66 declared stages covering GRM cross-read, authored and expanded IDF,
 EnergyPlus 26.2 execution, GRR values, and diagnostics. The host gates also
 load, solve, save, and reopen the public components and examples in Rhino 7 and

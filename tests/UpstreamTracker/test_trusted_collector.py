@@ -27,6 +27,7 @@ from dragons_upstream_tracker.trusted_collector import (
     TrustedEvidenceResults,
     _build_session_artifact_index,
     _captured_session_artifact,
+    _configured_energyplus_root,
     _dotnet_restore_command,
     _exact_repository_snapshot,
     _dotnet_test_command,
@@ -70,6 +71,27 @@ TEST_SYMBOL = "Product.Tests.ParityTests.Matches"
 
 
 class TrustedCollectorTests(unittest.TestCase):
+    def test_configured_runtime_is_taken_from_the_ready_host_setup_only(self) -> None:
+        with TemporaryWorkspace() as workspace:
+            host = workspace.path / "checkout"
+            snapshot = workspace.path / "session" / "s"
+            runtime = host / ".tools" / "energyplus" / "test-runtime"
+            runtime.mkdir(parents=True)
+            settings = host / ".tools" / "state" / "local.settings.json"
+            settings.parent.mkdir()
+            config = {
+                "schema": "dragons-grasshopper.local-settings.v1",
+                "energyPlus": {"status": "ready", "root": str(runtime)},
+            }
+            settings.write_text(json.dumps(config), encoding="utf-8-sig")
+            self.assertEqual(runtime, _configured_energyplus_root(host))
+            self.assertIsNone(_configured_energyplus_root(snapshot))
+            for status, root in (("missing", runtime), ("ready", "relative"), ("ready", host / "absent")):
+                with self.subTest(status=status, root=root):
+                    config["energyPlus"] = {"status": status, "root": str(root)}
+                    settings.write_text(json.dumps(config), encoding="utf-8")
+                    self.assertIsNone(_configured_energyplus_root(host))
+
     def test_artifact_index_uses_parent_validated_g2_descriptor_from_z(self) -> None:
         def artifact(path: str, value: str) -> dict[str, object]:
             return {"bytes": 1, "path": path, "sha256": value}
@@ -1145,6 +1167,7 @@ if (-not $rejected) {{ exit 14 }}
                     "sdk_root": dotnet.parent.as_posix(),
                 },
                 "nonce": NONCE,
+                "repository_root": workspace.path.as_posix(),
                 "session_directory": session.as_posix(),
                 "source": {"files": [], "root": source.as_posix()},
                 "target_framework": "net8.0-windows",
@@ -1207,6 +1230,7 @@ if (-not $rejected) {{ exit 14 }}
                     "sdk_root": dotnet.parent.as_posix(),
                 },
                 "nonce": NONCE,
+                "repository_root": workspace.path.as_posix(),
                 "session_directory": session.as_posix(),
                 "source": {"files": [], "root": source.as_posix()},
                 "target_framework": "net8.0-windows",

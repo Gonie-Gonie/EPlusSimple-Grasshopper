@@ -916,33 +916,6 @@ internal static class EnergyModelIdfAssembler
         return name;
     }
 
-    private static void AppendRadiantFloorConstruction(
-        IdfDocument document, IReadOnlyDictionary<EntityId, Surface> surfacesById, Zone zone, SupplySystem system)
-    {
-        string equipment = system.ObjectNameFor(zone);
-        string lower = RadiantFloor.LowerLayerName(equipment);
-        string upper = RadiantFloor.UpperLayerName(equipment);
-        IReadOnlyList<Surface> targets = system is RadiantFloor ? RadiantFloor.GetTargetSurfaces(zone) : zone.FloorSurfaces;
-        foreach (Surface floor in targets)
-        {
-            if (floor.Construction is not OpaqueConstruction)
-            {
-                continue;
-            }
-
-            IdfObject construction = document["Construction"][$"{floor.Construction.Name}:for:{floor.Name}"];
-            construction.Add(lower);
-            construction.Add(upper);
-            if (floor.Boundary.AdjacentSurfaceId is EntityId adjacentId)
-            {
-                Surface other = surfacesById[adjacentId];
-                IdfObject opposite = document["Construction"][$"{other.Construction.Name}:for:{other.Name}"];
-                opposite.Insert(1, lower);
-                opposite.Insert(1, upper);
-            }
-        }
-    }
-
     private static void AppendHvac(
         IdfDocument document,
         IdfGenerationContext context,
@@ -975,7 +948,7 @@ internal static class EnergyModelIdfAssembler
                 fragmentsByZone[zone.Id].Add(fragment);
                 if (system is RadiantFloor or ElectricRadiantFloor)
                 {
-                    AppendRadiantFloorConstruction(document, surfacesById, zone, system);
+                    new RadiantFloorConstructionAppender(system, zone, surfacesById).Run(document);
                 }
 
                 if (system.Source is not null)

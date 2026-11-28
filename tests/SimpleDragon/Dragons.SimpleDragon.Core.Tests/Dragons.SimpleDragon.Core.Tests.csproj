@@ -6,6 +6,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\current-terminal-models.json.gz" LogicalName="CurrentTerminalModels.gz" />
     <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\epsimple-sources-oracle.json" LogicalName="epsimple-sources-oracle.json" />
     <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\current-construction-markers.json" LogicalName="CurrentConstructionMarkers.json" />
     <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\current-physical-constructions.json.gz" LogicalName="CurrentPhysicalConstructions.gz" />

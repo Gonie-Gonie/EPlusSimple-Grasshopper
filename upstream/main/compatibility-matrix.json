@@ -206,16 +206,16 @@
     "equivalent",
     "equivalent",
     "exception",
-    "needs_reverification",
+    "exception",
     "equivalent",
     "out_of_scope",
     "out_of_scope",
-    "needs_reverification",
+    "exception",
     "out_of_scope",
     "out_of_scope",
     "exception",
     "equivalent",
-    "needs_reverification",
+    "exception",
     "exception",
     "equivalent",
     "out_of_scope",
@@ -234,37 +234,37 @@
     "out_of_scope",
     "exception",
     "exception",
-    "needs_reverification",
+    "exception",
     "equivalent",
     "out_of_scope",
     "out_of_scope",
-    "needs_reverification",
+    "exception",
     "out_of_scope",
     "out_of_scope",
     "exception",
     "exception",
-    "needs_reverification",
-    "needs_reverification",
+    "exception",
+    "exception",
     "equivalent",
     "out_of_scope",
     "out_of_scope",
-    "needs_reverification",
+    "exception",
     "out_of_scope",
     "out_of_scope",
     "equivalent",
     "exception",
     "exception",
-    "needs_reverification",
-    "needs_reverification",
+    "exception",
+    "exception",
     "equivalent",
     "out_of_scope",
     "out_of_scope",
-    "needs_reverification",
+    "exception",
     "out_of_scope",
     "out_of_scope",
     "exception",
     "equivalent",
-    "needs_reverification",
+    "exception",
     "equivalent",
     "equivalent",
     "equivalent",
@@ -294,11 +294,11 @@
     "exception",
     "exception",
     "exception",
-    "needs_reverification",
+    "exception",
     "equivalent",
     "out_of_scope",
     "out_of_scope",
-    "needs_reverification",
+    "exception",
     "out_of_scope",
     "out_of_scope",
     "equivalent",
@@ -306,33 +306,33 @@
     "equivalent",
     "exception",
     "equivalent",
-    "needs_reverification",
-    "needs_reverification",
     "equivalent",
+    "exception",
+    "equivalent",
     "out_of_scope",
     "out_of_scope",
-    "needs_reverification",
+    "exception",
     "out_of_scope",
     "out_of_scope",
     "equivalent",
     "exception",
     "equivalent",
     "equivalent",
-    "needs_reverification",
-    "needs_reverification",
+    "exception",
+    "exception",
     "equivalent",
     "out_of_scope",
     "out_of_scope",
-    "needs_reverification",
+    "exception",
     "out_of_scope",
     "out_of_scope",
     "equivalent",
     "exception",
     "equivalent",
-    "needs_reverification",
     "exception",
     "exception",
     "exception",
+    "exception",
     "equivalent",
     "equivalent",
     "out_of_scope",
@@ -345,31 +345,31 @@
     "exception",
     "equivalent",
     "exception",
-    "needs_reverification",
-    "needs_reverification",
+    "exception",
+    "exception",
     "equivalent",
     "equivalent",
-    "needs_reverification",
+    "exception",
     "equivalent",
     "out_of_scope",
     "out_of_scope",
-    "needs_reverification",
+    "exception",
     "out_of_scope",
     "out_of_scope",
     "equivalent",
     "equivalent",
     "exception",
     "equivalent",
-    "needs_reverification",
-    "needs_reverification",
     "equivalent",
-    "needs_reverification",
+    "exception",
+    "equivalent",
+    "exception",
     "out_of_scope",
     "out_of_scope",
     "equivalent",
     "exception",
-    "needs_reverification",
     "equivalent",
+    "equivalent",
     "exception",
     "exception",
     "exception",
@@ -698,45 +698,45 @@
     "out_of_scope",
     "out_of_scope",
     "exception",
-    "needs_reverification",
-    "needs_reverification",
+    "exception",
+    "exception",
     "equivalent",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
+    "exception",
+    "exception",
+    "exception",
     "equivalent",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
     "exception",
-    "needs_reverification",
-    "needs_reverification",
+    "exception",
+    "exception",
+    "exception",
+    "exception",
+    "exception",
+    "exception",
     "equivalent",
-    "needs_reverification",
-    "needs_reverification",
+    "exception",
+    "exception",
     "equivalent",
-    "needs_reverification",
+    "exception",
     "equivalent",
     "equivalent",
     "equivalent",
     "equivalent",
     "out_of_scope",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
+    "exception",
     "exception",
     "exception",
     "exception",
+    "exception",
+    "exception",
     "equivalent",
     "equivalent",
     "exception",
     "exception",
     "exception",
     "equivalent",
-    "needs_reverification",
-    "needs_reverification",
     "exception",
+    "exception",
+    "exception",
     "equivalent",
     "exception",
     "equivalent",
@@ -750,23 +750,23 @@
     "exception",
     "exception",
     "exception",
-    "needs_reverification",
+    "exception",
     "equivalent",
-    "needs_reverification",
+    "exception",
     "equivalent",
     "equivalent",
     "equivalent",
-    "needs_reverification",
-    "needs_reverification",
+    "exception",
+    "exception",
     "equivalent",
     "equivalent",
-    "needs_reverification",
+    "exception",
     "equivalent",
     "equivalent",
     "equivalent",
-    "needs_reverification",
     "exception",
     "exception",
+    "exception",
     "out_of_scope",
     "out_of_scope",
     "equivalent",
@@ -813,18 +813,18 @@
     "equivalent",
     "equivalent",
     "out_of_scope",
-    "needs_reverification",
-    "needs_reverification",
+    "exception",
+    "exception",
     "equivalent",
-    "needs_reverification",
-    "needs_reverification",
+    "exception",
+    "exception",
     "equivalent",
-    "needs_reverification",
-    "needs_reverification",
+    "exception",
+    "exception",
     "equivalent",
-    "needs_reverification",
     "exception",
     "exception",
+    "exception",
     "out_of_scope",
     "equivalent",
     "equivalent",
@@ -852,10 +852,10 @@
     "exception",
     "exception",
     "exception",
-    "needs_reverification",
     "exception",
     "exception",
     "exception",
+    "exception",
     "equivalent",
     "exception",
     "equivalent",
@@ -863,11 +863,11 @@
     "exception",
     "exception",
     "exception",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
+    "exception",
+    "exception",
+    "exception",
     "equivalent",
-    "needs_reverification",
+    "exception",
     "exception",
     "exception",
     "equivalent",
@@ -1342,7 +1342,7 @@
     "exception",
     "exception"
   ],
-  "content_sha256": "sha256:d384f2817b339ac32a3788dea2ea0dff120d51a36f0bb82685f99afdf5e8a3f0",
+  "content_sha256": "sha256:2601aba66dcff71261713b070408351f22346072790199109de7ad88bc8ea9b8",
   "details": [
     {
       "evidence": [
@@ -2936,6 +2936,15 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-native-dxindoorunit-a22d38a7",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-dxindoorunit-a22d38a7"
+      ],
+      "exception_id": "typed-native-dxindoorunit-a22d38a7",
+      "index": 206,
+      "rationale": "The 5 current Python and native cases for DXIndoorUnit reproduce the reviewed difference documented by typed-native-dxindoorunit-a22d38a7. The receipt binds the specific inputs, Python outcomes and native observations."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#epsimple-hvac-resource-dxindoorunit-id-246156d9"
       ],
       "index": 207,
@@ -2954,6 +2963,15 @@
       ],
       "index": 209,
       "rationale": "This Python object protocol compares source-object identity or hashes the runtime resource ID. Model conversion indexes these terminal resources by their explicit IDs and uses typed source references. The prior AirHandlingUnit and sibling FanCoilUnit equality and hash exclusions apply to the renamed DXIndoorUnit."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-native-dxindoorunit-init-ea6e311c",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-dxindoorunit-init-ea6e311c"
+      ],
+      "exception_id": "typed-native-dxindoorunit-init-ea6e311c",
+      "index": 210,
+      "rationale": "The 5 current Python and native cases for DXIndoorUnit.__init__ reproduce the reviewed difference documented by typed-native-dxindoorunit-init-ea6e311c. The receipt binds the specific inputs, Python outcomes and native observations."
     },
     {
       "evidence": [
@@ -2984,6 +3002,15 @@
       ],
       "index": 214,
       "rationale": "The 1 accepted dx_indoor_unit catalog inputs return matching source observations in pinned Python and the compiled SupplySystem.SourceSystem property."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-native-dxindoorunit-to-dragon-85a95109",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-dxindoorunit-to-dragon-85a95109"
+      ],
+      "exception_id": "typed-native-dxindoorunit-to-dragon-85a95109",
+      "index": 215,
+      "rationale": "The 5 current Python and native cases for DXIndoorUnit.to_dragon reproduce the reviewed difference documented by typed-native-dxindoorunit-to-dragon-85a95109. The receipt binds the specific inputs, Python outcomes and native observations."
     },
     {
       "evidence": [
@@ -3129,6 +3156,15 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#reviewed-native-discriminated-supply-aggregate-and-conversion-route-f7f03ff5",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-electricradiantfloor-f7f03ff5"
+      ],
+      "exception_id": "reviewed-native-discriminated-supply-aggregate-and-conversion-route-f7f03ff5",
+      "index": 234,
+      "rationale": "The 1 current Python and native cases for ElectricRadiantFloor reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-f7f03ff5. The receipt binds the specific inputs, Python outcomes and native observations."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#epsimple-hvac-resource-electricradiantfloor-id-246156d9"
       ],
       "index": 235,
@@ -3147,6 +3183,15 @@
       ],
       "index": 237,
       "rationale": "No epsimple conversion call site uses this object equality/hash protocol. Model collection and reference topology are keyed explicitly by ID strings in epsimple/core/model.py and shape.py, so the Python comparison surface can be excluded while ID/reference outcomes remain gated."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#reviewed-native-discriminated-supply-aggregate-and-conversion-route-f8bde28f",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-electricradiantfloor-init-f8bde28f"
+      ],
+      "exception_id": "reviewed-native-discriminated-supply-aggregate-and-conversion-route-f8bde28f",
+      "index": 238,
+      "rationale": "The 1 current Python and native cases for ElectricRadiantFloor.__init__ reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-f8bde28f. The receipt binds the specific inputs, Python outcomes and native observations."
     },
     {
       "evidence": [
@@ -3182,6 +3227,24 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#reviewed-native-discriminated-supply-aggregate-and-conversion-route-01ae7da4",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-electricradiantfloor-to-dragon-01ae7da4"
+      ],
+      "exception_id": "reviewed-native-discriminated-supply-aggregate-and-conversion-route-01ae7da4",
+      "index": 243,
+      "rationale": "The 1 current Python and native cases for ElectricRadiantFloor.to_dragon reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-01ae7da4. The receipt binds the specific inputs, Python outcomes and native observations."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#reviewed-native-discriminated-supply-aggregate-and-conversion-route-6354666e",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-electricradiator-6354666e"
+      ],
+      "exception_id": "reviewed-native-discriminated-supply-aggregate-and-conversion-route-6354666e",
+      "index": 244,
+      "rationale": "The 3 current Python and native cases for ElectricRadiator reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-6354666e. The receipt binds the specific inputs, Python outcomes and native observations."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#epsimple-hvac-resource-electricradiator-id-246156d9"
       ],
       "index": 245,
@@ -3200,6 +3263,15 @@
       ],
       "index": 247,
       "rationale": "No epsimple conversion call site uses this object equality/hash protocol. Model collection and reference topology are keyed explicitly by ID strings in epsimple/core/model.py and shape.py, so the Python comparison surface can be excluded while ID/reference outcomes remain gated."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#reviewed-native-discriminated-supply-aggregate-and-conversion-route-3a47135f",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-electricradiator-init-3a47135f"
+      ],
+      "exception_id": "reviewed-native-discriminated-supply-aggregate-and-conversion-route-3a47135f",
+      "index": 248,
+      "rationale": "The 3 current Python and native cases for ElectricRadiator.__init__ reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-3a47135f. The receipt binds the specific inputs, Python outcomes and native observations."
     },
     {
       "evidence": [
@@ -3242,6 +3314,24 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#reviewed-native-discriminated-supply-aggregate-and-conversion-route-4b95c9d6",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-electricradiator-to-dragon-4b95c9d6"
+      ],
+      "exception_id": "reviewed-native-discriminated-supply-aggregate-and-conversion-route-4b95c9d6",
+      "index": 254,
+      "rationale": "The 3 current Python and native cases for ElectricRadiator.to_dragon reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-4b95c9d6. The receipt binds the specific inputs, Python outcomes and native observations."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#reviewed-native-discriminated-supply-aggregate-and-conversion-route-618e77c4",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-fancoilunit-50090f59"
+      ],
+      "exception_id": "reviewed-native-discriminated-supply-aggregate-and-conversion-route-618e77c4",
+      "index": 255,
+      "rationale": "The 6 current Python and native cases for FanCoilUnit reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-618e77c4. The receipt binds the specific inputs, Python outcomes and native observations."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#epsimple-hvac-resource-fancoilunit-id-246156d9"
       ],
       "index": 256,
@@ -3260,6 +3350,15 @@
       ],
       "index": 258,
       "rationale": "No epsimple conversion call site uses this object equality/hash protocol. Model collection and reference topology are keyed explicitly by ID strings in epsimple/core/model.py and shape.py, so the Python comparison surface can be excluded while ID/reference outcomes remain gated."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#fan-coil-unit-reviewed-native-discriminated-supply-aggregate-and-conversion-route-ea6e311c",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-fancoilunit-init-ea6e311c"
+      ],
+      "exception_id": "fan-coil-unit-reviewed-native-discriminated-supply-aggregate-and-conversion-route-ea6e311c",
+      "index": 259,
+      "rationale": "The 6 current Python and native cases for FanCoilUnit.__init__ reproduce the reviewed difference documented by fan-coil-unit-reviewed-native-discriminated-supply-aggregate-and-conversion-route-ea6e311c. The receipt binds the specific inputs, Python outcomes and native observations."
     },
     {
       "evidence": [
@@ -3290,6 +3389,15 @@
       ],
       "index": 263,
       "rationale": "The 5 accepted fan_coil_unit catalog inputs return matching source observations in pinned Python and the compiled SupplySystem.SourceSystem property."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#reviewed-native-discriminated-supply-aggregate-and-conversion-route-09f12474",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-fancoilunit-to-dragon-09f12474"
+      ],
+      "exception_id": "reviewed-native-discriminated-supply-aggregate-and-conversion-route-09f12474",
+      "index": 264,
+      "rationale": "The 6 current Python and native cases for FanCoilUnit.to_dragon reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-09f12474. The receipt binds the specific inputs, Python outcomes and native observations."
     },
     {
       "evidence": [
@@ -3514,6 +3622,15 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#reviewed-native-immutable-other-system-and-aggregate-route-5a79715b",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-photovoltaicsystem-5a79715b"
+      ],
+      "exception_id": "reviewed-native-immutable-other-system-and-aggregate-route-5a79715b",
+      "index": 294,
+      "rationale": "The 4 current Python and native cases for PhotoVoltaicSystem reproduce the reviewed difference documented by reviewed-native-immutable-other-system-and-aggregate-route-5a79715b. The receipt binds the specific inputs, Python outcomes and native observations."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#epsimple-hvac-resource-photovoltaicsystem-id-246156d9"
       ],
       "index": 295,
@@ -3532,6 +3649,15 @@
       ],
       "index": 297,
       "rationale": "No epsimple conversion call site uses this object equality/hash protocol. Model collection and reference topology are keyed explicitly by ID strings in epsimple/core/model.py and shape.py, so the Python comparison surface can be excluded while ID/reference outcomes remain gated."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#reviewed-native-immutable-other-system-and-aggregate-route-b0187462",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-photovoltaicsystem-init-b0187462"
+      ],
+      "exception_id": "reviewed-native-immutable-other-system-and-aggregate-route-b0187462",
+      "index": 298,
+      "rationale": "The 4 current Python and native cases for PhotoVoltaicSystem.__init__ reproduce the reviewed difference documented by reviewed-native-immutable-other-system-and-aggregate-route-b0187462. The receipt binds the specific inputs, Python outcomes and native observations."
     },
     {
       "evidence": [
@@ -3586,6 +3712,22 @@
     },
     {
       "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-photovoltaicsystem-to-dragon-a2a3d9f8"
+      ],
+      "index": 306,
+      "rationale": "The native PhotoVoltaicSystem.to_dragon case executor and pinned Python observations were evaluated across 6 reviewed cases with the same inputs. The upstream outcomes and concrete native observations for each case are bound to this fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#reviewed-native-discriminated-supply-aggregate-and-conversion-route-3a70e982",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-radiantfloor-3a70e982"
+      ],
+      "exception_id": "reviewed-native-discriminated-supply-aggregate-and-conversion-route-3a70e982",
+      "index": 307,
+      "rationale": "The 5 current Python and native cases for RadiantFloor reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-3a70e982. The receipt binds the specific inputs, Python outcomes and native observations."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#epsimple-hvac-resource-radiantfloor-id-246156d9"
       ],
       "index": 308,
@@ -3604,6 +3746,15 @@
       ],
       "index": 310,
       "rationale": "No epsimple conversion call site uses this object equality/hash protocol. Model collection and reference topology are keyed explicitly by ID strings in epsimple/core/model.py and shape.py, so the Python comparison surface can be excluded while ID/reference outcomes remain gated."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#radiant-floor-reviewed-native-discriminated-supply-aggregate-and-conversion-route-ea6e311c",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-radiantfloor-init-ea6e311c"
+      ],
+      "exception_id": "radiant-floor-reviewed-native-discriminated-supply-aggregate-and-conversion-route-ea6e311c",
+      "index": 311,
+      "rationale": "The 5 current Python and native cases for RadiantFloor.__init__ reproduce the reviewed difference documented by radiant-floor-reviewed-native-discriminated-supply-aggregate-and-conversion-route-ea6e311c. The receipt binds the specific inputs, Python outcomes and native observations."
     },
     {
       "evidence": [
@@ -3651,6 +3802,24 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#reviewed-native-discriminated-supply-aggregate-and-conversion-route-db124859",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-radiantfloor-to-dragon-db124859"
+      ],
+      "exception_id": "reviewed-native-discriminated-supply-aggregate-and-conversion-route-db124859",
+      "index": 318,
+      "rationale": "The 5 current Python and native cases for RadiantFloor.to_dragon reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-db124859. The receipt binds the specific inputs, Python outcomes and native observations."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#reviewed-native-discriminated-supply-aggregate-and-conversion-route-8464a277",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-radiator-6ae29a22"
+      ],
+      "exception_id": "reviewed-native-discriminated-supply-aggregate-and-conversion-route-8464a277",
+      "index": 319,
+      "rationale": "The 7 current Python and native cases for Radiator reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-8464a277. The receipt binds the specific inputs, Python outcomes and native observations."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#epsimple-hvac-resource-radiator-id-246156d9"
       ],
       "index": 320,
@@ -3669,6 +3838,15 @@
       ],
       "index": 322,
       "rationale": "No epsimple conversion call site uses this object equality/hash protocol. Model collection and reference topology are keyed explicitly by ID strings in epsimple/core/model.py and shape.py, so the Python comparison surface can be excluded while ID/reference outcomes remain gated."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#reviewed-native-discriminated-supply-aggregate-and-conversion-route-35304b6f",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-radiator-init-35304b6f"
+      ],
+      "exception_id": "reviewed-native-discriminated-supply-aggregate-and-conversion-route-35304b6f",
+      "index": 323,
+      "rationale": "The 7 current Python and native cases for Radiator.__init__ reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-35304b6f. The receipt binds the specific inputs, Python outcomes and native observations."
     },
     {
       "evidence": [
@@ -3706,6 +3884,15 @@
       ],
       "index": 328,
       "rationale": "The 6 accepted radiator catalog inputs return matching source observations in pinned Python and the compiled SupplySystem.SourceSystem property."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#reviewed-native-discriminated-supply-aggregate-and-conversion-route-bb8edb65",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-radiator-to-dragon-bb8edb65"
+      ],
+      "exception_id": "reviewed-native-discriminated-supply-aggregate-and-conversion-route-bb8edb65",
+      "index": 329,
+      "rationale": "The 7 current Python and native cases for Radiator.to_dragon reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-bb8edb65. The receipt binds the specific inputs, Python outcomes and native observations."
     },
     {
       "evidence": [
@@ -3826,6 +4013,24 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#reviewed-native-discriminated-supply-aggregate-and-conversion-route-d236c0a0",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-supplysystem-d236c0a0"
+      ],
+      "exception_id": "reviewed-native-discriminated-supply-aggregate-and-conversion-route-d236c0a0",
+      "index": 345,
+      "rationale": "The 27 current Python and native cases for SupplySystem reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-d236c0a0. The receipt binds the specific inputs, Python outcomes and native observations."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#reviewed-native-discriminated-supply-aggregate-and-conversion-route-3639f058",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-supplysystem-type-mapper-3639f058"
+      ],
+      "exception_id": "reviewed-native-discriminated-supply-aggregate-and-conversion-route-3639f058",
+      "index": 346,
+      "rationale": "The 27 current Python and native cases for SupplySystem.TYPE_MAPPER reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-3639f058. The receipt binds the specific inputs, Python outcomes and native observations."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#epsimple-hvac-resource-supplysystem-coolable-a658d7c4"
       ],
       "index": 347,
@@ -3837,6 +4042,15 @@
       ],
       "index": 348,
       "rationale": "The base supply heatable predicate matches on all 19 accepted resources that inherit it, including hydronic, electric and heat-pump terminals."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#reviewed-native-immutable-other-system-and-aggregate-route-b4f22735",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-ventilationsystem-b4f22735"
+      ],
+      "exception_id": "reviewed-native-immutable-other-system-and-aggregate-route-b4f22735",
+      "index": 349,
+      "rationale": "The 2 current Python and native cases for VentilationSystem reproduce the reviewed difference documented by reviewed-native-immutable-other-system-and-aggregate-route-b4f22735. The receipt binds the specific inputs, Python outcomes and native observations."
     },
     {
       "evidence": [
@@ -3858,6 +4072,15 @@
       ],
       "index": 352,
       "rationale": "No epsimple conversion call site uses this object equality/hash protocol. Model collection and reference topology are keyed explicitly by ID strings in epsimple/core/model.py and shape.py, so the Python comparison surface can be excluded while ID/reference outcomes remain gated."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#reviewed-native-immutable-other-system-and-aggregate-route-7d9d5173",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-ventilationsystem-init-28d3f501"
+      ],
+      "exception_id": "reviewed-native-immutable-other-system-and-aggregate-route-7d9d5173",
+      "index": 353,
+      "rationale": "The 2 current Python and native cases for VentilationSystem.__init__ reproduce the reviewed difference documented by reviewed-native-immutable-other-system-and-aggregate-route-7d9d5173. The receipt binds the specific inputs, Python outcomes and native observations."
     },
     {
       "evidence": [
@@ -3905,10 +4128,35 @@
     },
     {
       "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-ventilationsystem-to-dragon-fdc1293c"
+      ],
+      "index": 360,
+      "rationale": "The native VentilationSystem.to_dragon case executor and pinned Python observations were evaluated across 3 reviewed cases with the same inputs. The upstream outcomes and concrete native observations for each case are bound to this fixture."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-native-windturbinesystem-0e33bf11",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-windturbinesystem-0e33bf11"
+      ],
+      "exception_id": "typed-native-windturbinesystem-0e33bf11",
+      "index": 361,
+      "rationale": "The 2 current Python and native cases for WindTurbineSystem reproduce the reviewed difference documented by typed-native-windturbinesystem-0e33bf11. The receipt binds the specific inputs, Python outcomes and native observations."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#epsimple-hvac-resource-windturbinesystem-id-246156d9"
       ],
       "index": 362,
       "rationale": "The 5 accepted wind_turbine catalog inputs return matching ID observations in pinned Python and the compiled WindTurbineSystem.Id property."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-native-windturbinesystem-init-abbd3473",
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-windturbinesystem-init-abbd3473"
+      ],
+      "exception_id": "typed-native-windturbinesystem-init-abbd3473",
+      "index": 363,
+      "rationale": "The 7 current Python and native cases for WindTurbineSystem.__init__ reproduce the reviewed difference documented by typed-native-windturbinesystem-init-abbd3473. The receipt binds the specific inputs, Python outcomes and native observations."
     },
     {
       "evidence": [
@@ -3939,6 +4187,13 @@
       "exception_id": "typed-hvac-resource-windturbinesystem-from-json-b7b12f25",
       "index": 367,
       "rationale": "The compiled GRM dispatcher and WindTurbineSystem.from_json produce matching acceptance and full field and resolved-source observations on all 15 wind_turbine resource records."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-current-terminal-windturbinesystem-to-dragon-b6c71143"
+      ],
+      "index": 368,
+      "rationale": "The native WindTurbineSystem.to_dragon case executor and pinned Python observations were evaluated across 5 reviewed cases with the same inputs. The upstream outcomes and concrete native observations for each case are bound to this fixture."
     },
     {
       "evidence": [
@@ -6435,6 +6690,24 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-absorptionchiller-3a1dd026",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-absorptionchiller-3a1dd026"
+      ],
+      "exception_id": "typed-plant-equipment-absorptionchiller-3a1dd026",
+      "index": 698,
+      "rationale": "The native AbsorptionChiller domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-absorptionchiller-init-14ca97c1",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-absorptionchiller-init-14ca97c1"
+      ],
+      "exception_id": "typed-plant-equipment-absorptionchiller-init-14ca97c1",
+      "index": 699,
+      "rationale": "The native AbsorptionChiller domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#idragon-hvac-plant-absorptionchiller-idf-objtypename-3e4cd4b3"
       ],
       "index": 700,
@@ -6442,10 +6715,73 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-absorptionchiller-to-idf-object-17d5fb8a",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-absorptionchiller-to-idf-object-17d5fb8a"
+      ],
+      "exception_id": "typed-plant-equipment-absorptionchiller-to-idf-object-17d5fb8a",
+      "index": 701,
+      "rationale": "The native GRM-compatible output for AbsorptionChiller.to_idf_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-boiler-fef90e4c",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-boiler-fef90e4c"
+      ],
+      "exception_id": "typed-plant-equipment-boiler-fef90e4c",
+      "index": 702,
+      "rationale": "The native Boiler domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-boiler-init-735f922d",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-boiler-init-735f922d"
+      ],
+      "exception_id": "typed-plant-equipment-boiler-init-735f922d",
+      "index": 703,
+      "rationale": "The native Boiler domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#idragon-hvac-plant-boiler-idf-objtypename-b97f1590"
       ],
       "index": 704,
       "rationale": "Both Boiler contracts select the expected EnergyPlus component type on 2 pinned-input cases. The native GRM-compatible writer emits that exact component."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-boiler-to-idf-object-df30876d",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-boiler-to-idf-object-df30876d"
+      ],
+      "exception_id": "typed-plant-equipment-boiler-to-idf-object-df30876d",
+      "index": 705,
+      "rationale": "The native GRM-compatible output for Boiler.to_idf_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-boiler-to-idf-object-as-generator-d239b10e",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-boiler-to-idf-object-as-generator-d239b10e"
+      ],
+      "exception_id": "typed-plant-equipment-boiler-to-idf-object-as-generator-d239b10e",
+      "index": 706,
+      "rationale": "The native GRM-compatible output for Boiler.to_idf_object_as_generator matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-chiller-610bd83a",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-chiller-610bd83a"
+      ],
+      "exception_id": "typed-plant-equipment-chiller-610bd83a",
+      "index": 707,
+      "rationale": "The native Chiller domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-chiller-init-65f8043a",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-chiller-init-65f8043a"
+      ],
+      "exception_id": "typed-plant-equipment-chiller-init-65f8043a",
+      "index": 708,
+      "rationale": "The native Chiller domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
     },
     {
       "evidence": [
@@ -6458,6 +6794,24 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-chiller-to-idf-object-54c1fa21",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-chiller-to-idf-object-54c1fa21"
+      ],
+      "exception_id": "typed-plant-equipment-chiller-to-idf-object-54c1fa21",
+      "index": 710,
+      "rationale": "The native GRM-compatible output for Chiller.to_idf_object matches all named objects and all effective fields in 6 current comparisons, using official IDD positions and defaults, with exact binary numeric values."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-closedsinglespeedcoolingtower-a4d512bc",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-closedsinglespeedcoolingtower-a4d512bc"
+      ],
+      "exception_id": "typed-plant-equipment-closedsinglespeedcoolingtower-a4d512bc",
+      "index": 711,
+      "rationale": "The native ClosedSingleSpeedCoolingTower domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#idragon-hvac-plant-closedsinglespeedcoolingtower-idf-objtypename-4b2767cd"
       ],
       "index": 712,
@@ -6465,10 +6819,37 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-closedsinglespeedcoolingtower-to-idf-main-object-0e14065a",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-closedsinglespeedcoolingtower-to-idf-main-object-0e14065a"
+      ],
+      "exception_id": "typed-plant-equipment-closedsinglespeedcoolingtower-to-idf-main-object-0e14065a",
+      "index": 713,
+      "rationale": "The native GRM-compatible output for ClosedSingleSpeedCoolingTower.to_idf_main_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-closedtwospeedcoolingtower-a365cc0a",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-closedtwospeedcoolingtower-a365cc0a"
+      ],
+      "exception_id": "typed-plant-equipment-closedtwospeedcoolingtower-a365cc0a",
+      "index": 714,
+      "rationale": "The native ClosedTwoSpeedCoolingTower domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#idragon-hvac-plant-closedtwospeedcoolingtower-idf-objtypename-648bc45c"
       ],
       "index": 715,
       "rationale": "Both ClosedTwoSpeedCoolingTower contracts select the expected EnergyPlus component type on 2 pinned-input cases. The native GRM-compatible writer emits that exact component."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-closedtwospeedcoolingtower-to-idf-main-object-30402683",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-closedtwospeedcoolingtower-to-idf-main-object-30402683"
+      ],
+      "exception_id": "typed-plant-equipment-closedtwospeedcoolingtower-to-idf-main-object-30402683",
+      "index": 716,
+      "rationale": "The native GRM-compatible output for ClosedTwoSpeedCoolingTower.to_idf_main_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values."
     },
     {
       "evidence": [
@@ -6504,6 +6885,33 @@
       ],
       "index": 721,
       "rationale": "The reviewed call sites use this result only for human summaries/errors (or do not call it at all); engineering tokens for this type are obtained through .value, explicit mapping, or a separately retained writer symbol. Console/display formatting is outside scope."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-compressortype-to-idf-curve-object-8ca6c2d0",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-compressortype-to-idf-curve-object-8ca6c2d0"
+      ],
+      "exception_id": "typed-plant-equipment-compressortype-to-idf-curve-object-8ca6c2d0",
+      "index": 722,
+      "rationale": "The native GRM-compatible output for CompressorType.to_idf_curve_object matches all named objects and all effective fields in 6 current comparisons, using official IDD positions and defaults, with exact binary numeric values."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-coolingtower-4b07da75",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-coolingtower-4b07da75"
+      ],
+      "exception_id": "typed-plant-equipment-coolingtower-4b07da75",
+      "index": 723,
+      "rationale": "The native CoolingTower domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-coolingtower-init-d388c8f3",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-coolingtower-init-d388c8f3"
+      ],
+      "exception_id": "typed-plant-equipment-coolingtower-init-d388c8f3",
+      "index": 724,
+      "rationale": "The native CoolingTower domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
     },
     {
       "evidence": [
@@ -6579,6 +6987,24 @@
       ],
       "index": 733,
       "rationale": "Both CoolingTower contracts select the expected EnergyPlus component type on 8 pinned-input cases. The native GRM-compatible writer emits that exact component."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-coolingtower-to-idf-main-object-4615e08c",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-coolingtower-to-idf-main-object-4615e08c"
+      ],
+      "exception_id": "typed-plant-equipment-coolingtower-to-idf-main-object-4615e08c",
+      "index": 734,
+      "rationale": "The native GRM-compatible output for CoolingTower.to_idf_main_object matches all named objects and all effective fields in 8 current comparisons, using official IDD positions and defaults, with exact binary numeric values."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-coolingtower-to-idf-object-74287ab5",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-coolingtower-to-idf-object-74287ab5"
+      ],
+      "exception_id": "typed-plant-equipment-coolingtower-to-idf-object-74287ab5",
+      "index": 735,
+      "rationale": "The native GRM-compatible output for CoolingTower.to_idf_object matches all named objects and all effective fields in 8 current comparisons, using official IDD positions and defaults, with exact binary numeric values."
     },
     {
       "evidence": [
@@ -6691,10 +7117,28 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-districtcooling-1663d8c2",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-districtcooling-1663d8c2"
+      ],
+      "exception_id": "typed-plant-equipment-districtcooling-1663d8c2",
+      "index": 750,
+      "rationale": "The native DistrictCooling domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#idragon-hvac-plant-districtcooling-setpoint-temperature-default-d01f161f"
       ],
       "index": 751,
       "rationale": "The DistrictCooling public native temperature default equals DistrictCooling.SETPOINT_TEMPERATURE_DEFAULT for both catalog cases and supplies the native constructor or plant sizing calculation."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-districtcooling-init-0fe512f1",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-districtcooling-init-0fe512f1"
+      ],
+      "exception_id": "typed-plant-equipment-districtcooling-init-0fe512f1",
+      "index": 752,
+      "rationale": "The native DistrictCooling domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
     },
     {
       "evidence": [
@@ -6719,6 +7163,24 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-districtcooling-to-idf-object-5df46b51",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-districtcooling-to-idf-object-5df46b51"
+      ],
+      "exception_id": "typed-plant-equipment-districtcooling-to-idf-object-5df46b51",
+      "index": 756,
+      "rationale": "The native GRM-compatible output for DistrictCooling.to_idf_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-districtheating-5f13cea5",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-districtheating-5f13cea5"
+      ],
+      "exception_id": "typed-plant-equipment-districtheating-5f13cea5",
+      "index": 757,
+      "rationale": "The native DistrictHeating domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#idragon-hvac-plant-districtheating-return-temperature-default-dfa32263"
       ],
       "index": 758,
@@ -6730,6 +7192,15 @@
       ],
       "index": 759,
       "rationale": "The DistrictHeating public native temperature default equals DistrictHeating.SETPOINT_TEMPERATURE_DEFAULT for both catalog cases and supplies the native constructor or plant sizing calculation."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-districtheating-init-95957ce9",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-districtheating-init-95957ce9"
+      ],
+      "exception_id": "typed-plant-equipment-districtheating-init-95957ce9",
+      "index": 760,
+      "rationale": "The native DistrictHeating domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
     },
     {
       "evidence": [
@@ -6751,6 +7222,15 @@
       ],
       "index": 763,
       "rationale": "The compiled DistrictHeating model and its actual source or condenser loop preserve DistrictHeating.idf_outletnodename for all 2 exercised plant naming cases."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-districtheating-to-idf-object-9909a3f2",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-districtheating-to-idf-object-9909a3f2"
+      ],
+      "exception_id": "typed-plant-equipment-districtheating-to-idf-object-9909a3f2",
+      "index": 764,
+      "rationale": "The native GRM-compatible output for DistrictHeating.to_idf_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values."
     },
     {
       "evidence": [
@@ -7105,10 +7585,46 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-heatpump-f862c5a4",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-heatpump-f862c5a4"
+      ],
+      "exception_id": "typed-plant-equipment-heatpump-f862c5a4",
+      "index": 813,
+      "rationale": "The native HeatPump domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-heatpump-init-498d6fec",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-heatpump-init-498d6fec"
+      ],
+      "exception_id": "typed-plant-equipment-heatpump-init-498d6fec",
+      "index": 814,
+      "rationale": "The native HeatPump domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#idragon-hvac-plant-heatpump-idf-objtypename-66eef776"
       ],
       "index": 815,
       "rationale": "Both HeatPump contracts select the expected EnergyPlus component type on 2 pinned-input cases. The native GRM-compatible writer emits that exact component."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-heatpump-to-idf-object-b8cb28ab",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-heatpump-to-idf-object-b8cb28ab"
+      ],
+      "exception_id": "typed-plant-equipment-heatpump-to-idf-object-b8cb28ab",
+      "index": 816,
+      "rationale": "The native GRM-compatible output for HeatPump.to_idf_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-opensinglespeedcoolingtower-219b5b22",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-opensinglespeedcoolingtower-219b5b22"
+      ],
+      "exception_id": "typed-plant-equipment-opensinglespeedcoolingtower-219b5b22",
+      "index": 817,
+      "rationale": "The native OpenSingleSpeedCoolingTower domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
     },
     {
       "evidence": [
@@ -7119,10 +7635,37 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-opensinglespeedcoolingtower-to-idf-main-object-102bccd9",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-opensinglespeedcoolingtower-to-idf-main-object-102bccd9"
+      ],
+      "exception_id": "typed-plant-equipment-opensinglespeedcoolingtower-to-idf-main-object-102bccd9",
+      "index": 819,
+      "rationale": "The native GRM-compatible output for OpenSingleSpeedCoolingTower.to_idf_main_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-opentwospeedcoolingtower-3946064c",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-opentwospeedcoolingtower-3946064c"
+      ],
+      "exception_id": "typed-plant-equipment-opentwospeedcoolingtower-3946064c",
+      "index": 820,
+      "rationale": "The native OpenTwoSpeedCoolingTower domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#idragon-hvac-plant-opentwospeedcoolingtower-idf-objtypename-3692dbe4"
       ],
       "index": 821,
       "rationale": "Both OpenTwoSpeedCoolingTower contracts select the expected EnergyPlus component type on 2 pinned-input cases. The native GRM-compatible writer emits that exact component."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-opentwospeedcoolingtower-to-idf-main-object-7fd75338",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-opentwospeedcoolingtower-to-idf-main-object-7fd75338"
+      ],
+      "exception_id": "typed-plant-equipment-opentwospeedcoolingtower-to-idf-main-object-7fd75338",
+      "index": 822,
+      "rationale": "The native GRM-compatible output for OpenTwoSpeedCoolingTower.to_idf_main_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values."
     },
     {
       "evidence": [
@@ -7325,6 +7868,15 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-sourcesystem-d8fcbe86",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-sourcesystem-d8fcbe86"
+      ],
+      "exception_id": "typed-plant-equipment-sourcesystem-d8fcbe86",
+      "index": 852,
+      "rationale": "The native SourceSystem domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
+    },
+    {
+      "evidence": [
         "upstream/main/compatibility-exceptions.yml#native-plant-sourcesystem-idf-demandbranchlistname-491d3dcc",
         "upstream/main/symbol-evidence.json#idragon-hvac-plant-sourcesystem-idf-demandbranchlistname-491d3dcc"
       ],
@@ -7411,10 +7963,46 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-sourcesystem-to-idf-object-63aa5eab",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-sourcesystem-to-idf-object-63aa5eab"
+      ],
+      "exception_id": "typed-plant-equipment-sourcesystem-to-idf-object-63aa5eab",
+      "index": 863,
+      "rationale": "The native GRM-compatible output for SourceSystem.to_idf_object matches all named objects and all effective fields in 18 current comparisons, using official IDD positions and defaults, with exact binary numeric values."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-steamboiler-5cd13a3d",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-steamboiler-5cd13a3d"
+      ],
+      "exception_id": "typed-plant-equipment-steamboiler-5cd13a3d",
+      "index": 864,
+      "rationale": "The native SteamBoiler domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-steamboiler-init-ac7d7198",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-steamboiler-init-ac7d7198"
+      ],
+      "exception_id": "typed-plant-equipment-steamboiler-init-ac7d7198",
+      "index": 865,
+      "rationale": "The native SteamBoiler domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs."
+    },
+    {
+      "evidence": [
         "upstream/main/symbol-evidence.json#idragon-hvac-plant-steamboiler-idf-objtypename-ea68ba46"
       ],
       "index": 866,
       "rationale": "Both SteamBoiler contracts select the expected EnergyPlus component type on 2 pinned-input cases. The native GRM-compatible writer emits that exact component."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-plant-equipment-steamboiler-to-idf-object-af0083bf",
+        "upstream/main/symbol-evidence.json#idragon-hvac-equipment-steamboiler-to-idf-object-af0083bf"
+      ],
+      "exception_id": "typed-plant-equipment-steamboiler-to-idf-object-af0083bf",
+      "index": 867,
+      "rationale": "The native GRM-compatible output for SteamBoiler.to_idf_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values."
     },
     {
       "evidence": [
@@ -11228,9 +11816,9 @@
   "schema": "dragons.upstream-compatibility-matrix.v1",
   "summary": {
     "classification_counts": {
-      "equivalent": 484,
-      "exception": 511,
-      "needs_reverification": 76,
+      "equivalent": 487,
+      "exception": 574,
+      "needs_reverification": 10,
       "out_of_scope": 270
     },
     "entry_count": 1341

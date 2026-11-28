@@ -27,8 +27,7 @@ Both Dragon products target EPlusSimple/IDragon 0.8.2 at upstream commit
 
 ## 0.1.2 — Published release
 
-Version 0.1.2 is the corrected public release line for both Dragon
-products. A package is part of this release only when its version, source
+Version 0.1.2 corrected the packaged binaries for both Dragon products. A package is part of this release only when its version, source
 commit, checksums, and release record agree.
 
 SimpleDragon includes hash-verified Korean TMYx weather data sourced from

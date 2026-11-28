@@ -164,6 +164,12 @@ public sealed class MainIdragonModelTests
 
     private static string FindConfiguredRuntime()
     {
+        // The tracked-only snapshot shares only the installed runtime path with the verified checkout.
+        string? verifiedRuntime = Environment.GetEnvironmentVariable("DRAGONS_EVIDENCE_ENERGYPLUS_ROOT");
+        if (!string.IsNullOrWhiteSpace(verifiedRuntime))
+        {
+            return verifiedRuntime;
+        }
         string repository = TestDirectory.FindRepositoryRoot();
         string settings = Path.Combine(repository, ".tools", "state", "local.settings.json");
         if (File.Exists(settings))

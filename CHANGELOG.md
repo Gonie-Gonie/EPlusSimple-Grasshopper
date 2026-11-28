@@ -2,9 +2,9 @@
 
 All notable changes to this project are documented here. Both products share
 one release version. A repository tag must equal the deliberately chosen source
-version exactly. The tag for a future `0.2.0` release is `v0.2.0`.
+version exactly. The tag for version `0.2.0` is `v0.2.0`.
 
-## 0.2.0 — Unreleased
+## 0.2.0
 
 - Register both products' companion parameter libraries during ordinary
   Grasshopper startup so saved definitions resolve their typed parameters.
@@ -17,6 +17,10 @@ version exactly. The tag for a future `0.2.0` release is `v0.2.0`.
   monthly demand, biomass and district energy in GRR results.
 - Port steam and district systems, wind turbines, and the revised radiant
   floor and solar geometry through the existing model conversion.
+- Preserve precision through monthly demand calculations and align domestic
+  hot-water accumulation with EPlusSimple before GRR serialization.
+- Correct the zone air-distribution field in EnergyPlus 26.2 IDF export when
+  a schema is omitted and preserve assigned resources in first-use order.
 - Accept signed photovoltaic azimuths between -360° and 360° in SimpleDragon.
   Single and batch simulations use the upstream electric radiant floor setpoint
   and recalculate results cached under the previous execution profile.

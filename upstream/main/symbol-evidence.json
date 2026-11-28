@@ -1,5 +1,5 @@
 {
-  "content_sha256": "sha256:0fdb1e263967376bec93415094e3c8a3dfd84f91f766e73dff78530c20496ccb",
+  "content_sha256": "sha256:806257e48e4d2d6a0754fa19b10a4623e0ed51382ef9a9df8af409812ae13791",
   "entries": [
     {
       "implementation": {
@@ -1891,7 +1891,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentConstructionMarkerTests.cs",
-          "test_source_sha256": "sha256:264a4b1a031aeb9251b2aa101459bb08c241c703114aade512f5bfc34f4688a3",
+          "test_source_sha256": "sha256:765ac15d68d24dd731bc972a8d8a21283a12fa1ee8d5705dafed517855b45a74",
           "test_symbol": "Dragons.SimpleDragon.Tests.CurrentConstructionMarkerTests.ComparesSpecialMarkersBeforeAndAfterModelConversion",
           "verification_kind": "cross_language"
         }
@@ -1917,7 +1917,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentConstructionMarkerTests.cs",
-          "test_source_sha256": "sha256:264a4b1a031aeb9251b2aa101459bb08c241c703114aade512f5bfc34f4688a3",
+          "test_source_sha256": "sha256:765ac15d68d24dd731bc972a8d8a21283a12fa1ee8d5705dafed517855b45a74",
           "test_symbol": "Dragons.SimpleDragon.Tests.CurrentConstructionMarkerTests.ComparesSpecialMarkersBeforeAndAfterModelConversion",
           "verification_kind": "cross_language"
         }
@@ -1928,7 +1928,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
       },
       "path": "src/epsimple/core/construction.py",
@@ -1943,7 +1943,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentConstructionMarkerTests.cs",
-          "test_source_sha256": "sha256:264a4b1a031aeb9251b2aa101459bb08c241c703114aade512f5bfc34f4688a3",
+          "test_source_sha256": "sha256:765ac15d68d24dd731bc972a8d8a21283a12fa1ee8d5705dafed517855b45a74",
           "test_symbol": "Dragons.SimpleDragon.Tests.CurrentConstructionMarkerTests.ComparesSpecialMarkersBeforeAndAfterModelConversion",
           "verification_kind": "cross_language"
         }
@@ -2188,7 +2188,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
       },
       "path": "src/epsimple/core/construction.py",
@@ -2500,7 +2500,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
       },
       "path": "src/epsimple/core/construction.py",
@@ -2541,7 +2541,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentConstructionMarkerTests.cs",
-          "test_source_sha256": "sha256:264a4b1a031aeb9251b2aa101459bb08c241c703114aade512f5bfc34f4688a3",
+          "test_source_sha256": "sha256:765ac15d68d24dd731bc972a8d8a21283a12fa1ee8d5705dafed517855b45a74",
           "test_symbol": "Dragons.SimpleDragon.Tests.CurrentConstructionMarkerTests.ComparesSpecialMarkersBeforeAndAfterModelConversion",
           "verification_kind": "cross_language"
         }
@@ -2567,7 +2567,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentConstructionMarkerTests.cs",
-          "test_source_sha256": "sha256:264a4b1a031aeb9251b2aa101459bb08c241c703114aade512f5bfc34f4688a3",
+          "test_source_sha256": "sha256:765ac15d68d24dd731bc972a8d8a21283a12fa1ee8d5705dafed517855b45a74",
           "test_symbol": "Dragons.SimpleDragon.Tests.CurrentConstructionMarkerTests.ComparesSpecialMarkersBeforeAndAfterModelConversion",
           "verification_kind": "cross_language"
         }
@@ -2578,7 +2578,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
       },
       "path": "src/epsimple/core/construction.py",
@@ -2593,7 +2593,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentConstructionMarkerTests.cs",
-          "test_source_sha256": "sha256:264a4b1a031aeb9251b2aa101459bb08c241c703114aade512f5bfc34f4688a3",
+          "test_source_sha256": "sha256:765ac15d68d24dd731bc972a8d8a21283a12fa1ee8d5705dafed517855b45a74",
           "test_symbol": "Dragons.SimpleDragon.Tests.CurrentConstructionMarkerTests.ComparesSpecialMarkersBeforeAndAfterModelConversion",
           "verification_kind": "cross_language"
         }
@@ -2619,7 +2619,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentConstructionMarkerTests.cs",
-          "test_source_sha256": "sha256:264a4b1a031aeb9251b2aa101459bb08c241c703114aade512f5bfc34f4688a3",
+          "test_source_sha256": "sha256:765ac15d68d24dd731bc972a8d8a21283a12fa1ee8d5705dafed517855b45a74",
           "test_symbol": "Dragons.SimpleDragon.Tests.CurrentConstructionMarkerTests.ComparesSpecialMarkersBeforeAndAfterModelConversion",
           "verification_kind": "cross_language"
         }
@@ -2645,7 +2645,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentConstructionMarkerTests.cs",
-          "test_source_sha256": "sha256:264a4b1a031aeb9251b2aa101459bb08c241c703114aade512f5bfc34f4688a3",
+          "test_source_sha256": "sha256:765ac15d68d24dd731bc972a8d8a21283a12fa1ee8d5705dafed517855b45a74",
           "test_symbol": "Dragons.SimpleDragon.Tests.CurrentConstructionMarkerTests.ComparesSpecialMarkersBeforeAndAfterModelConversion",
           "verification_kind": "cross_language"
         }
@@ -2656,7 +2656,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
       },
       "path": "src/epsimple/core/construction.py",
@@ -2671,7 +2671,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentConstructionMarkerTests.cs",
-          "test_source_sha256": "sha256:264a4b1a031aeb9251b2aa101459bb08c241c703114aade512f5bfc34f4688a3",
+          "test_source_sha256": "sha256:765ac15d68d24dd731bc972a8d8a21283a12fa1ee8d5705dafed517855b45a74",
           "test_symbol": "Dragons.SimpleDragon.Tests.CurrentConstructionMarkerTests.ComparesSpecialMarkersBeforeAndAfterModelConversion",
           "verification_kind": "cross_language"
         }
@@ -2697,7 +2697,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentConstructionMarkerTests.cs",
-          "test_source_sha256": "sha256:264a4b1a031aeb9251b2aa101459bb08c241c703114aade512f5bfc34f4688a3",
+          "test_source_sha256": "sha256:765ac15d68d24dd731bc972a8d8a21283a12fa1ee8d5705dafed517855b45a74",
           "test_symbol": "Dragons.SimpleDragon.Tests.CurrentConstructionMarkerTests.ComparesSpecialMarkersBeforeAndAfterModelConversion",
           "verification_kind": "cross_language"
         }
@@ -3150,7 +3150,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
       },
       "path": "src/epsimple/core/construction.py",
@@ -3217,7 +3217,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentConstructionMarkerTests.cs",
-          "test_source_sha256": "sha256:264a4b1a031aeb9251b2aa101459bb08c241c703114aade512f5bfc34f4688a3",
+          "test_source_sha256": "sha256:765ac15d68d24dd731bc972a8d8a21283a12fa1ee8d5705dafed517855b45a74",
           "test_symbol": "Dragons.SimpleDragon.Tests.CurrentConstructionMarkerTests.ComparesSpecialMarkersBeforeAndAfterModelConversion",
           "verification_kind": "cross_language"
         }
@@ -3243,7 +3243,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentConstructionMarkerTests.cs",
-          "test_source_sha256": "sha256:264a4b1a031aeb9251b2aa101459bb08c241c703114aade512f5bfc34f4688a3",
+          "test_source_sha256": "sha256:765ac15d68d24dd731bc972a8d8a21283a12fa1ee8d5705dafed517855b45a74",
           "test_symbol": "Dragons.SimpleDragon.Tests.CurrentConstructionMarkerTests.ComparesSpecialMarkersBeforeAndAfterModelConversion",
           "verification_kind": "cross_language"
         }
@@ -3254,7 +3254,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
       },
       "path": "src/epsimple/core/construction.py",
@@ -3269,7 +3269,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentConstructionMarkerTests.cs",
-          "test_source_sha256": "sha256:264a4b1a031aeb9251b2aa101459bb08c241c703114aade512f5bfc34f4688a3",
+          "test_source_sha256": "sha256:765ac15d68d24dd731bc972a8d8a21283a12fa1ee8d5705dafed517855b45a74",
           "test_symbol": "Dragons.SimpleDragon.Tests.CurrentConstructionMarkerTests.ComparesSpecialMarkersBeforeAndAfterModelConversion",
           "verification_kind": "cross_language"
         }
@@ -3514,7 +3514,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.ToDragon"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -3748,7 +3748,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.ToDragon"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -4034,7 +4034,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.ToDragon"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -4190,7 +4190,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.ToDragon"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -4425,6 +4425,32 @@
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/SupplySystem.cs",
         "source_sha256": "sha256:40d53204bb2519cada2b014a032ddb1d8f1056d5260bcdf79f94c64ff829736c",
+        "symbol": "Dragons.SimpleDragon.SupplySystem"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 5 current Python and native cases for DXIndoorUnit reproduce the reviewed difference documented by typed-native-dxindoorunit-a22d38a7. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:fe4197e411816cbc90ef3c1af6a5315dbed5792b619ac22c0af2e293ed1155f5",
+          "id": "epsimple-current-terminal-dxindoorunit-a22d38a7",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DXIndoorUnit",
+      "upstream_symbol_hash": "sha256:a22d38a7e8e0ca72cf5d16f104dc443289f69fc9b72d5b8e8e8a57ee32b143a9"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/SupplySystem.cs",
+        "source_sha256": "sha256:40d53204bb2519cada2b014a032ddb1d8f1056d5260bcdf79f94c64ff829736c",
         "symbol": "Dragons.SimpleDragon.SupplySystem.Id"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -4446,6 +4472,32 @@
       ],
       "symbol": "DXIndoorUnit.ID",
       "upstream_symbol_hash": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/SupplySystem.cs",
+        "source_sha256": "sha256:40d53204bb2519cada2b014a032ddb1d8f1056d5260bcdf79f94c64ff829736c",
+        "symbol": "Dragons.SimpleDragon.SupplySystem"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 5 current Python and native cases for DXIndoorUnit.__init__ reproduce the reviewed difference documented by typed-native-dxindoorunit-init-ea6e311c. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:d646eaf4d8af2e164b0f65949464e202018f1f1d8fea61bc970ebfb839cf0e38",
+          "id": "epsimple-current-terminal-dxindoorunit-init-ea6e311c",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DXIndoorUnit.__init__",
+      "upstream_symbol_hash": "sha256:ea6e311cb7493ec68f0be403fc02f1eae98dac5ef2d3c7891dd30c4a9ba49df8"
     },
     {
       "implementation": {
@@ -4498,6 +4550,32 @@
       ],
       "symbol": "DXIndoorUnit.source",
       "upstream_symbol_hash": "sha256:ef79e1d5dc6f6eaf3bf77fb3dbc3448b90e7460cfac7d82976d7a78024e337a8"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
+        "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 5 current Python and native cases for DXIndoorUnit.to_dragon reproduce the reviewed difference documented by typed-native-dxindoorunit-to-dragon-85a95109. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:6aa9fdfd8aafa4596066d5c7a25505d755c37e2ca23e2b46093fe441bc67cbfe",
+          "id": "epsimple-current-terminal-dxindoorunit-to-dragon-85a95109",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DXIndoorUnit.to_dragon",
+      "upstream_symbol_hash": "sha256:85a9510954c7c7b363b4a064e99bbd7f9e296d9ceb94473efcd6eb39cd7b71c2"
     },
     {
       "implementation": {
@@ -4632,7 +4710,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.ToDragon"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -4762,7 +4840,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.ToDragon"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -4789,6 +4867,32 @@
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/SupplySystem.cs",
         "source_sha256": "sha256:40d53204bb2519cada2b014a032ddb1d8f1056d5260bcdf79f94c64ff829736c",
+        "symbol": "Dragons.SimpleDragon.SupplySystem"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 1 current Python and native cases for ElectricRadiantFloor reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-f7f03ff5. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:3f013b89b122d492112bb67e1faec2370c750d6a8b9fbc6126c0b02adc6227ac",
+          "id": "epsimple-current-terminal-electricradiantfloor-f7f03ff5",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "ElectricRadiantFloor",
+      "upstream_symbol_hash": "sha256:f7f03ff5a5f2cedccb30ad66919833a5b3ed346cf20d31a93123a814c3bda228"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/SupplySystem.cs",
+        "source_sha256": "sha256:40d53204bb2519cada2b014a032ddb1d8f1056d5260bcdf79f94c64ff829736c",
         "symbol": "Dragons.SimpleDragon.SupplySystem.Id"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -4810,6 +4914,32 @@
       ],
       "symbol": "ElectricRadiantFloor.ID",
       "upstream_symbol_hash": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/SupplySystem.cs",
+        "source_sha256": "sha256:40d53204bb2519cada2b014a032ddb1d8f1056d5260bcdf79f94c64ff829736c",
+        "symbol": "Dragons.SimpleDragon.SupplySystem"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 1 current Python and native cases for ElectricRadiantFloor.__init__ reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-f8bde28f. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:2ae15b1ae9e26044b2e87d79a6db892f9a6822a65a16d446dbf302db351aba5b",
+          "id": "epsimple-current-terminal-electricradiantfloor-init-f8bde28f",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "ElectricRadiantFloor.__init__",
+      "upstream_symbol_hash": "sha256:f8bde28f68306fd83c30c36a380bf2a2d0ab8f08ff696a8ba543bf2aa6e02abb"
     },
     {
       "implementation": {
@@ -4865,6 +4995,58 @@
     },
     {
       "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
+        "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 1 current Python and native cases for ElectricRadiantFloor.to_dragon reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-01ae7da4. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:098faf65f8d420718abfd1df5e135df39ac84feaa539a7a5e28ed55217c735df",
+          "id": "epsimple-current-terminal-electricradiantfloor-to-dragon-01ae7da4",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "ElectricRadiantFloor.to_dragon",
+      "upstream_symbol_hash": "sha256:01ae7da4573343c5acf5ba2474c697b860f78f9fee67c8dddbf8f6e522a171ef"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/SupplySystem.cs",
+        "source_sha256": "sha256:40d53204bb2519cada2b014a032ddb1d8f1056d5260bcdf79f94c64ff829736c",
+        "symbol": "Dragons.SimpleDragon.SupplySystem"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 3 current Python and native cases for ElectricRadiator reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-6354666e. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:9d399f208f978a12dcb759bc039b850ef0a9da29e489d4b16c9e1710f27c8914",
+          "id": "epsimple-current-terminal-electricradiator-6354666e",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "ElectricRadiator",
+      "upstream_symbol_hash": "sha256:6354666eadd3e2751913c17acc82528be12be62265bbc12daf0376f7bf3ef44c"
+    },
+    {
+      "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/SupplySystem.cs",
         "source_sha256": "sha256:40d53204bb2519cada2b014a032ddb1d8f1056d5260bcdf79f94c64ff829736c",
         "symbol": "Dragons.SimpleDragon.SupplySystem.Id"
@@ -4888,6 +5070,32 @@
       ],
       "symbol": "ElectricRadiator.ID",
       "upstream_symbol_hash": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/SupplySystem.cs",
+        "source_sha256": "sha256:40d53204bb2519cada2b014a032ddb1d8f1056d5260bcdf79f94c64ff829736c",
+        "symbol": "Dragons.SimpleDragon.SupplySystem"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 3 current Python and native cases for ElectricRadiator.__init__ reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-3a47135f. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:bc19f1c3a97823913ca2edea1cb0ec6d5f25e93fe06380955e027ceca5b2f594",
+          "id": "epsimple-current-terminal-electricradiator-init-3a47135f",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "ElectricRadiator.__init__",
+      "upstream_symbol_hash": "sha256:3a47135f63f2cdb439eef5ed5f65dde63949f6a17a2c3d97f6be17106abfdcb4"
     },
     {
       "implementation": {
@@ -4969,6 +5177,58 @@
     },
     {
       "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
+        "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 3 current Python and native cases for ElectricRadiator.to_dragon reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-4b95c9d6. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:3842b47f0cd266d11c923ce7929d6a7616fa3a8fd0cd0c7b9ce38cd339048164",
+          "id": "epsimple-current-terminal-electricradiator-to-dragon-4b95c9d6",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "ElectricRadiator.to_dragon",
+      "upstream_symbol_hash": "sha256:4b95c9d6e62b1dcc13813749df567fdbf471b577ef1f7573861d5ec67ca16ee6"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/SupplySystem.cs",
+        "source_sha256": "sha256:40d53204bb2519cada2b014a032ddb1d8f1056d5260bcdf79f94c64ff829736c",
+        "symbol": "Dragons.SimpleDragon.SupplySystem"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 6 current Python and native cases for FanCoilUnit reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-618e77c4. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:dd2cbe9c7c546132e3ec66dc9501579f8d2aad2a3907e0536c82d050082cad92",
+          "id": "epsimple-current-terminal-fancoilunit-50090f59",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "FanCoilUnit",
+      "upstream_symbol_hash": "sha256:50090f59cc8e36e489f336e138492552360e565179bc896306b40f52662e03a3"
+    },
+    {
+      "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/SupplySystem.cs",
         "source_sha256": "sha256:40d53204bb2519cada2b014a032ddb1d8f1056d5260bcdf79f94c64ff829736c",
         "symbol": "Dragons.SimpleDragon.SupplySystem.Id"
@@ -4992,6 +5252,32 @@
       ],
       "symbol": "FanCoilUnit.ID",
       "upstream_symbol_hash": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/SupplySystem.cs",
+        "source_sha256": "sha256:40d53204bb2519cada2b014a032ddb1d8f1056d5260bcdf79f94c64ff829736c",
+        "symbol": "Dragons.SimpleDragon.SupplySystem"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 6 current Python and native cases for FanCoilUnit.__init__ reproduce the reviewed difference documented by fan-coil-unit-reviewed-native-discriminated-supply-aggregate-and-conversion-route-ea6e311c. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:580591cd38885f1cc20279cb8d86e0dbedaf2f9947a0209d44d722c3cc500802",
+          "id": "epsimple-current-terminal-fancoilunit-init-ea6e311c",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "FanCoilUnit.__init__",
+      "upstream_symbol_hash": "sha256:ea6e311cb7493ec68f0be403fc02f1eae98dac5ef2d3c7891dd30c4a9ba49df8"
     },
     {
       "implementation": {
@@ -5044,6 +5330,32 @@
       ],
       "symbol": "FanCoilUnit.source",
       "upstream_symbol_hash": "sha256:ef79e1d5dc6f6eaf3bf77fb3dbc3448b90e7460cfac7d82976d7a78024e337a8"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
+        "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 6 current Python and native cases for FanCoilUnit.to_dragon reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-09f12474. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:f514477e6bc79418f31589eed72de4c90e1174b00f0591bf6048729d923dd76a",
+          "id": "epsimple-current-terminal-fancoilunit-to-dragon-09f12474",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "FanCoilUnit.to_dragon",
+      "upstream_symbol_hash": "sha256:09f124747387123277547f78b46e1c80651111dc6984dd26aa7adadd195b5ebf"
     },
     {
       "implementation": {
@@ -5282,7 +5594,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.ToDragon"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -5568,7 +5880,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.ToDragon"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -5672,7 +5984,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -5698,7 +6010,33 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
-        "source_sha256": "sha256:2b08010f81d0349a4fd78ac6ce79f838818952d1f5810ceb85acf618eedcfef8",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
+        "symbol": "Dragons.SimpleDragon.PhotovoltaicSystem"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 4 current Python and native cases for PhotoVoltaicSystem reproduce the reviewed difference documented by reviewed-native-immutable-other-system-and-aggregate-route-5a79715b. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:a7fdb0ed689ea70363c27a05786e94fa7d731022f09b273c80296bb4b2801d57",
+          "id": "epsimple-current-terminal-photovoltaicsystem-5a79715b",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "PhotoVoltaicSystem",
+      "upstream_symbol_hash": "sha256:5a79715b942d118595ac1f1169381d51cc3c070f7859fa6fbd16d20e1f0b8f92"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
         "symbol": "Dragons.SimpleDragon.PhotovoltaicSystem.Id"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -5724,7 +6062,33 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
-        "source_sha256": "sha256:2b08010f81d0349a4fd78ac6ce79f838818952d1f5810ceb85acf618eedcfef8",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
+        "symbol": "Dragons.SimpleDragon.PhotovoltaicSystem"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 4 current Python and native cases for PhotoVoltaicSystem.__init__ reproduce the reviewed difference documented by reviewed-native-immutable-other-system-and-aggregate-route-b0187462. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:7b9ed73d614b0ea5a21a7cb2437389288c2f700994f6e52918d5063e0176a6c8",
+          "id": "epsimple-current-terminal-photovoltaicsystem-init-b0187462",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "PhotoVoltaicSystem.__init__",
+      "upstream_symbol_hash": "sha256:b018746211f6b5223eb6dca39443c3e0e451421ec70cf9daad82a5499a60f8ad"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
         "symbol": "Dragons.SimpleDragon.PhotovoltaicSystem.Area"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -5750,7 +6114,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
-        "source_sha256": "sha256:2b08010f81d0349a4fd78ac6ce79f838818952d1f5810ceb85acf618eedcfef8",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
         "symbol": "Dragons.SimpleDragon.PhotovoltaicSystem.Azimuth"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -5776,7 +6140,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
-        "source_sha256": "sha256:2b08010f81d0349a4fd78ac6ce79f838818952d1f5810ceb85acf618eedcfef8",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
         "symbol": "Dragons.SimpleDragon.PhotovoltaicSystem.Efficiency"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -5828,7 +6192,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
-        "source_sha256": "sha256:2b08010f81d0349a4fd78ac6ce79f838818952d1f5810ceb85acf618eedcfef8",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
         "symbol": "Dragons.SimpleDragon.PhotovoltaicSystem.Tilt"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -5850,6 +6214,58 @@
       ],
       "symbol": "PhotoVoltaicSystem.tilt",
       "upstream_symbol_hash": "sha256:abeb16e68a1dc65d3d43f76029e2824f9f73bd5351e65bb1c5b2f17348eb161d"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
+        "symbol": "Dragons.SimpleDragon.PhotovoltaicSystem.ToDragon"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native PhotoVoltaicSystem.to_dragon case executor and pinned Python observations were evaluated across 6 reviewed cases with the same inputs. The upstream outcomes and concrete native observations for each case are bound to this fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:d14e3a6efdda2c842decd7fd8515e5a145bf1b5baef04f1f6ec98f40d4cf0f3c",
+          "id": "epsimple-current-terminal-photovoltaicsystem-to-dragon-a2a3d9f8",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "PhotoVoltaicSystem.to_dragon",
+      "upstream_symbol_hash": "sha256:a2a3d9f8fd86b7026ad69a2262ebe4b4f15c7fdb04a6b4430228e82940c2efcf"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/SupplySystem.cs",
+        "source_sha256": "sha256:40d53204bb2519cada2b014a032ddb1d8f1056d5260bcdf79f94c64ff829736c",
+        "symbol": "Dragons.SimpleDragon.SupplySystem"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 5 current Python and native cases for RadiantFloor reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-3a70e982. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:03c7123c286c0df97b7639eea22a030cc84a4d664977a96ab928e61fe0b8bbd7",
+          "id": "epsimple-current-terminal-radiantfloor-3a70e982",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RadiantFloor",
+      "upstream_symbol_hash": "sha256:3a70e982c106c5212623a10732007a9852064f5ad425395b6e45bc62500beed4"
     },
     {
       "implementation": {
@@ -5876,6 +6292,32 @@
       ],
       "symbol": "RadiantFloor.ID",
       "upstream_symbol_hash": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/SupplySystem.cs",
+        "source_sha256": "sha256:40d53204bb2519cada2b014a032ddb1d8f1056d5260bcdf79f94c64ff829736c",
+        "symbol": "Dragons.SimpleDragon.SupplySystem"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 5 current Python and native cases for RadiantFloor.__init__ reproduce the reviewed difference documented by radiant-floor-reviewed-native-discriminated-supply-aggregate-and-conversion-route-ea6e311c. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:fe07523b7b5ca5b763f965567b86afc84aae2cd17548b66b5932a5ff4df7e002",
+          "id": "epsimple-current-terminal-radiantfloor-init-ea6e311c",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RadiantFloor.__init__",
+      "upstream_symbol_hash": "sha256:ea6e311cb7493ec68f0be403fc02f1eae98dac5ef2d3c7891dd30c4a9ba49df8"
     },
     {
       "implementation": {
@@ -5983,6 +6425,58 @@
     },
     {
       "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
+        "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 5 current Python and native cases for RadiantFloor.to_dragon reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-db124859. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:d7291059090d0c080551d899f714b9b0310e56f2aefe62292e33db608b55e7b7",
+          "id": "epsimple-current-terminal-radiantfloor-to-dragon-db124859",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RadiantFloor.to_dragon",
+      "upstream_symbol_hash": "sha256:db1248599e13656a85a83bc3af1716b755819ce437af3a3f245a9b52d9c1c106"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/SupplySystem.cs",
+        "source_sha256": "sha256:40d53204bb2519cada2b014a032ddb1d8f1056d5260bcdf79f94c64ff829736c",
+        "symbol": "Dragons.SimpleDragon.SupplySystem"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 7 current Python and native cases for Radiator reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-8464a277. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:1774afecf5b0e73cfa82eb0a685c7f7e9a2ade68eacd1327698034da12528877",
+          "id": "epsimple-current-terminal-radiator-6ae29a22",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Radiator",
+      "upstream_symbol_hash": "sha256:6ae29a22d87108230899b7e51fd64b7804b6b853964da66eceb965d7d5732ea8"
+    },
+    {
+      "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/SupplySystem.cs",
         "source_sha256": "sha256:40d53204bb2519cada2b014a032ddb1d8f1056d5260bcdf79f94c64ff829736c",
         "symbol": "Dragons.SimpleDragon.SupplySystem.Id"
@@ -6006,6 +6500,32 @@
       ],
       "symbol": "Radiator.ID",
       "upstream_symbol_hash": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/SupplySystem.cs",
+        "source_sha256": "sha256:40d53204bb2519cada2b014a032ddb1d8f1056d5260bcdf79f94c64ff829736c",
+        "symbol": "Dragons.SimpleDragon.SupplySystem"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 7 current Python and native cases for Radiator.__init__ reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-35304b6f. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:b9f21bf2dfd69f9c3a53dfb0d3f1d0cda7c9077cffba02b190444bb6030db399",
+          "id": "epsimple-current-terminal-radiator-init-35304b6f",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Radiator.__init__",
+      "upstream_symbol_hash": "sha256:35304b6f549ec68ca020d5db6d8a8412a038c5a07c18825b25b5fe9ef775a9f4"
     },
     {
       "implementation": {
@@ -6084,6 +6604,32 @@
       ],
       "symbol": "Radiator.source",
       "upstream_symbol_hash": "sha256:ef79e1d5dc6f6eaf3bf77fb3dbc3448b90e7460cfac7d82976d7a78024e337a8"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
+        "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 7 current Python and native cases for Radiator.to_dragon reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-bb8edb65. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:0254d79b0e91f82b3aea19597c895c11e0fec66fb175bc00c27a590bb69240b6",
+          "id": "epsimple-current-terminal-radiator-to-dragon-bb8edb65",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Radiator.to_dragon",
+      "upstream_symbol_hash": "sha256:bb8edb65b591e39b622c1569a5969446a150d5e5b0ea7f58d65d34176faabdea"
     },
     {
       "implementation": {
@@ -6374,7 +6920,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.ToDragon"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -6396,6 +6942,58 @@
       ],
       "symbol": "SteamBoiler.to_dragon",
       "upstream_symbol_hash": "sha256:631bdbf353a08a9287b8155744d4f967eb6317d0ed141dbc27d59189a2fc2385"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/SupplySystem.cs",
+        "source_sha256": "sha256:40d53204bb2519cada2b014a032ddb1d8f1056d5260bcdf79f94c64ff829736c",
+        "symbol": "Dragons.SimpleDragon.SupplySystem"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 27 current Python and native cases for SupplySystem reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-d236c0a0. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:25bfaff6ada9d4ee430ce800a96f248b13f656cccc57420e25ffe98b949773e5",
+          "id": "epsimple-current-terminal-supplysystem-d236c0a0",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "SupplySystem",
+      "upstream_symbol_hash": "sha256:d236c0a04078304ea345cbd7c8c1869302365acb12658f8497b0826edc52332e"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Serialization/GrmReader.cs",
+        "source_sha256": "sha256:9041283efcac5b6710292a9c2563d2aeff5b11f0d28590d518a03648b4cf75ed",
+        "symbol": "Dragons.SimpleDragon.GrmReader.Read"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 27 current Python and native cases for SupplySystem.TYPE_MAPPER reproduce the reviewed difference documented by reviewed-native-discriminated-supply-aggregate-and-conversion-route-3639f058. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:86f45f8617d8e77e446e597f0f1fd13d8d17494bc1dad754282768704df6b012",
+          "id": "epsimple-current-terminal-supplysystem-type-mapper-3639f058",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "SupplySystem.TYPE_MAPPER",
+      "upstream_symbol_hash": "sha256:3639f05812aac7d5fc787679da794f56e05943dc68307da0985c671386518022"
     },
     {
       "implementation": {
@@ -6452,7 +7050,33 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
-        "source_sha256": "sha256:2b08010f81d0349a4fd78ac6ce79f838818952d1f5810ceb85acf618eedcfef8",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
+        "symbol": "Dragons.SimpleDragon.VentilationSystem"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 2 current Python and native cases for VentilationSystem reproduce the reviewed difference documented by reviewed-native-immutable-other-system-and-aggregate-route-b4f22735. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:44004a106d549dacd80c5414d1006c1661b27708100fff394cf9de98d269b2f0",
+          "id": "epsimple-current-terminal-ventilationsystem-b4f22735",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "VentilationSystem",
+      "upstream_symbol_hash": "sha256:b4f227351d8ab5efd177e61ec95a1ec8f5ff115abd3192cfb1d2f5d2956376b4"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
         "symbol": "Dragons.SimpleDragon.VentilationSystem.Id"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -6478,7 +7102,33 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
-        "source_sha256": "sha256:2b08010f81d0349a4fd78ac6ce79f838818952d1f5810ceb85acf618eedcfef8",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
+        "symbol": "Dragons.SimpleDragon.VentilationSystem"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 2 current Python and native cases for VentilationSystem.__init__ reproduce the reviewed difference documented by reviewed-native-immutable-other-system-and-aggregate-route-7d9d5173. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:316a950cfbfe1bf366eee40f7c60115a77a425f7e137a8ed7132a6dfa2644099",
+          "id": "epsimple-current-terminal-ventilationsystem-init-28d3f501",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "VentilationSystem.__init__",
+      "upstream_symbol_hash": "sha256:28d3f501372243783ba719cceea84bdf94fc98eec42bf3d73035b85930a5dec3"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
         "symbol": "Dragons.SimpleDragon.VentilationSystem.DeclaredAirflowRate"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -6504,7 +7154,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
-        "source_sha256": "sha256:2b08010f81d0349a4fd78ac6ce79f838818952d1f5810ceb85acf618eedcfef8",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
         "symbol": "Dragons.SimpleDragon.VentilationSystem.CoolingEfficiency"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -6556,7 +7206,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
-        "source_sha256": "sha256:2b08010f81d0349a4fd78ac6ce79f838818952d1f5810ceb85acf618eedcfef8",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
         "symbol": "Dragons.SimpleDragon.VentilationSystem.HeatingEfficiency"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -6582,7 +7232,59 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
-        "source_sha256": "sha256:2b08010f81d0349a4fd78ac6ce79f838818952d1f5810ceb85acf618eedcfef8",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
+        "symbol": "Dragons.SimpleDragon.VentilationSystem.ToDragon"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native VentilationSystem.to_dragon case executor and pinned Python observations were evaluated across 3 reviewed cases with the same inputs. The upstream outcomes and concrete native observations for each case are bound to this fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:d7edec7333e9c65cb722a1062f3f0fe8c2074373b0a0b21b219a66780c18a8d0",
+          "id": "epsimple-current-terminal-ventilationsystem-to-dragon-fdc1293c",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "VentilationSystem.to_dragon",
+      "upstream_symbol_hash": "sha256:fdc1293c0274742cb447238b18816105cb3feef83864b404fcf8b13a8270e47e"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
+        "symbol": "Dragons.SimpleDragon.WindTurbineSystem"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 2 current Python and native cases for WindTurbineSystem reproduce the reviewed difference documented by typed-native-windturbinesystem-0e33bf11. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:c175765f161119c140df3a99788deb46312e27b70e84b45af243dfb18d04d644",
+          "id": "epsimple-current-terminal-windturbinesystem-0e33bf11",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "WindTurbineSystem",
+      "upstream_symbol_hash": "sha256:0e33bf114e914219d2c11f6509033fe82a31f8ef56eda77b99de9edb9e452d1f"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
         "symbol": "Dragons.SimpleDragon.WindTurbineSystem.Id"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -6608,7 +7310,33 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
-        "source_sha256": "sha256:2b08010f81d0349a4fd78ac6ce79f838818952d1f5810ceb85acf618eedcfef8",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
+        "symbol": "Dragons.SimpleDragon.WindTurbineSystem"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The 7 current Python and native cases for WindTurbineSystem.__init__ reproduce the reviewed difference documented by typed-native-windturbinesystem-init-abbd3473. The receipt binds the specific inputs, Python outcomes and native observations.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:059df0aec708bb6dbcf35b2ec35830cc0191a5067c199137e62dfcd1455fdcb9",
+          "id": "epsimple-current-terminal-windturbinesystem-init-abbd3473",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "WindTurbineSystem.__init__",
+      "upstream_symbol_hash": "sha256:abbd347386b050082001089d9d303057204d23e4c6cbb1c42681ada11bd15951"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
         "symbol": "Dragons.SimpleDragon.WindTurbineSystem.Capacity"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -6660,7 +7388,33 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
-        "source_sha256": "sha256:2b08010f81d0349a4fd78ac6ce79f838818952d1f5810ceb85acf618eedcfef8",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
+        "symbol": "Dragons.SimpleDragon.WindTurbineSystem.ToDragon"
+      },
+      "path": "src/epsimple/core/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native WindTurbineSystem.to_dragon case executor and pinned Python observations were evaluated across 5 reviewed cases with the same inputs. The upstream outcomes and concrete native observations for each case are bound to this fixture.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:af5ee9ba47b260e3a489273e95bf6fc4014423729e90e71a6b8d642143c746a6",
+          "id": "epsimple-current-terminal-windturbinesystem-to-dragon-b6c71143",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentTerminalModelTests.cs",
+          "test_source_sha256": "sha256:9e6a72d63be460d2400e93becf344b7430c6c3a81dc92a14ffe5b37266219e03",
+          "test_symbol": "Dragons.SimpleDragon.Tests.CurrentTerminalModelTests.ComparesDeclaredEquipmentAndWholeBuildingAssignments",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "WindTurbineSystem.to_dragon",
+      "upstream_symbol_hash": "sha256:b6c711432d77ca790ccbc11a169573563bef005e14b58ffe0a392752e31ca87c"
+    },
+    {
+      "implementation": {
+        "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Hvac/OtherSystems.cs",
+        "source_sha256": "sha256:e97f860e49ae75472e7cf50c9a8a024847061e43581c1a9280ebea62735624ca",
         "symbol": "Dragons.SimpleDragon.WindTurbineSystem.Type"
       },
       "path": "src/epsimple/core/hvac.py",
@@ -7440,7 +8194,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
       },
       "path": "src/epsimple/core/model.py",
@@ -7466,7 +8220,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConversionResult.ToIdfDocument"
       },
       "path": "src/epsimple/core/model.py",
@@ -8298,7 +9052,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.ConvertProfile"
       },
       "path": "src/epsimple/core/profile.py",
@@ -8610,7 +9364,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
       },
       "path": "src/epsimple/core/shape.py",
@@ -8792,7 +9546,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
       },
       "path": "src/epsimple/core/shape.py",
@@ -9234,7 +9988,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
       },
       "path": "src/epsimple/core/shape.py",
@@ -9416,7 +10170,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
       },
       "path": "src/epsimple/core/shape.py",
@@ -9832,7 +10586,7 @@
     {
       "implementation": {
         "path": "src/SimpleDragon/Dragons.SimpleDragon.Core/Conversion/GreenRetrofitConversion.cs",
-        "source_sha256": "sha256:b9c27c101ee66a1edb4e21e8f868070f4f7b4951c463b0e925eece86c2f6d819",
+        "source_sha256": "sha256:c2eea156aad69003e49f3e5e1c10efad16d7ae646a3c6e500ce9e1e9115f117a",
         "symbol": "Dragons.SimpleDragon.GreenRetrofitConverter.Convert"
       },
       "path": "src/epsimple/core/shape.py",
@@ -9873,7 +10627,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentUtilityCasesTests.cs",
-          "test_source_sha256": "sha256:0b422a41821a80d44b2913dbcff99075bf52eb79b12232ecefdc7f8b30aeaa95",
+          "test_source_sha256": "sha256:9783d96cbaa74244e1aa1751726d821809fa6527347cb709956319b1297ed6d1",
           "test_symbol": "Dragons.SimpleDragon.Tests.CurrentUtilityCasesTests.ComparesCurrentDecoratorsAndGrmTemplate",
           "verification_kind": "cross_language"
         }
@@ -10690,7 +11444,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModelIdfAssembler.cs",
-        "source_sha256": "sha256:f7067932581e72c9394fb2abc5a3749253ba142b05869c13ed57b36b4866b06e",
+        "source_sha256": "sha256:8a407c15ee1d0f71a6b3acfe5480207fee725c5908b5df0adddc6ebaec2dcb39",
         "symbol": "Dragons.InvisibleDragon.Model.EnergyModelIdfAssembler.AppendSurfaceConstruction"
       },
       "path": "src/idragon/dragon/construction.py",
@@ -10924,7 +11678,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModelIdfAssembler.cs",
-        "source_sha256": "sha256:f7067932581e72c9394fb2abc5a3749253ba142b05869c13ed57b36b4866b06e",
+        "source_sha256": "sha256:8a407c15ee1d0f71a6b3acfe5480207fee725c5908b5df0adddc6ebaec2dcb39",
         "symbol": "Dragons.InvisibleDragon.Model.EnergyModelIdfAssembler.AppendSurfaceConstruction"
       },
       "path": "src/idragon/dragon/construction.py",
@@ -11054,7 +11808,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModelIdfAssembler.cs",
-        "source_sha256": "sha256:f7067932581e72c9394fb2abc5a3749253ba142b05869c13ed57b36b4866b06e",
+        "source_sha256": "sha256:8a407c15ee1d0f71a6b3acfe5480207fee725c5908b5df0adddc6ebaec2dcb39",
         "symbol": "Dragons.InvisibleDragon.Model.EnergyModelIdfAssembler.AppendGlazing"
       },
       "path": "src/idragon/dragon/construction.py",
@@ -11288,7 +12042,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModelIdfAssembler.cs",
-        "source_sha256": "sha256:f7067932581e72c9394fb2abc5a3749253ba142b05869c13ed57b36b4866b06e",
+        "source_sha256": "sha256:8a407c15ee1d0f71a6b3acfe5480207fee725c5908b5df0adddc6ebaec2dcb39",
         "symbol": "Dragons.InvisibleDragon.Model.EnergyModelIdfAssembler.AppendSurfaceConstruction"
       },
       "path": "src/idragon/dragon/construction.py",
@@ -11834,7 +12588,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModelIdfAssembler.cs",
-        "source_sha256": "sha256:f7067932581e72c9394fb2abc5a3749253ba142b05869c13ed57b36b4866b06e",
+        "source_sha256": "sha256:8a407c15ee1d0f71a6b3acfe5480207fee725c5908b5df0adddc6ebaec2dcb39",
         "symbol": "Dragons.InvisibleDragon.Model.EnergyModelIdfAssembler.AppendSurfaceConstruction"
       },
       "path": "src/idragon/dragon/construction.py",
@@ -11856,6 +12610,58 @@
       ],
       "symbol": "NoMassConstruction.to_idf_object",
       "upstream_symbol_hash": "sha256:2bc3fe982f11770f5e4e23b97b52c608fc40f61d86d4d1afff00b0077626b096"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/Chillers.cs",
+        "source_sha256": "sha256:cc9b71a242f6a3119baeebe25aed003201179e005cd030d59eca609026d2d963",
+        "symbol": "Dragons.InvisibleDragon.Hvac.AbsorptionChiller"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native AbsorptionChiller domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:dc4e5cc6c129770e6a760efc7dcec35460fcd5ce3b8e5e98d19761b4674900c7",
+          "id": "idragon-hvac-equipment-absorptionchiller-3a1dd026",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AbsorptionChiller",
+      "upstream_symbol_hash": "sha256:3a1dd02625e360d3868e7227c571e1209c39fde117de35d52e50f05b271bacfb"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/Chillers.cs",
+        "source_sha256": "sha256:cc9b71a242f6a3119baeebe25aed003201179e005cd030d59eca609026d2d963",
+        "symbol": "Dragons.InvisibleDragon.Hvac.AbsorptionChiller"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native AbsorptionChiller domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:1455b27f3c360beaaa79b023a514c9fc60cc25a24c7f19f4aa2c61d1a640ab3d",
+          "id": "idragon-hvac-equipment-absorptionchiller-init-14ca97c1",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AbsorptionChiller.__init__",
+      "upstream_symbol_hash": "sha256:14ca97c14bb6467aac9221c08f2c3f7caa2072d19e2c846200bce0a2ef48efcf"
     },
     {
       "implementation": {
@@ -11885,6 +12691,84 @@
     },
     {
       "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/Chillers.cs",
+        "source_sha256": "sha256:cc9b71a242f6a3119baeebe25aed003201179e005cd030d59eca609026d2d963",
+        "symbol": "Dragons.InvisibleDragon.Hvac.AbsorptionChiller.ToIdfObjects"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native GRM-compatible output for AbsorptionChiller.to_idf_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:bc4ef524c1afc50af81f6756c9e06f8b3ad8bd0599148bfcdda97a9c2e22b065",
+          "id": "idragon-hvac-equipment-absorptionchiller-to-idf-object-17d5fb8a",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "AbsorptionChiller.to_idf_object",
+      "upstream_symbol_hash": "sha256:17d5fb8afe2207a9772bc47b4f5424d740b3df76301f04c9155c0fbd725af969"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
+        "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
+        "symbol": "Dragons.InvisibleDragon.Hvac.Boiler"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native Boiler domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:8293be871a6a47c11a6e1c13fd966864850b43e13d4c7d10b36db719fa332b6a",
+          "id": "idragon-hvac-equipment-boiler-fef90e4c",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Boiler",
+      "upstream_symbol_hash": "sha256:fef90e4c92d2eb17dd0a218392ca4fb689b0bade715a616f739cd10e02305d27"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
+        "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
+        "symbol": "Dragons.InvisibleDragon.Hvac.Boiler"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native Boiler domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:6f2eb9e0eb088914bc414009af22650ef9325c1b79ae1679be642d39b94ec4fe",
+          "id": "idragon-hvac-equipment-boiler-init-735f922d",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Boiler.__init__",
+      "upstream_symbol_hash": "sha256:735f922d328beb72ea28e73c79e7d7a4fafebd548e4d0b435a35a33707e3f3dc"
+    },
+    {
+      "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
         "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
         "symbol": "Dragons.InvisibleDragon.Hvac.Boiler.IdfObjectType"
@@ -11911,6 +12795,110 @@
     },
     {
       "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
+        "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
+        "symbol": "Dragons.InvisibleDragon.Hvac.Boiler.ToIdfObjects"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native GRM-compatible output for Boiler.to_idf_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:56ef4bc775002c37dcfa689227d43248b562b632b07ebfe8245e16c18f30b272",
+          "id": "idragon-hvac-equipment-boiler-to-idf-object-df30876d",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Boiler.to_idf_object",
+      "upstream_symbol_hash": "sha256:df30876dc09aa9d3ff512909262cb8676037a7a15b34b957eecbc381df307fdc"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
+        "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
+        "symbol": "Dragons.InvisibleDragon.Hvac.Boiler.ToIdfObjects"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native GRM-compatible output for Boiler.to_idf_object_as_generator matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:c3f37fd1a95bf42ec65bea6106f9070a702ad29f12fcdb294db215a07047d54b",
+          "id": "idragon-hvac-equipment-boiler-to-idf-object-as-generator-d239b10e",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Boiler.to_idf_object_as_generator",
+      "upstream_symbol_hash": "sha256:d239b10e14f899ec4f7d9d914e7322fd684d3cfe5096609119f32eef9dc79aa0"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/Chillers.cs",
+        "source_sha256": "sha256:cc9b71a242f6a3119baeebe25aed003201179e005cd030d59eca609026d2d963",
+        "symbol": "Dragons.InvisibleDragon.Hvac.Chiller"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native Chiller domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:b20d2a0c69a1d994406f427c6797ec7fa0efe5f6711314da9b9c1350db6c3139",
+          "id": "idragon-hvac-equipment-chiller-610bd83a",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Chiller",
+      "upstream_symbol_hash": "sha256:610bd83a3cb893234b6919415b1237cd17e7e8f5a0c9793295e174ef5b056fbd"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/Chillers.cs",
+        "source_sha256": "sha256:cc9b71a242f6a3119baeebe25aed003201179e005cd030d59eca609026d2d963",
+        "symbol": "Dragons.InvisibleDragon.Hvac.Chiller"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native Chiller domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:2dc6e18b9af6049d4166ed9201bdc7598dfc3a3c219e51fa6f97239432908c5f",
+          "id": "idragon-hvac-equipment-chiller-init-65f8043a",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Chiller.__init__",
+      "upstream_symbol_hash": "sha256:65f8043a581199d99d55e0a33ce8ace15eb535fe5dce9b14ac1c34f2b3ae710a"
+    },
+    {
+      "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/Chillers.cs",
         "source_sha256": "sha256:cc9b71a242f6a3119baeebe25aed003201179e005cd030d59eca609026d2d963",
         "symbol": "Dragons.InvisibleDragon.Hvac.Chiller.IdfObjectType"
@@ -11934,6 +12922,58 @@
       ],
       "symbol": "Chiller.idf_objtypename",
       "upstream_symbol_hash": "sha256:4ab109ff13801e565f0e5285a21f50ebce51520e6da0ab5ebe99007c10f0c30f"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/Chillers.cs",
+        "source_sha256": "sha256:cc9b71a242f6a3119baeebe25aed003201179e005cd030d59eca609026d2d963",
+        "symbol": "Dragons.InvisibleDragon.Hvac.Chiller.ToIdfObjects"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native GRM-compatible output for Chiller.to_idf_object matches all named objects and all effective fields in 6 current comparisons, using official IDD positions and defaults, with exact binary numeric values.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:113cfe9266dfad9e63a4a1529901fe480cabfd75021666e4382959665eed0336",
+          "id": "idragon-hvac-equipment-chiller-to-idf-object-54c1fa21",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "Chiller.to_idf_object",
+      "upstream_symbol_hash": "sha256:54c1fa2160dc96db298a01f2a0ffb50da7d156ae92901acf3afee668aaa27227"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/CoolingTowers.cs",
+        "source_sha256": "sha256:48150a93275d8e4f395b064badc2ed07ba929287fd9c9b3ef461ccc3104e0f2e",
+        "symbol": "Dragons.InvisibleDragon.Hvac.ClosedSingleSpeedCoolingTower"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native ClosedSingleSpeedCoolingTower domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:feb2149405c2474abe93669cd802daee3fef5833ff79d4c05651c1306b1a4b0f",
+          "id": "idragon-hvac-equipment-closedsinglespeedcoolingtower-a4d512bc",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "ClosedSingleSpeedCoolingTower",
+      "upstream_symbol_hash": "sha256:a4d512bcbdd707a16b374ecb473b4fd0e373d25b1f9f292f95632331a3fbe8e4"
     },
     {
       "implementation": {
@@ -11965,6 +13005,58 @@
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/CoolingTowers.cs",
         "source_sha256": "sha256:48150a93275d8e4f395b064badc2ed07ba929287fd9c9b3ef461ccc3104e0f2e",
+        "symbol": "Dragons.InvisibleDragon.Hvac.ClosedSingleSpeedCoolingTower.CreateMainObject"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native GRM-compatible output for ClosedSingleSpeedCoolingTower.to_idf_main_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:f824c0ba4a9ee8a62d3bcf0509621d4d96b7848af73ef89325f15f18cd12441b",
+          "id": "idragon-hvac-equipment-closedsinglespeedcoolingtower-to-idf-main-object-0e14065a",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "ClosedSingleSpeedCoolingTower.to_idf_main_object",
+      "upstream_symbol_hash": "sha256:0e14065ae1ca788b3219a54f5d1ae41d7783e0dd6497667cf583e7387e0396d8"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/CoolingTowers.cs",
+        "source_sha256": "sha256:48150a93275d8e4f395b064badc2ed07ba929287fd9c9b3ef461ccc3104e0f2e",
+        "symbol": "Dragons.InvisibleDragon.Hvac.ClosedTwoSpeedCoolingTower"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native ClosedTwoSpeedCoolingTower domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:76c4d3b71812d49e45d3a9d70621de28f4930565cd980f765348e2cf1f6658d9",
+          "id": "idragon-hvac-equipment-closedtwospeedcoolingtower-a365cc0a",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "ClosedTwoSpeedCoolingTower",
+      "upstream_symbol_hash": "sha256:a365cc0a965a09a8443aa81dd6a6939c484604591d11c60ceb1cb22d47437e1f"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/CoolingTowers.cs",
+        "source_sha256": "sha256:48150a93275d8e4f395b064badc2ed07ba929287fd9c9b3ef461ccc3104e0f2e",
         "symbol": "Dragons.InvisibleDragon.Hvac.ClosedTwoSpeedCoolingTower.IdfObjectType"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -11986,6 +13078,32 @@
       ],
       "symbol": "ClosedTwoSpeedCoolingTower.idf_objtypename",
       "upstream_symbol_hash": "sha256:648bc45c813a9dd7a30b8b208a28280ce1622b4e6bfff2d4ce18015478a194e8"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/CoolingTowers.cs",
+        "source_sha256": "sha256:48150a93275d8e4f395b064badc2ed07ba929287fd9c9b3ef461ccc3104e0f2e",
+        "symbol": "Dragons.InvisibleDragon.Hvac.ClosedTwoSpeedCoolingTower.CreateMainObject"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native GRM-compatible output for ClosedTwoSpeedCoolingTower.to_idf_main_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:fe75d5ac8015d4db80d4cb7b80e5eb6aba58aa5d0798db66f6f887b9ad7ec4a6",
+          "id": "idragon-hvac-equipment-closedtwospeedcoolingtower-to-idf-main-object-30402683",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "ClosedTwoSpeedCoolingTower.to_idf_main_object",
+      "upstream_symbol_hash": "sha256:30402683c6a9db760ad1727995d72c8357b93cf5704625779e5ce43b907739ae"
     },
     {
       "implementation": {
@@ -12090,6 +13208,84 @@
       ],
       "symbol": "CompressorType.TURBO",
       "upstream_symbol_hash": "sha256:5074351dd266b5054fd70ac52d608a348ca3d3bd121be79c7aeb6655f9ad1449"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/Chillers.cs",
+        "source_sha256": "sha256:cc9b71a242f6a3119baeebe25aed003201179e005cd030d59eca609026d2d963",
+        "symbol": "Dragons.InvisibleDragon.Hvac.Chiller.CreatePerformanceCurves"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native GRM-compatible output for CompressorType.to_idf_curve_object matches all named objects and all effective fields in 6 current comparisons, using official IDD positions and defaults, with exact binary numeric values.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:75c5b62eb4fef11f35f3266c76bfd106274882e2faa7031455e9e1cd6f1a2e34",
+          "id": "idragon-hvac-equipment-compressortype-to-idf-curve-object-8ca6c2d0",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "CompressorType.to_idf_curve_object",
+      "upstream_symbol_hash": "sha256:8ca6c2d070a534718d90fe79dff5d8a1e015593a0551a5a53ec3bf1c3e932d81"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/CoolingTowers.cs",
+        "source_sha256": "sha256:48150a93275d8e4f395b064badc2ed07ba929287fd9c9b3ef461ccc3104e0f2e",
+        "symbol": "Dragons.InvisibleDragon.Hvac.CoolingTower"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native CoolingTower domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:415c17ac5ce096833ab13788057d810df1b7eef3a6dadf780efa1743b96ef0de",
+          "id": "idragon-hvac-equipment-coolingtower-4b07da75",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "CoolingTower",
+      "upstream_symbol_hash": "sha256:4b07da759a3f1c822091d85129bfc1ae89eafe125e27297e5c154c04e6abd5ce"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/CoolingTowers.cs",
+        "source_sha256": "sha256:48150a93275d8e4f395b064badc2ed07ba929287fd9c9b3ef461ccc3104e0f2e",
+        "symbol": "Dragons.InvisibleDragon.Hvac.CoolingTower"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native CoolingTower domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:a6ebdf7464e0d431311a72ab1df04fd2171d342f0ab8c28d5a53646abe0c5778",
+          "id": "idragon-hvac-equipment-coolingtower-init-d388c8f3",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "CoolingTower.__init__",
+      "upstream_symbol_hash": "sha256:d388c8f3e707db93101d6a5d0383a925d983e74027b50e7559c8642cbfb59002"
     },
     {
       "implementation": {
@@ -12327,6 +13523,58 @@
     },
     {
       "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/CoolingTowers.cs",
+        "source_sha256": "sha256:48150a93275d8e4f395b064badc2ed07ba929287fd9c9b3ef461ccc3104e0f2e",
+        "symbol": "Dragons.InvisibleDragon.Hvac.CoolingTower.CreateMainObject"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native GRM-compatible output for CoolingTower.to_idf_main_object matches all named objects and all effective fields in 8 current comparisons, using official IDD positions and defaults, with exact binary numeric values.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:91d732b73f4034823d2abb7cd465077b8705d4a3d79397237fb488a1f882e95d",
+          "id": "idragon-hvac-equipment-coolingtower-to-idf-main-object-4615e08c",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "CoolingTower.to_idf_main_object",
+      "upstream_symbol_hash": "sha256:4615e08c6ec284f9bac80d2a5f25beca2b9706f4c706e0b47cf27ab35c2c5915"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/CoolingTowers.cs",
+        "source_sha256": "sha256:48150a93275d8e4f395b064badc2ed07ba929287fd9c9b3ef461ccc3104e0f2e",
+        "symbol": "Dragons.InvisibleDragon.Hvac.CoolingTower.ToIdfObjects"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native GRM-compatible output for CoolingTower.to_idf_object matches all named objects and all effective fields in 8 current comparisons, using official IDD positions and defaults, with exact binary numeric values.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:0c7faae177d19550348d8766829a572e551683efb47afdb7ebd568ed69f2a907",
+          "id": "idragon-hvac-equipment-coolingtower-to-idf-object-74287ab5",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "CoolingTower.to_idf_object",
+      "upstream_symbol_hash": "sha256:74287ab5af4712528e239034183e43122280dcf9760ebece16161e93c629c762"
+    },
+    {
+      "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
         "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
         "symbol": "Dragons.InvisibleDragon.Hvac.DXIndoorUnit"
@@ -12343,7 +13591,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -12369,7 +13617,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -12395,7 +13643,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -12421,7 +13669,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -12447,7 +13695,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -12473,7 +13721,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -12667,6 +13915,32 @@
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
         "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
+        "symbol": "Dragons.InvisibleDragon.Hvac.DistrictCooling"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native DistrictCooling domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:d451d3a787955907bb9a190ededc478a5e00864372415459c5e176df8eff2113",
+          "id": "idragon-hvac-equipment-districtcooling-1663d8c2",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DistrictCooling",
+      "upstream_symbol_hash": "sha256:1663d8c2871d1a2c29237824dfae5f2a8c51a14247adcd8910c3f507379eddc3"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
+        "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
         "symbol": "Dragons.InvisibleDragon.Hvac.DistrictCooling.DefaultSetpointTemperatureCelsius"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -12688,6 +13962,32 @@
       ],
       "symbol": "DistrictCooling.SETPOINT_TEMPERATURE_DEFAULT",
       "upstream_symbol_hash": "sha256:d01f161f791caeb02aebfc2e124cbd40a0da63c48c1c7217c9944fac9312efaa"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
+        "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
+        "symbol": "Dragons.InvisibleDragon.Hvac.DistrictCooling"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native DistrictCooling domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:81667022b110706ce047058cbf6cebdf74d418ecdcd052a8b77405f6e80d14f6",
+          "id": "idragon-hvac-equipment-districtcooling-init-0fe512f1",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DistrictCooling.__init__",
+      "upstream_symbol_hash": "sha256:0fe512f13c8c899807cb7767656c9d6ef16a81d22ca519d395b75488b692e24d"
     },
     {
       "implementation": {
@@ -12771,6 +14071,58 @@
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
         "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
+        "symbol": "Dragons.InvisibleDragon.Hvac.DistrictCooling.ToIdfObjects"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native GRM-compatible output for DistrictCooling.to_idf_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:825b62dc375e768f8eeb6538d9ff63de5b18a820c66e6b55e885746c750ba6bd",
+          "id": "idragon-hvac-equipment-districtcooling-to-idf-object-5df46b51",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DistrictCooling.to_idf_object",
+      "upstream_symbol_hash": "sha256:5df46b515e22979f9170f4c3f8e8c701c51bbb1798d85a87fee1fb0a82ac2733"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
+        "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
+        "symbol": "Dragons.InvisibleDragon.Hvac.DistrictHeating"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native DistrictHeating domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:7e6bf8759c8bb67d1aa9bb3da3c67a474673f4768b711bc8764da4c09049be52",
+          "id": "idragon-hvac-equipment-districtheating-5f13cea5",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DistrictHeating",
+      "upstream_symbol_hash": "sha256:5f13cea53e05d1205f749232b4b3242e73246369d7fe70197529c2e904d95e65"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
+        "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
         "symbol": "Dragons.InvisibleDragon.Hvac.DistrictHeating.DefaultReturnTemperatureCelsius"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -12818,6 +14170,32 @@
       ],
       "symbol": "DistrictHeating.SETPOINT_TEMPERATURE_DEFAULT",
       "upstream_symbol_hash": "sha256:b8f252a615dea5e22fa6dbfd14f3502d5de3e63de30e4501a988d9c6237dcc3b"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
+        "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
+        "symbol": "Dragons.InvisibleDragon.Hvac.DistrictHeating"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native DistrictHeating domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:51eae75f76b6cbb96f758c4a53fad6c6c08a530ff15f7f04feea862be6098357",
+          "id": "idragon-hvac-equipment-districtheating-init-95957ce9",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DistrictHeating.__init__",
+      "upstream_symbol_hash": "sha256:95957ce93a6ac5f190692f0dc769f1e70f3506d9b74edfb5d9f2bf2ef0c59c61"
     },
     {
       "implementation": {
@@ -12896,6 +14274,32 @@
       ],
       "symbol": "DistrictHeating.idf_outletnodename",
       "upstream_symbol_hash": "sha256:89f1c69082bd39940ab978bc932fd6341d2336d71292f8a150363969d382b296"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
+        "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
+        "symbol": "Dragons.InvisibleDragon.Hvac.DistrictHeating.ToIdfObjects"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native GRM-compatible output for DistrictHeating.to_idf_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:f10962b152a5003aab94166b8cb987ff9d55b82c878967988a68d79c3ec006f6",
+          "id": "idragon-hvac-equipment-districtheating-to-idf-object-9909a3f2",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DistrictHeating.to_idf_object",
+      "upstream_symbol_hash": "sha256:9909a3f2d769abb0452a452332551666f6eb374018d4a03018cfd8c76e7ce1b3"
     },
     {
       "implementation": {
@@ -13045,7 +14449,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13071,7 +14475,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13097,7 +14501,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13123,7 +14527,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13149,7 +14553,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13175,7 +14579,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13201,7 +14605,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13227,7 +14631,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13253,7 +14657,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13279,7 +14683,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13305,7 +14709,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13331,7 +14735,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13357,7 +14761,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13383,7 +14787,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13409,7 +14813,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13591,7 +14995,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13617,7 +15021,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13643,7 +15047,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13669,7 +15073,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13695,7 +15099,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -13993,6 +15397,58 @@
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
         "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
+        "symbol": "Dragons.InvisibleDragon.Hvac.HeatPump"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native HeatPump domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:a75f2eb84eb156f9aa91838c19f0e555f238ea1018fcf0e1160c38e1588c2da0",
+          "id": "idragon-hvac-equipment-heatpump-f862c5a4",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "HeatPump",
+      "upstream_symbol_hash": "sha256:f862c5a4167d1b8b65f47ec5b6b886f2619884c2b64b7502f6edc43b77a85012"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
+        "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
+        "symbol": "Dragons.InvisibleDragon.Hvac.HeatPump"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native HeatPump domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:7760c1f4be985706f09ccbba130186eb72ebe140bb84c8b5c12854c731fbea7e",
+          "id": "idragon-hvac-equipment-heatpump-init-498d6fec",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "HeatPump.__init__",
+      "upstream_symbol_hash": "sha256:498d6fecabd2d185628379e06c836ed6328eb0784102b1f716eecc60025ddd4d"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
+        "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
         "symbol": "Dragons.InvisibleDragon.Hvac.HeatPump.IdfObjectType"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -14014,6 +15470,58 @@
       ],
       "symbol": "HeatPump.idf_objtypename",
       "upstream_symbol_hash": "sha256:66eef7768b8efdb0ddbcdca9ccca873d1391a838e43d0977df4f52fd122bc470"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
+        "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
+        "symbol": "Dragons.InvisibleDragon.Hvac.HeatPump.ToIdfObjects"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native GRM-compatible output for HeatPump.to_idf_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:104944a506aeb4206b8fe74e05a4d31a999f502b05cc2690821779e8bce49371",
+          "id": "idragon-hvac-equipment-heatpump-to-idf-object-b8cb28ab",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "HeatPump.to_idf_object",
+      "upstream_symbol_hash": "sha256:b8cb28ab0ec6d2775a69548b0b5d7983afa38e0f980ec1e1835d40ccd1edacb1"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/CoolingTowers.cs",
+        "source_sha256": "sha256:48150a93275d8e4f395b064badc2ed07ba929287fd9c9b3ef461ccc3104e0f2e",
+        "symbol": "Dragons.InvisibleDragon.Hvac.OpenSingleSpeedCoolingTower"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native OpenSingleSpeedCoolingTower domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:229663586f7958e7c7b857058ae4553184113b91c31214d74432597e5cd657ad",
+          "id": "idragon-hvac-equipment-opensinglespeedcoolingtower-219b5b22",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "OpenSingleSpeedCoolingTower",
+      "upstream_symbol_hash": "sha256:219b5b22a3340c6e97289c67c0023c817823f91659f93dc6fb6dfa8f0e3c2b7d"
     },
     {
       "implementation": {
@@ -14045,6 +15553,58 @@
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/CoolingTowers.cs",
         "source_sha256": "sha256:48150a93275d8e4f395b064badc2ed07ba929287fd9c9b3ef461ccc3104e0f2e",
+        "symbol": "Dragons.InvisibleDragon.Hvac.OpenSingleSpeedCoolingTower.CreateMainObject"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native GRM-compatible output for OpenSingleSpeedCoolingTower.to_idf_main_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:25fb76490ae8492ad6defe1d400beb2928c32b23bf373e9bd13559c06ef16483",
+          "id": "idragon-hvac-equipment-opensinglespeedcoolingtower-to-idf-main-object-102bccd9",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "OpenSingleSpeedCoolingTower.to_idf_main_object",
+      "upstream_symbol_hash": "sha256:102bccd9091484e0f915dc24010d22c22a91c69b95a17e10f44ab7d6b189e61f"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/CoolingTowers.cs",
+        "source_sha256": "sha256:48150a93275d8e4f395b064badc2ed07ba929287fd9c9b3ef461ccc3104e0f2e",
+        "symbol": "Dragons.InvisibleDragon.Hvac.OpenTwoSpeedCoolingTower"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native OpenTwoSpeedCoolingTower domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:dd7a8a5feaf2e8cf5194f001f7e13738748779642e9f2d62b6c88045459ab209",
+          "id": "idragon-hvac-equipment-opentwospeedcoolingtower-3946064c",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "OpenTwoSpeedCoolingTower",
+      "upstream_symbol_hash": "sha256:3946064cbcde8477bd5da01eb9820d633652638a34675a9f526b439667cc7038"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/CoolingTowers.cs",
+        "source_sha256": "sha256:48150a93275d8e4f395b064badc2ed07ba929287fd9c9b3ef461ccc3104e0f2e",
         "symbol": "Dragons.InvisibleDragon.Hvac.OpenTwoSpeedCoolingTower.IdfObjectType"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -14066,6 +15626,32 @@
       ],
       "symbol": "OpenTwoSpeedCoolingTower.idf_objtypename",
       "upstream_symbol_hash": "sha256:3692dbe4cc80479cda75dd46bb5edff91601c3c917439896c4797a27839e8098"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/CoolingTowers.cs",
+        "source_sha256": "sha256:48150a93275d8e4f395b064badc2ed07ba929287fd9c9b3ef461ccc3104e0f2e",
+        "symbol": "Dragons.InvisibleDragon.Hvac.OpenTwoSpeedCoolingTower.CreateMainObject"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native GRM-compatible output for OpenTwoSpeedCoolingTower.to_idf_main_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:21b6de22e99b11a518f67ee294710c7dd317d4ab02e8dbec8f72acf7043fb187",
+          "id": "idragon-hvac-equipment-opentwospeedcoolingtower-to-idf-main-object-7fd75338",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "OpenTwoSpeedCoolingTower.to_idf_main_object",
+      "upstream_symbol_hash": "sha256:7fd75338aa5a98323eb0d3cfeac729d921c00f95e91f7e03cfddf4b2b885e736"
     },
     {
       "implementation": {
@@ -14293,7 +15879,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -14319,7 +15905,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -14345,7 +15931,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -14371,7 +15957,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -14397,7 +15983,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -14423,7 +16009,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -14449,7 +16035,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -14475,7 +16061,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -14501,7 +16087,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -14527,7 +16113,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -14553,7 +16139,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -14579,7 +16165,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -14605,7 +16191,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -14690,6 +16276,32 @@
       ],
       "symbol": "SequentialLoadFractionController.run",
       "upstream_symbol_hash": "sha256:efc3dc2d2373986328ef6a81fd419b9145c067c8cd18d36d3b060a974cfb0fe9"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/HvacAbstractions.cs",
+        "source_sha256": "sha256:5f4e46a7516055f0e73d0b6ec05895ec5f6d4f0f42d9e5e73adb8045fbd10fe7",
+        "symbol": "Dragons.InvisibleDragon.Hvac.SourceSystem"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native SourceSystem domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:2d13c137256b9df1cd831cfd07f6d027554cb33a100d9f077144f4fe68b2f367",
+          "id": "idragon-hvac-equipment-sourcesystem-d8fcbe86",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "SourceSystem",
+      "upstream_symbol_hash": "sha256:d8fcbe86f017b859e628f37bcd2bd8af335fde9d52330c0344293184db847d6c"
     },
     {
       "implementation": {
@@ -14953,6 +16565,84 @@
     },
     {
       "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/HvacAbstractions.cs",
+        "source_sha256": "sha256:5f4e46a7516055f0e73d0b6ec05895ec5f6d4f0f42d9e5e73adb8045fbd10fe7",
+        "symbol": "Dragons.InvisibleDragon.Hvac.SourceSystem.ToIdfObjects"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native GRM-compatible output for SourceSystem.to_idf_object matches all named objects and all effective fields in 18 current comparisons, using official IDD positions and defaults, with exact binary numeric values.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:9bb4bf0556e020d390ec3e28c802c3e9b10b1ee07209487eb809543ead68aa94",
+          "id": "idragon-hvac-equipment-sourcesystem-to-idf-object-63aa5eab",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "SourceSystem.to_idf_object",
+      "upstream_symbol_hash": "sha256:63aa5eab420418dc4467359ae79d5b1b0b59f1a0501e6e5953039b3a3adfb57b"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
+        "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
+        "symbol": "Dragons.InvisibleDragon.Hvac.SteamBoiler"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native SteamBoiler domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:7a651aed7bd282d0273d3b4daa463d24fe84f89530e941d41c38a4dba5950d07",
+          "id": "idragon-hvac-equipment-steamboiler-5cd13a3d",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "SteamBoiler",
+      "upstream_symbol_hash": "sha256:5cd13a3d787c4a6ffab4f8fd595b745fed1e90760a5aa3d2cb1e0fa187205dd7"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
+        "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
+        "symbol": "Dragons.InvisibleDragon.Hvac.SteamBoiler"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native SteamBoiler domain agrees with the independently observed source/tower fields for the valid current products and keeps distinct stable product IDs.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:372d23e717175f391987f65cde7eb9fe507f131110c83a23649226dbd4d99191",
+          "id": "idragon-hvac-equipment-steamboiler-init-ac7d7198",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "SteamBoiler.__init__",
+      "upstream_symbol_hash": "sha256:ac7d7198b0fa6dd698d74639078d8bdbbf343e0b382365dc008faf3675601370"
+    },
+    {
+      "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
         "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
         "symbol": "Dragons.InvisibleDragon.Hvac.SteamBoiler.IdfObjectType"
@@ -14979,6 +16669,32 @@
     },
     {
       "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SourceSystems.cs",
+        "source_sha256": "sha256:7eaa1928aff2ab1df20015d78fd9a6166296c5b20605b8bf4aca932fa64a2cc1",
+        "symbol": "Dragons.InvisibleDragon.Hvac.SteamBoiler.ToIdfObjects"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native GRM-compatible output for SteamBoiler.to_idf_object matches all named objects and all effective fields in 2 current comparisons, using official IDD positions and defaults, with exact binary numeric values.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:e0d92bb0a0acaf4a28c1d13e17aa91d19dec6f404337b6051dccfef241390b9a",
+          "id": "idragon-hvac-equipment-steamboiler-to-idf-object-af0083bf",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacPlantEquipmentTests.cs",
+          "test_source_sha256": "sha256:41ffe64902d2f6d885d46e22ee51908a92b9067b2b1b0c3aa7762530ed9da844",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacPlantEquipmentTests.EmitsCurrentSourceTowerAndGeneratorEquipment",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "SteamBoiler.to_idf_object",
+      "upstream_symbol_hash": "sha256:af0083bf149c21c83b99fdeb273cdc9684d5b6f81144f575dd5c97056de880f6"
+    },
+    {
+      "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/HvacAbstractions.cs",
         "source_sha256": "sha256:5f4e46a7516055f0e73d0b6ec05895ec5f6d4f0f42d9e5e73adb8045fbd10fe7",
         "symbol": "Dragons.InvisibleDragon.Hvac.SupplyGroup"
@@ -14995,7 +16711,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -15021,7 +16737,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -15047,7 +16763,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -15073,7 +16789,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -15099,7 +16815,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -15125,7 +16841,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -15151,7 +16867,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -15177,7 +16893,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -15203,7 +16919,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -15229,7 +16945,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -15255,7 +16971,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -15281,7 +16997,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -15307,7 +17023,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalTests.cs",
-          "test_source_sha256": "sha256:837d6df42abe2273846782f5aaf2b44995029ebe2a08aed0f0439af5509b0cb7",
+          "test_source_sha256": "sha256:4f641e0af49209aa9a2a6b30d6c0cf29e179e123c9a41c3514978497e2490dd9",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalTests.PairsTerminalStateConnectivityAndGroupMembership",
           "verification_kind": "cross_language"
         }
@@ -15775,7 +17491,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/Shared/Dragons.EnergyPlus.Runtime.Tests/MainIdragonModelTests.cs",
-          "test_source_sha256": "sha256:187ebce0deaab9f388fc5e90ba0e1872fec87c1d40b34b1da679da84cd684dcb",
+          "test_source_sha256": "sha256:e7da499bd85d57fc498e19667759e3d9854054b803293411533aa2de318113f8",
           "test_symbol": "Dragons.EnergyPlus.Runtime.Tests.MainIdragonModelTests.ComparesAuthoredModelAndDemandSupplyIdfObjects",
           "verification_kind": "cross_language"
         }
@@ -15801,7 +17517,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/Shared/Dragons.EnergyPlus.Runtime.Tests/MainIdragonModelTests.cs",
-          "test_source_sha256": "sha256:187ebce0deaab9f388fc5e90ba0e1872fec87c1d40b34b1da679da84cd684dcb",
+          "test_source_sha256": "sha256:e7da499bd85d57fc498e19667759e3d9854054b803293411533aa2de318113f8",
           "test_symbol": "Dragons.EnergyPlus.Runtime.Tests.MainIdragonModelTests.ComparesAuthoredModelAndDemandSupplyIdfObjects",
           "verification_kind": "cross_language"
         }
@@ -15827,7 +17543,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/Shared/Dragons.EnergyPlus.Runtime.Tests/MainIdragonModelTests.cs",
-          "test_source_sha256": "sha256:187ebce0deaab9f388fc5e90ba0e1872fec87c1d40b34b1da679da84cd684dcb",
+          "test_source_sha256": "sha256:e7da499bd85d57fc498e19667759e3d9854054b803293411533aa2de318113f8",
           "test_symbol": "Dragons.EnergyPlus.Runtime.Tests.MainIdragonModelTests.ComparesAuthoredModelAndDemandSupplyIdfObjects",
           "verification_kind": "cross_language"
         }
@@ -15853,7 +17569,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/Shared/Dragons.EnergyPlus.Runtime.Tests/MainIdragonModelTests.cs",
-          "test_source_sha256": "sha256:187ebce0deaab9f388fc5e90ba0e1872fec87c1d40b34b1da679da84cd684dcb",
+          "test_source_sha256": "sha256:e7da499bd85d57fc498e19667759e3d9854054b803293411533aa2de318113f8",
           "test_symbol": "Dragons.EnergyPlus.Runtime.Tests.MainIdragonModelTests.ComparesAuthoredModelAndDemandSupplyIdfObjects",
           "verification_kind": "cross_language"
         }
@@ -15864,7 +17580,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModelIdfAssembler.cs",
-        "source_sha256": "sha256:f7067932581e72c9394fb2abc5a3749253ba142b05869c13ed57b36b4866b06e",
+        "source_sha256": "sha256:8a407c15ee1d0f71a6b3acfe5480207fee725c5908b5df0adddc6ebaec2dcb39",
         "symbol": "Dragons.InvisibleDragon.Model.EnergyModelIdfAssembler.AppendHvac"
       },
       "path": "src/idragon/dragon/model.py",
@@ -15879,7 +17595,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/Shared/Dragons.EnergyPlus.Runtime.Tests/MainIdragonModelTests.cs",
-          "test_source_sha256": "sha256:187ebce0deaab9f388fc5e90ba0e1872fec87c1d40b34b1da679da84cd684dcb",
+          "test_source_sha256": "sha256:e7da499bd85d57fc498e19667759e3d9854054b803293411533aa2de318113f8",
           "test_symbol": "Dragons.EnergyPlus.Runtime.Tests.MainIdragonModelTests.ComparesAuthoredModelAndDemandSupplyIdfObjects",
           "verification_kind": "cross_language"
         }
@@ -15905,7 +17621,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/Shared/Dragons.EnergyPlus.Runtime.Tests/MainIdragonModelTests.cs",
-          "test_source_sha256": "sha256:187ebce0deaab9f388fc5e90ba0e1872fec87c1d40b34b1da679da84cd684dcb",
+          "test_source_sha256": "sha256:e7da499bd85d57fc498e19667759e3d9854054b803293411533aa2de318113f8",
           "test_symbol": "Dragons.EnergyPlus.Runtime.Tests.MainIdragonModelTests.ComparesAuthoredModelAndDemandSupplyIdfObjects",
           "verification_kind": "cross_language"
         }
@@ -15957,7 +17673,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/Shared/Dragons.EnergyPlus.Runtime.Tests/MainIdragonModelTests.cs",
-          "test_source_sha256": "sha256:187ebce0deaab9f388fc5e90ba0e1872fec87c1d40b34b1da679da84cd684dcb",
+          "test_source_sha256": "sha256:e7da499bd85d57fc498e19667759e3d9854054b803293411533aa2de318113f8",
           "test_symbol": "Dragons.EnergyPlus.Runtime.Tests.MainIdragonModelTests.RunsAuthoredUseAndDemandOnPinnedEngine",
           "verification_kind": "cross_language"
         }
@@ -15983,7 +17699,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/Shared/Dragons.EnergyPlus.Runtime.Tests/MainIdragonModelTests.cs",
-          "test_source_sha256": "sha256:187ebce0deaab9f388fc5e90ba0e1872fec87c1d40b34b1da679da84cd684dcb",
+          "test_source_sha256": "sha256:e7da499bd85d57fc498e19667759e3d9854054b803293411533aa2de318113f8",
           "test_symbol": "Dragons.EnergyPlus.Runtime.Tests.MainIdragonModelTests.ComparesAuthoredModelAndDemandSupplyIdfObjects",
           "verification_kind": "cross_language"
         }
@@ -15994,7 +17710,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModelIdfAssembler.cs",
-        "source_sha256": "sha256:f7067932581e72c9394fb2abc5a3749253ba142b05869c13ed57b36b4866b06e",
+        "source_sha256": "sha256:8a407c15ee1d0f71a6b3acfe5480207fee725c5908b5df0adddc6ebaec2dcb39",
         "symbol": "Dragons.InvisibleDragon.Model.EnergyModelIdfAssembler.Assemble"
       },
       "path": "src/idragon/dragon/model.py",
@@ -16009,7 +17725,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/Shared/Dragons.EnergyPlus.Runtime.Tests/MainIdragonModelTests.cs",
-          "test_source_sha256": "sha256:187ebce0deaab9f388fc5e90ba0e1872fec87c1d40b34b1da679da84cd684dcb",
+          "test_source_sha256": "sha256:e7da499bd85d57fc498e19667759e3d9854054b803293411533aa2de318113f8",
           "test_symbol": "Dragons.EnergyPlus.Runtime.Tests.MainIdragonModelTests.ComparesAuthoredModelAndDemandSupplyIdfObjects",
           "verification_kind": "cross_language"
         }
@@ -16035,7 +17751,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/Shared/Dragons.EnergyPlus.Runtime.Tests/MainIdragonModelTests.cs",
-          "test_source_sha256": "sha256:187ebce0deaab9f388fc5e90ba0e1872fec87c1d40b34b1da679da84cd684dcb",
+          "test_source_sha256": "sha256:e7da499bd85d57fc498e19667759e3d9854054b803293411533aa2de318113f8",
           "test_symbol": "Dragons.EnergyPlus.Runtime.Tests.MainIdragonModelTests.ComparesAuthoredModelAndDemandSupplyIdfObjects",
           "verification_kind": "cross_language"
         }
@@ -16061,7 +17777,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/Shared/Dragons.EnergyPlus.Runtime.Tests/MainIdragonModelTests.cs",
-          "test_source_sha256": "sha256:187ebce0deaab9f388fc5e90ba0e1872fec87c1d40b34b1da679da84cd684dcb",
+          "test_source_sha256": "sha256:e7da499bd85d57fc498e19667759e3d9854054b803293411533aa2de318113f8",
           "test_symbol": "Dragons.EnergyPlus.Runtime.Tests.MainIdragonModelTests.ComparesAuthoredModelAndDemandSupplyIdfObjects",
           "verification_kind": "cross_language"
         }
@@ -16087,7 +17803,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/Shared/Dragons.EnergyPlus.Runtime.Tests/MainIdragonModelTests.cs",
-          "test_source_sha256": "sha256:187ebce0deaab9f388fc5e90ba0e1872fec87c1d40b34b1da679da84cd684dcb",
+          "test_source_sha256": "sha256:e7da499bd85d57fc498e19667759e3d9854054b803293411533aa2de318113f8",
           "test_symbol": "Dragons.EnergyPlus.Runtime.Tests.MainIdragonModelTests.ComparesAuthoredModelAndDemandSupplyIdfObjects",
           "verification_kind": "cross_language"
         }
@@ -16113,7 +17829,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/Shared/Dragons.EnergyPlus.Runtime.Tests/MainIdragonModelTests.cs",
-          "test_source_sha256": "sha256:187ebce0deaab9f388fc5e90ba0e1872fec87c1d40b34b1da679da84cd684dcb",
+          "test_source_sha256": "sha256:e7da499bd85d57fc498e19667759e3d9854054b803293411533aa2de318113f8",
           "test_symbol": "Dragons.EnergyPlus.Runtime.Tests.MainIdragonModelTests.ComparesAuthoredModelAndDemandSupplyIdfObjects",
           "verification_kind": "cross_language"
         }
@@ -20856,7 +22572,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModelIdfAssembler.cs",
-        "source_sha256": "sha256:f7067932581e72c9394fb2abc5a3749253ba142b05869c13ed57b36b4866b06e",
+        "source_sha256": "sha256:8a407c15ee1d0f71a6b3acfe5480207fee725c5908b5df0adddc6ebaec2dcb39",
         "symbol": "Dragons.InvisibleDragon.Model.EnergyModelIdfAssembler.ShadingMaterial"
       },
       "path": "src/idragon/dragon/shape.py",
@@ -20986,7 +22702,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModelIdfAssembler.cs",
-        "source_sha256": "sha256:f7067932581e72c9394fb2abc5a3749253ba142b05869c13ed57b36b4866b06e",
+        "source_sha256": "sha256:8a407c15ee1d0f71a6b3acfe5480207fee725c5908b5df0adddc6ebaec2dcb39",
         "symbol": "Dragons.InvisibleDragon.Model.EnergyModelIdfAssembler.ShadingMaterial"
       },
       "path": "src/idragon/dragon/shape.py",
@@ -21298,7 +23014,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModelIdfAssembler.cs",
-        "source_sha256": "sha256:f7067932581e72c9394fb2abc5a3749253ba142b05869c13ed57b36b4866b06e",
+        "source_sha256": "sha256:8a407c15ee1d0f71a6b3acfe5480207fee725c5908b5df0adddc6ebaec2dcb39",
         "symbol": "Dragons.InvisibleDragon.Model.EnergyModelIdfAssembler.AppendConstructionsAndGeometry"
       },
       "path": "src/idragon/dragon/shape.py",
@@ -21506,7 +23222,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModelIdfAssembler.cs",
-        "source_sha256": "sha256:f7067932581e72c9394fb2abc5a3749253ba142b05869c13ed57b36b4866b06e",
+        "source_sha256": "sha256:8a407c15ee1d0f71a6b3acfe5480207fee725c5908b5df0adddc6ebaec2dcb39",
         "symbol": "Dragons.InvisibleDragon.Model.EnergyModelIdfAssembler.BuildingSurface"
       },
       "path": "src/idragon/dragon/shape.py",
@@ -22312,7 +24028,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModelIdfAssembler.cs",
-        "source_sha256": "sha256:f7067932581e72c9394fb2abc5a3749253ba142b05869c13ed57b36b4866b06e",
+        "source_sha256": "sha256:8a407c15ee1d0f71a6b3acfe5480207fee725c5908b5df0adddc6ebaec2dcb39",
         "symbol": "Dragons.InvisibleDragon.Model.EnergyModelIdfAssembler.AppendZoneEquipment"
       },
       "path": "src/idragon/dragon/shape.py",
@@ -22338,7 +24054,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModelIdfAssembler.cs",
-        "source_sha256": "sha256:f7067932581e72c9394fb2abc5a3749253ba142b05869c13ed57b36b4866b06e",
+        "source_sha256": "sha256:8a407c15ee1d0f71a6b3acfe5480207fee725c5908b5df0adddc6ebaec2dcb39",
         "symbol": "Dragons.InvisibleDragon.Model.EnergyModelIdfAssembler.AppendZoneEquipment"
       },
       "path": "src/idragon/dragon/shape.py",
@@ -22364,7 +24080,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModelIdfAssembler.cs",
-        "source_sha256": "sha256:f7067932581e72c9394fb2abc5a3749253ba142b05869c13ed57b36b4866b06e",
+        "source_sha256": "sha256:8a407c15ee1d0f71a6b3acfe5480207fee725c5908b5df0adddc6ebaec2dcb39",
         "symbol": "Dragons.InvisibleDragon.Model.EnergyModelIdfAssembler.AppendZoneEquipment"
       },
       "path": "src/idragon/dragon/shape.py",
@@ -22442,7 +24158,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModelIdfAssembler.cs",
-        "source_sha256": "sha256:f7067932581e72c9394fb2abc5a3749253ba142b05869c13ed57b36b4866b06e",
+        "source_sha256": "sha256:8a407c15ee1d0f71a6b3acfe5480207fee725c5908b5df0adddc6ebaec2dcb39",
         "symbol": "Dragons.InvisibleDragon.Model.EnergyModelIdfAssembler.AppendHvac"
       },
       "path": "src/idragon/dragon/shape.py",
@@ -22468,7 +24184,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModelIdfAssembler.cs",
-        "source_sha256": "sha256:f7067932581e72c9394fb2abc5a3749253ba142b05869c13ed57b36b4866b06e",
+        "source_sha256": "sha256:8a407c15ee1d0f71a6b3acfe5480207fee725c5908b5df0adddc6ebaec2dcb39",
         "symbol": "Dragons.InvisibleDragon.Model.EnergyModelIdfAssembler.AppendZoneLoads"
       },
       "path": "src/idragon/dragon/shape.py",
@@ -22494,7 +24210,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModelIdfAssembler.cs",
-        "source_sha256": "sha256:f7067932581e72c9394fb2abc5a3749253ba142b05869c13ed57b36b4866b06e",
+        "source_sha256": "sha256:8a407c15ee1d0f71a6b3acfe5480207fee725c5908b5df0adddc6ebaec2dcb39",
         "symbol": "Dragons.InvisibleDragon.Model.EnergyModelIdfAssembler.Assemble"
       },
       "path": "src/idragon/dragon/shape.py",
@@ -22702,7 +24418,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Model/EnergyModelIdfAssembler.cs",
-        "source_sha256": "sha256:f7067932581e72c9394fb2abc5a3749253ba142b05869c13ed57b36b4866b06e",
+        "source_sha256": "sha256:8a407c15ee1d0f71a6b3acfe5480207fee725c5908b5df0adddc6ebaec2dcb39",
         "symbol": "Dragons.InvisibleDragon.Model.EnergyModelIdfAssembler.AppendZoneEquipment"
       },
       "path": "src/idragon/idd_capacity_hotfix.py",
@@ -25811,7 +27527,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentUtilityCasesTests.cs",
-          "test_source_sha256": "sha256:0b422a41821a80d44b2913dbcff99075bf52eb79b12232ecefdc7f8b30aeaa95",
+          "test_source_sha256": "sha256:9783d96cbaa74244e1aa1751726d821809fa6527347cb709956319b1297ed6d1",
           "test_symbol": "Dragons.SimpleDragon.Tests.CurrentUtilityCasesTests.ComparesCurrentDecoratorsAndGrmTemplate",
           "verification_kind": "cross_language"
         }
@@ -25837,7 +27553,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentUtilityCasesTests.cs",
-          "test_source_sha256": "sha256:0b422a41821a80d44b2913dbcff99075bf52eb79b12232ecefdc7f8b30aeaa95",
+          "test_source_sha256": "sha256:9783d96cbaa74244e1aa1751726d821809fa6527347cb709956319b1297ed6d1",
           "test_symbol": "Dragons.SimpleDragon.Tests.CurrentUtilityCasesTests.ComparesCurrentDecoratorsAndGrmTemplate",
           "verification_kind": "cross_language"
         }
@@ -25863,7 +27579,7 @@
           "skipped": false,
           "structural_only": false,
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/CurrentUtilityCasesTests.cs",
-          "test_source_sha256": "sha256:0b422a41821a80d44b2913dbcff99075bf52eb79b12232ecefdc7f8b30aeaa95",
+          "test_source_sha256": "sha256:9783d96cbaa74244e1aa1751726d821809fa6527347cb709956319b1297ed6d1",
           "test_symbol": "Dragons.SimpleDragon.Tests.CurrentUtilityCasesTests.ComparesCurrentDecoratorsAndGrmTemplate",
           "verification_kind": "cross_language"
         }
@@ -25875,9 +27591,9 @@
   "inventory_sha256": "sha256:fe2d1299447b65fa50c5d3816459be5345171e363966baf53697a7196df6a26c",
   "schema": "dragons.upstream-symbol-evidence.v1",
   "summary": {
-    "entry_count": 995,
-    "passed_receipt_count": 995,
-    "receipt_count": 995,
+    "entry_count": 1061,
+    "passed_receipt_count": 1061,
+    "receipt_count": 1061,
     "skipped_receipt_count": 0,
     "structural_only_receipt_count": 0,
     "zero_load_active_claim_count": 0

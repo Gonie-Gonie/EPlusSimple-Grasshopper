@@ -26,8 +26,8 @@ Use the labels as follows:
   data sourced from Climate.OneBuilding. The archive identity, citation, and
   address coverage are recorded in [NOTICE](../../../NOTICE.md) and the
   [weather provenance record](weather-provenance.md).
-- The local test packages use version `0.2.0` from `packaging/package-spec.json`.
-  The intended release tag is `v0.2.0`.
+- The `0.2.0` packages use the version in `packaging/package-spec.json`
+  and correspond to the GitHub tag `v0.2.0`.
 - Official field reference: [Food4Rhino FAQ](https://www.food4rhino.com/en/faq?lang=en).
 - Public-field examples: [Ladybug Tools](https://www.food4rhino.com/en/app/ladybug-tools?lang=en)
   and [Reer AI](https://www.food4rhino.com/en/app/reer-ai?lang=en).

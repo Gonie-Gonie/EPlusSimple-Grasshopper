@@ -33,7 +33,6 @@ using DragonNoMassConstruction = Dragons.InvisibleDragon.Construction.NoMassCons
 using DragonOpening = Dragons.InvisibleDragon.Shape.IOpening;
 using DragonOpenSingleSpeedCoolingTower = Dragons.InvisibleDragon.Hvac.OpenSingleSpeedCoolingTower;
 using DragonOpenTwoSpeedCoolingTower = Dragons.InvisibleDragon.Hvac.OpenTwoSpeedCoolingTower;
-using DragonPhotovoltaicPanel = Dragons.InvisibleDragon.Hvac.PhotovoltaicPanel;
 using DragonPlanarPolygon = Dragons.InvisibleDragon.Shape.PlanarPolygon;
 using DragonProfile = Dragons.InvisibleDragon.Profile.Profile;
 using DragonRadiantFloor = Dragons.InvisibleDragon.Hvac.RadiantFloor;
@@ -262,7 +261,7 @@ public static class GreenRetrofitConverter
                 IReadOnlyList<DragonZoneVentilationAssignment> ventilation = ConvertVentilationAssignments();
                 var panelResources = _model.PhotovoltaicSystems.ToDictionary(panel => panel.Id.Value);
                 var photovoltaic = _model.PhotovoltaicAssignments.GroupBy(id => id)
-                    .Select(group => ConvertPhotovoltaic(panelResources[group.Key], group.Count())).ToArray();
+                    .Select(group => panelResources[group.Key].ToDragon(group.Count())).ToArray();
                 var windResources = _model.WindTurbines.ToDictionary(system => system.Id.Value);
                 var turbines = _model.WindTurbineAssignments.Select((id, index) => windResources[id].ToDragon(index)).ToArray();
                 var energyModel = new EnergyModel(
@@ -1710,17 +1709,6 @@ public static class GreenRetrofitConverter
             }
 
             return assignments.AsReadOnly();
-        }
-
-        private static DragonPhotovoltaicPanel ConvertPhotovoltaic(PhotovoltaicSystem panel, int count)
-        {
-            return new DragonPhotovoltaicPanel(
-                panel.Id,
-                panel.Id.Value,
-                panel.Area * count,
-                panel.Tilt,
-                (360d - panel.Azimuth) % 360d,
-                panel.Efficiency);
         }
 
         internal static DragonFuel ConvertFuel(FuelType? fuel)

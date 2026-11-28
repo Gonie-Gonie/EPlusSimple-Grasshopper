@@ -36,6 +36,10 @@ public sealed class VentilationSystem
 
     public double CoolingEfficiency { get; }
 
+    /// <summary>Converts this product before zone-level ventilation aggregation.</summary>
+    public Dragons.InvisibleDragon.Hvac.EnergyRecoveryVentilator ToDragon() =>
+        new(Id, Id.Value, HeatingEfficiency, CoolingEfficiency);
+
     private static double ValidateEfficiency(double value, string parameterName)
     {
         if (double.IsNaN(value) || double.IsInfinity(value) || value <= 0d || value >= 1d)
@@ -124,6 +128,12 @@ public sealed class PhotovoltaicSystem
     public double Azimuth { get; }
 
     public double Tilt { get; }
+
+    /// <summary>Converts one panel using the InvisibleDragon azimuth convention.</summary>
+    public Dragons.InvisibleDragon.Hvac.PhotovoltaicPanel ToDragon() => ToDragon(1);
+
+    internal Dragons.InvisibleDragon.Hvac.PhotovoltaicPanel ToDragon(int count) =>
+        new(Id, Id.Value, Area * count, Tilt, (360d - Azimuth) % 360d, Efficiency);
 }
 
 /// <summary>Wind generation resource specified by net electrical capacity in watts.</summary>
@@ -141,6 +151,9 @@ public sealed class WindTurbineSystem
     public double Capacity { get; }
     public string Type { get; }
     public EntityId Id { get; }
+
+    /// <summary>Converts one unassigned turbine using its own product identity.</summary>
+    public Dragons.InvisibleDragon.Hvac.WindTurbine ToDragon() => new(Id, Id.Value, Capacity, Type);
 
     public Dragons.InvisibleDragon.Hvac.WindTurbine ToDragon(int index)
     {

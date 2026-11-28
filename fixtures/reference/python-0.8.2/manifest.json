@@ -78,6 +78,11 @@
       "sha256": "d8848d271411837cb52a3a95fcd9ef58e30c8b8d1c417d868ec45b4eb9a96377"
     },
     {
+      "path": "current-terminal-models.json.gz",
+      "bytes": 3872,
+      "sha256": "74f2940a9b24b3fd6f6ba260573b0a55811a1a07d08a646df3523c20a3d57286"
+    },
+    {
       "path": "current-usage-profile.json.gz",
       "bytes": 17724,
       "sha256": "0b4a6bd5df2c56ba0b909dbb5a398d692ce78fe7cf2d4345c8df7466e3e4f521"
@@ -131,6 +136,11 @@
       "path": "hvac-generation.json",
       "bytes": 39641,
       "sha256": "23e2a07759abad08c9dabf660c983617908a7a1a6b7ae72e58ce68e34849d181"
+    },
+    {
+      "path": "hvac-plant-equipment.json",
+      "bytes": 304614,
+      "sha256": "6d08bc6e9d211efcd1bb7ef25e6873310ca0a86ed224b97e674e454ae6a328f6"
     },
     {
       "path": "hvac-plant-names.json",
