@@ -7,6 +7,8 @@
 
   <ItemGroup>
     <Compile Include="..\..\..\tools\upstream-tracker\csharp\TrustedEvidenceRecorder.cs" Link="TrustedEvidenceRecorder.cs" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.1\exterior-floor-average-oracle.json" LogicalName="exterior-floor-average-oracle.json" />
+    <EmbeddedResource Include="..\..\..\fixtures\compatibility\0.8.1\two-zone-one-sided-adjacency-shared-hp.grm" LogicalName="exterior-floor-average.grm" />
     <Using Include="Xunit" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="xunit" />

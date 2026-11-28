@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json.Nodes;
 using Dragons.BuildingEnergy.Contracts;
 using Dragons.InvisibleDragon.Hvac;
 using Dragons.InvisibleDragon.Idd;
@@ -11,6 +12,38 @@ namespace Dragons.SimpleDragon.Tests;
 
 public sealed class GreenRetrofitConversionTests
 {
+    [Theory]
+    [InlineData(-90d, 90d)]
+    [InlineData(-359.9999999d, 359.9999998999999d)]
+    [InlineData(0.0000001d, 359.9999999d)]
+    [InlineData(90d, 270d)]
+    public void PhotovoltaicAzimuthRoundTripsAndMatchesUpstreamShading(double azimuth, double expectedClockwise)
+    {
+        // EPlusSimple 0.8.1 PhotoVoltaicSystem.from_json().to_dragon() at 03183298.
+        string fixture = CompatibilityFixture("dx-erv-pv-openings.grm", "0.8.1");
+        JsonNode input = JsonNode.Parse(File.ReadAllText(fixture))!;
+        JsonNode panelInput = input["resources"]!["renewable_energy_systems"]!["photovoltaic_panel"]![0]!;
+        panelInput["azimuth"] = azimuth;
+        string panelId = panelInput["id"]!.GetValue<string>();
+
+        GreenRetrofitModel source = GrmReader.Read(input.ToJsonString()).RequireModel();
+        GreenRetrofitModel restored = GrmReader.Read(GrmWriter.Serialize(source)).RequireModel();
+        Assert.Equal(azimuth, Assert.Single(restored.PhotovoltaicSystems, panel => panel.Id.Value == panelId).Azimuth);
+        EnergyModel converted = GreenRetrofitConverter.Convert(restored).RequireEnergyModel();
+        var panel = Assert.Single(converted.PhotovoltaicPanels, panel => panel.Id.Value == panelId);
+        Assert.Equal(expectedClockwise, panel.AzimuthDegrees);
+        IdfObject shading = Assert.Single(panel.ToIdfObjects(new IdfGenerationContext()), item => item.ObjectType == "Shading:Site");
+        Assert.Equal(expectedClockwise, double.Parse(shading[1]!, CultureInfo.InvariantCulture), 9);
+    }
+
+    [Theory]
+    [InlineData(-360d)]
+    [InlineData(360d)]
+    public void PhotovoltaicAzimuthRejectsBothFullTurnEndpoints(double azimuth)
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => new PhotovoltaicSystem("PV", 10d, 0.2d, azimuth, 30d));
+    }
+
     [Fact]
     public void AshraeFixtureConvertsToValidEnergyModelAndEnergyPlusReadyIdf()
     {
@@ -838,7 +871,7 @@ public sealed class GreenRetrofitConversionTests
         throw new DirectoryNotFoundException("Could not locate the SimpleDragon fixture.");
     }
 
-    private static string CompatibilityFixture(string fileName)
+    private static string CompatibilityFixture(string fileName, string directory = "models")
     {
         DirectoryInfo? current = new(AppContext.BaseDirectory);
         while (current is not null)
@@ -847,7 +880,7 @@ public sealed class GreenRetrofitConversionTests
                 current.FullName,
                 "fixtures",
                 "compatibility",
-                "models",
+                directory,
                 fileName);
             if (File.Exists(candidate))
             {

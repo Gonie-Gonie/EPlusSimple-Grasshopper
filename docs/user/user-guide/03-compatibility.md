@@ -105,6 +105,12 @@ The following are not compatibility promises for the Grasshopper products:
 
 ## Verified compatibility coverage
 
+`SD Model Summary` includes current-regulation floors in the area-weighted
+exterior floor U-value. It uses the construction prescribed for the model's
+current climate region. The corresponding EPlusSimple 0.8.1 summary property
+raises `AttributeError` for those floors. The explicit and vintage-regulation
+floor cases in the reference suite produce matching averages.
+
 The 0.2.0 development suite compares 11 paired Python/C# engineering cases in
 66 declared stages covering GRM cross-read, authored and expanded IDF,
 EnergyPlus 26.2 execution, GRR values, and diagnostics. The host gates also

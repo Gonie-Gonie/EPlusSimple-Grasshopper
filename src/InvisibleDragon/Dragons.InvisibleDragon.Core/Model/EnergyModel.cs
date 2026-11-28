@@ -62,6 +62,9 @@ public sealed class EnergyModelIdfOptions
     /// </summary>
     public bool UseLegacySimpleDragonHvacTopology { get; set; }
 
+    /// <summary>Use the upstream ZeroFlowPower setpoint for electric radiant floors with native HVAC topology.</summary>
+    public bool UseZeroFlowElectricRadiantControl { get; set; }
+
     /// <summary>
     /// Models SimpleDragon energy-recovery ventilation as the reduced
     /// ZoneVentilation load emitted by the pinned Python conversion instead

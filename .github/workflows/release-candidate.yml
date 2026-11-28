@@ -280,24 +280,24 @@ jobs:
             throw 'Release gate does not attest exactly one Rhino 7 and one Rhino 8 example summary.'
           }
           foreach ($row in $exampleRows) {
-            $host = [string] $row.host
-            $expectedReport = [string] $expectedExampleReports[$host]
+            $rhinoHost = [string] $row.host
+            $expectedReport = [string] $expectedExampleReports[$rhinoHost]
             if ([string] $row.action -cne 'Validate' -or
                 [int] $row.definitionCount -ne 8 -or
                 [int] $row.modelCount -ne 2 -or
                 [string] $row.report -cne $expectedReport) {
-              throw "Release example evidence metadata is invalid for '$host'."
+              throw "Release example evidence metadata is invalid for '$rhinoHost'."
             }
             $summaryPath = Assert-ExampleEvidenceFile `
               -Report $expectedReport `
               -ExpectedSha256 ([string] $row.sha256)
             $summary = Get-Content -LiteralPath $summaryPath -Raw | ConvertFrom-Json
             if ([string] $summary.schema -cne 'dragons-grasshopper.examples.v3' -or
-                [string] $summary.host -cne $host -or
+                [string] $summary.host -cne $rhinoHost -or
                 [string] $summary.action -cne 'Validate' -or
                 @($summary.definitions).Count -ne 8 -or
                 @($summary.models).Count -ne 2) {
-              throw "Copied Grasshopper example summary is invalid for '$host'."
+              throw "Copied Grasshopper example summary is invalid for '$rhinoHost'."
             }
           }
 

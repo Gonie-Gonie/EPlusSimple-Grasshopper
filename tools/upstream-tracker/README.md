@@ -18,8 +18,10 @@ dev.cmd upstream compatibility-report --source-root temp/reference/upstream/main
 ```
 
 At the 0.8.1 pin, 204 hash-identical scope decisions carry forward from the
-historical baseline. The other 1,137 public symbols require new execution
-evidence. The release gate reports incomplete until those entries are reviewed.
+historical baseline. Each additional scope decision identifies the current
+declaration and its product boundary. Each equivalence or exception claim
+requires a fresh run of its current behavioral test. The release gate
+reports the number of declarations still awaiting review.
 Focused tracker tests read 0.7.0 receipt hashes from their corresponding
 isolated native port commit.
 

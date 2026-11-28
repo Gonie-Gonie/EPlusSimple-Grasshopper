@@ -311,7 +311,7 @@ public sealed class ElectricRadiantFloor : SupplySystem
             IdfGenerationContext.Field(
                 9,
                 "Setpoint Control Type",
-                context.Options.UseLegacySimpleDragonHvacTopology
+                context.Options.UseLegacySimpleDragonHvacTopology || context.Options.UseZeroFlowElectricRadiantControl
                     ? "ZeroFlowPower"
                     : "HalfFlowPower"),
             IdfGenerationContext.Field(10, "Heating Throttling Range", ThrottlingRangeCelsius),

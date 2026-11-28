@@ -411,6 +411,103 @@ def git_commit(root: Path) -> str:
     return result.stdout.strip()
 
 
+def day_schedule_metrics(repository: Path, upstream: Path, commit: str) -> dict[str, Any]:
+    from idragon.dragon import profile
+
+    source_path = "src/idragon/dragon/profile.py"
+    source = (upstream / source_path).resolve()
+    inventory = json.loads((repository / "upstream/main/public-symbol-inventory.json").read_bytes())
+    source_hash = "sha256:" + sha256_file(source)
+    file_entry = next(item for item in inventory["files"] if item["path"] == source_path)
+    if (Path(profile.__file__).resolve() != source or file_entry["content_hash"] != source_hash
+            or inventory["upstream_commit"] != commit):
+        raise ValueError("DaySchedule was not imported from the inventoried upstream module.")
+
+    # Reuse the published regression inputs. Compute every expected value on the current pin.
+    vectors = json.loads((
+        repository / "fixtures/reference/python-0.7.0/day-schedule-metrics-oracle.json"
+    ).read_bytes())["cases"]
+    metrics = ("average", "has_nonzero", "has_positive", "integral", "is_constant",
+               "max", "min", "nonzero_hours", "positive_average", "positive_hours")
+    probe = profile.DaySchedule("grid", type=profile.ScheduleType.REAL)
+    grid = {name: getattr(probe, name) for name in ("DATA_INTERVAL", "fixed_length", "step_in_hours")}
+    names = {"DaySchedule." + name for name in (*grid, *metrics)}
+    symbols = {item["symbol"]: item["symbol_hash"] for item in inventory["symbols"]
+               if item["path"] == source_path and item["symbol"] in names}
+    if symbols.keys() != names:
+        raise ValueError("A DaySchedule metric is missing from the upstream inventory.")
+    cases = []
+    for vector in vectors:
+        schedule = profile.DaySchedule(vector["id"], vector["values"], type=profile.ScheduleType.REAL)
+        cases.append({"id": vector["id"], "values": vector["values"],
+                      "metrics": {name: getattr(schedule, name) for name in metrics}})
+    return {
+        "schema": "dragons.python-reference.day-schedule-metrics.v1",
+        "upstream_commit": commit,
+        "source_path": source_path,
+        "source_sha256": source_hash,
+        "symbols": symbols,
+        "grid": grid,
+        "cases": cases,
+    }
+
+
+def exterior_floor_average(repository: Path, upstream: Path, lock: dict[str, Any]) -> dict[str, Any]:
+    from epsimple.core import GreenRetrofitModel, SurfaceConstruction
+    from epsimple.core import model as model_module
+    from epsimple.core.model import CurrentConstruction, VintageConstruction
+
+    symbol = "GreenRetrofitModel.averaged_exteriorfloor_Uvalue"
+    module_path = "src/epsimple/core/model.py"
+    inventory = json.loads((repository / "upstream/main/public-symbol-inventory.json").read_bytes())
+    source = upstream / module_path
+    file = next(item for item in inventory["files"] if item["path"] == module_path)
+    if (Path(model_module.__file__).resolve() != source or inventory["upstream_commit"] != lock["commit"]
+            or "sha256:" + sha256_file(source) != file["content_hash"]):
+        raise ValueError("Exterior floor average must run from the pinned model source.")
+    entry = next(item for item in inventory["symbols"] if item["path"] == module_path and item["symbol"] == symbol)
+    grm = "fixtures/compatibility/0.8.1/two-zone-one-sided-adjacency-shared-hp.grm"
+    checked_date = datetime.fromisoformat(lock["checked_at"])
+    cases = []
+    for construction in ("explicit", "vintage_regulation", "current_regulation"):
+        model = GreenRetrofitModel.from_grjson(str(repository / grm))
+        west, east = model.exteriorfloors
+        west.area = 15.0
+        if construction == "explicit":
+            west_u = west.construction.get_U()
+        else:
+            current = construction == "current_regulation"
+            west.construction = CurrentConstruction() if current else VintageConstruction()
+            west_u = SurfaceConstruction.get_regulated_construction(
+                checked_date if current else model.vintage, west.type, west.boundary,
+                model.current_climate if current else model.vintage_climate,
+                is_multifamily_housing=model.is_multifamlily_housing,
+            ).get_U()
+        east_u = east.construction.get_U()
+        try:
+            public_average = model.averaged_exteriorfloor_Uvalue
+        except AttributeError as error:
+            if construction != "current_regulation" or error.name != "get_U" or error.obj is not CurrentConstruction():
+                raise
+            observation = {"error": type(error).__name__, "message": str(error)}
+        else:
+            if construction == "current_regulation":
+                raise ValueError("Upstream now resolves a CurrentConstruction floor; review its compatibility exception.")
+            observation = {"value": public_average}
+        cases.append({
+            "west_construction": construction, "west_area": west.area, "east_area": east.area,
+            "west_u": west_u, "east_u": east_u,
+            "weighted_u": (west.area * west_u + east.area * east_u) / (west.area + east.area),
+            "public_property": observation,
+        })
+    return {
+        "schema": "dragons.python-reference.exterior-floor-average.v1", "upstream_commit": lock["commit"],
+        "symbol": symbol, "symbol_sha256": entry["symbol_hash"], "source_sha256": file["content_hash"],
+        "grm": grm, "grm_sha256": sha256_file(repository / grm), "west_floor_id": west.ID, "east_floor_id": east.ID,
+        "checked_date": lock["checked_at"], "cases": cases,
+    }
+
+
 def generate() -> None:
     args = parse_arguments()
     repository_root = args.repository_root.resolve()
@@ -430,6 +527,8 @@ def generate() -> None:
     if actual_commit.lower() != str(lock["commit"]).lower():
         raise SystemExit(f"Upstream commit mismatch: expected {lock['commit']}, found {actual_commit}.")
     verify_ported_data(repository_root, upstream_root, lock)
+    write_json(output / "day-schedule-metrics-oracle.json",
+               day_schedule_metrics(repository_root, upstream_root, actual_commit))
 
     # Imports deliberately occur only after the stdlib launcher inserts the
     # isolated dependency and upstream source roots.
@@ -450,6 +549,8 @@ def generate() -> None:
         address_to_weather,
     )
 
+    write_json(output / "exterior-floor-average-oracle.json",
+               exterior_floor_average(repository_root, upstream_root, lock))
     expected_epsimple = str(lock["modules"]["epsimple"]["version"])
     expected_idragon = str(lock["modules"]["idragon"]["version"])
     if epsimple.__version__ != expected_epsimple or idragon.__version__ != expected_idragon:

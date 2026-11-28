@@ -93,7 +93,7 @@ public sealed class SimpleDragonPhotovoltaicPanelComponent : SimpleDragonHvacCom
         pManager.AddTextParameter("Name", "N", "Photovoltaic-panel name.", GH_ParamAccess.item, "Photovoltaic Panel");
         pManager.AddNumberParameter("Area", "A", "Active panel area in m² (> 0).", GH_ParamAccess.item, 10d);
         pManager.AddNumberParameter("Efficiency", "Eff", "Conversion efficiency fraction in (0, 1].", GH_ParamAccess.item, 0.2d);
-        pManager.AddNumberParameter("Azimuth", "Az", "Counterclockwise azimuth from north in degrees [0, 360).", GH_ParamAccess.item, 180d);
+        pManager.AddNumberParameter("Azimuth", "Az", "Counterclockwise azimuth from north in degrees (-360, 360).", GH_ParamAccess.item, 180d);
         pManager.AddNumberParameter("Tilt", "Tilt", "Tilt above horizontal in degrees [0, 90].", GH_ParamAccess.item, 30d);
     }
 
@@ -123,7 +123,7 @@ public sealed class SimpleDragonPhotovoltaicPanelComponent : SimpleDragonHvacCom
             DA,
             1,
             "SD.GH.HVAC.PV_INVALID",
-            "Use positive area, efficiency in (0, 1], azimuth in [0, 360), and tilt in [0, 90].",
+            "Use positive area, efficiency in (0, 1], azimuth in (-360, 360), and tilt in [0, 90].",
             () =>
             {
                 var panel = new PhotovoltaicSystem(

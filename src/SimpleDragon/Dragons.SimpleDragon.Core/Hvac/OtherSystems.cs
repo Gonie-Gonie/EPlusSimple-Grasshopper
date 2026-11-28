@@ -97,9 +97,9 @@ public sealed class PhotovoltaicSystem
             throw new ArgumentOutOfRangeException(nameof(efficiency), efficiency, "Efficiency must be in (0, 1].");
         }
 
-        if (double.IsNaN(azimuth) || double.IsInfinity(azimuth) || azimuth < 0d || azimuth >= 360d)
+        if (double.IsNaN(azimuth) || azimuth <= -360d || azimuth >= 360d)
         {
-            throw new ArgumentOutOfRangeException(nameof(azimuth), azimuth, "Azimuth must be in [0, 360). ");
+            throw new ArgumentOutOfRangeException(nameof(azimuth), azimuth, "Azimuth must be in (-360, 360).");
         }
 
         if (double.IsNaN(tilt) || double.IsInfinity(tilt) || tilt < 0d || tilt > 90d)

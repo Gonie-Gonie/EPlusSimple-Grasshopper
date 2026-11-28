@@ -17,6 +17,9 @@ version exactly. The tag for a future `0.2.0` release is `v0.2.0`.
   monthly demand, biomass and district energy in GRR results.
 - Port steam and district systems, wind turbines, and the revised radiant
   floor and solar geometry through the existing model conversion.
+- Accept signed photovoltaic azimuths between -360° and 360° in SimpleDragon.
+  Single and batch simulations use the upstream electric radiant floor setpoint
+  and recalculate results cached under the previous execution profile.
 - Preserve saved wires, parameter IDs and existing settings when earlier
   Grasshopper definitions reopen with the new optional inputs.
 

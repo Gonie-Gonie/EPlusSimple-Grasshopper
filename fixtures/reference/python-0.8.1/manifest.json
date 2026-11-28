@@ -33,6 +33,16 @@
       "sha256": "56dcc186efad7013d0a0bdf061b3b44ba91a3c39a5ad57c9da28b09d2f4134ea"
     },
     {
+      "path": "day-schedule-metrics-oracle.json",
+      "bytes": 20347,
+      "sha256": "bf30a6f000d6321e8a9f853160aac600e0d2e6db9d7bc6da41cd0a845266abbf"
+    },
+    {
+      "path": "exterior-floor-average-oracle.json",
+      "bytes": 1626,
+      "sha256": "b9bfee9e7a6484eabd032091eb664919a7ea4e4c88eb1dde1aac588fe24813d6"
+    },
+    {
       "path": "fenestration-construction-database.json",
       "bytes": 54144,
       "sha256": "a69b766d40f622440e87f605db5c0799e4319336783ee55741886168a39f4321"

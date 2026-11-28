@@ -46,9 +46,10 @@ public sealed class SimpleDragonSimulationExecutorTests
         Assert.True(options.UseLegacySimpleDragonDefaultObjectFields);
         Assert.True(options.UseLegacySimpleDragonUsedProfileScheduleSelection);
         Assert.False(options.UseLegacySimpleDragonHvacTopology);
+        Assert.True(options.UseZeroFlowElectricRadiantControl);
         Assert.True(options.UseLegacySimpleDragonVentilation);
         Assert.Equal(
-            "energyplus-26.2-simpledragon-execution-v1",
+            "energyplus-26.2-simpledragon-execution-v2",
             SimpleDragonSimulationExecutor.ExecutionProfileIdentity);
     }
 

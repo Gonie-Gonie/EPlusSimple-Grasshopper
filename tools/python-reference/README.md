@@ -8,6 +8,12 @@ against that tree, and compares `temp/reference/main-output` with
 `fixtures/reference/python-0.8.1`. Generated IDFs normalize runtime memory
 addresses and the manifest includes a SHA-256 for every output.
 
+The current DaySchedule oracle reuses eight 144-value input series from the
+historical regression corpus. It evaluates thirteen grid properties and metrics
+on the pinned Python module. The corresponding C# test reads the resulting
+fixture and records each property independently, including compensated
+cancellation, mixed signs, and zero schedules.
+
 ```text
 dev.cmd setup -InstallEnergyPlus -RequireEnergyPlus
 dev.cmd reference -Mode Verify

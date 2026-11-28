@@ -26,8 +26,12 @@ class ConfigurationTests(unittest.TestCase):
         )
         self.assertEqual(tracker.lock.commit, compatibility.inventory.upstream_commit)
         self.assertEqual(1341, len(compatibility.inventory.symbols))
-        self.assertEqual(204, len(compatibility.scope_decisions.decisions))
-        self.assertEqual(1137, len(compatibility.needs_reverification))
+        self.assertEqual(233, len(compatibility.scope_decisions.decisions))
+        classified = {entry.key: entry.classification for entry in compatibility.matrix.entries}
+        self.assertEqual("equivalent", classified[("src/idragon/dragon/profile.py", "DaySchedule.average")])
+        self.assertEqual("exception", classified[("src/epsimple/core/model.py", "GreenRetrofitModel.averaged_exteriorfloor_Uvalue")])
+        self.assertEqual("out_of_scope", classified[("src/epsimple/debug.py", "UnreflectedSupplySystemCount.inspect")])
+        self.assertEqual(set(compatibility.inventory.symbols_by_key), set(classified))
 
     def test_historical_port_manifests_and_exact_source_bindings(self) -> None:
         archived_root = historical_port_root()

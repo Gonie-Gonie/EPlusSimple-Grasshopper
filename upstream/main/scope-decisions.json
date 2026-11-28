@@ -1,5 +1,5 @@
 {
-  "content_sha256": "sha256:622bc50ec8d185835f9233acb36f04361ae3d7ecd17c473ee5f18f02cb7e6da8",
+  "content_sha256": "sha256:ec2abe7c8a6e6f3b2f48deee451e6285850cbbd8f432ff83d736934e823ebca1",
   "decisions": [
     {
       "approval": "approved",
@@ -66,6 +66,17 @@
       "rationale": "The historical Python import/call or Excel adapter contract is outside the compiled Grasshopper product scope; its underlying engineering domains are reviewed under their own symbols.",
       "symbol": "debug",
       "upstream_symbol_hash": "sha256:85461a9570838dfac90c94dc60a1d88278046c8094f6e7dbaa34458e7e436fc6"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-api-py-run-grexcel-3f55c60b",
+      "path": "src/epsimple/api.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "This Python entry point orchestrates the Excel reader and its worksheet validation before invoking the model runner. GRM execution and demand remain in scope.",
+      "symbol": "run_grexcel",
+      "upstream_symbol_hash": "sha256:3f55c60b7cc9b4c32be0d1b76775b5e0c78831f0f532a8b565e1314f044a91db"
     },
     {
       "approval": "approved",
@@ -807,6 +818,28 @@
     {
       "approval": "approved",
       "decision": "out_of_scope",
+      "id": "scope-src-epsimple-debug-py-compatible-source-types-7eb790f2",
+      "path": "src/epsimple/debug.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "IncompatibleSourceSystem compares Excel supply and source worksheet labels and reports the offending cell. GRM source-to-supply compatibility remains in engineering scope.",
+      "symbol": "COMPATIBLE_SOURCE_TYPES",
+      "upstream_symbol_hash": "sha256:7eb790f283219b425fe2f3d77e6aa2840cbfdf13380e3f01d7c1c3f83b8b09f6"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-debug-py-cooling-supply-types-d591c401",
+      "path": "src/epsimple/debug.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "NoHVACSystemApplied reads these worksheet type labels to report missing heating or cooling assignments in Excel. Compiled GRM assignments are verified through model conversion.",
+      "symbol": "COOLING_SUPPLY_TYPES",
+      "upstream_symbol_hash": "sha256:d591c4016a40aef686d0588d2fe3264f358f807f1d1f0c94462330d87ff899ec"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
       "id": "scope-src-epsimple-debug-py-dualradiantfloor-5c9b5cae",
       "path": "src/epsimple/debug.py",
       "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
@@ -814,6 +847,28 @@
       "rationale": "This exact declaration is in the legacy pandas-based Excel/JSON debugger and report-format surface. The adapter/report API is excluded, but the underlying model validity constraints must still be demonstrated by domain and workflow tests.",
       "symbol": "DualRadiantFloor",
       "upstream_symbol_hash": "sha256:5c9b5cae3204cabfa4863f4ebe5ab65c6c475af6f30fb2f147e94defb0a2ac0c"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-debug-py-dualradiantfloor-init-a5cec5a4",
+      "path": "src/epsimple/debug.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "DualRadiantFloor checks rows in the Excel supply-system sheet for conflicting floor assignments and reports their worksheet locations.",
+      "symbol": "DualRadiantFloor.__init__",
+      "upstream_symbol_hash": "sha256:a5cec5a473704fc4ec8defd0723ccc00b8e8c534f54e8576eba09fca77c8b434"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-debug-py-dualradiantfloor-inspect-170c9838",
+      "path": "src/epsimple/debug.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "DualRadiantFloor checks rows in the Excel supply-system sheet for conflicting floor assignments and reports their worksheet locations.",
+      "symbol": "DualRadiantFloor.inspect",
+      "upstream_symbol_hash": "sha256:170c98385f015acf65e297925c24f789c30ccfb6060075f68cbcd28c5128caee"
     },
     {
       "approval": "approved",
@@ -847,6 +902,17 @@
       "rationale": "This exact declaration is in the legacy pandas-based Excel/JSON debugger and report-format surface. The adapter/report API is excluded, but the underlying model validity constraints must still be demonstrated by domain and workflow tests.",
       "symbol": "DuplicatedName.inspect",
       "upstream_symbol_hash": "sha256:f850d2572540f18fc7cec083ac5c01b22cfbbd5f49d8e544483618b9fb1b4a43"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-debug-py-excel-inspectors-a9e54c39",
+      "path": "src/epsimple/debug.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The debug_excel entry point dispatches worksheet inspectors over pandas DataFrames read from an Excel workbook. Its worksheet warnings and diagnostic formatting belong to the excluded GREXCEL interface.",
+      "symbol": "EXCEL_INSPECTORS",
+      "upstream_symbol_hash": "sha256:a9e54c390122b103d2538124f454fbc66aa2806ea28eaea6bf114a5feca8e6bb"
     },
     {
       "approval": "approved",
@@ -972,6 +1038,17 @@
     {
       "approval": "approved",
       "decision": "out_of_scope",
+      "id": "scope-src-epsimple-debug-py-heating-supply-types-0cde0b75",
+      "path": "src/epsimple/debug.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "NoHVACSystemApplied reads these worksheet type labels to report missing heating or cooling assignments in Excel. Compiled GRM assignments are verified through model conversion.",
+      "symbol": "HEATING_SUPPLY_TYPES",
+      "upstream_symbol_hash": "sha256:0cde0b75e22ec743ab3fc4f3a80be607e9520966b5c73644d8a09f12ba0bf55e"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
       "id": "scope-src-epsimple-debug-py-insufficientsurfaceforzonesubcategory-e98c5902",
       "path": "src/epsimple/debug.py",
       "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
@@ -1012,6 +1089,39 @@
       "rationale": "This exact declaration is in the legacy pandas-based Excel/JSON debugger and report-format surface. The adapter/report API is excluded, but the underlying model validity constraints must still be demonstrated by domain and workflow tests.",
       "symbol": "InSufficientSurfaceForZoneSubCategory.NO_WALL",
       "upstream_symbol_hash": "sha256:082535bbf07a9f7c00a484322d2af9c239a1dc0cd609aee9a6a31deab9e59dbf"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-debug-py-incompatiblesourcesystem-12e3ad2a",
+      "path": "src/epsimple/debug.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "IncompatibleSourceSystem compares Excel supply and source worksheet labels and reports the offending cell. GRM source-to-supply compatibility remains in engineering scope.",
+      "symbol": "IncompatibleSourceSystem",
+      "upstream_symbol_hash": "sha256:12e3ad2a677400c24526f5c19e81b357bc7b9d1a1afc05784ac1c5aab42f3047"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-debug-py-incompatiblesourcesystem-init-4108a588",
+      "path": "src/epsimple/debug.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "IncompatibleSourceSystem compares Excel supply and source worksheet labels and reports the offending cell. GRM source-to-supply compatibility remains in engineering scope.",
+      "symbol": "IncompatibleSourceSystem.__init__",
+      "upstream_symbol_hash": "sha256:4108a5883cb7f1441c9a510ed6b3df759604b6afff533980743a1c228617fa87"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-debug-py-incompatiblesourcesystem-inspect-aafd574c",
+      "path": "src/epsimple/debug.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "IncompatibleSourceSystem compares Excel supply and source worksheet labels and reports the offending cell. GRM source-to-supply compatibility remains in engineering scope.",
+      "symbol": "IncompatibleSourceSystem.inspect",
+      "upstream_symbol_hash": "sha256:aafd574cec240f8c646bfb4fa3306add9444e998c3b9938c372655bad2461ae2"
     },
     {
       "approval": "approved",
@@ -1434,6 +1544,17 @@
     {
       "approval": "approved",
       "decision": "out_of_scope",
+      "id": "scope-src-epsimple-debug-py-nohvacsystemapplied-inspect-2837a6cc",
+      "path": "src/epsimple/debug.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The debug_excel entry point dispatches worksheet inspectors over pandas DataFrames read from an Excel workbook. Its worksheet warnings and diagnostic formatting belong to the excluded GREXCEL interface.",
+      "symbol": "NoHVACSystemApplied.inspect",
+      "upstream_symbol_hash": "sha256:2837a6cc17692fdfbd7e2bcf020b77a422c23a0102d62aa7f1b32b7bc286c56c"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
       "id": "scope-src-epsimple-debug-py-nohvacsystemappliedsubcategory-1ff5be0b",
       "path": "src/epsimple/debug.py",
       "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
@@ -1500,6 +1621,17 @@
     {
       "approval": "approved",
       "decision": "out_of_scope",
+      "id": "scope-src-epsimple-debug-py-notusedsupplysystem-inspect-5e2ac5db",
+      "path": "src/epsimple/debug.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The debug_excel entry point dispatches worksheet inspectors over pandas DataFrames read from an Excel workbook. Its worksheet warnings and diagnostic formatting belong to the excluded GREXCEL interface.",
+      "symbol": "NotUsedSupplySystem.inspect",
+      "upstream_symbol_hash": "sha256:5e2ac5db2d5f28f8d2b7450a056cb5742bde662623aadd7fbfef639b5c27b8c8"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
       "id": "scope-src-epsimple-debug-py-notusedsurfaceconstruction-2f725c7f",
       "path": "src/epsimple/debug.py",
       "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
@@ -1529,6 +1661,17 @@
       "rationale": "This exact declaration is in the legacy pandas-based Excel/JSON debugger and report-format surface. The adapter/report API is excluded, but the underlying model validity constraints must still be demonstrated by domain and workflow tests.",
       "symbol": "NotUsedSurfaceConstruction.inspect",
       "upstream_symbol_hash": "sha256:2d4f92df8da0ebc536074e4e048f62ebea97d2e24f60ad1fc800206a8d773ef2"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-debug-py-radiant-floor-supply-types-7cf1e57a",
+      "path": "src/epsimple/debug.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "DualRadiantFloor checks rows in the Excel supply-system sheet for conflicting floor assignments and reports their worksheet locations.",
+      "symbol": "RADIANT_FLOOR_SUPPLY_TYPES",
+      "upstream_symbol_hash": "sha256:7cf1e57a0e5ba23eb2e22126a3cc13bea40fb81d917ce1ea248c038251fc4a0b"
     },
     {
       "approval": "approved",
@@ -1577,6 +1720,50 @@
     {
       "approval": "approved",
       "decision": "out_of_scope",
+      "id": "scope-src-epsimple-debug-py-unreflectedsupplysystemcount-3907a6f6",
+      "path": "src/epsimple/debug.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "This worksheet warning points to rows whose equipment count the Excel converter cannot represent. Typed GRM equipment counts are checked independently.",
+      "symbol": "UnreflectedSupplySystemCount",
+      "upstream_symbol_hash": "sha256:3907a6f6c213f8b28d067bf3efe5cd3abd4dd39f0e64c6158b12a55be4b4e8a6"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-debug-py-unreflectedsupplysystemcount-init-64b9ef78",
+      "path": "src/epsimple/debug.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "This worksheet warning points to rows whose equipment count the Excel converter cannot represent. Typed GRM equipment counts are checked independently.",
+      "symbol": "UnreflectedSupplySystemCount.__init__",
+      "upstream_symbol_hash": "sha256:64b9ef78eb606993f971787edfd3dbe04fd46f7b69bc023a4e994332d2891fd0"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-debug-py-unreflectedsupplysystemcount-inspect-023818fe",
+      "path": "src/epsimple/debug.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "This worksheet warning points to rows whose equipment count the Excel converter cannot represent. Typed GRM equipment counts are checked independently.",
+      "symbol": "UnreflectedSupplySystemCount.inspect",
+      "upstream_symbol_hash": "sha256:023818fe8db1631bc24d8719d9a6a63340efcca2cd5f25c49fa861c221a915de"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-debug-py-debug-excel-797a5c20",
+      "path": "src/epsimple/debug.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The debug_excel entry point dispatches worksheet inspectors over pandas DataFrames read from an Excel workbook. Its worksheet warnings and diagnostic formatting belong to the excluded GREXCEL interface.",
+      "symbol": "debug_excel",
+      "upstream_symbol_hash": "sha256:797a5c20ba290da2043ae1686a68454978935dd2737bcf83260c93376a5d47dd"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
       "id": "scope-src-epsimple-debug-py-debug-json-70fb7e6a",
       "path": "src/epsimple/debug.py",
       "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
@@ -1621,6 +1808,28 @@
     {
       "approval": "approved",
       "decision": "out_of_scope",
+      "id": "scope-src-epsimple-utils-py-column-rename-dict-937761a9",
+      "path": "src/epsimple/utils.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "These worksheet headings, row offsets and column mappings translate Excel cells for the GREXCEL reader. GRM property names, profile data and model values remain in scope.",
+      "symbol": "COLUMN_RENAME_DICT",
+      "upstream_symbol_hash": "sha256:937761a944642774ebd98952674e3ebd67be67c278d8d0459c3f4c3e8e33022c"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-utils-py-header-row-8e416fb2",
+      "path": "src/epsimple/utils.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "These worksheet headings, row offsets and column mappings translate Excel cells for the GREXCEL reader. GRM property names, profile data and model values remain in scope.",
+      "symbol": "HEADER_ROW",
+      "upstream_symbol_hash": "sha256:8e416fb2546d117f2cac2ec19040548808850a4b45b741a312258bd420604883"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
       "id": "scope-src-epsimple-utils-py-id-prefix-28196274",
       "path": "src/epsimple/utils.py",
       "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
@@ -1628,6 +1837,116 @@
       "rationale": "The historical Python import/call or Excel adapter contract is outside the compiled Grasshopper product scope; its underlying engineering domains are reviewed under their own symbols.",
       "symbol": "ID_PREFIX",
       "upstream_symbol_hash": "sha256:281962748f143bffc5730d8f24a15e4b868487fc7009749070f73008ad41b1fa"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-utils-py-max-surface-layers-d232815b",
+      "path": "src/epsimple/utils.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The Excel converter uses these sheet column limits and Korean position-cell tokens to translate wall-layer rows. Construction order and U-values in a GRM remain in scope.",
+      "symbol": "MAX_SURFACE_LAYERS",
+      "upstream_symbol_hash": "sha256:d232815b5b7739ca7d1afa3b4c411ea2ce714f515e9e855b8f16ae921a9e5ddc"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-utils-py-profile-rename-dict-b94fd326",
+      "path": "src/epsimple/utils.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "These worksheet headings, row offsets and column mappings translate Excel cells for the GREXCEL reader. GRM property names, profile data and model values remain in scope.",
+      "symbol": "PROFILE_RENAME_DICT",
+      "upstream_symbol_hash": "sha256:b94fd326298b2120856e6546c5331fd80f8fabe94242cdbd85765a17e69d8679"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-utils-py-property-rename-dict-33818f02",
+      "path": "src/epsimple/utils.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "These worksheet headings, row offsets and column mappings translate Excel cells for the GREXCEL reader. GRM property names, profile data and model values remain in scope.",
+      "symbol": "PROPERTY_RENAME_DICT",
+      "upstream_symbol_hash": "sha256:33818f022c1e38e23ce1dce4c96d2e10ff385316af814283342ccac3c9fa2f8a"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-utils-py-regulated-wall-after-layer-bfa35f0f",
+      "path": "src/epsimple/utils.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The Excel converter uses these sheet column limits and Korean position-cell tokens to translate wall-layer rows. Construction order and U-values in a GRM remain in scope.",
+      "symbol": "REGULATED_WALL_AFTER_LAYER",
+      "upstream_symbol_hash": "sha256:bfa35f0f4a9aa1cfd9621e766db685c82fc0dbbebc5edff3a206becf98569dd1"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-utils-py-regulated-wall-innermost-b3aaca98",
+      "path": "src/epsimple/utils.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The Excel converter uses these sheet column limits and Korean position-cell tokens to translate wall-layer rows. Construction order and U-values in a GRM remain in scope.",
+      "symbol": "REGULATED_WALL_INNERMOST",
+      "upstream_symbol_hash": "sha256:b3aaca9867fcf267bf28a51da41119bb4c39674e5cd95d5b1350ad3e9a65dea2"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-utils-py-regulated-wall-not-referenced-deff927a",
+      "path": "src/epsimple/utils.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The Excel converter uses these sheet column limits and Korean position-cell tokens to translate wall-layer rows. Construction order and U-values in a GRM remain in scope.",
+      "symbol": "REGULATED_WALL_NOT_REFERENCED",
+      "upstream_symbol_hash": "sha256:deff927a20f68ab4c28ac8ac1264c643e822013f6588af62851fcbb87272a767"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-utils-py-regulated-wall-outermost-efcccd14",
+      "path": "src/epsimple/utils.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The Excel converter uses these sheet column limits and Korean position-cell tokens to translate wall-layer rows. Construction order and U-values in a GRM remain in scope.",
+      "symbol": "REGULATED_WALL_OUTERMOST",
+      "upstream_symbol_hash": "sha256:efcccd14d54b7fadba65cd8283709ab7b63baa9e1f3c022635f726eddbd73b79"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-utils-py-valid-columns-6b89a71c",
+      "path": "src/epsimple/utils.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "These worksheet headings, row offsets and column mappings translate Excel cells for the GREXCEL reader. GRM property names, profile data and model values remain in scope.",
+      "symbol": "VALID_COLUMNS",
+      "upstream_symbol_hash": "sha256:6b89a71cb7dd4866f726b2a72f4ba2f95dd3c6de1c7f2da5339477f821faa6e3"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-utils-py-check-modules-44907256",
+      "path": "src/epsimple/utils.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "This Python command-line helper imports named Python modules and interactively offers to install missing pip packages. The compiled Grasshopper products do not use that interpreter lifecycle.",
+      "symbol": "check_modules",
+      "upstream_symbol_hash": "sha256:44907256512837b3cf051a668623b5b61cd8bda003e736b57496c7ac0298b2ef"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-utils-py-excel2grjson-aed263fd",
+      "path": "src/epsimple/utils.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "This entry point reads GREXCEL worksheets and converts them into GRM JSON. The compiled product accepts GRM and its model and IDF semantics remain in scope.",
+      "symbol": "excel2grjson",
+      "upstream_symbol_hash": "sha256:aed263fd352dca165cf0e7764f612a8244f34f0dc242cfba24517489e326b675"
     },
     {
       "approval": "approved",
@@ -2249,9 +2568,9 @@
   "inventory_sha256": "sha256:89c3f093a1636ac2f0393d1336c3eea22a3d9ed268a6eb6d229dc5d5b61772ea",
   "schema": "dragons.upstream-scope-decisions.v1",
   "summary": {
-    "approved_count": 204,
-    "decision_count": 204,
-    "out_of_scope_count": 204
+    "approved_count": 233,
+    "decision_count": 233,
+    "out_of_scope_count": 233
   },
   "upstream_commit": "03183298e7faac30a79c1345e3bbfd1aac295382"
 }

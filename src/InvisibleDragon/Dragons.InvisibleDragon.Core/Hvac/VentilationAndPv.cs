@@ -110,7 +110,11 @@ public sealed class PhotovoltaicPanel : HvacSystem
     {
         AreaSquareMetres = DomainGuard.Positive(areaSquareMetres, nameof(areaSquareMetres));
         TiltDegrees = DomainGuard.InRange(tiltDegrees, 0, 90, nameof(tiltDegrees));
-        AzimuthDegrees = DomainGuard.InRange(azimuthDegrees, 0, 359.999999, nameof(azimuthDegrees));
+        if (double.IsNaN(azimuthDegrees) || azimuthDegrees < 0 || azimuthDegrees >= 360)
+        {
+            throw new ArgumentOutOfRangeException(nameof(azimuthDegrees), azimuthDegrees, "Azimuth must be in [0, 360).");
+        }
+        AzimuthDegrees = azimuthDegrees;
         Efficiency = DomainGuard.InRange(efficiency, 0.000001, 1, nameof(efficiency));
         ActiveCellAreaFraction = DomainGuard.InRange(activeCellAreaFraction, 0.000001, 1, nameof(activeCellAreaFraction));
     }

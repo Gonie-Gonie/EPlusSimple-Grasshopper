@@ -8,9 +8,11 @@ to check those copies and regenerate the Python reference outputs.
 
 `main/` contains the active port map, compatibility exceptions, public symbol
 inventory, scope decisions, matrix and evidence registry. The 25 Python files
-declare 1,341 public symbols. The matrix carries forward 204 exclusions whose
-path, name and upstream symbol hash still match their reviewed scope decision.
-The other 1,137 entries require fresh checks before a symbol-level release claim.
+declare 1,341 public symbols. Of the scope decisions, 204 carried forward
+from the previous pin with the same path, name and upstream symbol hash.
+The remaining decisions and behavioral evidence are reviewed against 0.8.1.
+Run `dev.cmd upstream validate` for the classification counts. The release
+gate reruns the behavioral assertions for every equivalence and exception.
 
 `upstream.lock.json` and the sibling 0.7.0 registries preserve the paths and
 hashes cited in the historical oracle fixtures. Their 990 executed assertions

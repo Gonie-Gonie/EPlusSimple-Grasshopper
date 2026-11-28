@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.Text.Json.Nodes;
 using Dragons.EnergyPlus.Runtime;
 using Dragons.InvisibleDragon.Idd;
 using Dragons.InvisibleDragon.Idf;
@@ -45,6 +46,39 @@ public sealed class GreenRetrofitEnergyPlusIntegrationTests
         Assert.True(demand.Monthly[EnergyEndUse.Heating].Sum > 0d);
         Assert.True(demand.Monthly[EnergyEndUse.Cooling].Sum > 0d);
         Assert.True(demand.Gross.AnnualTotal > demand.PerArea.AnnualTotal);
+    }
+
+    [EnergyPlusConvertedFixtureFact]
+    public async Task ManagedElectricRadiantFloorMatchesUpstreamHeatingEnergy()
+    {
+        string repository = FindRepositoryRoot();
+        string fixture = Path.Combine(repository, "fixtures", "compatibility", "0.8.1",
+            "absorption-default-explicit-electric-radiant.grm");
+        JsonNode input = JsonNode.Parse(await File.ReadAllTextAsync(fixture))!;
+        JsonNode resources = input["resources"]!;
+        JsonObject supply = resources["supply_systems"]!.AsObject();
+        supply.Remove("fan_coil_unit");
+        resources["source_systems"] = new JsonObject();
+        JsonNode zone = input["building"]!["floors"]![0]!["zones"]![0]!;
+        zone["profile_id"] = "@소규모사무실";
+        zone["supply_system_ids"] = new JsonArray(supply["electric_radiant_floor"]![0]!["id"]!.DeepClone());
+
+        string runtimeRoot = Environment.GetEnvironmentVariable("DRAGONS_ENERGYPLUS_ROOT") ?? @"C:\EnergyPlusV26-2-0";
+        var runtime = await new RuntimeResolver().ResolveAsync(new EnergyPlusRuntimeResolveOptions { RuntimeRoot = runtimeRoot });
+        Assert.True(runtime.IsSuccess, runtime.Failure?.Message);
+        var request = new SimpleDragonSimulationRequest(
+            GrmReader.Read(input.ToJsonString()).RequireModel(), runtime.Runtime!,
+            Path.Combine(runtimeRoot, "WeatherData", "USA_IL_Chicago-OHare.Intl.AP.725300_TMY3.epw"),
+            Path.Combine(repository, "temp", "integration", "electric-radiant-floor"));
+        var simulation = await new SimpleDragonSimulationExecutor().ExecuteAsync(request);
+        Assert.True(simulation.IsSuccess, string.Join("\n", simulation.Diagnostics.Select(item => item.Message)));
+        var result = Assert.IsType<GreenRetrofitResult>(simulation.Result);
+
+        // EPlusSimple 0.8.1 at 03183298, EnergyPlus 26.2.0, and the same Chicago weather file.
+        var gross = result.GrossSummaries[GreenRetrofitMetric.SiteUses];
+        Assert.Equal(1027.12d, gross.EndUseTotals[EnergyEndUse.Heating], 2);
+        Assert.Equal(2523.38d, gross.AnnualTotal, 2);
+        Assert.Equal(814.42d, result.Demand!.Gross.EndUseTotals[EnergyEndUse.Heating], 2);
     }
 
     [EnergyPlusConvertedFixtureFact]

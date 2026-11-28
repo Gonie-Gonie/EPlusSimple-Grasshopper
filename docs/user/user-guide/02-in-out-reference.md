@@ -2278,7 +2278,7 @@ _This component has no inputs._
 
 **Important caveats:**
 
-- Area must be positive, efficiency in (0, 1], azimuth in [0, 360), and tilt in [0, 90].
+- Area must be positive, efficiency in (0, 1], azimuth in (-360, 360), and tilt in [0, 90].
 - There is no panel Brep or host geometry; distinguish repeated arrays by meaningful names or values to avoid deterministic duplicate identities.
 
 **Inputs**
@@ -2288,7 +2288,7 @@ _This component has no inputs._
 | 0 | Name (`N`) | Text | Item | No | Default: `Photovoltaic Panel` | Photovoltaic-panel name. |
 | 1 | Area (`A`) | Number | Item | No | Default: `10` | Active panel area in m² (> 0). |
 | 2 | Efficiency (`Eff`) | Number | Item | No | Default: `0.2` | Conversion efficiency fraction in (0, 1]. |
-| 3 | Azimuth (`Az`) | Number | Item | No | Default: `180` | Counterclockwise azimuth from north in degrees [0, 360). |
+| 3 | Azimuth (`Az`) | Number | Item | No | Default: `180` | Counterclockwise azimuth from north in degrees (-360, 360). |
 | 4 | Tilt (`Tilt`) | Number | Item | No | Default: `30` | Tilt above horizontal in degrees [0, 90]. |
 
 **Outputs**

@@ -8,7 +8,7 @@
     "needs_reverification",
     "out_of_scope",
     "needs_reverification",
-    "needs_reverification",
+    "out_of_scope",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
@@ -380,6 +380,7 @@
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
+    "exception",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
@@ -391,7 +392,6 @@
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
-    "needs_reverification",
     "out_of_scope",
     "needs_reverification",
     "needs_reverification",
@@ -506,15 +506,10 @@
     "out_of_scope",
     "out_of_scope",
     "out_of_scope",
-    "needs_reverification",
-    "needs_reverification",
     "out_of_scope",
-    "needs_reverification",
-    "needs_reverification",
     "out_of_scope",
     "out_of_scope",
     "out_of_scope",
-    "needs_reverification",
     "out_of_scope",
     "out_of_scope",
     "out_of_scope",
@@ -526,14 +521,10 @@
     "out_of_scope",
     "out_of_scope",
     "out_of_scope",
-    "needs_reverification",
     "out_of_scope",
     "out_of_scope",
     "out_of_scope",
     "out_of_scope",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
     "out_of_scope",
     "out_of_scope",
     "out_of_scope",
@@ -572,44 +563,53 @@
     "out_of_scope",
     "out_of_scope",
     "out_of_scope",
-    "needs_reverification",
     "out_of_scope",
     "out_of_scope",
     "out_of_scope",
     "out_of_scope",
     "out_of_scope",
     "out_of_scope",
-    "needs_reverification",
     "out_of_scope",
     "out_of_scope",
     "out_of_scope",
-    "needs_reverification",
     "out_of_scope",
     "out_of_scope",
     "out_of_scope",
     "out_of_scope",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
     "out_of_scope",
     "out_of_scope",
     "out_of_scope",
     "out_of_scope",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
     "out_of_scope",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
     "needs_reverification",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
+    "out_of_scope",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
@@ -826,7 +826,6 @@
     "needs_reverification",
     "needs_reverification",
     "out_of_scope",
-    "needs_reverification",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
@@ -922,6 +921,7 @@
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
+    "equivalent",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
@@ -945,7 +945,7 @@
     "needs_reverification",
     "out_of_scope",
     "needs_reverification",
-    "needs_reverification",
+    "equivalent",
     "out_of_scope",
     "needs_reverification",
     "needs_reverification",
@@ -954,30 +954,30 @@
     "needs_reverification",
     "needs_reverification",
     "out_of_scope",
-    "needs_reverification",
-    "needs_reverification",
+    "equivalent",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
-    "needs_reverification",
+    "equivalent",
+    "equivalent",
     "out_of_scope",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
+    "equivalent",
     "needs_reverification",
+    "equivalent",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
+    "equivalent",
+    "equivalent",
+    "equivalent",
     "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
     "out_of_scope",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
+    "equivalent",
+    "equivalent",
+    "equivalent",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
@@ -1342,7 +1342,7 @@
     "needs_reverification",
     "needs_reverification"
   ],
-  "content_sha256": "sha256:130d758dd6e57669094835b74717183690cc1c32a85c3579aa08ba1df6b2d8fb",
+  "content_sha256": "sha256:8b716bd890a91fae50263b0f1930a13b42aaeae5af69c92f137a66ea6048e382",
   "details": [
     {
       "evidence": [
@@ -1385,6 +1385,13 @@
       ],
       "index": 6,
       "rationale": "The historical Python import/call or Excel adapter contract is outside the compiled Grasshopper product scope; its underlying engineering domains are reviewed under their own symbols."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-api-py-run-grexcel-3f55c60b"
+      ],
+      "index": 8,
+      "rationale": "This Python entry point orchestrates the Excel reader and its worksheet validation before invoking the model runner. GRM execution and demand remain in scope."
     },
     {
       "evidence": [
@@ -1780,6 +1787,15 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#current-regulation-exterior-floor-average",
+        "upstream/main/symbol-evidence.json#epsimple-exterior-floor-average-0aca9657"
+      ],
+      "exception_id": "current-regulation-exterior-floor-average",
+      "index": 380,
+      "rationale": "On the pinned two-zone Seoul GRM with unequal floor areas, explicit and vintage-regulation controls match the Python average. For a current-regulation floor the Python property raises AttributeError on CurrentConstruction.get_U, while the native result matches independent area weighting of the pinned Python construction U-values."
+    },
+    {
+      "evidence": [
         "upstream/main/scope-decisions.json#scope-src-epsimple-core-model-py-greenretrofitmodel-from-excel-46935cc1"
       ],
       "index": 392,
@@ -1857,10 +1873,38 @@
     },
     {
       "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-compatible-source-types-7eb790f2"
+      ],
+      "index": 506,
+      "rationale": "IncompatibleSourceSystem compares Excel supply and source worksheet labels and reports the offending cell. GRM source-to-supply compatibility remains in engineering scope."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-cooling-supply-types-d591c401"
+      ],
+      "index": 507,
+      "rationale": "NoHVACSystemApplied reads these worksheet type labels to report missing heating or cooling assignments in Excel. Compiled GRM assignments are verified through model conversion."
+    },
+    {
+      "evidence": [
         "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-dualradiantfloor-5c9b5cae"
       ],
       "index": 508,
       "rationale": "This exact declaration is in the legacy pandas-based Excel/JSON debugger and report-format surface. The adapter/report API is excluded, but the underlying model validity constraints must still be demonstrated by domain and workflow tests."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-dualradiantfloor-init-a5cec5a4"
+      ],
+      "index": 509,
+      "rationale": "DualRadiantFloor checks rows in the Excel supply-system sheet for conflicting floor assignments and reports their worksheet locations."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-dualradiantfloor-inspect-170c9838"
+      ],
+      "index": 510,
+      "rationale": "DualRadiantFloor checks rows in the Excel supply-system sheet for conflicting floor assignments and reports their worksheet locations."
     },
     {
       "evidence": [
@@ -1882,6 +1926,13 @@
       ],
       "index": 513,
       "rationale": "This exact declaration is in the legacy pandas-based Excel/JSON debugger and report-format surface. The adapter/report API is excluded, but the underlying model validity constraints must still be demonstrated by domain and workflow tests."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-excel-inspectors-a9e54c39"
+      ],
+      "index": 514,
+      "rationale": "The debug_excel entry point dispatches worksheet inspectors over pandas DataFrames read from an Excel workbook. Its worksheet warnings and diagnostic formatting belong to the excluded GREXCEL interface."
     },
     {
       "evidence": [
@@ -1962,6 +2013,13 @@
     },
     {
       "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-heating-supply-types-0cde0b75"
+      ],
+      "index": 526,
+      "rationale": "NoHVACSystemApplied reads these worksheet type labels to report missing heating or cooling assignments in Excel. Compiled GRM assignments are verified through model conversion."
+    },
+    {
+      "evidence": [
         "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-insufficientsurfaceforzonesubcategory-e98c5902"
       ],
       "index": 527,
@@ -1987,6 +2045,27 @@
       ],
       "index": 530,
       "rationale": "This exact declaration is in the legacy pandas-based Excel/JSON debugger and report-format surface. The adapter/report API is excluded, but the underlying model validity constraints must still be demonstrated by domain and workflow tests."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-incompatiblesourcesystem-12e3ad2a"
+      ],
+      "index": 531,
+      "rationale": "IncompatibleSourceSystem compares Excel supply and source worksheet labels and reports the offending cell. GRM source-to-supply compatibility remains in engineering scope."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-incompatiblesourcesystem-init-4108a588"
+      ],
+      "index": 532,
+      "rationale": "IncompatibleSourceSystem compares Excel supply and source worksheet labels and reports the offending cell. GRM source-to-supply compatibility remains in engineering scope."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-incompatiblesourcesystem-inspect-aafd574c"
+      ],
+      "index": 533,
+      "rationale": "IncompatibleSourceSystem compares Excel supply and source worksheet labels and reports the offending cell. GRM source-to-supply compatibility remains in engineering scope."
     },
     {
       "evidence": [
@@ -2256,6 +2335,13 @@
     },
     {
       "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-nohvacsystemapplied-inspect-2837a6cc"
+      ],
+      "index": 572,
+      "rationale": "The debug_excel entry point dispatches worksheet inspectors over pandas DataFrames read from an Excel workbook. Its worksheet warnings and diagnostic formatting belong to the excluded GREXCEL interface."
+    },
+    {
+      "evidence": [
         "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-nohvacsystemappliedsubcategory-1ff5be0b"
       ],
       "index": 573,
@@ -2298,6 +2384,13 @@
     },
     {
       "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-notusedsupplysystem-inspect-5e2ac5db"
+      ],
+      "index": 579,
+      "rationale": "The debug_excel entry point dispatches worksheet inspectors over pandas DataFrames read from an Excel workbook. Its worksheet warnings and diagnostic formatting belong to the excluded GREXCEL interface."
+    },
+    {
+      "evidence": [
         "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-notusedsurfaceconstruction-2f725c7f"
       ],
       "index": 580,
@@ -2316,6 +2409,13 @@
       ],
       "index": 582,
       "rationale": "This exact declaration is in the legacy pandas-based Excel/JSON debugger and report-format surface. The adapter/report API is excluded, but the underlying model validity constraints must still be demonstrated by domain and workflow tests."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-radiant-floor-supply-types-7cf1e57a"
+      ],
+      "index": 583,
+      "rationale": "DualRadiantFloor checks rows in the Excel supply-system sheet for conflicting floor assignments and reports their worksheet locations."
     },
     {
       "evidence": [
@@ -2347,6 +2447,34 @@
     },
     {
       "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-unreflectedsupplysystemcount-3907a6f6"
+      ],
+      "index": 588,
+      "rationale": "This worksheet warning points to rows whose equipment count the Excel converter cannot represent. Typed GRM equipment counts are checked independently."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-unreflectedsupplysystemcount-init-64b9ef78"
+      ],
+      "index": 589,
+      "rationale": "This worksheet warning points to rows whose equipment count the Excel converter cannot represent. Typed GRM equipment counts are checked independently."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-unreflectedsupplysystemcount-inspect-023818fe"
+      ],
+      "index": 590,
+      "rationale": "This worksheet warning points to rows whose equipment count the Excel converter cannot represent. Typed GRM equipment counts are checked independently."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-debug-excel-797a5c20"
+      ],
+      "index": 591,
+      "rationale": "The debug_excel entry point dispatches worksheet inspectors over pandas DataFrames read from an Excel workbook. Its worksheet warnings and diagnostic formatting belong to the excluded GREXCEL interface."
+    },
+    {
+      "evidence": [
         "upstream/main/scope-decisions.json#scope-src-epsimple-debug-py-debug-json-70fb7e6a"
       ],
       "index": 592,
@@ -2375,10 +2503,94 @@
     },
     {
       "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-utils-py-column-rename-dict-937761a9"
+      ],
+      "index": 596,
+      "rationale": "These worksheet headings, row offsets and column mappings translate Excel cells for the GREXCEL reader. GRM property names, profile data and model values remain in scope."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-utils-py-header-row-8e416fb2"
+      ],
+      "index": 598,
+      "rationale": "These worksheet headings, row offsets and column mappings translate Excel cells for the GREXCEL reader. GRM property names, profile data and model values remain in scope."
+    },
+    {
+      "evidence": [
         "upstream/main/scope-decisions.json#scope-src-epsimple-utils-py-id-prefix-28196274"
       ],
       "index": 599,
       "rationale": "The historical Python import/call or Excel adapter contract is outside the compiled Grasshopper product scope; its underlying engineering domains are reviewed under their own symbols."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-utils-py-max-surface-layers-d232815b"
+      ],
+      "index": 600,
+      "rationale": "The Excel converter uses these sheet column limits and Korean position-cell tokens to translate wall-layer rows. Construction order and U-values in a GRM remain in scope."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-utils-py-profile-rename-dict-b94fd326"
+      ],
+      "index": 601,
+      "rationale": "These worksheet headings, row offsets and column mappings translate Excel cells for the GREXCEL reader. GRM property names, profile data and model values remain in scope."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-utils-py-property-rename-dict-33818f02"
+      ],
+      "index": 602,
+      "rationale": "These worksheet headings, row offsets and column mappings translate Excel cells for the GREXCEL reader. GRM property names, profile data and model values remain in scope."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-utils-py-regulated-wall-after-layer-bfa35f0f"
+      ],
+      "index": 603,
+      "rationale": "The Excel converter uses these sheet column limits and Korean position-cell tokens to translate wall-layer rows. Construction order and U-values in a GRM remain in scope."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-utils-py-regulated-wall-innermost-b3aaca98"
+      ],
+      "index": 604,
+      "rationale": "The Excel converter uses these sheet column limits and Korean position-cell tokens to translate wall-layer rows. Construction order and U-values in a GRM remain in scope."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-utils-py-regulated-wall-not-referenced-deff927a"
+      ],
+      "index": 605,
+      "rationale": "The Excel converter uses these sheet column limits and Korean position-cell tokens to translate wall-layer rows. Construction order and U-values in a GRM remain in scope."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-utils-py-regulated-wall-outermost-efcccd14"
+      ],
+      "index": 606,
+      "rationale": "The Excel converter uses these sheet column limits and Korean position-cell tokens to translate wall-layer rows. Construction order and U-values in a GRM remain in scope."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-utils-py-valid-columns-6b89a71c"
+      ],
+      "index": 607,
+      "rationale": "These worksheet headings, row offsets and column mappings translate Excel cells for the GREXCEL reader. GRM property names, profile data and model values remain in scope."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-utils-py-check-modules-44907256"
+      ],
+      "index": 608,
+      "rationale": "This Python command-line helper imports named Python modules and interactively offers to install missing pip packages. The compiled Grasshopper products do not use that interpreter lifecycle."
+    },
+    {
+      "evidence": [
+        "upstream/main/scope-decisions.json#scope-src-epsimple-utils-py-excel2grjson-aed263fd"
+      ],
+      "index": 609,
+      "rationale": "This entry point reads GREXCEL worksheets and converts them into GRM JSON. The compiled product accepts GRM and its model and IDF semantics remain in scope."
     },
     {
       "evidence": [
@@ -2487,6 +2699,13 @@
     },
     {
       "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-data-interval-b53131cc"
+      ],
+      "index": 921,
+      "rationale": "The pinned Python DaySchedule data interval and live .NET intervals-per-hour constant are both exactly six."
+    },
+    {
+      "evidence": [
         "upstream/main/scope-decisions.json#scope-src-idragon-dragon-profile-py-dayschedule-delitem-554e0ab1"
       ],
       "index": 925,
@@ -2515,6 +2734,13 @@
     },
     {
       "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-average-55bc4967"
+      ],
+      "index": 945,
+      "rationale": "Pinned Python and live .NET DaySchedule averages match exactly for all eight finite typed oracle vectors, including compensated cancellation."
+    },
+    {
+      "evidence": [
         "upstream/main/scope-decisions.json#scope-src-idragon-dragon-profile-py-dayschedule-clear-f01a6272"
       ],
       "index": 946,
@@ -2529,6 +2755,27 @@
     },
     {
       "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-fixed-length-a353188f"
+      ],
+      "index": 954,
+      "rationale": "The pinned Python and live .NET fixed DaySchedule lengths are both exactly 144 samples."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-has-nonzero-8e7daa8f"
+      ],
+      "index": 958,
+      "rationale": "Pinned Python and live .NET DaySchedule nonzero-presence results match exactly for all eight finite typed oracle vectors."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-has-positive-84c867d2"
+      ],
+      "index": 959,
+      "rationale": "Pinned Python and live .NET DaySchedule positive-presence results match exactly for all eight finite typed oracle vectors."
+    },
+    {
+      "evidence": [
         "upstream/main/scope-decisions.json#scope-src-idragon-dragon-profile-py-dayschedule-insert-5f30e73e"
       ],
       "index": 960,
@@ -2536,10 +2783,66 @@
     },
     {
       "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-integral-cd574988"
+      ],
+      "index": 961,
+      "rationale": "Pinned Python and live .NET DaySchedule hour integrals match exactly for all eight finite typed oracle vectors, including compensated cancellation."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-is-constant-48c772e4"
+      ],
+      "index": 963,
+      "rationale": "Pinned Python and live .NET DaySchedule constant-state results match exactly for all eight finite typed oracle vectors."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-max-44f90344"
+      ],
+      "index": 970,
+      "rationale": "Pinned Python and live .NET DaySchedule maxima match exactly for all eight finite typed oracle vectors."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-min-ed9f11bd"
+      ],
+      "index": 971,
+      "rationale": "Pinned Python and live .NET DaySchedule minima match exactly for all eight finite typed oracle vectors."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-nonzero-hours-f4c71d3a"
+      ],
+      "index": 972,
+      "rationale": "Pinned Python and live .NET DaySchedule nonzero-hour totals match exactly for all eight finite typed oracle vectors."
+    },
+    {
+      "evidence": [
         "upstream/main/scope-decisions.json#scope-src-idragon-dragon-profile-py-dayschedule-pop-bf140edd"
       ],
       "index": 974,
       "rationale": "This method only rejects a Python list-style size mutation with AttributeError. No production caller invokes it, and mutable-container behavior is explicitly outside scope; fixed-length schedule values remain covered through constructors and writers."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-positive-average-630219d6"
+      ],
+      "index": 975,
+      "rationale": "Pinned Python and live .NET DaySchedule positive-value averages match exactly for all eight finite typed oracle vectors, including compensated cancellation."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-positive-hours-8408d1e0"
+      ],
+      "index": 976,
+      "rationale": "Pinned Python and live .NET DaySchedule positive-hour totals match exactly for all eight finite typed oracle vectors."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#profile-dayschedule-step-in-hours-8f0c0fc9"
+      ],
+      "index": 977,
+      "rationale": "The pinned Python and live .NET DaySchedule steps are both exactly one sixth of an hour."
     },
     {
       "evidence": [
@@ -2779,10 +3082,10 @@
   "schema": "dragons.upstream-compatibility-matrix.v1",
   "summary": {
     "classification_counts": {
-      "equivalent": 0,
-      "exception": 0,
-      "needs_reverification": 1137,
-      "out_of_scope": 204
+      "equivalent": 13,
+      "exception": 1,
+      "needs_reverification": 1094,
+      "out_of_scope": 233
     },
     "entry_count": 1341
   },

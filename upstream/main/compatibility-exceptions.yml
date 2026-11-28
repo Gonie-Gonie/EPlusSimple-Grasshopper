@@ -1,3 +1,15 @@
+- id: current-regulation-exterior-floor-average
+  upstream:
+    path: src/epsimple/core/model.py
+    symbol: GreenRetrofitModel.averaged_exteriorfloor_Uvalue
+    symbol_hash: sha256:0aca9657f9cef91998b9db0542eff940af872f3c5f641fce9c746b70c368c711
+  difference:
+    upstream: the average repeats the vintage construction check and calls get_U on the CurrentConstruction marker, raising AttributeError
+    dotnet: the average resolves a current-regulation floor with its current climate and regulated construction and includes it in the area-weighted result
+  effect:
+    model_summary: for the two-zone Seoul case with 15 square metres of current-regulation floor and 30 square metres of explicit floor, SimpleDragon returns 0.5081260051083152 W/(m2 K)
+    comparison: the explicit and vintage-regulation controls match the public Python property, and the current-regulation value is calculated independently from the pinned Python construction database
+  approval: owner-approved-native-current-regulation-floor-average
 - id: legacy-ashrae140-internal-source-material-severe
   upstream:
     path: null
