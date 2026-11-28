@@ -379,6 +379,8 @@ public sealed class AbsorptionChillerComponent : DragonComponent
 
 public sealed class BoilerComponent : DragonComponent
 {
+    protected override int? FirstAppendedInputIndex => 6;
+
     public BoilerComponent()
         : base(
             "Boiler",
@@ -447,6 +449,8 @@ public sealed class BoilerComponent : DragonComponent
 
 public sealed class DistrictHeatingComponent : DragonComponent
 {
+    protected override int? FirstAppendedInputIndex => 4;
+
     public DistrictHeatingComponent()
         : base(
             "District Energy",

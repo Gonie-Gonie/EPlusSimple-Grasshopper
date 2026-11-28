@@ -110,6 +110,8 @@ public sealed class ZoneComponent : DragonComponent
 
 public sealed class EnergyModelComponent : DragonComponent
 {
+    protected override int? FirstAppendedInputIndex => 5;
+
     public EnergyModelComponent()
         : base(
             "Energy Model",

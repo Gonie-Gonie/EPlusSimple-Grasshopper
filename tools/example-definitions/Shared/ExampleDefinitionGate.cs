@@ -723,13 +723,7 @@ internal static class ExampleDefinitionGate
         Require(File.Exists(path), "Grasshopper reported a save but the file is absent: " + path + ".");
     }
 
-    private static GH_Document Open(string path)
-    {
-        var reader = new GH_DocumentIO();
-        Require(reader.Open(path), "Grasshopper failed to open " + path + ".");
-        return reader.Document
-            ?? throw new InvalidOperationException("Grasshopper opened a document without content: " + path + ".");
-    }
+    private static GH_Document Open(string path) => CanonicalExamplePublisher.OpenDefinition(path);
 
     private static ExampleDefinitionResult Result(
         DefinitionSpec definition,

@@ -54,6 +54,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dragons.CompatibilityRunner
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dragons.ComponentCatalog", "tools\component-catalog\Dragons.ComponentCatalog.csproj", "{447C670C-D840-44DE-AAFA-B212E91C1E39}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dragons.YakInspectionHost", "tools\yak-inspection-host\Dragons.YakInspectionHost.csproj", "{6432F449-28FB-4E09-98D9-F6C49459C6C0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Dragons.PackageVerifier", "tools\package-verify\Dragons.PackageVerifier.csproj", "{528B2823-235C-4D86-8477-87286AC589BB}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -144,6 +148,14 @@ Global
 		{447C670C-D840-44DE-AAFA-B212E91C1E39}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{447C670C-D840-44DE-AAFA-B212E91C1E39}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{447C670C-D840-44DE-AAFA-B212E91C1E39}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6432F449-28FB-4E09-98D9-F6C49459C6C0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6432F449-28FB-4E09-98D9-F6C49459C6C0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6432F449-28FB-4E09-98D9-F6C49459C6C0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6432F449-28FB-4E09-98D9-F6C49459C6C0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{528B2823-235C-4D86-8477-87286AC589BB}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{528B2823-235C-4D86-8477-87286AC589BB}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{528B2823-235C-4D86-8477-87286AC589BB}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{528B2823-235C-4D86-8477-87286AC589BB}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -160,5 +172,7 @@ Global
 		{AE1B1BB1-11DA-4277-9320-7FD665F6B57B} = {A5DB67CF-CBD4-4955-8B8B-364553E0189A}
 		{9585626A-CD28-40BF-811E-1F892CF46579} = {99E9D322-CE32-45E7-8852-2416AC9530A9}
 		{447C670C-D840-44DE-AAFA-B212E91C1E39} = {99E9D322-CE32-45E7-8852-2416AC9530A9}
+		{6432F449-28FB-4E09-98D9-F6C49459C6C0} = {99E9D322-CE32-45E7-8852-2416AC9530A9}
+		{528B2823-235C-4D86-8477-87286AC589BB} = {99E9D322-CE32-45E7-8852-2416AC9530A9}
 	EndGlobalSection
 EndGlobal

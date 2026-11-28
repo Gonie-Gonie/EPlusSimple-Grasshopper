@@ -553,6 +553,8 @@ public sealed class CreateSimpleDragonZoneComponent : SimpleDragonComponent
 /// </summary>
 public sealed class CreateSimpleDragonModelComponent : SimpleDragonComponent
 {
+    protected override int? FirstAppendedInputIndex => 7;
+
     public CreateSimpleDragonModelComponent()
         : base(
             "SimpleDragon Model",

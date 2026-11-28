@@ -24,7 +24,7 @@ public static class GrrWriter
             Write(writer, result);
         }
 
-        return Encoding.UTF8.GetString(stream.ToArray()) + "\n";
+        return Encoding.UTF8.GetString(stream.ToArray()).Replace("\r\n", "\n") + "\n";
     }
 
     public static void WriteFile(

@@ -1969,7 +1969,7 @@ _This component has no inputs._
 | # | Input (nickname) | Wire type | Access | Optional | Default / choices | Description |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Name (`N`) | Text | Item | No | Default: `District Heating` | District-heating service name. |
-| 1 | Capacity (`Cap`) | Number | Item | Yes | — | Optional catalog capacity in watts. EnergyPlus sizes the district service from the connected loads. |
+| 1 | Capacity (`Cap`) | Number | Item | Yes | — | Optional catalog capacity in W. EnergyPlus sizes the district service from the connected loads. |
 | 2 | Hot Water Supply (`DHW`) | Boolean | Item | No | Default: `False` | Whether the service also supplies domestic hot water metadata. |
 | 3 | Service (`Type`) | Text | Item | No | Default: `DistrictHeating`; Choices: District Heating (`DistrictHeating`); District Cooling (`DistrictCooling`) | Purchased thermal energy. Choices: District Heating, District Cooling. |
 

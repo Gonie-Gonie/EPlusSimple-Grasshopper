@@ -1953,7 +1953,7 @@ internal static class AdvancedExampleDefinitions
                 document,
                 expectation.MonthlyLinePlotGuid,
                 0,
-                5,
+                7,
                 "default monthly fuel lines");
             RequireValidCurveOutput(
                 document,
@@ -3141,13 +3141,7 @@ internal static class AdvancedExampleDefinitions
         return Path.Combine(stagedExamples, fileName);
     }
 
-    private static GH_Document Open(string path)
-    {
-        var reader = new GH_DocumentIO();
-        Require(reader.Open(path), "Grasshopper failed to open " + path + ".");
-        return reader.Document
-            ?? throw new InvalidOperationException("Grasshopper opened a document without content: " + path + ".");
-    }
+    private static GH_Document Open(string path) => CanonicalExamplePublisher.OpenDefinition(path);
 
     private static string ComputeSha256(string path)
     {

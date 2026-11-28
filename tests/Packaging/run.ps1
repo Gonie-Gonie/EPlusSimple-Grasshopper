@@ -14,7 +14,8 @@ param(
     [Parameter(Mandatory = $true)]
     [string] $DotNetExecutable,
 
-    [string] $ReportPath
+    [string] $ReportPath,
+    [switch] $NoRestore
 )
 
 $ErrorActionPreference = 'Stop'
@@ -90,9 +91,13 @@ foreach ($generatedRoot in @($PackagesRoot, $StageRoot)) {
 Set-RepositoryBuildEnvironment -RepositoryRoot $repositoryRoot -DotNetExecutable $DotNetExecutable
 $project = Join-Path $repositoryRoot 'tools\package-verify\Dragons.PackageVerifier.csproj'
 $buildLog = Join-Path $repositoryRoot 'temp\packaging\logs\package-verifier-build.log'
+$buildArguments = @('build', $project, '--configuration', 'Release', '--nologo')
+if ($NoRestore) {
+    $buildArguments += '--no-restore'
+}
 Invoke-LoggedNativeCommand `
     -FilePath $DotNetExecutable `
-    -ArgumentList @('build', $project, '--configuration', 'Release', '--nologo') `
+    -ArgumentList $buildArguments `
     -LogPath $buildLog `
     -FailureMessage 'Package verifier build failed'
 

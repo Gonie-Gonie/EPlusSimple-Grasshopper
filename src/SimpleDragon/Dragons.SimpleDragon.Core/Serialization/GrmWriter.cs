@@ -25,7 +25,7 @@ public static class GrmWriter
             WriteModel(writer, model);
         }
 
-        return Encoding.UTF8.GetString(stream.ToArray());
+        return Encoding.UTF8.GetString(stream.ToArray()).Replace("\r\n", "\n");
     }
 
     public static void WriteFile(string path, GreenRetrofitModel model, bool indented = true)

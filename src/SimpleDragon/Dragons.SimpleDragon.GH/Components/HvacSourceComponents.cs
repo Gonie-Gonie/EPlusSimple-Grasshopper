@@ -240,6 +240,8 @@ public sealed class SimpleDragonAbsorptionChillerComponent : SimpleDragonHvacCom
 
 public sealed class SimpleDragonBoilerComponent : SimpleDragonHvacComponent
 {
+    protected override int? FirstAppendedInputIndex => 5;
+
     public SimpleDragonBoilerComponent()
         : base(
             "SimpleDragon Boiler",
@@ -306,6 +308,8 @@ public sealed class SimpleDragonBoilerComponent : SimpleDragonHvacComponent
 
 public sealed class SimpleDragonDistrictHeatingComponent : SimpleDragonHvacComponent
 {
+    protected override int? FirstAppendedInputIndex => 3;
+
     public SimpleDragonDistrictHeatingComponent()
         : base(
             "SimpleDragon District Energy",

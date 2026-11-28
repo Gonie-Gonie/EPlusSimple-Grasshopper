@@ -1,3 +1,4 @@
+using GH_IO.Serialization;
 using System.Collections;
 using System.Diagnostics.CodeAnalysis;
 using System.Reflection;
@@ -107,6 +108,32 @@ public sealed class HvacComponentContractTests
         "Param_String", "DragonZoneDefinitionParam", "Param_Number", "ChoiceStringParam",
         "DragonPhotovoltaicPanelParam", "DragonWindTurbineParam",
     };
+
+    [Theory]
+    [InlineData(true, "Water")]
+    [InlineData(false, "Steam")]
+    public void SavedBoilerRestoresExistingInputsAndDefaultsOnlyTheMissingFluid(bool legacy, string expectedFluid)
+    {
+        Assembly assembly = LoadPlugin();
+        var boiler = Component(assembly, "BoilerComponent");
+        Guid fuelPort = boiler.Params.Input[1].InstanceGuid;
+        var fluid = Assert.IsAssignableFrom<global::Grasshopper.Kernel.Parameters.Param_String>(boiler.Params.Input[6]);
+        fluid.PersistentData.Clear();
+        fluid.SetPersistentData(new GH_String("Steam"));
+        var archive = new GH_Archive();
+        var chunk = archive.CreateTopLevelNode("Component");
+        Assert.True(boiler.Write(chunk));
+        if (legacy)
+        {
+            chunk.RemoveChunk("param_input", 6);
+        }
+
+        var restored = Component(assembly, "BoilerComponent");
+        Assert.True(restored.Read((GH_IReader)chunk));
+        Assert.Equal(0, archive.MessageCount(false, true, true));
+        Assert.Equal(fuelPort, restored.Params.Input[1].InstanceGuid);
+        Assert.Equal(expectedFluid, PersistentDefault(restored.Params.Input[6]));
+    }
 
     [Theory]
     [InlineData("horizontal")]

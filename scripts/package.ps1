@@ -934,6 +934,7 @@ $reportPath = Join-Path $packagesRoot 'compatibility-report.json'
 & (Join-Path $repositoryRoot 'tests\Packaging\run.ps1') `
     -PackagesRoot $packagesRoot `
     -StageRoot $packageStageRoot `
+    -NoRestore:$NoRestore `
     -SpecPath $specPath `
     -DotNetExecutable $dotnet `
     -ReportPath $reportPath
@@ -945,6 +946,7 @@ Write-Checksums -Root $packagesRoot
 & (Join-Path $repositoryRoot 'tests\Packaging\run.ps1') `
     -PackagesRoot $packagesRoot `
     -StageRoot $packageStageRoot `
+    -NoRestore:$NoRestore `
     -SpecPath $specPath `
     -DotNetExecutable $dotnet
 if ($LASTEXITCODE -ne 0) {

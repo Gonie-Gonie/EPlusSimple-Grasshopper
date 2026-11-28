@@ -22,6 +22,8 @@ namespace Dragons.SimpleDragon.Grasshopper.Components;
     Justification = "Grasshopper owns component lifetime; removal cancels work and completion disposes the token source.")]
 public sealed class RunSimpleDragonComponent : SimpleDragonComponent
 {
+    protected override int? FirstAppendedInputIndex => 5;
+
     private const string GrrWriteFailureCode = "SD.GH.RUN_GRR_WRITE_FAILED";
     private static readonly char[] FailureCodeSeparators = { '_' };
     private static readonly Regex InvisibleDragonTermPattern = new(

@@ -1,3 +1,4 @@
+using GH_IO.Serialization;
 using System.Security.Cryptography;
 using System.Text;
 using Grasshopper.Kernel;
@@ -30,6 +31,30 @@ public abstract class DragonComponent : GH_Component
     }
 
     protected override Bitmap? Icon => PluginIcons.ForComponent(GetType());
+
+    protected virtual int? FirstAppendedInputIndex => null;
+
+    public override bool Read(GH_IReader reader)
+    {
+        // Earlier definitions store only the original inputs. Supply the new port's
+        // registered default while letting Grasshopper restore every existing wire.
+        if (FirstAppendedInputIndex is int first && reader is GH_IWriter writer
+            && reader.ChunkExists("param_input", first - 1))
+        {
+            int missing = Params.Input.Count;
+            while (missing > first && !reader.ChunkExists("param_input", missing - 1))
+            {
+                missing--;
+            }
+
+            for (int index = missing; index < Params.Input.Count; index++)
+            {
+                Params.Input[index].Write(writer.CreateChunk("param_input", index));
+            }
+        }
+
+        return base.Read(reader);
+    }
 
     protected sealed override void SolveInstance(IGH_DataAccess DA)
     {

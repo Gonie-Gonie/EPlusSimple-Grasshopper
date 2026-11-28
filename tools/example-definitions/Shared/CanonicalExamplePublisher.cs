@@ -1,4 +1,6 @@
 using System.Reflection;
+using GH_IO.Serialization;
+using Grasshopper.Kernel;
 
 namespace Dragons.ExampleDefinitions;
 
@@ -8,6 +10,30 @@ namespace Dragons.ExampleDefinitions;
 /// </summary>
 internal static class CanonicalExamplePublisher
 {
+    internal static GH_Document OpenDefinition(string path)
+    {
+        var archive = new GH_Archive();
+        using (var inspection = new GH_Document())
+        {
+            if (!archive.ReadFromFile(path)
+                || !archive.ExtractObject(inspection, "Definition")
+                || archive.MessageCount(false, true, true) > 0)
+            {
+                throw new InvalidDataException(
+                    $"Grasshopper could not deserialize '{path}'. "
+                    + string.Join(Environment.NewLine, archive.Messages.Select(message => message.Message)));
+            }
+        }
+
+        var reader = new GH_DocumentIO();
+        if (!reader.Open(path) || reader.Document is null)
+        {
+            throw new InvalidDataException($"Grasshopper could not open '{path}'.");
+        }
+
+        return reader.Document;
+    }
+
     internal static void ValidateGrasshopperIdentity(string path, string product)
     {
         string assemblyName = product switch
