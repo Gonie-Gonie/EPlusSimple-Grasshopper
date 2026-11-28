@@ -1,0 +1,256 @@
+{
+  "schema": "dragons.python-reference.imugi-append.v1",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "source_sha256": "sha256:51ae9a0d72d942ab59c8330411ba567da79f6429a791dbfddc6241109aac6044",
+  "symbols": {
+    "IDF.append": "sha256:76a5dc3bfc643024fd6eae23754a02c59860ca8f565941bf6cbace0eb6d452c4",
+    "IDF.read_idf": "sha256:c5e0a7d8afb29946596a238cba30d6a740ac6f493ab258c6ed8d22c19d53f82c",
+    "IdfObjectList.append": "sha256:6849042ede4f88fcbec68068d7c813519fcb6d69497f2d0e4beaa5b4275888df"
+  },
+  "cases": [
+    {
+      "kind": "Zone",
+      "route": "document",
+      "inputs": [
+        [
+          "Main",
+          0
+        ],
+        [
+          "Main",
+          30
+        ],
+        [
+          "MAIN",
+          60
+        ],
+        [
+          "Annex",
+          90
+        ]
+      ],
+      "idf": "Version,26.2;\nZone,Main,0;\nZone,Main,30;\nZone,MAIN,60;\nZone,Annex,90;\n",
+      "result": [
+        [
+          "Main",
+          0.0
+        ],
+        [
+          "MAIN",
+          60.0
+        ],
+        [
+          "Annex",
+          90.0
+        ]
+      ]
+    },
+    {
+      "kind": "Zone",
+      "route": "allow_duplicates",
+      "inputs": [
+        [
+          "Main",
+          0
+        ],
+        [
+          "Main",
+          30
+        ],
+        [
+          "MAIN",
+          60
+        ],
+        [
+          "Annex",
+          90
+        ]
+      ],
+      "idf": "Version,26.2;\nZone,Main,0;\nZone,Main,30;\nZone,MAIN,60;\nZone,Annex,90;\n",
+      "result": [
+        [
+          "Main",
+          0.0
+        ],
+        [
+          "Main",
+          30.0
+        ],
+        [
+          "MAIN",
+          60.0
+        ],
+        [
+          "Annex",
+          90.0
+        ]
+      ]
+    },
+    {
+      "kind": "Zone",
+      "route": "collection",
+      "inputs": [
+        [
+          "Main",
+          0
+        ],
+        [
+          "Main",
+          30
+        ],
+        [
+          "MAIN",
+          60
+        ],
+        [
+          "Annex",
+          90
+        ]
+      ],
+      "idf": "Version,26.2;\nZone,Main,0;\nZone,Main,30;\nZone,MAIN,60;\nZone,Annex,90;\n",
+      "result": [
+        [
+          "Main",
+          0.0
+        ],
+        [
+          "Main",
+          30.0
+        ],
+        [
+          "MAIN",
+          60.0
+        ],
+        [
+          "Annex",
+          90.0
+        ]
+      ]
+    },
+    {
+      "kind": "Zone",
+      "route": "parse",
+      "inputs": [
+        [
+          "Main",
+          0
+        ],
+        [
+          "Main",
+          30
+        ],
+        [
+          "MAIN",
+          60
+        ],
+        [
+          "Annex",
+          90
+        ]
+      ],
+      "idf": "Version,26.2;\nZone,Main,0;\nZone,Main,30;\nZone,MAIN,60;\nZone,Annex,90;\n",
+      "result": [
+        [
+          "Main",
+          0.0
+        ],
+        [
+          "Main",
+          30.0
+        ],
+        [
+          "MAIN",
+          60.0
+        ],
+        [
+          "Annex",
+          90.0
+        ]
+      ]
+    },
+    {
+      "kind": "Version",
+      "route": "document",
+      "inputs": [
+        [
+          "26.2"
+        ],
+        [
+          "26.2"
+        ]
+      ],
+      "idf": "Version,26.2;\nVersion,26.2;\n",
+      "result": [
+        [
+          "26.2"
+        ],
+        [
+          "26.2"
+        ]
+      ]
+    },
+    {
+      "kind": "Version",
+      "route": "allow_duplicates",
+      "inputs": [
+        [
+          "26.2"
+        ],
+        [
+          "26.2"
+        ]
+      ],
+      "idf": "Version,26.2;\nVersion,26.2;\n",
+      "result": [
+        [
+          "26.2"
+        ],
+        [
+          "26.2"
+        ]
+      ]
+    },
+    {
+      "kind": "Version",
+      "route": "collection",
+      "inputs": [
+        [
+          "26.2"
+        ],
+        [
+          "26.2"
+        ]
+      ],
+      "idf": "Version,26.2;\nVersion,26.2;\n",
+      "result": [
+        [
+          "26.2"
+        ],
+        [
+          "26.2"
+        ]
+      ]
+    },
+    {
+      "kind": "Version",
+      "route": "parse",
+      "inputs": [
+        [
+          "26.2"
+        ],
+        [
+          "26.2"
+        ]
+      ],
+      "idf": "Version,26.2;\nVersion,26.2;\n",
+      "result": [
+        [
+          "26.2"
+        ],
+        [
+          "26.2"
+        ]
+      ]
+    }
+  ]
+}

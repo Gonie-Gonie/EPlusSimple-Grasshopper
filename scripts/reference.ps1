@@ -687,18 +687,32 @@ else {
         -LogPath (Join-Path $logsRoot 'python-usage-profile-reference.log') `
         -FailureMessage 'Generating the Python usage-profile reference oracle failed'
 
-    $predicateGeneratorArguments = @(
-        '-S', '-P', '-B', '-X', 'utf8', $bootstrapPath,
-        '--dependency-root', $dependencyRoot,
-        '--upstream-source', $upstreamSource,
-        '--generator', (Join-Path $repositoryRoot 'tools\python-reference\generate_schedule_predicates_oracle.py'),
-        '--', '--repository-root', $repositoryRoot,
-        '--upstream-root', $UpstreamPath,
-        '--output', (Join-Path $outputRoot 'schedule-predicates-oracle.json.gz')
-    )
-    Invoke-LoggedNativeCommand -FilePath $pythonExecutable -ArgumentList $predicateGeneratorArguments `
-        -LogPath (Join-Path $logsRoot 'python-schedule-predicates.log') `
-        -FailureMessage 'Generating the schedule predicate oracle failed'
+    $moduleOracles = [ordered]@{
+        'generate_schedule_predicates_oracle.py' = 'schedule-predicates-oracle.json.gz'
+        'generate_current_shape_oracle.py' = 'shape-cases.json.gz'
+        'generate_profile_core_arithmetic.py' = 'profile-core-and-arithmetic.json.gz'
+        'generate_construction_cases.py' = 'construction-cases.json.gz'
+        'generate_schedule_type_cases.py' = 'schedule-type-cases.json'
+        'generate_main_hvac_enums.py' = 'hvac-enums-oracle.json'
+        'generate_main_hvac_appenders.py' = 'hvac-appender-runtime.json'
+        'generate_main_hvac_sources.py' = 'hvac-sources-oracle.json'
+        'generate_opaque_construction_cases.py' = 'opaque-construction-cases.json'
+        'generate_model_summary_cases.py' = 'model-summaries.json'
+        'generate_construction_idf_cases.py' = 'construction-idf-cases.json.gz'
+        'generate_current_usage_profile.py' = 'current-usage-profile.json.gz'
+    }
+    foreach ($generatorName in $moduleOracles.Keys) {
+        $moduleArguments = @(
+            '-S', '-P', '-B', '-X', 'utf8', $bootstrapPath,
+            '--dependency-root', $dependencyRoot, '--upstream-source', $upstreamSource,
+            '--generator', (Join-Path $repositoryRoot "tools\python-reference\$generatorName"),
+            '--', '--repository-root', $repositoryRoot, '--upstream-root', $UpstreamPath,
+            '--output', (Join-Path $outputRoot $moduleOracles[$generatorName])
+        )
+        Invoke-LoggedNativeCommand -FilePath $pythonExecutable -ArgumentList $moduleArguments `
+            -LogPath (Join-Path $logsRoot "$generatorName.log") `
+            -FailureMessage "Generating the $generatorName reference failed"
+    }
 
     $iddOraclePath = Join-Path $outputRoot "idd-$requiredEnergyPlusVersion.schema.json.gz"
     $iddGeneratorArguments = @(

@@ -716,6 +716,15 @@ public sealed class ZoneCoreOracleParityTests
         Assert.False(property.CanWrite);
     }
 
+    internal static string[] ObserveReviewedShape(int index, string caseId, string pythonHash)
+    {
+        Assert.Equal(Cases[index].CaseId, caseId);
+        Assert.Equal(Cases[index].FactsSha256, pythonHash);
+        NativeObservation observed = ObserveNativeCase(index);
+        Assert.Equal(ExpectedNativePins[index].FactsSha256, observed.FactsSha256);
+        return observed.Facts;
+    }
+
     private static NativeObservation ObserveNativeCase(int index) => index switch
     {
         0 => ObserveZ01(),

@@ -1,0 +1,992 @@
+{
+  "schema": "dragons.python-reference.imugi-schema.v1",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "source_sha256": "sha256:51ae9a0d72d942ab59c8330411ba567da79f6429a791dbfddc6241109aac6044",
+  "symbols": {
+    "IDD": "sha256:65e9c4b095425670926fcf777d41ee085410da90daf88ebdc524999b78bf15c2",
+    "IDD.__eq__": "sha256:5f45c58933a0f1a2444df3b2df5ac48d1521265b0b73f5902e9f30644f2d955c",
+    "IDD.__init__": "sha256:369f30e0e83a3ce8b91e87e703ef1c78ec5eb0c05dd96b6a27e3a5db851f6095",
+    "IDD.load": "sha256:3b6538ba505d18de08c5ff0ee5b2c49557f19e065cdea220fba5ed5643183144",
+    "IDD.read_idd": "sha256:fd1a522153474c9d2d6c588096e45881a5fefc6c68fd21793aceeffbcc913c6d",
+    "IDD.reference_map_cls": "sha256:1772eedce3236a508206b04d6cacb474b09446e346510798350b636738777b50",
+    "IDD.reference_map_obj": "sha256:9cf45886e630dd02f7a96ca3db1bf5eb1ea411487771944396cf6df09ed1cba1",
+    "IDD.referenced_map_obj": "sha256:ae43213f9ec6c540cdcaac73160055cff676abcc550bac3ba98edf453d327f88",
+    "IDD.required_objects": "sha256:3bdf9b9f1261b152ae1ba91e42e96844a2e5768922e4978f7048296247fcef2a",
+    "IDD.to_pickle": "sha256:78d65e39461eccc962e7389e5e0dccfa98f75268c225e280ecf3d02dc4e9581b",
+    "IDD.version": "sha256:648c3654122ab1f1e2bb8a23bcf79105c8067f09b687259cdec9bf9319f06dcc",
+    "IdfObject.__deepcopy__": "sha256:7f44238d88c569857ad983f96d99ec45f2e44711121899f6d49fd58cc7ae1311",
+    "IdfObjectLinkedDataFrame": "sha256:5fefc0a1b6f4e7a45f612e74790b52467dcd74cae2b82eabf0f969b09cf3f45d",
+    "IdfObjectLinkedDataFrame.__enter__": "sha256:1acea8858615b1b87101f96efaad5488c01bf4d73f56680adb684de75d47b30a",
+    "IdfObjectLinkedDataFrame.__exit__": "sha256:614722d10c842dca6eaa4c167e8b5396ea7ce61d724368606fa6659f30ff85b1",
+    "IdfObjectList.as_dataframe": "sha256:f575f9bb5a6c3c2627fb4aaa02f647a856dff5d1f015c98ffe33e51d78cef87d",
+    "IdfObjectList.clear": "sha256:1e39b04fd53393206dcf3de4abafb22913144913e6c35ff99bfd616331a033a8",
+    "IdfObjectList.pop": "sha256:fdc89b9bf56b0c2ef39ea7fb00ad3ac2bbf04072ba19c69b3075a14fed144ad3",
+    "IdfObjectList.to_dataframe": "sha256:f1420cc06dff91c04c5e822aceb6ca12c7ae028ac77bb94f406b86af866cdb3d",
+    "InvalidFieldValue": "sha256:73314d435f9b36d7d5b9e9904f7127db38fe6354c42217038b5242590d3749a9",
+    "InvalidParentManagement": "sha256:a3c45a4a197c1131f740fe8786f9c5196d33c0c7c340fb4c241b610d0280899d",
+    "StaticIndexedDict": "sha256:937fefab1f3fa522b414b860f89cb9017769a7663dd6fe73d12860301427f44c",
+    "StaticIndexedDict.__getitem__": "sha256:c84cef47bed071fab6ae9ce83de9226fc41c7cab2d9a10e48ae0bfa7afdacbea",
+    "StaticIndexedDict.__init__": "sha256:303db42cbe721b5b6a7bee1cd59b9961901974c1606f0e93b3e0332b98606ed1",
+    "StaticIndexedDict.__setitem__": "sha256:6a048e255b2328e1a87b74cd4fa82691cdd1da1eb99794b914f08dbdb45d5e85",
+    "StaticIndexedDict.allowed_keys": "sha256:45e68e36a94154a7f798f2d291da1a73cf207234157d29af32684db1ab69c66a",
+    "StaticIndexedDict.items": "sha256:ce753c48af155d1faca3ce572419ee7ddd19f4b2639c5de5a8310ce285af3e09",
+    "StaticIndexedDict.keys": "sha256:880aaf035f5baee6b6722fd235bd20e6c2d2e495ee8ed996b847df10971601fd",
+    "StaticIndexedDict.values": "sha256:7487511d15e9cbeaf8b55041b02c9ff3412cadc5046ddff1bd3045e0baf42bdf",
+    "VersionIdentificationError": "sha256:47e8a463cedd83dabab7fd8f7b8a62fc0316a44ad539be2473a60630c76bf5df"
+  },
+  "idd": "!IDD_Version 26.2.0\n\\group Example\nControl:Example,\n  \\memo Control definition.\n  \\memo Second note.\n  \\unique-object\n  \\required-object\n  \\min-fields 2\n  \\obsolete Use New:Control\n  \\extensible:1\n  \\begin-extensible N1\n  \\format vertices\n  \\reference-class-name Controls\n  A1, \\field Name\n      \\type choice\n      \\note First note.\n      \\note Second note.\n      \\key On\n      \\key Off\n      \\required-field\n      \\retaincase\n      \\external-list NamedControls\n      \\reference ControlNames\n      \\reference-class-name ControlClasses\n      \\default On\n  N1; \\field Flow\n      \\type real\n      \\begin-extensible\n      \\minimum> 0\n      \\maximum< 10\n      \\default 1.25\n      \\units m3/s\n      \\ip-units ft3/s\n      \\autosizable\n      \\autocalculatable\n      \\deprecated\n\nConsumer:Example,\n  \\min-fields 1\n  \\extensible:1\n  \\format singleLine\n  A1, \\field Control\n      \\type object-list\n      \\object-list ControlNames\n  N1; \\field Value\n      \\type integer\n      \\unitsBasedOnField A1\n      \\minimum -2\n      \\maximum 2\n      \\begin-extensible\n",
+  "version": [
+    26,
+    2,
+    0
+  ],
+  "names": [
+    "Control:Example",
+    "Consumer:Example"
+  ],
+  "required_objects": [
+    "Control:Example"
+  ],
+  "reference_map_obj": {
+    "ControlNames": [
+      {
+        "object": "Control:Example",
+        "field": "Name"
+      }
+    ]
+  },
+  "reference_map_cls": {
+    "ControlClasses": [
+      "Control:Example"
+    ]
+  },
+  "referenced_map_obj": {
+    "error": "AttributeError",
+    "property": "_IDD__referenced_map_obj"
+  },
+  "cache": {
+    "names": [
+      "Control:Example",
+      "Consumer:Example"
+    ],
+    "versions": [
+      26,
+      2,
+      0
+    ],
+    "same_cached_object": true
+  },
+  "indexed": {
+    "keys": [
+      "Alpha",
+      "Beta"
+    ],
+    "values_before": [
+      "one",
+      "two"
+    ],
+    "items_before": [
+      [
+        "Alpha",
+        "one"
+      ],
+      [
+        "Beta",
+        "two"
+      ]
+    ],
+    "items_after": [
+      [
+        "Alpha",
+        "updated"
+      ],
+      [
+        "Beta",
+        "two"
+      ]
+    ],
+    "read_values": [
+      "one",
+      "two",
+      "two",
+      "one"
+    ],
+    "allowed_keys": [
+      "Alpha",
+      "Beta"
+    ]
+  },
+  "errors": {
+    "InvalidFieldValue": {
+      "type": "InvalidFieldValue",
+      "message": "'Maybe' is not a valid choice for the field 'Mode' in 'Mode'.\\n- available choices are: ['On', 'Off']"
+    },
+    "InvalidParentManagement": {
+      "type": "InvalidParentManagement",
+      "message": "Cannot set the parent as None for an IdfObject which do not have a parent already"
+    },
+    "VersionIdentificationError": {
+      "type": "VersionIdentificationError",
+      "message": "Cannot find EnergyPlus version as the format 'IDD_Version x.x.x' in the idd text"
+    }
+  },
+  "excluded_protocols": {
+    "IDD.__eq__": {
+      "different_versions_same_fields": true,
+      "different_fields": false
+    },
+    "IdfObject.__deepcopy__": {
+      "independent": true,
+      "has_parent": false
+    },
+    "IdfObjectList.to_dataframe": {
+      "names": [
+        "Main",
+        "Annex"
+      ],
+      "type": "DataFrame"
+    },
+    "IdfObjectList.as_dataframe": {
+      "type": "IdfObjectLinkedDataFrame",
+      "is_linked": true
+    },
+    "IdfObjectLinkedDataFrame": {
+      "type": "IdfObjectLinkedDataFrame",
+      "columns": [
+        "Name",
+        "North Axis",
+        "Terrain",
+        "Loads Convergence Tolerance Value",
+        "Temperature Convergence Tolerance Value",
+        "Solar Distribution",
+        "Maximum Number of Warmup Days",
+        "Minimum Number of Warmup Days",
+        "Construction Assignment Set Name"
+      ]
+    },
+    "IdfObjectLinkedDataFrame.__enter__": {
+      "identity": true,
+      "original_names_during_edit": [
+        "Main",
+        "Annex"
+      ]
+    },
+    "IdfObjectLinkedDataFrame.__exit__": {
+      "names_after_exit": [
+        "NONE",
+        "NONE"
+      ]
+    },
+    "IdfObjectList.pop": {
+      "name": "Annex",
+      "has_parent": false
+    },
+    "IdfObjectList.clear": {
+      "retained_external_list": 2,
+      "new_document_list": 0
+    }
+  },
+  "scenarios": {
+    "imugi-idd-schema-static-core.a-exception-types": {
+      "symbols": [
+        "InvalidFieldValue",
+        "InvalidParentManagement",
+        "VersionIdentificationError"
+      ],
+      "python": {
+        "classes": {
+          "InvalidFieldValue": {
+            "class_shape": {
+              "abstract": false,
+              "abstract_methods": [],
+              "bases": [
+                "Exception"
+              ],
+              "mro": [
+                "InvalidFieldValue",
+                "Exception",
+                "BaseException",
+                "object"
+              ],
+              "signature": {
+                "message": "no signature found for builtin type <class 'idragon.imugi.InvalidFieldValue'>",
+                "outcome": "unavailable",
+                "type": "ValueError"
+              }
+            },
+            "module": "idragon.imugi",
+            "subclass_exception": true
+          },
+          "InvalidParentManagement": {
+            "class_shape": {
+              "abstract": false,
+              "abstract_methods": [],
+              "bases": [
+                "Exception"
+              ],
+              "mro": [
+                "InvalidParentManagement",
+                "Exception",
+                "BaseException",
+                "object"
+              ],
+              "signature": {
+                "message": "no signature found for builtin type <class 'idragon.imugi.InvalidParentManagement'>",
+                "outcome": "unavailable",
+                "type": "ValueError"
+              }
+            },
+            "module": "idragon.imugi",
+            "subclass_exception": true
+          },
+          "VersionIdentificationError": {
+            "class_shape": {
+              "abstract": false,
+              "abstract_methods": [],
+              "bases": [
+                "Exception"
+              ],
+              "mro": [
+                "VersionIdentificationError",
+                "Exception",
+                "BaseException",
+                "object"
+              ],
+              "signature": {
+                "message": "no signature found for builtin type <class 'idragon.imugi.VersionIdentificationError'>",
+                "outcome": "unavailable",
+                "type": "ValueError"
+              }
+            },
+            "module": "idragon.imugi",
+            "subclass_exception": true
+          }
+        },
+        "raised": {
+          "InvalidFieldValue": {
+            "args": [
+              "probe",
+              "7"
+            ],
+            "message": "('probe', 7)",
+            "outcome": "raised",
+            "type": "InvalidFieldValue"
+          },
+          "InvalidParentManagement": {
+            "args": [
+              "probe",
+              "7"
+            ],
+            "message": "('probe', 7)",
+            "outcome": "raised",
+            "type": "InvalidParentManagement"
+          },
+          "VersionIdentificationError": {
+            "args": [
+              "probe",
+              "7"
+            ],
+            "message": "('probe', 7)",
+            "outcome": "raised",
+            "type": "VersionIdentificationError"
+          }
+        },
+        "types_are_distinct": true
+      }
+    },
+    "imugi-idd-schema-static-core.b-static-construction": {
+      "symbols": [
+        "StaticIndexedDict",
+        "StaticIndexedDict.__init__",
+        "StaticIndexedDict.allowed_keys"
+      ],
+      "python": {
+        "allowed_keys_after_source_mutation": {
+          "items": [
+            {
+              "kind": "str",
+              "value": "Alpha"
+            },
+            {
+              "kind": "str",
+              "value": "Beta"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "allowed_keys_identity_preserved": false,
+        "allowed_keys_property_assignment": {
+          "args": [
+            "property 'allowed_keys' of 'StaticIndexedDict' object has no setter"
+          ],
+          "message": "property 'allowed_keys' of 'StaticIndexedDict' object has no setter",
+          "outcome": "raised",
+          "type": "AttributeError"
+        },
+        "class_shape": {
+          "abstract": false,
+          "abstract_methods": [],
+          "bases": [
+            "UserDict"
+          ],
+          "mro": [
+            "StaticIndexedDict",
+            "UserDict",
+            "MutableMapping",
+            "Mapping",
+            "Collection",
+            "Sized",
+            "Iterable",
+            "Container",
+            "object"
+          ],
+          "signature": "(*args, allowed_keys: 'list | tuple' = (), **kwargs) -> 'None'"
+        },
+        "constructor_signature": "(self, *args, allowed_keys: 'list | tuple' = (), **kwargs) -> 'None'",
+        "initial_items": {
+          "items": [
+            {
+              "items": [
+                {
+                  "kind": "str",
+                  "value": "Alpha"
+                },
+                {
+                  "kind": "int",
+                  "value": "1"
+                }
+              ],
+              "kind": "tuple"
+            },
+            {
+              "items": [
+                {
+                  "kind": "str",
+                  "value": "Beta"
+                },
+                {
+                  "kind": "int",
+                  "value": "2"
+                }
+              ],
+              "kind": "tuple"
+            }
+          ],
+          "kind": "list"
+        },
+        "initial_unallowed_key": {
+          "args": [
+            "Cannot add not-allowed keys 'Gamma' for <class 'idragon.imugi.StaticIndexedDict'>"
+          ],
+          "message": "\"Cannot add not-allowed keys 'Gamma' for <class 'idragon.imugi.StaticIndexedDict'>\"",
+          "outcome": "raised",
+          "type": "KeyError"
+        },
+        "non_string_allowed_key": {
+          "args": [
+            "'int' object has no attribute 'lower'"
+          ],
+          "message": "'int' object has no attribute 'lower'",
+          "outcome": "raised",
+          "type": "AttributeError"
+        }
+      }
+    },
+    "imugi-idd-schema-static-core.c-static-index-read": {
+      "symbols": [
+        "StaticIndexedDict.__getitem__"
+      ],
+      "python": {
+        "bool_index": {
+          "kind": "int",
+          "value": "2"
+        },
+        "case_insensitive": {
+          "kind": "int",
+          "value": "1"
+        },
+        "first_integer": {
+          "kind": "int",
+          "value": "1"
+        },
+        "index_at_count": {
+          "args": [
+            "<class 'idragon.imugi.StaticIndexedDict'> index out of range (2)"
+          ],
+          "message": "<class 'idragon.imugi.StaticIndexedDict'> index out of range (2)",
+          "outcome": "raised",
+          "type": "IndexError"
+        },
+        "missing_string": {
+          "args": [
+            "Missing"
+          ],
+          "message": "'Missing'",
+          "outcome": "raised",
+          "type": "KeyError"
+        },
+        "negative_integer": {
+          "kind": "int",
+          "value": "2"
+        },
+        "too_negative_integer": {
+          "args": [
+            "list index out of range"
+          ],
+          "message": "list index out of range",
+          "outcome": "raised",
+          "type": "IndexError"
+        },
+        "unsupported_key_type": {
+          "args": [
+            "Key for '<class 'idragon.imugi.StaticIndexedDict'>' instance must be an integer or a string"
+          ],
+          "message": "Key for '<class 'idragon.imugi.StaticIndexedDict'>' instance must be an integer or a string",
+          "outcome": "raised",
+          "type": "TypeError"
+        }
+      }
+    },
+    "imugi-idd-schema-static-core.d-static-index-write": {
+      "symbols": [
+        "StaticIndexedDict.__setitem__"
+      ],
+      "python": {
+        "after_case_insensitive_write": {
+          "items": [
+            {
+              "items": [
+                {
+                  "kind": "str",
+                  "value": "Alpha"
+                },
+                {
+                  "kind": "int",
+                  "value": "10"
+                }
+              ],
+              "kind": "tuple"
+            },
+            {
+              "items": [
+                {
+                  "kind": "str",
+                  "value": "Beta"
+                },
+                {
+                  "kind": "int",
+                  "value": "2"
+                }
+              ],
+              "kind": "tuple"
+            }
+          ],
+          "kind": "list"
+        },
+        "after_negative_integer_write": {
+          "items": [
+            {
+              "items": [
+                {
+                  "kind": "str",
+                  "value": "Alpha"
+                },
+                {
+                  "kind": "int",
+                  "value": "10"
+                }
+              ],
+              "kind": "tuple"
+            },
+            {
+              "items": [
+                {
+                  "kind": "str",
+                  "value": "Beta"
+                },
+                {
+                  "kind": "int",
+                  "value": "20"
+                }
+              ],
+              "kind": "tuple"
+            }
+          ],
+          "kind": "list"
+        },
+        "index_at_count": {
+          "args": [
+            "<class 'idragon.imugi.StaticIndexedDict'> index out of range (2)"
+          ],
+          "message": "<class 'idragon.imugi.StaticIndexedDict'> index out of range (2)",
+          "outcome": "raised",
+          "type": "IndexError"
+        },
+        "new_key_rejected": {
+          "args": [
+            "Cannot add not-allowed keys 'Gamma' for <class 'idragon.imugi.StaticIndexedDict'>"
+          ],
+          "message": "\"Cannot add not-allowed keys 'Gamma' for <class 'idragon.imugi.StaticIndexedDict'>\"",
+          "outcome": "raised",
+          "type": "KeyError"
+        },
+        "unsupported_key_type": {
+          "args": [
+            "Key for '<class 'idragon.imugi.StaticIndexedDict'>' instance must be an integer or a string"
+          ],
+          "message": "Key for '<class 'idragon.imugi.StaticIndexedDict'>' instance must be an integer or a string",
+          "outcome": "raised",
+          "type": "TypeError"
+        }
+      }
+    },
+    "imugi-idd-schema-static-core.e-static-views": {
+      "symbols": [
+        "StaticIndexedDict.items",
+        "StaticIndexedDict.keys",
+        "StaticIndexedDict.values"
+      ],
+      "python": {
+        "after_value_update": {
+          "items": {
+            "items": [
+              {
+                "items": [
+                  {
+                    "kind": "str",
+                    "value": "Alpha"
+                  },
+                  {
+                    "kind": "int",
+                    "value": "99"
+                  }
+                ],
+                "kind": "tuple"
+              },
+              {
+                "items": [
+                  {
+                    "kind": "str",
+                    "value": "Beta"
+                  },
+                  {
+                    "kind": "int",
+                    "value": "2"
+                  }
+                ],
+                "kind": "tuple"
+              }
+            ],
+            "kind": "list"
+          },
+          "keys": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Alpha"
+              },
+              {
+                "kind": "str",
+                "value": "Beta"
+              }
+            ],
+            "kind": "list"
+          },
+          "values": {
+            "items": [
+              {
+                "kind": "int",
+                "value": "99"
+              },
+              {
+                "kind": "int",
+                "value": "2"
+              }
+            ],
+            "kind": "list"
+          }
+        },
+        "before_value_update": {
+          "items": {
+            "items": [
+              {
+                "items": [
+                  {
+                    "kind": "str",
+                    "value": "Alpha"
+                  },
+                  {
+                    "kind": "int",
+                    "value": "1"
+                  }
+                ],
+                "kind": "tuple"
+              },
+              {
+                "items": [
+                  {
+                    "kind": "str",
+                    "value": "Beta"
+                  },
+                  {
+                    "kind": "int",
+                    "value": "2"
+                  }
+                ],
+                "kind": "tuple"
+              }
+            ],
+            "kind": "list"
+          },
+          "keys": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Alpha"
+              },
+              {
+                "kind": "str",
+                "value": "Beta"
+              }
+            ],
+            "kind": "list"
+          },
+          "values": {
+            "items": [
+              {
+                "kind": "int",
+                "value": "1"
+              },
+              {
+                "kind": "int",
+                "value": "2"
+              }
+            ],
+            "kind": "list"
+          }
+        },
+        "view_types": {
+          "items": "dict_items",
+          "keys": "dict_keys",
+          "values": "dict_values"
+        }
+      }
+    },
+    "imugi-idd-schema-static-core.f-idd-construction-and-maps": {
+      "symbols": [
+        "IDD",
+        "IDD.__init__",
+        "IDD.reference_map_cls",
+        "IDD.reference_map_obj",
+        "IDD.referenced_map_obj",
+        "IDD.required_objects",
+        "IDD.version"
+      ],
+      "python": {
+        "case_insensitive_object_lookup": true,
+        "class_shape": {
+          "abstract": false,
+          "abstract_methods": [],
+          "bases": [
+            "StaticIndexedDict"
+          ],
+          "mro": [
+            "IDD",
+            "StaticIndexedDict",
+            "UserDict",
+            "MutableMapping",
+            "Mapping",
+            "Collection",
+            "Sized",
+            "Iterable",
+            "Container",
+            "object"
+          ],
+          "signature": "(version: 'Version', *args: 'tuple[IddObject]')"
+        },
+        "constructor_signature": "(self, version: 'Version', *args: 'tuple[IddObject]')",
+        "duplicate_object_resolution": {
+          "allowed_keys": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Source:Object"
+              },
+              {
+                "kind": "str",
+                "value": "Source:Object"
+              }
+            ],
+            "kind": "tuple"
+          },
+          "count": 1,
+          "stored_second_identity": true
+        },
+        "integer_object_lookup": true,
+        "reference_map_cls": {
+          "items": [
+            {
+              "key": {
+                "kind": "str",
+                "value": "SourceClasses"
+              },
+              "value": {
+                "items": [
+                  {
+                    "kind": "str",
+                    "value": "Source:Object"
+                  }
+                ],
+                "kind": "list"
+              }
+            }
+          ],
+          "kind": "dict"
+        },
+        "reference_map_obj": {
+          "items": [
+            {
+              "key": {
+                "kind": "str",
+                "value": "NameReferences"
+              },
+              "value": {
+                "items": [
+                  {
+                    "items": [
+                      {
+                        "key": {
+                          "kind": "str",
+                          "value": "object"
+                        },
+                        "value": {
+                          "kind": "str",
+                          "value": "Source:Object"
+                        }
+                      },
+                      {
+                        "key": {
+                          "kind": "str",
+                          "value": "field"
+                        },
+                        "value": {
+                          "kind": "str",
+                          "value": "Name"
+                        }
+                      }
+                    ],
+                    "kind": "dict"
+                  }
+                ],
+                "kind": "list"
+              }
+            }
+          ],
+          "kind": "dict"
+        },
+        "referenceable_side_effect": {
+          "items": [
+            {
+              "items": [
+                {
+                  "key": {
+                    "kind": "str",
+                    "value": "object"
+                  },
+                  "value": {
+                    "kind": "str",
+                    "value": "Target:Object"
+                  }
+                },
+                {
+                  "key": {
+                    "kind": "str",
+                    "value": "field"
+                  },
+                  "value": {
+                    "kind": "str",
+                    "value": "Source Name"
+                  }
+                }
+              ],
+              "kind": "dict"
+            }
+          ],
+          "kind": "list"
+        },
+        "referenced_map_obj": {
+          "args": [
+            "'IDD' object has no attribute '_IDD__referenced_map_obj'"
+          ],
+          "message": "'IDD' object has no attribute '_IDD__referenced_map_obj'",
+          "outcome": "raised",
+          "type": "AttributeError"
+        },
+        "required_objects": {
+          "items": [
+            {
+              "kind": "str",
+              "value": "Source:Object"
+            }
+          ],
+          "kind": "list"
+        },
+        "version": {
+          "components": {
+            "items": [
+              {
+                "kind": "int",
+                "value": "24"
+              },
+              {
+                "kind": "int",
+                "value": "2"
+              },
+              {
+                "kind": "int",
+                "value": "0"
+              }
+            ],
+            "kind": "tuple"
+          },
+          "formatted_dot": "24.2.0",
+          "type": "Version"
+        },
+        "wrong_object_type": {
+          "args": [
+            "'str' object has no attribute 'name'"
+          ],
+          "message": "'str' object has no attribute 'name'",
+          "outcome": "raised",
+          "type": "AttributeError"
+        }
+      }
+    },
+    "imugi-idd-schema-static-core.g-idd-read": {
+      "symbols": [
+        "IDD.read_idd"
+      ],
+      "python": {
+        "invalid_version_marker": {
+          "args": [
+            "Cannot find EnergyPlus version as the format 'IDD_Version x.x.x' in the idd text"
+          ],
+          "message": "Cannot find EnergyPlus version as the format 'IDD_Version x.x.x' in the idd text",
+          "outcome": "raised",
+          "type": "VersionIdentificationError"
+        },
+        "parsed": {
+          "field_count": 1,
+          "field_default": {
+            "hex": "0x1.8333333333333p+4",
+            "kind": "float",
+            "repr": "24.2"
+          },
+          "field_name": "Version Identifier",
+          "field_required": true,
+          "object_count": 1,
+          "object_name": "Version",
+          "required_objects": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Version"
+              }
+            ],
+            "kind": "list"
+          },
+          "version": {
+            "items": [
+              {
+                "kind": "int",
+                "value": "24"
+              },
+              {
+                "kind": "int",
+                "value": "2"
+              },
+              {
+                "kind": "int",
+                "value": "0"
+              }
+            ],
+            "kind": "tuple"
+          }
+        },
+        "signature": "(filepath: 'str', *, verbose: 'bool' = False) -> 'IDD'"
+      }
+    },
+    "imugi-idd-schema-static-core.h-idd-cache-roundtrip": {
+      "symbols": [
+        "IDD.load",
+        "IDD.to_pickle"
+      ],
+      "python": {
+        "cache_keys": {
+          "items": [
+            {
+              "items": [
+                {
+                  "kind": "int",
+                  "value": "24"
+                },
+                {
+                  "kind": "int",
+                  "value": "2"
+                },
+                {
+                  "kind": "int",
+                  "value": "0"
+                }
+              ],
+              "kind": "tuple"
+            }
+          ],
+          "kind": "list"
+        },
+        "cached_identity": true,
+        "file_bytes": 1685,
+        "file_name": "idd_V24-2-0.pkl",
+        "file_sha256": "sha256:0e4d7b54fa6aa4b98fc270a44e93d9942cabaf1d76f54136e75b25e769ef0516",
+        "loaded_object_names": {
+          "items": [
+            {
+              "kind": "str",
+              "value": "Source:Object"
+            },
+            {
+              "kind": "str",
+              "value": "Target:Object"
+            }
+          ],
+          "kind": "list"
+        },
+        "loaded_type": "IDD",
+        "loaded_version": {
+          "items": [
+            {
+              "kind": "int",
+              "value": "24"
+            },
+            {
+              "kind": "int",
+              "value": "2"
+            },
+            {
+              "kind": "int",
+              "value": "0"
+            }
+          ],
+          "kind": "tuple"
+        },
+        "roundtrip_is_distinct_instance": true,
+        "to_pickle_signature": {
+          "default_binding": "idragon.constants.Directory.IDD_DIR",
+          "default_type": "WindowsPath",
+          "signature": "(self, save_dir: 'str' = <Directory.IDD_DIR>) -> 'None'"
+        },
+        "load_signature": "(version: 'Version | str | list | tuple') -> 'IDD'"
+      }
+    }
+  }
+}

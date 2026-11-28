@@ -864,7 +864,7 @@ public sealed class ConstantsMetadataOracleParityTests
         return new RuntimePair(first, second);
     }
 
-    private static async Task<EnergyPlusRuntimeLayout> CreateRuntimeAsync(string root)
+    internal static async Task<EnergyPlusRuntimeLayout> CreateRuntimeAsync(string root)
     {
         Directory.CreateDirectory(root);
         string energyPlus = WriteRuntimeFile(root, "energyplus.exe", "constants-metadata-energyplus");

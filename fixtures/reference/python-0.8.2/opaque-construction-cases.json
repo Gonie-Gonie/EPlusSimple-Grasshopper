@@ -1,0 +1,1186 @@
+{
+  "cases": [
+    {
+      "id": "material-state-standard",
+      "inputs": {
+        "values": [
+          0.42,
+          810,
+          900,
+          0.8,
+          0.45,
+          0.63
+        ]
+      },
+      "python": {
+        "values": [
+          "3fdae147ae147ae1",
+          "4089500000000000",
+          "408c200000000000",
+          "3fe999999999999a",
+          "3fdccccccccccccd",
+          "3fe428f5c28f5c29"
+        ]
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.conductivity",
+        "Material.density",
+        "Material.specific_heat",
+        "Material.thermal_absorptance",
+        "Material.solar_absorptance",
+        "Material.visible_absorptance"
+      ]
+    },
+    {
+      "id": "material-state-bounds",
+      "inputs": {
+        "values": [
+          0.06,
+          500,
+          100,
+          0,
+          1,
+          0
+        ]
+      },
+      "python": {
+        "values": [
+          "3faeb851eb851eb8",
+          "407f400000000000",
+          "4059000000000000",
+          "0000000000000000",
+          "3ff0000000000000",
+          "0000000000000000"
+        ]
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.conductivity",
+        "Material.density",
+        "Material.specific_heat",
+        "Material.thermal_absorptance",
+        "Material.solar_absorptance",
+        "Material.visible_absorptance"
+      ]
+    },
+    {
+      "id": "material-conductivity-0000000000000000",
+      "inputs": {
+        "bits": "0000000000000000",
+        "property": 0
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.conductivity"
+      ]
+    },
+    {
+      "id": "material-conductivity-bff0000000000000",
+      "inputs": {
+        "bits": "bff0000000000000",
+        "property": 0
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.conductivity"
+      ]
+    },
+    {
+      "id": "material-conductivity-0000000000000001",
+      "inputs": {
+        "bits": "0000000000000001",
+        "property": 0
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.conductivity"
+      ]
+    },
+    {
+      "id": "material-conductivity-3ff0000000000000",
+      "inputs": {
+        "bits": "3ff0000000000000",
+        "property": 0
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.conductivity"
+      ]
+    },
+    {
+      "id": "material-conductivity-7ff8000000000000",
+      "inputs": {
+        "bits": "7ff8000000000000",
+        "property": 0
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.conductivity"
+      ]
+    },
+    {
+      "id": "material-conductivity-7ff0000000000000",
+      "inputs": {
+        "bits": "7ff0000000000000",
+        "property": 0
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.conductivity"
+      ]
+    },
+    {
+      "id": "material-conductivity-fff0000000000000",
+      "inputs": {
+        "bits": "fff0000000000000",
+        "property": 0
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.conductivity"
+      ]
+    },
+    {
+      "id": "material-density-0000000000000000",
+      "inputs": {
+        "bits": "0000000000000000",
+        "property": 1
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.density"
+      ]
+    },
+    {
+      "id": "material-density-bff0000000000000",
+      "inputs": {
+        "bits": "bff0000000000000",
+        "property": 1
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.density"
+      ]
+    },
+    {
+      "id": "material-density-0000000000000001",
+      "inputs": {
+        "bits": "0000000000000001",
+        "property": 1
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.density"
+      ]
+    },
+    {
+      "id": "material-density-3ff0000000000000",
+      "inputs": {
+        "bits": "3ff0000000000000",
+        "property": 1
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.density"
+      ]
+    },
+    {
+      "id": "material-density-7ff8000000000000",
+      "inputs": {
+        "bits": "7ff8000000000000",
+        "property": 1
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.density"
+      ]
+    },
+    {
+      "id": "material-density-7ff0000000000000",
+      "inputs": {
+        "bits": "7ff0000000000000",
+        "property": 1
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.density"
+      ]
+    },
+    {
+      "id": "material-density-fff0000000000000",
+      "inputs": {
+        "bits": "fff0000000000000",
+        "property": 1
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.density"
+      ]
+    },
+    {
+      "id": "material-specific_heat-4058c00000000000",
+      "inputs": {
+        "bits": "4058c00000000000",
+        "property": 2
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.specific_heat"
+      ]
+    },
+    {
+      "id": "material-specific_heat-4059000000000000",
+      "inputs": {
+        "bits": "4059000000000000",
+        "property": 2
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.specific_heat"
+      ]
+    },
+    {
+      "id": "material-specific_heat-4059400000000000",
+      "inputs": {
+        "bits": "4059400000000000",
+        "property": 2
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.specific_heat"
+      ]
+    },
+    {
+      "id": "material-specific_heat-7ff8000000000000",
+      "inputs": {
+        "bits": "7ff8000000000000",
+        "property": 2
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.specific_heat"
+      ]
+    },
+    {
+      "id": "material-specific_heat-7ff0000000000000",
+      "inputs": {
+        "bits": "7ff0000000000000",
+        "property": 2
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.specific_heat"
+      ]
+    },
+    {
+      "id": "material-specific_heat-fff0000000000000",
+      "inputs": {
+        "bits": "fff0000000000000",
+        "property": 2
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.specific_heat"
+      ]
+    },
+    {
+      "id": "material-thermal_absorptance-bf847ae147ae147b",
+      "inputs": {
+        "bits": "bf847ae147ae147b",
+        "property": 3
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.thermal_absorptance"
+      ]
+    },
+    {
+      "id": "material-thermal_absorptance-0000000000000000",
+      "inputs": {
+        "bits": "0000000000000000",
+        "property": 3
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.thermal_absorptance"
+      ]
+    },
+    {
+      "id": "material-thermal_absorptance-3fe0000000000000",
+      "inputs": {
+        "bits": "3fe0000000000000",
+        "property": 3
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.thermal_absorptance"
+      ]
+    },
+    {
+      "id": "material-thermal_absorptance-3ff0000000000000",
+      "inputs": {
+        "bits": "3ff0000000000000",
+        "property": 3
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.thermal_absorptance"
+      ]
+    },
+    {
+      "id": "material-thermal_absorptance-3ff028f5c28f5c29",
+      "inputs": {
+        "bits": "3ff028f5c28f5c29",
+        "property": 3
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.thermal_absorptance"
+      ]
+    },
+    {
+      "id": "material-thermal_absorptance-7ff8000000000000",
+      "inputs": {
+        "bits": "7ff8000000000000",
+        "property": 3
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.thermal_absorptance"
+      ]
+    },
+    {
+      "id": "material-thermal_absorptance-7ff0000000000000",
+      "inputs": {
+        "bits": "7ff0000000000000",
+        "property": 3
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.thermal_absorptance"
+      ]
+    },
+    {
+      "id": "material-thermal_absorptance-fff0000000000000",
+      "inputs": {
+        "bits": "fff0000000000000",
+        "property": 3
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.thermal_absorptance"
+      ]
+    },
+    {
+      "id": "material-solar_absorptance-bf847ae147ae147b",
+      "inputs": {
+        "bits": "bf847ae147ae147b",
+        "property": 4
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.solar_absorptance"
+      ]
+    },
+    {
+      "id": "material-solar_absorptance-0000000000000000",
+      "inputs": {
+        "bits": "0000000000000000",
+        "property": 4
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.solar_absorptance"
+      ]
+    },
+    {
+      "id": "material-solar_absorptance-3fe0000000000000",
+      "inputs": {
+        "bits": "3fe0000000000000",
+        "property": 4
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.solar_absorptance"
+      ]
+    },
+    {
+      "id": "material-solar_absorptance-3ff0000000000000",
+      "inputs": {
+        "bits": "3ff0000000000000",
+        "property": 4
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.solar_absorptance"
+      ]
+    },
+    {
+      "id": "material-solar_absorptance-3ff028f5c28f5c29",
+      "inputs": {
+        "bits": "3ff028f5c28f5c29",
+        "property": 4
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.solar_absorptance"
+      ]
+    },
+    {
+      "id": "material-solar_absorptance-7ff8000000000000",
+      "inputs": {
+        "bits": "7ff8000000000000",
+        "property": 4
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.solar_absorptance"
+      ]
+    },
+    {
+      "id": "material-solar_absorptance-7ff0000000000000",
+      "inputs": {
+        "bits": "7ff0000000000000",
+        "property": 4
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.solar_absorptance"
+      ]
+    },
+    {
+      "id": "material-solar_absorptance-fff0000000000000",
+      "inputs": {
+        "bits": "fff0000000000000",
+        "property": 4
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.solar_absorptance"
+      ]
+    },
+    {
+      "id": "material-visible_absorptance-bf847ae147ae147b",
+      "inputs": {
+        "bits": "bf847ae147ae147b",
+        "property": 5
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.visible_absorptance"
+      ]
+    },
+    {
+      "id": "material-visible_absorptance-0000000000000000",
+      "inputs": {
+        "bits": "0000000000000000",
+        "property": 5
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.visible_absorptance"
+      ]
+    },
+    {
+      "id": "material-visible_absorptance-3fe0000000000000",
+      "inputs": {
+        "bits": "3fe0000000000000",
+        "property": 5
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.visible_absorptance"
+      ]
+    },
+    {
+      "id": "material-visible_absorptance-3ff0000000000000",
+      "inputs": {
+        "bits": "3ff0000000000000",
+        "property": 5
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.visible_absorptance"
+      ]
+    },
+    {
+      "id": "material-visible_absorptance-3ff028f5c28f5c29",
+      "inputs": {
+        "bits": "3ff028f5c28f5c29",
+        "property": 5
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.visible_absorptance"
+      ]
+    },
+    {
+      "id": "material-visible_absorptance-7ff8000000000000",
+      "inputs": {
+        "bits": "7ff8000000000000",
+        "property": 5
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.visible_absorptance"
+      ]
+    },
+    {
+      "id": "material-visible_absorptance-7ff0000000000000",
+      "inputs": {
+        "bits": "7ff0000000000000",
+        "property": 5
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.visible_absorptance"
+      ]
+    },
+    {
+      "id": "material-visible_absorptance-fff0000000000000",
+      "inputs": {
+        "bits": "fff0000000000000",
+        "property": 5
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Material",
+        "Material.__init__",
+        "Material.visible_absorptance"
+      ]
+    },
+    {
+      "id": "layer-thickness-0000000000000000",
+      "inputs": {
+        "bits": "0000000000000000"
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Layer",
+        "Layer.__init__",
+        "Layer.thickness"
+      ]
+    },
+    {
+      "id": "layer-thickness-bff0000000000000",
+      "inputs": {
+        "bits": "bff0000000000000"
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Layer",
+        "Layer.__init__",
+        "Layer.thickness"
+      ]
+    },
+    {
+      "id": "layer-thickness-3f50624dd2f1a9fc",
+      "inputs": {
+        "bits": "3f50624dd2f1a9fc"
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Layer",
+        "Layer.__init__",
+        "Layer.thickness"
+      ]
+    },
+    {
+      "id": "layer-thickness-3f689374bc6a7ef9",
+      "inputs": {
+        "bits": "3f689374bc6a7ef9"
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Layer",
+        "Layer.__init__",
+        "Layer.thickness"
+      ]
+    },
+    {
+      "id": "layer-thickness-3f689374bc6a7efa",
+      "inputs": {
+        "bits": "3f689374bc6a7efa"
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Layer",
+        "Layer.__init__",
+        "Layer.thickness"
+      ]
+    },
+    {
+      "id": "layer-thickness-3f689374bc6a7efb",
+      "inputs": {
+        "bits": "3f689374bc6a7efb"
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Layer",
+        "Layer.__init__",
+        "Layer.thickness"
+      ]
+    },
+    {
+      "id": "layer-thickness-3f747ae147ae147b",
+      "inputs": {
+        "bits": "3f747ae147ae147b"
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Layer",
+        "Layer.__init__",
+        "Layer.thickness"
+      ]
+    },
+    {
+      "id": "layer-thickness-3fc3333333333333",
+      "inputs": {
+        "bits": "3fc3333333333333"
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Layer",
+        "Layer.__init__",
+        "Layer.thickness"
+      ]
+    },
+    {
+      "id": "layer-thickness-7ff8000000000000",
+      "inputs": {
+        "bits": "7ff8000000000000"
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Layer",
+        "Layer.__init__",
+        "Layer.thickness"
+      ]
+    },
+    {
+      "id": "layer-thickness-7ff0000000000000",
+      "inputs": {
+        "bits": "7ff0000000000000"
+      },
+      "python": {
+        "assigned": "accepted",
+        "created": "accepted"
+      },
+      "targets": [
+        "Layer",
+        "Layer.__init__",
+        "Layer.thickness"
+      ]
+    },
+    {
+      "id": "layer-thickness-fff0000000000000",
+      "inputs": {
+        "bits": "fff0000000000000"
+      },
+      "python": {
+        "assigned": "ValueError",
+        "created": "ValueError"
+      },
+      "targets": [
+        "Layer",
+        "Layer.__init__",
+        "Layer.thickness"
+      ]
+    },
+    {
+      "id": "layer-state-four-mm",
+      "inputs": {
+        "thickness": 0.004
+      },
+      "python": {
+        "after": [
+          "3f70624dd2f1a9fc",
+          "4029000000000000",
+          "40a9800000000000"
+        ],
+        "before": [
+          "3f70624dd2f1a9fc",
+          "405a400000000000",
+          "40a6c80000000000"
+        ],
+        "reassigned": true,
+        "retained": true
+      },
+      "targets": [
+        "Layer",
+        "Layer.__init__",
+        "Layer.material",
+        "Layer.thickness",
+        "Layer.U",
+        "Layer.heat_capacity"
+      ]
+    },
+    {
+      "id": "layer-state-five-cm",
+      "inputs": {
+        "thickness": 0.05
+      },
+      "python": {
+        "after": [
+          "3fa999999999999a",
+          "3ff0000000000000",
+          "40e3ec0000000000"
+        ],
+        "before": [
+          "3fa999999999999a",
+          "4020cccccccccccc",
+          "40e1cc4000000000"
+        ],
+        "reassigned": true,
+        "retained": true
+      },
+      "targets": [
+        "Layer",
+        "Layer.__init__",
+        "Layer.material",
+        "Layer.thickness",
+        "Layer.U",
+        "Layer.heat_capacity"
+      ]
+    },
+    {
+      "id": "assembly-state-two",
+      "inputs": {
+        "thicknesses": [
+          0.004,
+          0.01
+        ]
+      },
+      "python": {
+        "aggregate": [
+          "40131745d1745d17",
+          "40c5a20000000000",
+          "3f8cac083126e979"
+        ],
+        "explicit_name": "Named",
+        "layer_names": [
+          "Layer0",
+          "Layer1"
+        ],
+        "original_alias": true,
+        "paired_names": [
+          "M_4mm",
+          "N_10mm"
+        ],
+        "reversed_alias": true,
+        "reversed_name": "Wall_reversed",
+        "reversed_names": [
+          "Layer1",
+          "Layer0"
+        ]
+      },
+      "targets": [
+        "Construction",
+        "Construction.__init__",
+        "Construction.U",
+        "Construction.heat_capacity",
+        "Construction.thickness",
+        "Construction.reversed"
+      ]
+    },
+    {
+      "id": "assembly-state-three",
+      "inputs": {
+        "thicknesses": [
+          0.008,
+          0.019,
+          0.035
+        ]
+      },
+      "python": {
+        "aggregate": [
+          "4000959b6b675c3e",
+          "40e6e06000000000",
+          "3fafbe76c8b43958"
+        ],
+        "explicit_name": "Named",
+        "layer_names": [
+          "Layer0",
+          "Layer1",
+          "Layer2"
+        ],
+        "original_alias": true,
+        "paired_names": [
+          "M_8mm",
+          "N_19mm",
+          "M_35mm"
+        ],
+        "reversed_alias": true,
+        "reversed_name": "Wall_reversed",
+        "reversed_names": [
+          "Layer2",
+          "Layer1",
+          "Layer0"
+        ]
+      },
+      "targets": [
+        "Construction",
+        "Construction.__init__",
+        "Construction.U",
+        "Construction.heat_capacity",
+        "Construction.thickness",
+        "Construction.reversed"
+      ]
+    },
+    {
+      "id": "empty-construction",
+      "inputs": {},
+      "python": {
+        "accepted": true
+      },
+      "targets": [
+        "Construction",
+        "Construction.__init__"
+      ]
+    },
+    {
+      "id": "equality-Material",
+      "inputs": {},
+      "python": {
+        "different": false,
+        "equal": true,
+        "null": "TypeError",
+        "same": true
+      },
+      "targets": [
+        "Material.__eq__"
+      ]
+    },
+    {
+      "id": "equality-Layer",
+      "inputs": {},
+      "python": {
+        "different": false,
+        "equal": true,
+        "null": "AttributeError",
+        "same": true
+      },
+      "targets": [
+        "Layer.__eq__"
+      ]
+    },
+    {
+      "id": "equality-Construction",
+      "inputs": {},
+      "python": {
+        "different": false,
+        "equal": true,
+        "null": "AttributeError",
+        "same": true
+      },
+      "targets": [
+        "Construction.__eq__"
+      ]
+    },
+    {
+      "id": "hash-Layer",
+      "inputs": {},
+      "python": {
+        "a_name": true,
+        "b_name": true,
+        "equal": true,
+        "same_hash": false
+      },
+      "targets": [
+        "Layer.__hash__"
+      ]
+    },
+    {
+      "id": "hash-Construction",
+      "inputs": {},
+      "python": {
+        "a_name": true,
+        "b_name": true,
+        "equal": true,
+        "same_hash": true
+      },
+      "targets": [
+        "Construction.__hash__"
+      ]
+    }
+  ],
+  "schema": "dragons.python-reference.current-opaque-construction.v1",
+  "source": "src/idragon/dragon/construction.py",
+  "source_sha256": "sha256:5d3c34ce615705d23799c774c7ee500ffb75b5352bff01bb3994f3cf6425e573",
+  "symbols": {
+    "Construction": "sha256:451c832ae468ffe5d8cf9a462538dbd45df5d81c0d9a789d22b8ebc9cdc662c1",
+    "Construction.U": "sha256:a29f2b11c458a80277b67b155ad434d7df69ed93e32c9bdaa7595bcfa41e111a",
+    "Construction.__eq__": "sha256:8bf568b5f76ed813063ea04fd2eedf087e8f2525c2be9b9febbdb150a906b019",
+    "Construction.__hash__": "sha256:5994dd14a598a335d7945a1e39b59d93fd6bed9afbaff1308019b57bf22d0889",
+    "Construction.__init__": "sha256:c99eac6b7f0a56aefc53f3d6f67771870aa324f3e3e455a884ae3d046bcacbee",
+    "Construction.heat_capacity": "sha256:cebc9acb26c61981719622bc8621a2e46e71a856f7d735aa0ad1bac3ba924c3d",
+    "Construction.reversed": "sha256:f3f8b2b13f2d35ab827dc50d35300299ffb4fdff84c23e1b61e1f75a9bd66ae6",
+    "Construction.thickness": "sha256:bfcb0ba0853de75fd7d905f75e1faf50c62c402bb560153f99095f2ae700b42a",
+    "Layer": "sha256:e6a3fe0d1609d906a38b41716b1b7c4a8023d8a8d2d994372be5220fe7ffa25b",
+    "Layer.U": "sha256:be30888f37ab4d68b8032d65be2328c94c7297647b1b3ec7f6750a4d45bb60ac",
+    "Layer.__eq__": "sha256:b3fd4452af62f2d402279427187e70e6165f14be9a0b0543f8702dee39a473e6",
+    "Layer.__hash__": "sha256:5994dd14a598a335d7945a1e39b59d93fd6bed9afbaff1308019b57bf22d0889",
+    "Layer.__init__": "sha256:60e437a193c85e3989efa3af43401cb41ed1dd2e4b67e71ca84e3a9c7f1eb05d",
+    "Layer.heat_capacity": "sha256:ab4d9ecc8b11fd1a97ce37861d9e672f36bf362cc6c0db3e1e0171a57483c31b",
+    "Layer.material": "sha256:6454844c03c2d78d936689815e815ac76301c7f135efdc361c6700b4a0391f61",
+    "Layer.thickness": "sha256:ff7fff297dbdd223867b316c73c3bfd0e3ae0356f9ee09150359dd27a18a91f6",
+    "Material": "sha256:15ad6614da4693f24dc519c4a8ebc1503c18e90f5e7407194e7af2ee478878c2",
+    "Material.__eq__": "sha256:6ef680a2e300bcb56672f0d036de1b4aea3630cb90a635a3e45002ff8535dbf5",
+    "Material.__init__": "sha256:d78cab39fcf7243e0cd0c59653ff7514b95dbddf3cc9a28eb14a8834bfd9791d",
+    "Material.conductivity": "sha256:b733b56b8a0acfcefc97c11b3fef116d8a1a5a29c847ed24e600839289383471",
+    "Material.density": "sha256:231363247e3bc2f63cd6b88174bb6e3f732f56e00f0abab5bc9eeb69d2ef8893",
+    "Material.solar_absorptance": "sha256:ae7ce02bf1109ed4279c351fa9497272fef93c019b587fd237073bf1055d315f",
+    "Material.specific_heat": "sha256:abf4a2ea739fe17a9d04c787331534748bfd530f11baddf215ea17e5363f011b",
+    "Material.thermal_absorptance": "sha256:f17730ed4aa6cc5d8aa673527cd0b43e3ef83ead9df7d5d5910ad26eaa87f784",
+    "Material.visible_absorptance": "sha256:ecf6d77de8ef2e870df1470b8113e2beaa1154e5ae54d6581d7c62840df71c9c"
+  },
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b"
+}

@@ -1,0 +1,2388 @@
+{
+  "schema": "dragons.python-reference.main-hvac-sources.v1",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "source": "src/epsimple/core/hvac.py",
+  "source_sha256": "sha256:97b7e3e9caa698b1d965aecf96e1fd7913d54ea9250422866c7d7301552b99fb",
+  "groups": [
+    {
+      "class": "HeatPump",
+      "type": "heatpump",
+      "attributes": [
+        "fuel",
+        "heating_cop",
+        "cooling_cop",
+        "heating_capacity",
+        "cooling_capacity"
+      ],
+      "symbols": {
+        "HeatPump.ID": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2",
+        "HeatPump.SUPPORTED_FUELS": "sha256:d2356eb1af7aeeae97af594fb4df3c3d63a373f7ca14bdac4ccc525eca4b37bf",
+        "HeatPump.cooling_capacity": "sha256:2c36599247e8d0009bfd6d483f79501927cda80d905dc35c34b7951847beb6ba",
+        "HeatPump.cooling_cop": "sha256:59bd79833f41971c5935ede33822d3986693f0eb608ee07431110d52dc8a6577",
+        "HeatPump.from_json": "sha256:20b220f016be64ce4dc06b873fe97718f8a0409e7a0344691d6bce7f2dd5b829",
+        "HeatPump.fuel": "sha256:7c31457b0ade432b31044cb24e410584f5c4b97bfbb183916519a686e091886c",
+        "HeatPump.heating_capacity": "sha256:b48949da79c3f6581d75a61d294f60aa6d229657bf0c0119d111ab5730b65e3a",
+        "HeatPump.heating_cop": "sha256:55ddf021efaf696de09ff2ecc46d858a0f7906dd751bdc080eea738cf0ce8618"
+      },
+      "supported": {
+        "symbol": "HeatPump.SUPPORTED_FUELS",
+        "values": [
+          "electricity",
+          "natural_gas",
+          "lpg"
+        ]
+      },
+      "cases": [
+        {
+          "case": "default",
+          "input": {
+            "name": "Heat source default",
+            "id": "SRCE-heatpump-default",
+            "fuel_type": "natural_gas"
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-heatpump-default",
+            "name": "Heat source default",
+            "fuel": "natural_gas",
+            "heating_cop": 3.0,
+            "cooling_cop": 3.0,
+            "heating_capacity": null,
+            "cooling_capacity": null
+          }
+        },
+        {
+          "case": "explicit",
+          "input": {
+            "name": "Heat source explicit",
+            "id": "SRCE-heatpump-explicit",
+            "fuel_type": "natural_gas",
+            "cop_heating": 2.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-heatpump-explicit",
+            "name": "Heat source explicit",
+            "fuel": "natural_gas",
+            "heating_cop": 2.75,
+            "cooling_cop": 3.25,
+            "heating_capacity": 3900.75,
+            "cooling_capacity": 6700.5
+          }
+        },
+        {
+          "case": "fuel-0",
+          "input": {
+            "name": "Heat source fuel-0",
+            "id": "SRCE-heatpump-fuel-0",
+            "fuel_type": "electricity",
+            "cop_heating": 2.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-heatpump-fuel-0",
+            "name": "Heat source fuel-0",
+            "fuel": "electricity",
+            "heating_cop": 2.75,
+            "cooling_cop": 3.25,
+            "heating_capacity": 3900.75,
+            "cooling_capacity": 6700.5
+          }
+        },
+        {
+          "case": "fuel-1",
+          "input": {
+            "name": "Heat source fuel-1",
+            "id": "SRCE-heatpump-fuel-1",
+            "fuel_type": "natural_gas",
+            "cop_heating": 2.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-heatpump-fuel-1",
+            "name": "Heat source fuel-1",
+            "fuel": "natural_gas",
+            "heating_cop": 2.75,
+            "cooling_cop": 3.25,
+            "heating_capacity": 3900.75,
+            "cooling_capacity": 6700.5
+          }
+        },
+        {
+          "case": "fuel-2",
+          "input": {
+            "name": "Heat source fuel-2",
+            "id": "SRCE-heatpump-fuel-2",
+            "fuel_type": "lpg",
+            "cop_heating": 2.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-heatpump-fuel-2",
+            "name": "Heat source fuel-2",
+            "fuel": "lpg",
+            "heating_cop": 2.75,
+            "cooling_cop": 3.25,
+            "heating_capacity": 3900.75,
+            "cooling_capacity": 6700.5
+          }
+        },
+        {
+          "case": "fuel-3",
+          "input": {
+            "name": "Heat source fuel-3",
+            "id": "SRCE-heatpump-fuel-3",
+            "fuel_type": "oil",
+            "cop_heating": 2.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "fuel-4",
+          "input": {
+            "name": "Heat source fuel-4",
+            "id": "SRCE-heatpump-fuel-4",
+            "fuel_type": "biomass",
+            "cop_heating": 2.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "fuel-5",
+          "input": {
+            "name": "Heat source fuel-5",
+            "id": "SRCE-heatpump-fuel-5",
+            "fuel_type": "district_heating",
+            "cop_heating": 2.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "fuel-6",
+          "input": {
+            "name": "Heat source fuel-6",
+            "id": "SRCE-heatpump-fuel-6",
+            "fuel_type": "district_cooling",
+            "cop_heating": 2.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "fuel-7",
+          "input": {
+            "name": "Heat source fuel-7",
+            "id": "SRCE-heatpump-fuel-7",
+            "fuel_type": "undefined-token",
+            "cop_heating": 2.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "heating_cop-0",
+          "input": {
+            "name": "Heat source heating_cop-0",
+            "id": "SRCE-heatpump-heating_cop-0",
+            "fuel_type": "natural_gas",
+            "cop_heating": null,
+            "cop_cooling": 3.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-heatpump-heating_cop-0",
+            "name": "Heat source heating_cop-0",
+            "fuel": "natural_gas",
+            "heating_cop": 3.0,
+            "cooling_cop": 3.25,
+            "heating_capacity": 3900.75,
+            "cooling_capacity": 6700.5
+          }
+        },
+        {
+          "case": "heating_cop-1",
+          "input": {
+            "name": "Heat source heating_cop-1",
+            "id": "SRCE-heatpump-heating_cop-1",
+            "fuel_type": "natural_gas",
+            "cop_heating": -1.5,
+            "cop_cooling": 3.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "heating_cop-2",
+          "input": {
+            "name": "Heat source heating_cop-2",
+            "id": "SRCE-heatpump-heating_cop-2",
+            "fuel_type": "natural_gas",
+            "cop_heating": 0,
+            "cop_cooling": 3.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "heating_cop-3",
+          "input": {
+            "name": "Heat source heating_cop-3",
+            "id": "SRCE-heatpump-heating_cop-3",
+            "fuel_type": "natural_gas",
+            "cop_heating": 0.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-heatpump-heating_cop-3",
+            "name": "Heat source heating_cop-3",
+            "fuel": "natural_gas",
+            "heating_cop": 0.75,
+            "cooling_cop": 3.25,
+            "heating_capacity": 3900.75,
+            "cooling_capacity": 6700.5
+          }
+        },
+        {
+          "case": "heating_cop-4",
+          "input": {
+            "name": "Heat source heating_cop-4",
+            "id": "SRCE-heatpump-heating_cop-4",
+            "fuel_type": "natural_gas",
+            "cop_heating": 1.25,
+            "cop_cooling": 3.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-heatpump-heating_cop-4",
+            "name": "Heat source heating_cop-4",
+            "fuel": "natural_gas",
+            "heating_cop": 1.25,
+            "cooling_cop": 3.25,
+            "heating_capacity": 3900.75,
+            "cooling_capacity": 6700.5
+          }
+        },
+        {
+          "case": "cooling_cop-0",
+          "input": {
+            "name": "Heat source cooling_cop-0",
+            "id": "SRCE-heatpump-cooling_cop-0",
+            "fuel_type": "natural_gas",
+            "cop_heating": 2.75,
+            "cop_cooling": null,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-heatpump-cooling_cop-0",
+            "name": "Heat source cooling_cop-0",
+            "fuel": "natural_gas",
+            "heating_cop": 2.75,
+            "cooling_cop": 3.0,
+            "heating_capacity": 3900.75,
+            "cooling_capacity": 6700.5
+          }
+        },
+        {
+          "case": "cooling_cop-1",
+          "input": {
+            "name": "Heat source cooling_cop-1",
+            "id": "SRCE-heatpump-cooling_cop-1",
+            "fuel_type": "natural_gas",
+            "cop_heating": 2.75,
+            "cop_cooling": -1.5,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "cooling_cop-2",
+          "input": {
+            "name": "Heat source cooling_cop-2",
+            "id": "SRCE-heatpump-cooling_cop-2",
+            "fuel_type": "natural_gas",
+            "cop_heating": 2.75,
+            "cop_cooling": 0,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "cooling_cop-3",
+          "input": {
+            "name": "Heat source cooling_cop-3",
+            "id": "SRCE-heatpump-cooling_cop-3",
+            "fuel_type": "natural_gas",
+            "cop_heating": 2.75,
+            "cop_cooling": 0.75,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-heatpump-cooling_cop-3",
+            "name": "Heat source cooling_cop-3",
+            "fuel": "natural_gas",
+            "heating_cop": 2.75,
+            "cooling_cop": 0.75,
+            "heating_capacity": 3900.75,
+            "cooling_capacity": 6700.5
+          }
+        },
+        {
+          "case": "cooling_cop-4",
+          "input": {
+            "name": "Heat source cooling_cop-4",
+            "id": "SRCE-heatpump-cooling_cop-4",
+            "fuel_type": "natural_gas",
+            "cop_heating": 2.75,
+            "cop_cooling": 1.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-heatpump-cooling_cop-4",
+            "name": "Heat source cooling_cop-4",
+            "fuel": "natural_gas",
+            "heating_cop": 2.75,
+            "cooling_cop": 1.25,
+            "heating_capacity": 3900.75,
+            "cooling_capacity": 6700.5
+          }
+        },
+        {
+          "case": "heating_capacity-0",
+          "input": {
+            "name": "Heat source heating_capacity-0",
+            "id": "SRCE-heatpump-heating_capacity-0",
+            "fuel_type": "natural_gas",
+            "cop_heating": 2.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": null,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-heatpump-heating_capacity-0",
+            "name": "Heat source heating_capacity-0",
+            "fuel": "natural_gas",
+            "heating_cop": 2.75,
+            "cooling_cop": 3.25,
+            "heating_capacity": null,
+            "cooling_capacity": 6700.5
+          }
+        },
+        {
+          "case": "heating_capacity-1",
+          "input": {
+            "name": "Heat source heating_capacity-1",
+            "id": "SRCE-heatpump-heating_capacity-1",
+            "fuel_type": "natural_gas",
+            "cop_heating": 2.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": -1.5,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "heating_capacity-2",
+          "input": {
+            "name": "Heat source heating_capacity-2",
+            "id": "SRCE-heatpump-heating_capacity-2",
+            "fuel_type": "natural_gas",
+            "cop_heating": 2.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": 0,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "heating_capacity-3",
+          "input": {
+            "name": "Heat source heating_capacity-3",
+            "id": "SRCE-heatpump-heating_capacity-3",
+            "fuel_type": "natural_gas",
+            "cop_heating": 2.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": 0.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-heatpump-heating_capacity-3",
+            "name": "Heat source heating_capacity-3",
+            "fuel": "natural_gas",
+            "heating_cop": 2.75,
+            "cooling_cop": 3.25,
+            "heating_capacity": 0.75,
+            "cooling_capacity": 6700.5
+          }
+        },
+        {
+          "case": "heating_capacity-4",
+          "input": {
+            "name": "Heat source heating_capacity-4",
+            "id": "SRCE-heatpump-heating_capacity-4",
+            "fuel_type": "natural_gas",
+            "cop_heating": 2.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": 1.25,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-heatpump-heating_capacity-4",
+            "name": "Heat source heating_capacity-4",
+            "fuel": "natural_gas",
+            "heating_cop": 2.75,
+            "cooling_cop": 3.25,
+            "heating_capacity": 1.25,
+            "cooling_capacity": 6700.5
+          }
+        },
+        {
+          "case": "cooling_capacity-0",
+          "input": {
+            "name": "Heat source cooling_capacity-0",
+            "id": "SRCE-heatpump-cooling_capacity-0",
+            "fuel_type": "natural_gas",
+            "cop_heating": 2.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": null
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-heatpump-cooling_capacity-0",
+            "name": "Heat source cooling_capacity-0",
+            "fuel": "natural_gas",
+            "heating_cop": 2.75,
+            "cooling_cop": 3.25,
+            "heating_capacity": 3900.75,
+            "cooling_capacity": null
+          }
+        },
+        {
+          "case": "cooling_capacity-1",
+          "input": {
+            "name": "Heat source cooling_capacity-1",
+            "id": "SRCE-heatpump-cooling_capacity-1",
+            "fuel_type": "natural_gas",
+            "cop_heating": 2.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": -1.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "cooling_capacity-2",
+          "input": {
+            "name": "Heat source cooling_capacity-2",
+            "id": "SRCE-heatpump-cooling_capacity-2",
+            "fuel_type": "natural_gas",
+            "cop_heating": 2.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 0
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "cooling_capacity-3",
+          "input": {
+            "name": "Heat source cooling_capacity-3",
+            "id": "SRCE-heatpump-cooling_capacity-3",
+            "fuel_type": "natural_gas",
+            "cop_heating": 2.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 0.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-heatpump-cooling_capacity-3",
+            "name": "Heat source cooling_capacity-3",
+            "fuel": "natural_gas",
+            "heating_cop": 2.75,
+            "cooling_cop": 3.25,
+            "heating_capacity": 3900.75,
+            "cooling_capacity": 0.75
+          }
+        },
+        {
+          "case": "cooling_capacity-4",
+          "input": {
+            "name": "Heat source cooling_capacity-4",
+            "id": "SRCE-heatpump-cooling_capacity-4",
+            "fuel_type": "natural_gas",
+            "cop_heating": 2.75,
+            "cop_cooling": 3.25,
+            "capacity_heating": 3900.75,
+            "capacity_cooling": 1.25
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-heatpump-cooling_capacity-4",
+            "name": "Heat source cooling_capacity-4",
+            "fuel": "natural_gas",
+            "heating_cop": 2.75,
+            "cooling_cop": 3.25,
+            "heating_capacity": 3900.75,
+            "cooling_capacity": 1.25
+          }
+        }
+      ]
+    },
+    {
+      "class": "Chiller",
+      "type": "chiller",
+      "attributes": [
+        "compressor_type",
+        "coolingtower_type",
+        "coolingtower_control",
+        "cop",
+        "capacity",
+        "coolingtower_capacity"
+      ],
+      "symbols": {
+        "Chiller.ID": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2",
+        "Chiller.capacity": "sha256:d699d5f1b04af7405ec421c7c72d1c1425f40bd007065cbec301d1ea9c5bffcb",
+        "Chiller.compressor_type": "sha256:000c99e32fb9a139e083042f27fc916b8e64a78b5ad843808bbc5fadfa0a69e1",
+        "Chiller.coolingtower_capacity": "sha256:e56b52fb177c1ab6c0d13f9d228871e659e4af8720807ba77b6ac3e65108412b",
+        "Chiller.coolingtower_control": "sha256:473c615ac03fcf57bbb3aeb96de55ea45c126624ddf2ba53f5ea71a587e6c369",
+        "Chiller.coolingtower_type": "sha256:75acdde9fdf4e8eeaedb7245dad9151cde6f69e3fd3efe9dfa830a5bfb09f1aa",
+        "Chiller.cop": "sha256:253d21d2755374e2581dc3d6431e81f5877448480981a16667ffde993d480089",
+        "Chiller.from_json": "sha256:ca5a644592b7e7573475671f42d9a3f10cdd16db3c05f96f159035fba9324643"
+      },
+      "supported": null,
+      "cases": [
+        {
+          "case": "default",
+          "input": {
+            "name": "Heat source default",
+            "id": "SRCE-chiller-default",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed"
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-chiller-default",
+            "name": "Heat source default",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop": 3.0,
+            "capacity": null,
+            "coolingtower_capacity": null
+          }
+        },
+        {
+          "case": "explicit",
+          "input": {
+            "name": "Heat source explicit",
+            "id": "SRCE-chiller-explicit",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-chiller-explicit",
+            "name": "Heat source explicit",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop": 3.25,
+            "capacity": 6700.5,
+            "coolingtower_capacity": 22500.25
+          }
+        },
+        {
+          "case": "compressor_type-0",
+          "input": {
+            "name": "Heat source compressor_type-0",
+            "id": "SRCE-chiller-compressor_type-0",
+            "compressor_type": "turbo",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-chiller-compressor_type-0",
+            "name": "Heat source compressor_type-0",
+            "compressor_type": "turbo",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop": 3.25,
+            "capacity": 6700.5,
+            "coolingtower_capacity": 22500.25
+          }
+        },
+        {
+          "case": "compressor_type-1",
+          "input": {
+            "name": "Heat source compressor_type-1",
+            "id": "SRCE-chiller-compressor_type-1",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-chiller-compressor_type-1",
+            "name": "Heat source compressor_type-1",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop": 3.25,
+            "capacity": 6700.5,
+            "coolingtower_capacity": 22500.25
+          }
+        },
+        {
+          "case": "compressor_type-2",
+          "input": {
+            "name": "Heat source compressor_type-2",
+            "id": "SRCE-chiller-compressor_type-2",
+            "compressor_type": "reciprocating",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-chiller-compressor_type-2",
+            "name": "Heat source compressor_type-2",
+            "compressor_type": "reciprocating",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop": 3.25,
+            "capacity": 6700.5,
+            "coolingtower_capacity": 22500.25
+          }
+        },
+        {
+          "case": "compressor_type-3",
+          "input": {
+            "name": "Heat source compressor_type-3",
+            "id": "SRCE-chiller-compressor_type-3",
+            "compressor_type": "undefined-token",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "coolingtower_type-0",
+          "input": {
+            "name": "Heat source coolingtower_type-0",
+            "id": "SRCE-chiller-coolingtower_type-0",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-chiller-coolingtower_type-0",
+            "name": "Heat source coolingtower_type-0",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop": 3.25,
+            "capacity": 6700.5,
+            "coolingtower_capacity": 22500.25
+          }
+        },
+        {
+          "case": "coolingtower_type-1",
+          "input": {
+            "name": "Heat source coolingtower_type-1",
+            "id": "SRCE-chiller-coolingtower_type-1",
+            "compressor_type": "screw",
+            "coolingtower_type": "open",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-chiller-coolingtower_type-1",
+            "name": "Heat source coolingtower_type-1",
+            "compressor_type": "screw",
+            "coolingtower_type": "open",
+            "coolingtower_control": "two-speed",
+            "cop": 3.25,
+            "capacity": 6700.5,
+            "coolingtower_capacity": 22500.25
+          }
+        },
+        {
+          "case": "coolingtower_type-2",
+          "input": {
+            "name": "Heat source coolingtower_type-2",
+            "id": "SRCE-chiller-coolingtower_type-2",
+            "compressor_type": "screw",
+            "coolingtower_type": "undefined-token",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "coolingtower_control-0",
+          "input": {
+            "name": "Heat source coolingtower_control-0",
+            "id": "SRCE-chiller-coolingtower_control-0",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "single-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-chiller-coolingtower_control-0",
+            "name": "Heat source coolingtower_control-0",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "single-speed",
+            "cop": 3.25,
+            "capacity": 6700.5,
+            "coolingtower_capacity": 22500.25
+          }
+        },
+        {
+          "case": "coolingtower_control-1",
+          "input": {
+            "name": "Heat source coolingtower_control-1",
+            "id": "SRCE-chiller-coolingtower_control-1",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-chiller-coolingtower_control-1",
+            "name": "Heat source coolingtower_control-1",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop": 3.25,
+            "capacity": 6700.5,
+            "coolingtower_capacity": 22500.25
+          }
+        },
+        {
+          "case": "coolingtower_control-2",
+          "input": {
+            "name": "Heat source coolingtower_control-2",
+            "id": "SRCE-chiller-coolingtower_control-2",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "undefined-token",
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "cop-0",
+          "input": {
+            "name": "Heat source cop-0",
+            "id": "SRCE-chiller-cop-0",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": null,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-chiller-cop-0",
+            "name": "Heat source cop-0",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop": 3.0,
+            "capacity": 6700.5,
+            "coolingtower_capacity": 22500.25
+          }
+        },
+        {
+          "case": "cop-1",
+          "input": {
+            "name": "Heat source cop-1",
+            "id": "SRCE-chiller-cop-1",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": -1.5,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "cop-2",
+          "input": {
+            "name": "Heat source cop-2",
+            "id": "SRCE-chiller-cop-2",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 0,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "cop-3",
+          "input": {
+            "name": "Heat source cop-3",
+            "id": "SRCE-chiller-cop-3",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 0.75,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-chiller-cop-3",
+            "name": "Heat source cop-3",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop": 0.75,
+            "capacity": 6700.5,
+            "coolingtower_capacity": 22500.25
+          }
+        },
+        {
+          "case": "cop-4",
+          "input": {
+            "name": "Heat source cop-4",
+            "id": "SRCE-chiller-cop-4",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 1.25,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-chiller-cop-4",
+            "name": "Heat source cop-4",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop": 1.25,
+            "capacity": 6700.5,
+            "coolingtower_capacity": 22500.25
+          }
+        },
+        {
+          "case": "capacity-0",
+          "input": {
+            "name": "Heat source capacity-0",
+            "id": "SRCE-chiller-capacity-0",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": null,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-chiller-capacity-0",
+            "name": "Heat source capacity-0",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop": 3.25,
+            "capacity": null,
+            "coolingtower_capacity": 22500.25
+          }
+        },
+        {
+          "case": "capacity-1",
+          "input": {
+            "name": "Heat source capacity-1",
+            "id": "SRCE-chiller-capacity-1",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": -1.5,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "capacity-2",
+          "input": {
+            "name": "Heat source capacity-2",
+            "id": "SRCE-chiller-capacity-2",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": 0,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "capacity-3",
+          "input": {
+            "name": "Heat source capacity-3",
+            "id": "SRCE-chiller-capacity-3",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": 0.75,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-chiller-capacity-3",
+            "name": "Heat source capacity-3",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop": 3.25,
+            "capacity": 0.75,
+            "coolingtower_capacity": 22500.25
+          }
+        },
+        {
+          "case": "capacity-4",
+          "input": {
+            "name": "Heat source capacity-4",
+            "id": "SRCE-chiller-capacity-4",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": 1.25,
+            "coolingtower_capacity": 22500.25
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-chiller-capacity-4",
+            "name": "Heat source capacity-4",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop": 3.25,
+            "capacity": 1.25,
+            "coolingtower_capacity": 22500.25
+          }
+        },
+        {
+          "case": "coolingtower_capacity-0",
+          "input": {
+            "name": "Heat source coolingtower_capacity-0",
+            "id": "SRCE-chiller-coolingtower_capacity-0",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": null
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-chiller-coolingtower_capacity-0",
+            "name": "Heat source coolingtower_capacity-0",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop": 3.25,
+            "capacity": 6700.5,
+            "coolingtower_capacity": null
+          }
+        },
+        {
+          "case": "coolingtower_capacity-1",
+          "input": {
+            "name": "Heat source coolingtower_capacity-1",
+            "id": "SRCE-chiller-coolingtower_capacity-1",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": -1.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "coolingtower_capacity-2",
+          "input": {
+            "name": "Heat source coolingtower_capacity-2",
+            "id": "SRCE-chiller-coolingtower_capacity-2",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": 0
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "coolingtower_capacity-3",
+          "input": {
+            "name": "Heat source coolingtower_capacity-3",
+            "id": "SRCE-chiller-coolingtower_capacity-3",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": 0.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-chiller-coolingtower_capacity-3",
+            "name": "Heat source coolingtower_capacity-3",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop": 3.25,
+            "capacity": 6700.5,
+            "coolingtower_capacity": 0.75
+          }
+        },
+        {
+          "case": "coolingtower_capacity-4",
+          "input": {
+            "name": "Heat source coolingtower_capacity-4",
+            "id": "SRCE-chiller-coolingtower_capacity-4",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5,
+            "coolingtower_capacity": 1.25
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-chiller-coolingtower_capacity-4",
+            "name": "Heat source coolingtower_capacity-4",
+            "compressor_type": "screw",
+            "coolingtower_type": "closed",
+            "coolingtower_control": "two-speed",
+            "cop": 3.25,
+            "capacity": 6700.5,
+            "coolingtower_capacity": 1.25
+          }
+        }
+      ]
+    },
+    {
+      "class": "AbsorptionChiller",
+      "type": "absorption_chiller",
+      "attributes": [
+        "boiler_fuel",
+        "boiler_efficiency",
+        "cop",
+        "capacity"
+      ],
+      "symbols": {
+        "AbsorptionChiller.ID": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2",
+        "AbsorptionChiller.SUPPORTED_BOILER_FUELS": "sha256:6fd548949b01e6d58f8819fc66a86ff1a8d9e2a22f1c7cc6ac38e91962d9a62e",
+        "AbsorptionChiller.boiler_efficiency": "sha256:be052579fc5a280692bed221f5c9dc6eb30dec184a455663dee100148dca7c15",
+        "AbsorptionChiller.boiler_fuel": "sha256:879feb1489bfc1440173fe6fbcedd51710675099b9e050c4aec940865f369995",
+        "AbsorptionChiller.capacity": "sha256:d699d5f1b04af7405ec421c7c72d1c1425f40bd007065cbec301d1ea9c5bffcb",
+        "AbsorptionChiller.cop": "sha256:253d21d2755374e2581dc3d6431e81f5877448480981a16667ffde993d480089",
+        "AbsorptionChiller.from_json": "sha256:f305d7565898b256d9ad634f8e980ca458c5df316e291ed04e74b1193c74dec1"
+      },
+      "supported": {
+        "symbol": "AbsorptionChiller.SUPPORTED_BOILER_FUELS",
+        "values": [
+          "electricity",
+          "natural_gas",
+          "lpg",
+          "oil",
+          "biomass"
+        ]
+      },
+      "cases": [
+        {
+          "case": "default",
+          "input": {
+            "name": "Heat source default",
+            "id": "SRCE-absorption_chiller-default",
+            "fuel_type": "natural_gas"
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-absorption_chiller-default",
+            "name": "Heat source default",
+            "boiler_fuel": "natural_gas",
+            "boiler_efficiency": 0.85,
+            "cop": 0.9,
+            "capacity": null
+          }
+        },
+        {
+          "case": "explicit",
+          "input": {
+            "name": "Heat source explicit",
+            "id": "SRCE-absorption_chiller-explicit",
+            "fuel_type": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-absorption_chiller-explicit",
+            "name": "Heat source explicit",
+            "boiler_fuel": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop": 3.25,
+            "capacity": 6700.5
+          }
+        },
+        {
+          "case": "boiler_fuel-0",
+          "input": {
+            "name": "Heat source boiler_fuel-0",
+            "id": "SRCE-absorption_chiller-boiler_fuel-0",
+            "fuel_type": "electricity",
+            "boiler_efficiency": 0.875,
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-absorption_chiller-boiler_fuel-0",
+            "name": "Heat source boiler_fuel-0",
+            "boiler_fuel": "electricity",
+            "boiler_efficiency": 0.875,
+            "cop": 3.25,
+            "capacity": 6700.5
+          }
+        },
+        {
+          "case": "boiler_fuel-1",
+          "input": {
+            "name": "Heat source boiler_fuel-1",
+            "id": "SRCE-absorption_chiller-boiler_fuel-1",
+            "fuel_type": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-absorption_chiller-boiler_fuel-1",
+            "name": "Heat source boiler_fuel-1",
+            "boiler_fuel": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop": 3.25,
+            "capacity": 6700.5
+          }
+        },
+        {
+          "case": "boiler_fuel-2",
+          "input": {
+            "name": "Heat source boiler_fuel-2",
+            "id": "SRCE-absorption_chiller-boiler_fuel-2",
+            "fuel_type": "lpg",
+            "boiler_efficiency": 0.875,
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-absorption_chiller-boiler_fuel-2",
+            "name": "Heat source boiler_fuel-2",
+            "boiler_fuel": "lpg",
+            "boiler_efficiency": 0.875,
+            "cop": 3.25,
+            "capacity": 6700.5
+          }
+        },
+        {
+          "case": "boiler_fuel-3",
+          "input": {
+            "name": "Heat source boiler_fuel-3",
+            "id": "SRCE-absorption_chiller-boiler_fuel-3",
+            "fuel_type": "oil",
+            "boiler_efficiency": 0.875,
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-absorption_chiller-boiler_fuel-3",
+            "name": "Heat source boiler_fuel-3",
+            "boiler_fuel": "oil",
+            "boiler_efficiency": 0.875,
+            "cop": 3.25,
+            "capacity": 6700.5
+          }
+        },
+        {
+          "case": "boiler_fuel-4",
+          "input": {
+            "name": "Heat source boiler_fuel-4",
+            "id": "SRCE-absorption_chiller-boiler_fuel-4",
+            "fuel_type": "biomass",
+            "boiler_efficiency": 0.875,
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-absorption_chiller-boiler_fuel-4",
+            "name": "Heat source boiler_fuel-4",
+            "boiler_fuel": "biomass",
+            "boiler_efficiency": 0.875,
+            "cop": 3.25,
+            "capacity": 6700.5
+          }
+        },
+        {
+          "case": "boiler_fuel-5",
+          "input": {
+            "name": "Heat source boiler_fuel-5",
+            "id": "SRCE-absorption_chiller-boiler_fuel-5",
+            "fuel_type": "district_heating",
+            "boiler_efficiency": 0.875,
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "boiler_fuel-6",
+          "input": {
+            "name": "Heat source boiler_fuel-6",
+            "id": "SRCE-absorption_chiller-boiler_fuel-6",
+            "fuel_type": "district_cooling",
+            "boiler_efficiency": 0.875,
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "boiler_fuel-7",
+          "input": {
+            "name": "Heat source boiler_fuel-7",
+            "id": "SRCE-absorption_chiller-boiler_fuel-7",
+            "fuel_type": "undefined-token",
+            "boiler_efficiency": 0.875,
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "boiler_efficiency-0",
+          "input": {
+            "name": "Heat source boiler_efficiency-0",
+            "id": "SRCE-absorption_chiller-boiler_efficiency-0",
+            "fuel_type": "natural_gas",
+            "boiler_efficiency": null,
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-absorption_chiller-boiler_efficiency-0",
+            "name": "Heat source boiler_efficiency-0",
+            "boiler_fuel": "natural_gas",
+            "boiler_efficiency": 0.85,
+            "cop": 3.25,
+            "capacity": 6700.5
+          }
+        },
+        {
+          "case": "boiler_efficiency-1",
+          "input": {
+            "name": "Heat source boiler_efficiency-1",
+            "id": "SRCE-absorption_chiller-boiler_efficiency-1",
+            "fuel_type": "natural_gas",
+            "boiler_efficiency": -1.5,
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "boiler_efficiency-2",
+          "input": {
+            "name": "Heat source boiler_efficiency-2",
+            "id": "SRCE-absorption_chiller-boiler_efficiency-2",
+            "fuel_type": "natural_gas",
+            "boiler_efficiency": 0,
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "boiler_efficiency-3",
+          "input": {
+            "name": "Heat source boiler_efficiency-3",
+            "id": "SRCE-absorption_chiller-boiler_efficiency-3",
+            "fuel_type": "natural_gas",
+            "boiler_efficiency": 0.75,
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-absorption_chiller-boiler_efficiency-3",
+            "name": "Heat source boiler_efficiency-3",
+            "boiler_fuel": "natural_gas",
+            "boiler_efficiency": 0.75,
+            "cop": 3.25,
+            "capacity": 6700.5
+          }
+        },
+        {
+          "case": "boiler_efficiency-4",
+          "input": {
+            "name": "Heat source boiler_efficiency-4",
+            "id": "SRCE-absorption_chiller-boiler_efficiency-4",
+            "fuel_type": "natural_gas",
+            "boiler_efficiency": 1.25,
+            "cop_cooling": 3.25,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "cop-0",
+          "input": {
+            "name": "Heat source cop-0",
+            "id": "SRCE-absorption_chiller-cop-0",
+            "fuel_type": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop_cooling": null,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-absorption_chiller-cop-0",
+            "name": "Heat source cop-0",
+            "boiler_fuel": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop": 0.9,
+            "capacity": 6700.5
+          }
+        },
+        {
+          "case": "cop-1",
+          "input": {
+            "name": "Heat source cop-1",
+            "id": "SRCE-absorption_chiller-cop-1",
+            "fuel_type": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop_cooling": -1.5,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "cop-2",
+          "input": {
+            "name": "Heat source cop-2",
+            "id": "SRCE-absorption_chiller-cop-2",
+            "fuel_type": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop_cooling": 0,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "cop-3",
+          "input": {
+            "name": "Heat source cop-3",
+            "id": "SRCE-absorption_chiller-cop-3",
+            "fuel_type": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop_cooling": 0.75,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-absorption_chiller-cop-3",
+            "name": "Heat source cop-3",
+            "boiler_fuel": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop": 0.75,
+            "capacity": 6700.5
+          }
+        },
+        {
+          "case": "cop-4",
+          "input": {
+            "name": "Heat source cop-4",
+            "id": "SRCE-absorption_chiller-cop-4",
+            "fuel_type": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop_cooling": 1.25,
+            "capacity_cooling": 6700.5
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-absorption_chiller-cop-4",
+            "name": "Heat source cop-4",
+            "boiler_fuel": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop": 1.25,
+            "capacity": 6700.5
+          }
+        },
+        {
+          "case": "capacity-0",
+          "input": {
+            "name": "Heat source capacity-0",
+            "id": "SRCE-absorption_chiller-capacity-0",
+            "fuel_type": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop_cooling": 3.25,
+            "capacity_cooling": null
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-absorption_chiller-capacity-0",
+            "name": "Heat source capacity-0",
+            "boiler_fuel": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop": 3.25,
+            "capacity": null
+          }
+        },
+        {
+          "case": "capacity-1",
+          "input": {
+            "name": "Heat source capacity-1",
+            "id": "SRCE-absorption_chiller-capacity-1",
+            "fuel_type": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop_cooling": 3.25,
+            "capacity_cooling": -1.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "capacity-2",
+          "input": {
+            "name": "Heat source capacity-2",
+            "id": "SRCE-absorption_chiller-capacity-2",
+            "fuel_type": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop_cooling": 3.25,
+            "capacity_cooling": 0
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "capacity-3",
+          "input": {
+            "name": "Heat source capacity-3",
+            "id": "SRCE-absorption_chiller-capacity-3",
+            "fuel_type": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop_cooling": 3.25,
+            "capacity_cooling": 0.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-absorption_chiller-capacity-3",
+            "name": "Heat source capacity-3",
+            "boiler_fuel": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop": 3.25,
+            "capacity": 0.75
+          }
+        },
+        {
+          "case": "capacity-4",
+          "input": {
+            "name": "Heat source capacity-4",
+            "id": "SRCE-absorption_chiller-capacity-4",
+            "fuel_type": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop_cooling": 3.25,
+            "capacity_cooling": 1.25
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-absorption_chiller-capacity-4",
+            "name": "Heat source capacity-4",
+            "boiler_fuel": "natural_gas",
+            "boiler_efficiency": 0.875,
+            "cop": 3.25,
+            "capacity": 1.25
+          }
+        }
+      ]
+    },
+    {
+      "class": "DistrictCooling",
+      "type": "district_cooling",
+      "attributes": [],
+      "symbols": {
+        "DistrictCooling.ID": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2",
+        "DistrictCooling.from_json": "sha256:56959dd5223e06ef77aeb3283d725be6924e2eb1f51e152168a52aadf15789a5"
+      },
+      "supported": null,
+      "cases": [
+        {
+          "case": "default",
+          "input": {
+            "name": "Heat source default",
+            "id": "SRCE-district_cooling-default"
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-district_cooling-default",
+            "name": "Heat source default"
+          }
+        },
+        {
+          "case": "explicit",
+          "input": {
+            "name": "Heat source explicit",
+            "id": "SRCE-district_cooling-explicit"
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-district_cooling-explicit",
+            "name": "Heat source explicit"
+          }
+        }
+      ]
+    },
+    {
+      "class": "Boiler",
+      "type": "boiler",
+      "attributes": [
+        "fuel",
+        "efficiency",
+        "capacity"
+      ],
+      "symbols": {
+        "Boiler.ID": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2",
+        "Boiler.SUPPORTED_FUELS": "sha256:67096edc661ccfc39ca13e677558d24a323c3f54b275d4969cfc2c3555b7dc7a",
+        "Boiler.capacity": "sha256:d699d5f1b04af7405ec421c7c72d1c1425f40bd007065cbec301d1ea9c5bffcb",
+        "Boiler.efficiency": "sha256:80144f2f58577c9b96d6d6d012e949a459d23f8cfb4a3f77e5656154e80b6947",
+        "Boiler.from_json": "sha256:f31607287dbc267127eff90d5c56ef3d9cc08cdab64a67f74d2aea9811bc3d80",
+        "Boiler.fuel": "sha256:9d9f4c6b44f4284c031bb6c2e4d91ae44c3e6f097636bcd4cc146b0ac1f175d2"
+      },
+      "supported": {
+        "symbol": "Boiler.SUPPORTED_FUELS",
+        "values": [
+          "electricity",
+          "natural_gas",
+          "lpg",
+          "oil",
+          "biomass"
+        ]
+      },
+      "cases": [
+        {
+          "case": "default",
+          "input": {
+            "name": "Heat source default",
+            "id": "SRCE-boiler-default",
+            "fuel_type": "natural_gas"
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-boiler-default",
+            "name": "Heat source default",
+            "fuel": "natural_gas",
+            "efficiency": 0.85,
+            "capacity": null
+          }
+        },
+        {
+          "case": "explicit",
+          "input": {
+            "name": "Heat source explicit",
+            "id": "SRCE-boiler-explicit",
+            "fuel_type": "natural_gas",
+            "efficiency": 0.915,
+            "capacity_heating": 3900.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-boiler-explicit",
+            "name": "Heat source explicit",
+            "fuel": "natural_gas",
+            "efficiency": 0.915,
+            "capacity": 3900.75
+          }
+        },
+        {
+          "case": "fuel-0",
+          "input": {
+            "name": "Heat source fuel-0",
+            "id": "SRCE-boiler-fuel-0",
+            "fuel_type": "electricity",
+            "efficiency": 0.915,
+            "capacity_heating": 3900.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-boiler-fuel-0",
+            "name": "Heat source fuel-0",
+            "fuel": "electricity",
+            "efficiency": 0.915,
+            "capacity": 3900.75
+          }
+        },
+        {
+          "case": "fuel-1",
+          "input": {
+            "name": "Heat source fuel-1",
+            "id": "SRCE-boiler-fuel-1",
+            "fuel_type": "natural_gas",
+            "efficiency": 0.915,
+            "capacity_heating": 3900.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-boiler-fuel-1",
+            "name": "Heat source fuel-1",
+            "fuel": "natural_gas",
+            "efficiency": 0.915,
+            "capacity": 3900.75
+          }
+        },
+        {
+          "case": "fuel-2",
+          "input": {
+            "name": "Heat source fuel-2",
+            "id": "SRCE-boiler-fuel-2",
+            "fuel_type": "lpg",
+            "efficiency": 0.915,
+            "capacity_heating": 3900.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-boiler-fuel-2",
+            "name": "Heat source fuel-2",
+            "fuel": "lpg",
+            "efficiency": 0.915,
+            "capacity": 3900.75
+          }
+        },
+        {
+          "case": "fuel-3",
+          "input": {
+            "name": "Heat source fuel-3",
+            "id": "SRCE-boiler-fuel-3",
+            "fuel_type": "oil",
+            "efficiency": 0.915,
+            "capacity_heating": 3900.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-boiler-fuel-3",
+            "name": "Heat source fuel-3",
+            "fuel": "oil",
+            "efficiency": 0.915,
+            "capacity": 3900.75
+          }
+        },
+        {
+          "case": "fuel-4",
+          "input": {
+            "name": "Heat source fuel-4",
+            "id": "SRCE-boiler-fuel-4",
+            "fuel_type": "biomass",
+            "efficiency": 0.915,
+            "capacity_heating": 3900.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-boiler-fuel-4",
+            "name": "Heat source fuel-4",
+            "fuel": "biomass",
+            "efficiency": 0.915,
+            "capacity": 3900.75
+          }
+        },
+        {
+          "case": "fuel-5",
+          "input": {
+            "name": "Heat source fuel-5",
+            "id": "SRCE-boiler-fuel-5",
+            "fuel_type": "district_heating",
+            "efficiency": 0.915,
+            "capacity_heating": 3900.75
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "fuel-6",
+          "input": {
+            "name": "Heat source fuel-6",
+            "id": "SRCE-boiler-fuel-6",
+            "fuel_type": "district_cooling",
+            "efficiency": 0.915,
+            "capacity_heating": 3900.75
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "fuel-7",
+          "input": {
+            "name": "Heat source fuel-7",
+            "id": "SRCE-boiler-fuel-7",
+            "fuel_type": "undefined-token",
+            "efficiency": 0.915,
+            "capacity_heating": 3900.75
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency-0",
+          "input": {
+            "name": "Heat source efficiency-0",
+            "id": "SRCE-boiler-efficiency-0",
+            "fuel_type": "natural_gas",
+            "efficiency": null,
+            "capacity_heating": 3900.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-boiler-efficiency-0",
+            "name": "Heat source efficiency-0",
+            "fuel": "natural_gas",
+            "efficiency": 0.85,
+            "capacity": 3900.75
+          }
+        },
+        {
+          "case": "efficiency-1",
+          "input": {
+            "name": "Heat source efficiency-1",
+            "id": "SRCE-boiler-efficiency-1",
+            "fuel_type": "natural_gas",
+            "efficiency": -1.5,
+            "capacity_heating": 3900.75
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency-2",
+          "input": {
+            "name": "Heat source efficiency-2",
+            "id": "SRCE-boiler-efficiency-2",
+            "fuel_type": "natural_gas",
+            "efficiency": 0,
+            "capacity_heating": 3900.75
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency-3",
+          "input": {
+            "name": "Heat source efficiency-3",
+            "id": "SRCE-boiler-efficiency-3",
+            "fuel_type": "natural_gas",
+            "efficiency": 0.75,
+            "capacity_heating": 3900.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-boiler-efficiency-3",
+            "name": "Heat source efficiency-3",
+            "fuel": "natural_gas",
+            "efficiency": 0.75,
+            "capacity": 3900.75
+          }
+        },
+        {
+          "case": "efficiency-4",
+          "input": {
+            "name": "Heat source efficiency-4",
+            "id": "SRCE-boiler-efficiency-4",
+            "fuel_type": "natural_gas",
+            "efficiency": 1.25,
+            "capacity_heating": 3900.75
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "capacity-0",
+          "input": {
+            "name": "Heat source capacity-0",
+            "id": "SRCE-boiler-capacity-0",
+            "fuel_type": "natural_gas",
+            "efficiency": 0.915,
+            "capacity_heating": null
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-boiler-capacity-0",
+            "name": "Heat source capacity-0",
+            "fuel": "natural_gas",
+            "efficiency": 0.915,
+            "capacity": null
+          }
+        },
+        {
+          "case": "capacity-1",
+          "input": {
+            "name": "Heat source capacity-1",
+            "id": "SRCE-boiler-capacity-1",
+            "fuel_type": "natural_gas",
+            "efficiency": 0.915,
+            "capacity_heating": -1.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "capacity-2",
+          "input": {
+            "name": "Heat source capacity-2",
+            "id": "SRCE-boiler-capacity-2",
+            "fuel_type": "natural_gas",
+            "efficiency": 0.915,
+            "capacity_heating": 0
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "capacity-3",
+          "input": {
+            "name": "Heat source capacity-3",
+            "id": "SRCE-boiler-capacity-3",
+            "fuel_type": "natural_gas",
+            "efficiency": 0.915,
+            "capacity_heating": 0.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-boiler-capacity-3",
+            "name": "Heat source capacity-3",
+            "fuel": "natural_gas",
+            "efficiency": 0.915,
+            "capacity": 0.75
+          }
+        },
+        {
+          "case": "capacity-4",
+          "input": {
+            "name": "Heat source capacity-4",
+            "id": "SRCE-boiler-capacity-4",
+            "fuel_type": "natural_gas",
+            "efficiency": 0.915,
+            "capacity_heating": 1.25
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-boiler-capacity-4",
+            "name": "Heat source capacity-4",
+            "fuel": "natural_gas",
+            "efficiency": 0.915,
+            "capacity": 1.25
+          }
+        }
+      ]
+    },
+    {
+      "class": "SteamBoiler",
+      "type": "steam_boiler",
+      "attributes": [
+        "fuel",
+        "efficiency",
+        "capacity"
+      ],
+      "symbols": {
+        "SteamBoiler.ID": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2",
+        "SteamBoiler.SUPPORTED_FUELS": "sha256:a5f90bf1200cb2a08cb081137b37ed85f314eb7109ca92294a359c8a7ef0c6e1",
+        "SteamBoiler.capacity": "sha256:d699d5f1b04af7405ec421c7c72d1c1425f40bd007065cbec301d1ea9c5bffcb",
+        "SteamBoiler.efficiency": "sha256:80144f2f58577c9b96d6d6d012e949a459d23f8cfb4a3f77e5656154e80b6947",
+        "SteamBoiler.from_json": "sha256:fa10ba384dbd0d2d829c1ef36b64acd1383a2cfdbb7651b688d46db3b4a6dd40",
+        "SteamBoiler.fuel": "sha256:035eca0beaedb8718cac13394e5e3f07a12c7b81f6a40e86a48a3e2975ad25b2"
+      },
+      "supported": {
+        "symbol": "SteamBoiler.SUPPORTED_FUELS",
+        "values": [
+          "electricity",
+          "natural_gas",
+          "lpg",
+          "oil",
+          "biomass"
+        ]
+      },
+      "cases": [
+        {
+          "case": "default",
+          "input": {
+            "name": "Heat source default",
+            "id": "SRCE-steam_boiler-default",
+            "fuel_type": "natural_gas"
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-steam_boiler-default",
+            "name": "Heat source default",
+            "fuel": "natural_gas",
+            "efficiency": 0.85,
+            "capacity": null
+          }
+        },
+        {
+          "case": "explicit",
+          "input": {
+            "name": "Heat source explicit",
+            "id": "SRCE-steam_boiler-explicit",
+            "fuel_type": "natural_gas",
+            "efficiency": 0.915,
+            "capacity_heating": 3900.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-steam_boiler-explicit",
+            "name": "Heat source explicit",
+            "fuel": "natural_gas",
+            "efficiency": 0.915,
+            "capacity": 3900.75
+          }
+        },
+        {
+          "case": "fuel-0",
+          "input": {
+            "name": "Heat source fuel-0",
+            "id": "SRCE-steam_boiler-fuel-0",
+            "fuel_type": "electricity",
+            "efficiency": 0.915,
+            "capacity_heating": 3900.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-steam_boiler-fuel-0",
+            "name": "Heat source fuel-0",
+            "fuel": "electricity",
+            "efficiency": 0.915,
+            "capacity": 3900.75
+          }
+        },
+        {
+          "case": "fuel-1",
+          "input": {
+            "name": "Heat source fuel-1",
+            "id": "SRCE-steam_boiler-fuel-1",
+            "fuel_type": "natural_gas",
+            "efficiency": 0.915,
+            "capacity_heating": 3900.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-steam_boiler-fuel-1",
+            "name": "Heat source fuel-1",
+            "fuel": "natural_gas",
+            "efficiency": 0.915,
+            "capacity": 3900.75
+          }
+        },
+        {
+          "case": "fuel-2",
+          "input": {
+            "name": "Heat source fuel-2",
+            "id": "SRCE-steam_boiler-fuel-2",
+            "fuel_type": "lpg",
+            "efficiency": 0.915,
+            "capacity_heating": 3900.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-steam_boiler-fuel-2",
+            "name": "Heat source fuel-2",
+            "fuel": "lpg",
+            "efficiency": 0.915,
+            "capacity": 3900.75
+          }
+        },
+        {
+          "case": "fuel-3",
+          "input": {
+            "name": "Heat source fuel-3",
+            "id": "SRCE-steam_boiler-fuel-3",
+            "fuel_type": "oil",
+            "efficiency": 0.915,
+            "capacity_heating": 3900.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-steam_boiler-fuel-3",
+            "name": "Heat source fuel-3",
+            "fuel": "oil",
+            "efficiency": 0.915,
+            "capacity": 3900.75
+          }
+        },
+        {
+          "case": "fuel-4",
+          "input": {
+            "name": "Heat source fuel-4",
+            "id": "SRCE-steam_boiler-fuel-4",
+            "fuel_type": "biomass",
+            "efficiency": 0.915,
+            "capacity_heating": 3900.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-steam_boiler-fuel-4",
+            "name": "Heat source fuel-4",
+            "fuel": "biomass",
+            "efficiency": 0.915,
+            "capacity": 3900.75
+          }
+        },
+        {
+          "case": "fuel-5",
+          "input": {
+            "name": "Heat source fuel-5",
+            "id": "SRCE-steam_boiler-fuel-5",
+            "fuel_type": "district_heating",
+            "efficiency": 0.915,
+            "capacity_heating": 3900.75
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "fuel-6",
+          "input": {
+            "name": "Heat source fuel-6",
+            "id": "SRCE-steam_boiler-fuel-6",
+            "fuel_type": "district_cooling",
+            "efficiency": 0.915,
+            "capacity_heating": 3900.75
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "fuel-7",
+          "input": {
+            "name": "Heat source fuel-7",
+            "id": "SRCE-steam_boiler-fuel-7",
+            "fuel_type": "undefined-token",
+            "efficiency": 0.915,
+            "capacity_heating": 3900.75
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency-0",
+          "input": {
+            "name": "Heat source efficiency-0",
+            "id": "SRCE-steam_boiler-efficiency-0",
+            "fuel_type": "natural_gas",
+            "efficiency": null,
+            "capacity_heating": 3900.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-steam_boiler-efficiency-0",
+            "name": "Heat source efficiency-0",
+            "fuel": "natural_gas",
+            "efficiency": 0.85,
+            "capacity": 3900.75
+          }
+        },
+        {
+          "case": "efficiency-1",
+          "input": {
+            "name": "Heat source efficiency-1",
+            "id": "SRCE-steam_boiler-efficiency-1",
+            "fuel_type": "natural_gas",
+            "efficiency": -1.5,
+            "capacity_heating": 3900.75
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency-2",
+          "input": {
+            "name": "Heat source efficiency-2",
+            "id": "SRCE-steam_boiler-efficiency-2",
+            "fuel_type": "natural_gas",
+            "efficiency": 0,
+            "capacity_heating": 3900.75
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "efficiency-3",
+          "input": {
+            "name": "Heat source efficiency-3",
+            "id": "SRCE-steam_boiler-efficiency-3",
+            "fuel_type": "natural_gas",
+            "efficiency": 0.75,
+            "capacity_heating": 3900.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-steam_boiler-efficiency-3",
+            "name": "Heat source efficiency-3",
+            "fuel": "natural_gas",
+            "efficiency": 0.75,
+            "capacity": 3900.75
+          }
+        },
+        {
+          "case": "efficiency-4",
+          "input": {
+            "name": "Heat source efficiency-4",
+            "id": "SRCE-steam_boiler-efficiency-4",
+            "fuel_type": "natural_gas",
+            "efficiency": 1.25,
+            "capacity_heating": 3900.75
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "capacity-0",
+          "input": {
+            "name": "Heat source capacity-0",
+            "id": "SRCE-steam_boiler-capacity-0",
+            "fuel_type": "natural_gas",
+            "efficiency": 0.915,
+            "capacity_heating": null
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-steam_boiler-capacity-0",
+            "name": "Heat source capacity-0",
+            "fuel": "natural_gas",
+            "efficiency": 0.915,
+            "capacity": null
+          }
+        },
+        {
+          "case": "capacity-1",
+          "input": {
+            "name": "Heat source capacity-1",
+            "id": "SRCE-steam_boiler-capacity-1",
+            "fuel_type": "natural_gas",
+            "efficiency": 0.915,
+            "capacity_heating": -1.5
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "capacity-2",
+          "input": {
+            "name": "Heat source capacity-2",
+            "id": "SRCE-steam_boiler-capacity-2",
+            "fuel_type": "natural_gas",
+            "efficiency": 0.915,
+            "capacity_heating": 0
+          },
+          "accepted": false,
+          "error": "ValueError"
+        },
+        {
+          "case": "capacity-3",
+          "input": {
+            "name": "Heat source capacity-3",
+            "id": "SRCE-steam_boiler-capacity-3",
+            "fuel_type": "natural_gas",
+            "efficiency": 0.915,
+            "capacity_heating": 0.75
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-steam_boiler-capacity-3",
+            "name": "Heat source capacity-3",
+            "fuel": "natural_gas",
+            "efficiency": 0.915,
+            "capacity": 0.75
+          }
+        },
+        {
+          "case": "capacity-4",
+          "input": {
+            "name": "Heat source capacity-4",
+            "id": "SRCE-steam_boiler-capacity-4",
+            "fuel_type": "natural_gas",
+            "efficiency": 0.915,
+            "capacity_heating": 1.25
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-steam_boiler-capacity-4",
+            "name": "Heat source capacity-4",
+            "fuel": "natural_gas",
+            "efficiency": 0.915,
+            "capacity": 1.25
+          }
+        }
+      ]
+    },
+    {
+      "class": "DistrictHeating",
+      "type": "district_heating",
+      "attributes": [],
+      "symbols": {
+        "DistrictHeating.ID": "sha256:246156d9c5e30456c2c58c64d1bc48da290df6081b24e05e52b95993f9e1b0e2",
+        "DistrictHeating.from_json": "sha256:b27c8c5f9c4eab9167a513069bc0287d443486ad37c67228c4ce727e25ab3104"
+      },
+      "supported": null,
+      "cases": [
+        {
+          "case": "default",
+          "input": {
+            "name": "Heat source default",
+            "id": "SRCE-district_heating-default"
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-district_heating-default",
+            "name": "Heat source default"
+          }
+        },
+        {
+          "case": "explicit",
+          "input": {
+            "name": "Heat source explicit",
+            "id": "SRCE-district_heating-explicit"
+          },
+          "accepted": true,
+          "state": {
+            "ID": "SRCE-district_heating-explicit",
+            "name": "Heat source explicit"
+          }
+        }
+      ]
+    }
+  ]
+}

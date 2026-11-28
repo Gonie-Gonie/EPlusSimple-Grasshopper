@@ -7,6 +7,19 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\idragon-fundamentals-oracle.json" LogicalName="idragon-fundamentals-oracle.json" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\construction-idf-cases.json.gz" LogicalName="CurrentConstructionIdf.gz" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\imugi-objects-oracle.json" LogicalName="imugi-objects-oracle.json" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\opaque-construction-cases.json" LogicalName="OpaqueConstructionCases.json" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\imugi-append-oracle.json" LogicalName="imugi-append-oracle.json" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\imugi-schema-oracle.json" LogicalName="imugi-schema-oracle.json" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\imugi-definitions-oracle.json" LogicalName="imugi-definitions-oracle.json" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\profile-core-and-arithmetic.json.gz" LogicalName="CurrentProfileCoreArithmetic.gz" />
+    <Compile Include="..\..\Shared\CurrentConstructionCaseEvidence.cs" Link="CurrentConstructionCaseEvidence.cs" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\construction-cases.json.gz" LogicalName="CurrentConstructionCases.gz" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\schedule-type-cases.json" LogicalName="CurrentScheduleTypeCases.json" />
+    <Compile Include="..\..\Shared\CurrentShapeOracle.cs" Link="CurrentShapeOracle.cs" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\shape-cases.json.gz" LogicalName="shape-cases.json.gz" />
     <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\metadata.json" LogicalName="upstream-metadata.json" />
     <Compile Include="..\..\..\tools\upstream-tracker\csharp\TrustedEvidenceRecorder.cs" Link="TrustedEvidenceRecorder.cs" />
     <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\day-schedule-metrics-oracle.json" LogicalName="DayScheduleMetricsOracle.json" />

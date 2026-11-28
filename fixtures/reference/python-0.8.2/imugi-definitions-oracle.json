@@ -1,0 +1,1842 @@
+{
+  "schema": "dragons.python-reference.imugi-definitions.v1",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "source_sha256": "sha256:51ae9a0d72d942ab59c8330411ba567da79f6429a791dbfddc6241109aac6044",
+  "symbols": {
+    "IddField": "sha256:209ee0732aa01e04fe36fb9d8b343da1db06ad0b61e4dd5ac2ca4bb51e54828c",
+    "IddField.__eq__": "sha256:9be27a2ff815abe9a4b9587feddbe60bbc2418d812066d653a684c7142f0656d",
+    "IddField.__init__": "sha256:fa4780299c84345b057d0c5eba6c82b01247496a1e0f66b3f82f3b70f18753ec",
+    "IddField.default": "sha256:4748d03a1c5f03ba7311bb44fc86dd2cdd539472398068e1561be04f64a6025c",
+    "IddField.external_list": "sha256:d3f9ed1ff2902468ffde530ec83ca689d33630c538ed2a1b92bbdb6172ae9411",
+    "IddField.from_text": "sha256:2b6d880add7b01117f24cb3903f951d22f50757f33326a3767b3e2da7b1b0ec3",
+    "IddField.is_autocalculatable": "sha256:d0349be4c39e53ad17cf0e0c3e7559ad1d4fe4888d634dfec12d58cacb27953f",
+    "IddField.is_autosizable": "sha256:a5aa4b09ed294aada05b999e8ee091143080fd3abb7a87eb1522bed2e9343ee9",
+    "IddField.is_deprecated": "sha256:83922a08bed877914ce9235575d50cc12ec06c6c0c0c3c44df0a2bfbbbb376db",
+    "IddField.is_extensible": "sha256:6f8cd3f124bb3e157a750e7c5364a01df927fb4249d81cb817d04e5a0aaf56a4",
+    "IddField.is_required": "sha256:b64e21456b9791c019fdef355056d7e5c6940768ff8f5d535f9fa8ec4d7754db",
+    "IddField.is_retaincase": "sha256:46f4293276fe07cd6c66d7b9475d0c0cafc8eb8d44a4509894bde75a7266d769",
+    "IddField.key": "sha256:b2a62552400e9c38d1834cbc8d93986e38e9a4ec9f09ef94f47bc5600d505f62",
+    "IddField.maximum": "sha256:0fc0df498a3c76c45082dd2adbf853ae6ac36c3d1b68ae51fa6a479ce14ffb70",
+    "IddField.memo": "sha256:203215fc3599a4174a2f54eabfff299cac752874f66079a230df9a436268ed6c",
+    "IddField.minimum": "sha256:04d44d1d59dc3d1afe44806ee1aef4bd7f36883b6a085d961deaf0632484b29a",
+    "IddField.name": "sha256:dc05a34b412c0963f73610621ae4c7befa1efdce2bf905c59c9edf231cb64f77",
+    "IddField.object_list": "sha256:f35f045ca2aa3b5cceb7649fdae15f615601e2f3c7790b4fb64d783cf07b67d8",
+    "IddField.reference": "sha256:ecceb577b64a032652be4208494314bd23b7eff64d0861182f88461fa4fe8f80",
+    "IddField.reference_cls": "sha256:704213becfa64b3f0e063a379b41995c8416067f02098d2f3fc61ae13a73c3a2",
+    "IddField.referenceable": "sha256:4695751c1aa9e251af37469066247f690589c2330beb72fa89438ad04a4c9a8d",
+    "IddField.type": "sha256:5b7e3d73506d79c8de9c7a2bd15951fe3351c543969a4ccc6df83308d370387f",
+    "IddField.unit": "sha256:59edda63773ac040eeef9bc941906168d56459deaa79b7efbb93dac8a7bfd011",
+    "IddObject": "sha256:23b769809a9e5fada2ec762073c5e017932e78c56ec119ff9694a3566ac1eec2",
+    "IddObject.__eq__": "sha256:60512e0a99ae415b0d470e222f812baf869fb824e3199b9d96fba5da1125d224",
+    "IddObject.__init__": "sha256:6445c023ea361f63727c232087de7c91011cc7af7da38d5d7a08e3d152ca69b0",
+    "IddObject.begin_extensible": "sha256:cc944d8ebdc2d6ab8c5515a8a41de1920f9ca2a3459622eab9c2e81b5336e7ba",
+    "IddObject.default": "sha256:ceed741c69fb49b6bc12f8455f3b875b8e146b0b2fef5b6f8cd9f8d127d8a4db",
+    "IddObject.extensible": "sha256:656dae5addd602463386d773d8094419e466d8320eced25422ed22f8306f3293",
+    "IddObject.format": "sha256:54aa570dce77d57fbdc4fd6aea8abf9699bc533d8f765fd3d99747adc1b4cf44",
+    "IddObject.from_text": "sha256:e55a8f894fc1486c07c5853a8f3d41ea444dd58c29d8357588f47a3dea32e695",
+    "IddObject.idd_index": "sha256:b7a1f5de05d189e74c63972c5105da91b69700743a056bb9373e9c3c81e64941",
+    "IddObject.is_obsolete": "sha256:b654e57780f9263390dc8d45d58cd57ff675fa9feaa7c55ea0066e26aee173b0",
+    "IddObject.is_required": "sha256:b64e21456b9791c019fdef355056d7e5c6940768ff8f5d535f9fa8ec4d7754db",
+    "IddObject.is_unique": "sha256:9f99bd10fd99f8d79cca0d4f43d2af065f9947b8b725f402d78aa7065794e861",
+    "IddObject.memo": "sha256:203215fc3599a4174a2f54eabfff299cac752874f66079a230df9a436268ed6c",
+    "IddObject.min_fields": "sha256:1821fd046dacffa6cb854bb3fffac25f28f40c626e2425a90979a5539630c04a",
+    "IddObject.name": "sha256:dc05a34b412c0963f73610621ae4c7befa1efdce2bf905c59c9edf231cb64f77",
+    "IddObject.reference": "sha256:ecceb577b64a032652be4208494314bd23b7eff64d0861182f88461fa4fe8f80",
+    "IddObject.required_fields": "sha256:b01c46a03850c3e5209c78a96141d1a125c934404d2f2024c845b8a21f6b8c39"
+  },
+  "objects": [
+    "Control:Example,\n  \\memo Control definition.\n  \\memo Second note.\n  \\unique-object\n  \\required-object\n  \\min-fields 2\n  \\obsolete Use New:Control\n  \\extensible:1\n  \\begin-extensible N1\n  \\format vertices\n  \\reference-class-name Controls\n  A1, \\field Name\n      \\type choice\n      \\note First note.\n      \\note Second note.\n      \\key On\n      \\key Off\n      \\required-field\n      \\retaincase\n      \\external-list NamedControls\n      \\reference ControlNames\n      \\reference-class-name ControlClasses\n      \\default On\n  N1; \\field Flow\n      \\type real\n      \\begin-extensible\n      \\minimum> 0\n      \\maximum< 10\n      \\default 1.25\n      \\units m3/s\n      \\ip-units ft3/s\n      \\autosizable\n      \\autocalculatable\n      \\deprecated\n",
+    "Consumer:Example,\n  \\min-fields 1\n  \\extensible:1\n  \\format singleLine\n  A1, \\field Control\n      \\type object-list\n      \\object-list ControlNames\n  N1; \\field Value\n      \\type integer\n      \\unitsBasedOnField A1\n      \\minimum -2\n      \\maximum 2\n      \\begin-extensible\n"
+  ],
+  "field_text": "\\field Standalone\n\\default 7\n",
+  "standalone": {
+    "name": "Standalone",
+    "default": 7.0
+  },
+  "constructors": {
+    "IddField": {
+      "names": [
+        "Mode",
+        "Mode",
+        "Mode"
+      ],
+      "defaults": [
+        "On",
+        "On",
+        "Off"
+      ],
+      "identity_equals": true,
+      "same_values_equal": true,
+      "different_values_equal": false
+    },
+    "IddObject": {
+      "names": [
+        "Example",
+        "Example",
+        "Example"
+      ],
+      "defaults": [
+        [
+          "On"
+        ],
+        [
+          "On"
+        ],
+        [
+          "Off"
+        ]
+      ],
+      "identity_equals": true,
+      "same_values_equal": true,
+      "different_values_equal": false
+    }
+  },
+  "values": {
+    "IddField.default": [
+      "On",
+      1.25,
+      null,
+      null
+    ],
+    "IddField.external_list": [
+      "NamedControls",
+      null,
+      null,
+      null
+    ],
+    "IddField.is_autocalculatable": [
+      false,
+      true,
+      false,
+      false
+    ],
+    "IddField.is_autosizable": [
+      false,
+      true,
+      false,
+      false
+    ],
+    "IddField.is_deprecated": [
+      false,
+      true,
+      false,
+      false
+    ],
+    "IddField.is_extensible": [
+      false,
+      true,
+      false,
+      true
+    ],
+    "IddField.is_required": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "IddField.is_retaincase": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "IddField.key": [
+      [
+        "On",
+        "Off"
+      ],
+      [],
+      [],
+      []
+    ],
+    "IddField.maximum": [
+      null,
+      9.999999999999998,
+      null,
+      2.0
+    ],
+    "IddField.memo": [
+      "- First note.\n- Second note. ",
+      "",
+      "",
+      ""
+    ],
+    "IddField.minimum": [
+      null,
+      5e-324,
+      null,
+      -2.0
+    ],
+    "IddField.name": [
+      "Name",
+      "Flow",
+      "Control",
+      "Value"
+    ],
+    "IddField.object_list": [
+      [],
+      [],
+      [
+        "ControlNames"
+      ],
+      []
+    ],
+    "IddField.reference": [
+      [
+        "ControlNames"
+      ],
+      [],
+      [],
+      []
+    ],
+    "IddField.reference_cls": [
+      [
+        "ControlClasses"
+      ],
+      [],
+      [],
+      []
+    ],
+    "IddField.referenceable": [
+      [
+        {
+          "object": "Consumer:Example",
+          "field": "Control"
+        }
+      ],
+      [],
+      [],
+      []
+    ],
+    "IddField.type": [
+      "choice",
+      "real",
+      "object-list",
+      "integer"
+    ],
+    "IddField.unit": [
+      "",
+      "m3/s",
+      "",
+      "BasedOn:A1"
+    ],
+    "IddObject.begin_extensible": [
+      "N1",
+      null
+    ],
+    "IddObject.default": [
+      [
+        "On",
+        1.25
+      ],
+      [
+        null,
+        null
+      ]
+    ],
+    "IddObject.extensible": [
+      1,
+      1
+    ],
+    "IddObject.format": [
+      "vertices",
+      "singleLine"
+    ],
+    "IddObject.idd_index": [
+      [
+        "A1",
+        "N1"
+      ],
+      [
+        "A1",
+        "N1"
+      ]
+    ],
+    "IddObject.is_obsolete": [
+      true,
+      false
+    ],
+    "IddObject.is_required": [
+      true,
+      false
+    ],
+    "IddObject.is_unique": [
+      true,
+      false
+    ],
+    "IddObject.memo": [
+      "- Control definition.\n- Second note. ",
+      ""
+    ],
+    "IddObject.min_fields": [
+      2,
+      1
+    ],
+    "IddObject.name": [
+      "Control:Example",
+      "Consumer:Example"
+    ],
+    "IddObject.reference": [
+      "Controls",
+      null
+    ],
+    "IddObject.required_fields": [
+      [
+        "Name"
+      ],
+      []
+    ]
+  },
+  "scenario_facts": {
+    "imugi-idd-definitions-core.field-class-and-construction": {
+      "symbols": [
+        "IddField",
+        "IddField.__init__"
+      ],
+      "python": {
+        "class_shape": {
+          "abstract": false,
+          "abstract_methods": [],
+          "bases": [
+            "object"
+          ],
+          "mro": [
+            "IddField",
+            "object"
+          ],
+          "signature": "(*, name='', memo='', unit='', is_required=False, is_extensible=False, is_deprecated=False, is_autosizable=False, is_autocalculatable=False, default=None, type=None, key=[], object_list=[], external_list=None, minimum=None, maximum=None, is_retaincase=False, reference=[], reference_cls='') -> 'None'"
+        },
+        "constructor_signature": "(self, *, name='', memo='', unit='', is_required=False, is_extensible=False, is_deprecated=False, is_autosizable=False, is_autocalculatable=False, default=None, type=None, key=[], object_list=[], external_list=None, minimum=None, maximum=None, is_retaincase=False, reference=[], reference_cls='') -> 'None'",
+        "defaults": {
+          "name": {
+            "kind": "str",
+            "value": ""
+          },
+          "memo": {
+            "kind": "str",
+            "value": ""
+          },
+          "unit": {
+            "kind": "str",
+            "value": ""
+          },
+          "is_required": {
+            "kind": "bool",
+            "value": false
+          },
+          "is_extensible": {
+            "kind": "bool",
+            "value": false
+          },
+          "minimum": {
+            "kind": "none"
+          },
+          "maximum": {
+            "kind": "none"
+          },
+          "default": {
+            "kind": "none"
+          },
+          "is_deprecated": {
+            "kind": "bool",
+            "value": false
+          },
+          "is_autosizable": {
+            "kind": "bool",
+            "value": false
+          },
+          "is_autocalculatable": {
+            "kind": "bool",
+            "value": false
+          },
+          "type": {
+            "kind": "none"
+          },
+          "is_retaincase": {
+            "kind": "bool",
+            "value": false
+          },
+          "key": {
+            "items": [],
+            "kind": "list"
+          },
+          "object_list": {
+            "items": [],
+            "kind": "list"
+          },
+          "external_list": {
+            "kind": "none"
+          },
+          "reference": {
+            "items": [],
+            "kind": "list"
+          },
+          "reference_cls": {
+            "kind": "str",
+            "value": ""
+          },
+          "referenceable": {
+            "items": [],
+            "kind": "list"
+          }
+        },
+        "explicit_list_identities_preserved": {
+          "key": true,
+          "object_list": true,
+          "reference": true,
+          "reference_cls": true
+        },
+        "explicit_state": {
+          "name": {
+            "kind": "str",
+            "value": "Mode"
+          },
+          "memo": {
+            "kind": "str",
+            "value": "- First sentence.\n- Second sentence."
+          },
+          "unit": {
+            "kind": "str",
+            "value": "m"
+          },
+          "is_required": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_extensible": {
+            "kind": "bool",
+            "value": true
+          },
+          "minimum": {
+            "hex": "0x0.0p+0",
+            "kind": "float",
+            "repr": "0.0"
+          },
+          "maximum": {
+            "hex": "0x1.4000000000000p+3",
+            "kind": "float",
+            "repr": "10.0"
+          },
+          "default": {
+            "hex": "0x1.4000000000000p+0",
+            "kind": "float",
+            "repr": "1.25"
+          },
+          "is_deprecated": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_autosizable": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_autocalculatable": {
+            "kind": "bool",
+            "value": true
+          },
+          "type": {
+            "kind": "str",
+            "value": "choice"
+          },
+          "is_retaincase": {
+            "kind": "bool",
+            "value": true
+          },
+          "key": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "On"
+              },
+              {
+                "kind": "str",
+                "value": "Off"
+              }
+            ],
+            "kind": "list"
+          },
+          "object_list": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "ObjectNames"
+              }
+            ],
+            "kind": "list"
+          },
+          "external_list": {
+            "kind": "str",
+            "value": "ExternalNames"
+          },
+          "reference": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "ReferenceNames"
+              }
+            ],
+            "kind": "list"
+          },
+          "reference_cls": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "ReferenceClasses"
+              }
+            ],
+            "kind": "list"
+          },
+          "referenceable": {
+            "items": [],
+            "kind": "list"
+          }
+        },
+        "keyword_only_rejection": {
+          "args": [
+            "IddField.__init__() takes 1 positional argument but 2 were given"
+          ],
+          "message": "IddField.__init__() takes 1 positional argument but 2 were given",
+          "outcome": "raised",
+          "type": "TypeError"
+        },
+        "mutable_default_aliases": {
+          "key": true,
+          "object_list": true,
+          "reference": true,
+          "reference_cls": true,
+          "referenceable": false
+        },
+        "shared_default_key_mutation_visible": true
+      }
+    },
+    "imugi-idd-definitions-core.field-equality": {
+      "symbols": [
+        "IddField.__eq__"
+      ],
+      "python": {
+        "different_key": false,
+        "equal_before_mutation": true,
+        "equal_referenceable_ignored": true,
+        "equality_after_mutating_other_key": false,
+        "identity": true,
+        "wrong_type": {
+          "args": [
+            "Cannot compare IddField instance with <class 'dict'>."
+          ],
+          "message": "Cannot compare IddField instance with <class 'dict'>.",
+          "outcome": "raised",
+          "type": "TypeError"
+        }
+      }
+    },
+    "imugi-idd-definitions-core.field-fragment-parsing": {
+      "symbols": [
+        "IddField.from_text"
+      ],
+      "python": {
+        "based_on_field_unit": {
+          "kind": "str",
+          "value": "BasedOn:A2"
+        },
+        "class_method_signature": "(text: 'str') -> 'IddField'",
+        "exclusive_maximum_failure": {
+          "outcome": "returned",
+          "result_type": "IddField"
+        },
+        "exclusive_minimum_failure": {
+          "outcome": "returned",
+          "result_type": "IddField"
+        },
+        "numeric_default_coercion": {
+          "0": {
+            "hex": "0x0.0p+0",
+            "kind": "float",
+            "repr": "0.0"
+          },
+          "12.5": {
+            "hex": "0x1.9000000000000p+3",
+            "kind": "float",
+            "repr": "12.5"
+          },
+          "-1": {
+            "kind": "str",
+            "value": "-1"
+          },
+          "1e3": {
+            "kind": "str",
+            "value": "1e3"
+          },
+          "Autosize": {
+            "kind": "str",
+            "value": "Autosize"
+          }
+        },
+        "representative_state": {
+          "name": {
+            "kind": "str",
+            "value": "Mode"
+          },
+          "memo": {
+            "kind": "str",
+            "value": "- First sentence.\n- Second sentence.\n- Third sentence. "
+          },
+          "unit": {
+            "kind": "str",
+            "value": "m"
+          },
+          "is_required": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_extensible": {
+            "kind": "bool",
+            "value": true
+          },
+          "minimum": {
+            "hex": "0x0.0p+0",
+            "kind": "float",
+            "repr": "0.0"
+          },
+          "maximum": {
+            "hex": "0x1.4000000000000p+3",
+            "kind": "float",
+            "repr": "10.0"
+          },
+          "default": {
+            "hex": "0x1.4000000000000p+0",
+            "kind": "float",
+            "repr": "1.25"
+          },
+          "is_deprecated": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_autosizable": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_autocalculatable": {
+            "kind": "bool",
+            "value": true
+          },
+          "type": {
+            "kind": "str",
+            "value": "choice"
+          },
+          "is_retaincase": {
+            "kind": "bool",
+            "value": true
+          },
+          "key": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "On"
+              },
+              {
+                "kind": "str",
+                "value": "Off"
+              }
+            ],
+            "kind": "list"
+          },
+          "object_list": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "ObjectNames"
+              }
+            ],
+            "kind": "list"
+          },
+          "external_list": {
+            "kind": "str",
+            "value": "ExternalNames"
+          },
+          "reference": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "ReferenceNames"
+              }
+            ],
+            "kind": "list"
+          },
+          "reference_cls": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "ReferenceClasses"
+              }
+            ],
+            "kind": "list"
+          },
+          "referenceable": {
+            "items": [],
+            "kind": "list"
+          }
+        },
+        "unknown_directive": {
+          "args": [
+            "Unknown idd field flag: not-a-field-flag"
+          ],
+          "message": "'Unknown idd field flag: not-a-field-flag'",
+          "outcome": "raised",
+          "type": "KeyError"
+        }
+      }
+    },
+    "imugi-idd-definitions-core.field-properties": {
+      "symbols": [
+        "IddField.default",
+        "IddField.external_list",
+        "IddField.is_autocalculatable",
+        "IddField.is_autosizable",
+        "IddField.is_deprecated",
+        "IddField.is_extensible",
+        "IddField.is_required",
+        "IddField.is_retaincase",
+        "IddField.key",
+        "IddField.maximum",
+        "IddField.memo",
+        "IddField.minimum",
+        "IddField.name",
+        "IddField.object_list",
+        "IddField.reference",
+        "IddField.reference_cls",
+        "IddField.referenceable",
+        "IddField.type",
+        "IddField.unit"
+      ],
+      "python": {
+        "after_external_list_mutation": {
+          "name": {
+            "kind": "str",
+            "value": "Field Name"
+          },
+          "memo": {
+            "kind": "str",
+            "value": "- One.\n- Two."
+          },
+          "unit": {
+            "kind": "str",
+            "value": "kg/s"
+          },
+          "is_required": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_extensible": {
+            "kind": "bool",
+            "value": true
+          },
+          "minimum": {
+            "hex": "-0x1.c000000000000p+1",
+            "kind": "float",
+            "repr": "-3.5"
+          },
+          "maximum": {
+            "kind": "int",
+            "value": "9"
+          },
+          "default": {
+            "kind": "str",
+            "value": "Autosize"
+          },
+          "is_deprecated": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_autosizable": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_autocalculatable": {
+            "kind": "bool",
+            "value": true
+          },
+          "type": {
+            "kind": "str",
+            "value": "real"
+          },
+          "is_retaincase": {
+            "kind": "bool",
+            "value": true
+          },
+          "key": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "A"
+              },
+              {
+                "kind": "str",
+                "value": "B"
+              },
+              {
+                "kind": "str",
+                "value": "C"
+              }
+            ],
+            "kind": "list"
+          },
+          "object_list": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Objects"
+              },
+              {
+                "kind": "str",
+                "value": "MoreObjects"
+              }
+            ],
+            "kind": "list"
+          },
+          "external_list": {
+            "kind": "str",
+            "value": "External"
+          },
+          "reference": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Refs"
+              },
+              {
+                "kind": "str",
+                "value": "MoreRefs"
+              }
+            ],
+            "kind": "list"
+          },
+          "reference_cls": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Classes"
+              },
+              {
+                "kind": "str",
+                "value": "MoreClasses"
+              }
+            ],
+            "kind": "list"
+          },
+          "referenceable": {
+            "items": [
+              {
+                "items": [
+                  {
+                    "key": {
+                      "kind": "str",
+                      "value": "object"
+                    },
+                    "value": {
+                      "kind": "str",
+                      "value": "Thing"
+                    }
+                  },
+                  {
+                    "key": {
+                      "kind": "str",
+                      "value": "field"
+                    },
+                    "value": {
+                      "kind": "str",
+                      "value": "Name"
+                    }
+                  }
+                ],
+                "kind": "dict"
+              }
+            ],
+            "kind": "list"
+          }
+        },
+        "before_external_list_mutation": {
+          "name": {
+            "kind": "str",
+            "value": "Field Name"
+          },
+          "memo": {
+            "kind": "str",
+            "value": "- One.\n- Two."
+          },
+          "unit": {
+            "kind": "str",
+            "value": "kg/s"
+          },
+          "is_required": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_extensible": {
+            "kind": "bool",
+            "value": true
+          },
+          "minimum": {
+            "hex": "-0x1.c000000000000p+1",
+            "kind": "float",
+            "repr": "-3.5"
+          },
+          "maximum": {
+            "kind": "int",
+            "value": "9"
+          },
+          "default": {
+            "kind": "str",
+            "value": "Autosize"
+          },
+          "is_deprecated": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_autosizable": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_autocalculatable": {
+            "kind": "bool",
+            "value": true
+          },
+          "type": {
+            "kind": "str",
+            "value": "real"
+          },
+          "is_retaincase": {
+            "kind": "bool",
+            "value": true
+          },
+          "key": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "A"
+              },
+              {
+                "kind": "str",
+                "value": "B"
+              }
+            ],
+            "kind": "list"
+          },
+          "object_list": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Objects"
+              }
+            ],
+            "kind": "list"
+          },
+          "external_list": {
+            "kind": "str",
+            "value": "External"
+          },
+          "reference": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Refs"
+              }
+            ],
+            "kind": "list"
+          },
+          "reference_cls": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Classes"
+              }
+            ],
+            "kind": "list"
+          },
+          "referenceable": {
+            "items": [],
+            "kind": "list"
+          }
+        },
+        "property_names": [
+          "name",
+          "memo",
+          "is_required",
+          "is_extensible",
+          "unit",
+          "minimum",
+          "maximum",
+          "default",
+          "is_deprecated",
+          "is_autosizable",
+          "is_autocalculatable",
+          "type",
+          "is_retaincase",
+          "key",
+          "object_list",
+          "external_list",
+          "reference",
+          "reference_cls",
+          "referenceable"
+        ]
+      }
+    },
+    "imugi-idd-definitions-core.object-class-and-construction": {
+      "symbols": [
+        "IddObject",
+        "IddObject.__init__"
+      ],
+      "python": {
+        "class_shape": {
+          "abstract": false,
+          "abstract_methods": [],
+          "bases": [
+            "StaticIndexedDict"
+          ],
+          "mro": [
+            "IddObject",
+            "StaticIndexedDict",
+            "UserDict",
+            "MutableMapping",
+            "Mapping",
+            "Collection",
+            "Sized",
+            "Iterable",
+            "Container",
+            "object"
+          ],
+          "signature": "(*args: 'tuple[IddField]', name='', index=None, memo='', is_unique=False, is_required=False, is_obsolete=False, min_fields=None, extensible=None, begin_extensible=None, format=None, reference=None) -> 'None'"
+        },
+        "constructor_signature": "(self, *args: 'tuple[IddField]', name='', index=None, memo='', is_unique=False, is_required=False, is_obsolete=False, min_fields=None, extensible=None, begin_extensible=None, format=None, reference=None) -> 'None'",
+        "duplicate_field_resolution": {
+          "field_count": 1,
+          "stored_second_identity": true
+        },
+        "empty_state": {
+          "begin_extensible": {
+            "kind": "none"
+          },
+          "default": {
+            "items": [],
+            "kind": "list"
+          },
+          "extensible": {
+            "kind": "none"
+          },
+          "field_names": {
+            "items": [],
+            "kind": "list"
+          },
+          "format": {
+            "kind": "none"
+          },
+          "idd_index": {
+            "kind": "none"
+          },
+          "is_obsolete": {
+            "kind": "bool",
+            "value": false
+          },
+          "is_required": {
+            "kind": "bool",
+            "value": false
+          },
+          "is_unique": {
+            "kind": "bool",
+            "value": false
+          },
+          "memo": {
+            "kind": "str",
+            "value": ""
+          },
+          "min_fields": {
+            "kind": "none"
+          },
+          "name": {
+            "kind": "str",
+            "value": ""
+          },
+          "reference": {
+            "kind": "none"
+          },
+          "required_fields": {
+            "items": [],
+            "kind": "list"
+          }
+        },
+        "explicit_field_identities_preserved": [
+          true,
+          true
+        ],
+        "explicit_state": {
+          "begin_extensible": {
+            "kind": "str",
+            "value": "N1"
+          },
+          "default": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Unnamed"
+              },
+              {
+                "hex": "0x1.8000000000000p+0",
+                "kind": "float",
+                "repr": "1.5"
+              }
+            ],
+            "kind": "list"
+          },
+          "extensible": {
+            "kind": "int",
+            "value": "1"
+          },
+          "field_names": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Name"
+              },
+              {
+                "kind": "str",
+                "value": "Size"
+              }
+            ],
+            "kind": "list"
+          },
+          "format": {
+            "kind": "str",
+            "value": "vertices"
+          },
+          "idd_index": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "A1"
+              },
+              {
+                "kind": "str",
+                "value": "N1"
+              }
+            ],
+            "kind": "list"
+          },
+          "is_obsolete": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_required": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_unique": {
+            "kind": "bool",
+            "value": true
+          },
+          "memo": {
+            "kind": "str",
+            "value": "- First sentence.\n- Second sentence."
+          },
+          "min_fields": {
+            "kind": "int",
+            "value": "2"
+          },
+          "name": {
+            "kind": "str",
+            "value": "Test:Object"
+          },
+          "reference": {
+            "kind": "str",
+            "value": "TestClasses"
+          },
+          "required_fields": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Name"
+              }
+            ],
+            "kind": "list"
+          }
+        },
+        "invalid_positional_field": {
+          "args": [
+            "All of positional arguments for 'IddObject' must be 'IddField' instances."
+          ],
+          "message": "All of positional arguments for 'IddObject' must be 'IddField' instances.",
+          "outcome": "raised",
+          "type": "TypeError"
+        }
+      }
+    },
+    "imugi-idd-definitions-core.object-equality": {
+      "symbols": [
+        "IddObject.__eq__"
+      ],
+      "python": {
+        "different_attribute": false,
+        "different_field": false,
+        "equal": true,
+        "idd_index_ignored": true,
+        "identity": true,
+        "wrong_type": {
+          "args": [
+            "Cannot compare IddObject instance with <class 'dict'>."
+          ],
+          "message": "Cannot compare IddObject instance with <class 'dict'>.",
+          "outcome": "raised",
+          "type": "TypeError"
+        }
+      }
+    },
+    "imugi-idd-definitions-core.object-fragment-parsing": {
+      "symbols": [
+        "IddObject.from_text"
+      ],
+      "python": {
+        "class_method_signature": "(text: 'str') -> 'IddObject'",
+        "field_states": [
+          {
+            "name": {
+              "kind": "str",
+              "value": "Name"
+            },
+            "memo": {
+              "kind": "str",
+              "value": ""
+            },
+            "unit": {
+              "kind": "str",
+              "value": ""
+            },
+            "is_required": {
+              "kind": "bool",
+              "value": true
+            },
+            "is_extensible": {
+              "kind": "bool",
+              "value": false
+            },
+            "minimum": {
+              "kind": "none"
+            },
+            "maximum": {
+              "kind": "none"
+            },
+            "default": {
+              "kind": "str",
+              "value": "Unnamed"
+            },
+            "is_deprecated": {
+              "kind": "bool",
+              "value": false
+            },
+            "is_autosizable": {
+              "kind": "bool",
+              "value": false
+            },
+            "is_autocalculatable": {
+              "kind": "bool",
+              "value": false
+            },
+            "type": {
+              "kind": "none"
+            },
+            "is_retaincase": {
+              "kind": "bool",
+              "value": false
+            },
+            "key": {
+              "items": [],
+              "kind": "list"
+            },
+            "object_list": {
+              "items": [],
+              "kind": "list"
+            },
+            "external_list": {
+              "kind": "none"
+            },
+            "reference": {
+              "items": [],
+              "kind": "list"
+            },
+            "reference_cls": {
+              "items": [],
+              "kind": "list"
+            },
+            "referenceable": {
+              "items": [],
+              "kind": "list"
+            }
+          },
+          {
+            "name": {
+              "kind": "str",
+              "value": "Size"
+            },
+            "memo": {
+              "kind": "str",
+              "value": ""
+            },
+            "unit": {
+              "kind": "str",
+              "value": "m"
+            },
+            "is_required": {
+              "kind": "bool",
+              "value": false
+            },
+            "is_extensible": {
+              "kind": "bool",
+              "value": false
+            },
+            "minimum": {
+              "hex": "0x0.0p+0",
+              "kind": "float",
+              "repr": "0.0"
+            },
+            "maximum": {
+              "kind": "none"
+            },
+            "default": {
+              "kind": "none"
+            },
+            "is_deprecated": {
+              "kind": "bool",
+              "value": false
+            },
+            "is_autosizable": {
+              "kind": "bool",
+              "value": false
+            },
+            "is_autocalculatable": {
+              "kind": "bool",
+              "value": false
+            },
+            "type": {
+              "kind": "none"
+            },
+            "is_retaincase": {
+              "kind": "bool",
+              "value": false
+            },
+            "key": {
+              "items": [],
+              "kind": "list"
+            },
+            "object_list": {
+              "items": [],
+              "kind": "list"
+            },
+            "external_list": {
+              "kind": "none"
+            },
+            "reference": {
+              "items": [],
+              "kind": "list"
+            },
+            "reference_cls": {
+              "items": [],
+              "kind": "list"
+            },
+            "referenceable": {
+              "items": [],
+              "kind": "list"
+            }
+          },
+          {
+            "name": {
+              "kind": "str",
+              "value": "Vertex Name"
+            },
+            "memo": {
+              "kind": "str",
+              "value": ""
+            },
+            "unit": {
+              "kind": "str",
+              "value": ""
+            },
+            "is_required": {
+              "kind": "bool",
+              "value": false
+            },
+            "is_extensible": {
+              "kind": "bool",
+              "value": true
+            },
+            "minimum": {
+              "kind": "none"
+            },
+            "maximum": {
+              "kind": "none"
+            },
+            "default": {
+              "kind": "none"
+            },
+            "is_deprecated": {
+              "kind": "bool",
+              "value": false
+            },
+            "is_autosizable": {
+              "kind": "bool",
+              "value": false
+            },
+            "is_autocalculatable": {
+              "kind": "bool",
+              "value": false
+            },
+            "type": {
+              "kind": "none"
+            },
+            "is_retaincase": {
+              "kind": "bool",
+              "value": false
+            },
+            "key": {
+              "items": [],
+              "kind": "list"
+            },
+            "object_list": {
+              "items": [],
+              "kind": "list"
+            },
+            "external_list": {
+              "kind": "none"
+            },
+            "reference": {
+              "items": [],
+              "kind": "list"
+            },
+            "reference_cls": {
+              "items": [],
+              "kind": "list"
+            },
+            "referenceable": {
+              "items": [],
+              "kind": "list"
+            }
+          },
+          {
+            "name": {
+              "kind": "str",
+              "value": "Vertex Value"
+            },
+            "memo": {
+              "kind": "str",
+              "value": ""
+            },
+            "unit": {
+              "kind": "str",
+              "value": ""
+            },
+            "is_required": {
+              "kind": "bool",
+              "value": false
+            },
+            "is_extensible": {
+              "kind": "bool",
+              "value": false
+            },
+            "minimum": {
+              "kind": "none"
+            },
+            "maximum": {
+              "kind": "none"
+            },
+            "default": {
+              "hex": "0x1.8000000000000p+0",
+              "kind": "float",
+              "repr": "1.5"
+            },
+            "is_deprecated": {
+              "kind": "bool",
+              "value": false
+            },
+            "is_autosizable": {
+              "kind": "bool",
+              "value": false
+            },
+            "is_autocalculatable": {
+              "kind": "bool",
+              "value": false
+            },
+            "type": {
+              "kind": "none"
+            },
+            "is_retaincase": {
+              "kind": "bool",
+              "value": false
+            },
+            "key": {
+              "items": [],
+              "kind": "list"
+            },
+            "object_list": {
+              "items": [],
+              "kind": "list"
+            },
+            "external_list": {
+              "kind": "none"
+            },
+            "reference": {
+              "items": [],
+              "kind": "list"
+            },
+            "reference_cls": {
+              "items": [],
+              "kind": "list"
+            },
+            "referenceable": {
+              "items": [],
+              "kind": "list"
+            }
+          }
+        ],
+        "no_fields": {
+          "args": [
+            "'NoneType' object has no attribute 'group'"
+          ],
+          "message": "'NoneType' object has no attribute 'group'",
+          "outcome": "raised",
+          "type": "AttributeError"
+        },
+        "representative_state": {
+          "begin_extensible": {
+            "kind": "str",
+            "value": "A2"
+          },
+          "default": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Unnamed"
+              },
+              {
+                "kind": "none"
+              },
+              {
+                "kind": "none"
+              },
+              {
+                "hex": "0x1.8000000000000p+0",
+                "kind": "float",
+                "repr": "1.5"
+              }
+            ],
+            "kind": "list"
+          },
+          "extensible": {
+            "kind": "int",
+            "value": "2"
+          },
+          "field_names": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Name"
+              },
+              {
+                "kind": "str",
+                "value": "Size"
+              },
+              {
+                "kind": "str",
+                "value": "Vertex Name"
+              },
+              {
+                "kind": "str",
+                "value": "Vertex Value"
+              }
+            ],
+            "kind": "list"
+          },
+          "format": {
+            "kind": "str",
+            "value": "vertices"
+          },
+          "idd_index": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "A1"
+              },
+              {
+                "kind": "str",
+                "value": "N1"
+              },
+              {
+                "kind": "str",
+                "value": "A2"
+              },
+              {
+                "kind": "str",
+                "value": "N2"
+              }
+            ],
+            "kind": "list"
+          },
+          "is_obsolete": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_required": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_unique": {
+            "kind": "bool",
+            "value": true
+          },
+          "memo": {
+            "kind": "str",
+            "value": "- First sentence.\n- Second sentence. "
+          },
+          "min_fields": {
+            "kind": "int",
+            "value": "2"
+          },
+          "name": {
+            "kind": "str",
+            "value": "Test:Object"
+          },
+          "reference": {
+            "kind": "str",
+            "value": "TestClasses"
+          },
+          "required_fields": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Name"
+              }
+            ],
+            "kind": "list"
+          }
+        },
+        "unknown_directive": {
+          "args": [
+            "Unknown idd object flag: not-an-object-flag"
+          ],
+          "message": "'Unknown idd object flag: not-an-object-flag'",
+          "outcome": "raised",
+          "type": "KeyError"
+        }
+      }
+    },
+    "imugi-idd-definitions-core.object-properties": {
+      "symbols": [
+        "IddObject.begin_extensible",
+        "IddObject.default",
+        "IddObject.extensible",
+        "IddObject.format",
+        "IddObject.idd_index",
+        "IddObject.is_obsolete",
+        "IddObject.is_required",
+        "IddObject.is_unique",
+        "IddObject.memo",
+        "IddObject.min_fields",
+        "IddObject.name",
+        "IddObject.reference",
+        "IddObject.required_fields"
+      ],
+      "python": {
+        "after_private_field_mutation": {
+          "begin_extensible": {
+            "kind": "str",
+            "value": "A1"
+          },
+          "default": {
+            "items": [
+              {
+                "kind": "int",
+                "value": "1"
+              },
+              {
+                "kind": "str",
+                "value": "X"
+              }
+            ],
+            "kind": "list"
+          },
+          "extensible": {
+            "kind": "int",
+            "value": "2"
+          },
+          "field_names": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Required"
+              },
+              {
+                "kind": "str",
+                "value": "Optional"
+              }
+            ],
+            "kind": "list"
+          },
+          "format": {
+            "kind": "str",
+            "value": "singleLine"
+          },
+          "idd_index": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "N1"
+              },
+              {
+                "kind": "str",
+                "value": "A1"
+              }
+            ],
+            "kind": "tuple"
+          },
+          "is_obsolete": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_required": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_unique": {
+            "kind": "bool",
+            "value": true
+          },
+          "memo": {
+            "kind": "str",
+            "value": "- One.\n- Two."
+          },
+          "min_fields": {
+            "kind": "int",
+            "value": "1"
+          },
+          "name": {
+            "kind": "str",
+            "value": "Property:Object"
+          },
+          "reference": {
+            "kind": "str",
+            "value": "PropertyClasses"
+          },
+          "required_fields": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Required"
+              }
+            ],
+            "kind": "list"
+          }
+        },
+        "before_private_field_mutation": {
+          "begin_extensible": {
+            "kind": "str",
+            "value": "A1"
+          },
+          "default": {
+            "items": [
+              {
+                "kind": "int",
+                "value": "1"
+              },
+              {
+                "kind": "str",
+                "value": "X"
+              }
+            ],
+            "kind": "list"
+          },
+          "extensible": {
+            "kind": "int",
+            "value": "2"
+          },
+          "field_names": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Required"
+              },
+              {
+                "kind": "str",
+                "value": "Optional"
+              }
+            ],
+            "kind": "list"
+          },
+          "format": {
+            "kind": "str",
+            "value": "singleLine"
+          },
+          "idd_index": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "N1"
+              },
+              {
+                "kind": "str",
+                "value": "A1"
+              }
+            ],
+            "kind": "tuple"
+          },
+          "is_obsolete": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_required": {
+            "kind": "bool",
+            "value": true
+          },
+          "is_unique": {
+            "kind": "bool",
+            "value": true
+          },
+          "memo": {
+            "kind": "str",
+            "value": "- One.\n- Two."
+          },
+          "min_fields": {
+            "kind": "int",
+            "value": "1"
+          },
+          "name": {
+            "kind": "str",
+            "value": "Property:Object"
+          },
+          "reference": {
+            "kind": "str",
+            "value": "PropertyClasses"
+          },
+          "required_fields": {
+            "items": [
+              {
+                "kind": "str",
+                "value": "Required"
+              }
+            ],
+            "kind": "list"
+          }
+        },
+        "property_names": [
+          "name",
+          "memo",
+          "is_unique",
+          "is_required",
+          "is_obsolete",
+          "min_fields",
+          "extensible",
+          "begin_extensible",
+          "format",
+          "reference",
+          "idd_index",
+          "required_fields",
+          "default"
+        ]
+      }
+    }
+  }
+}

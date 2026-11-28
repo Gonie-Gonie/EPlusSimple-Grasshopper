@@ -1,0 +1,726 @@
+{
+  "schema": "dragons.python-reference.current-schedule-types.v1",
+  "source": "src/idragon/dragon/profile.py",
+  "source_sha256": "sha256:b0b8647abb1afa3933aa2ab1d3906911df5ed4462e4a8ea9ae0d48582f93dbd4",
+  "symbols": {
+    "ScheduleType": "sha256:f873f5e850d3f042a188507bae21c0e74e115483b80a46f72872438e8eeaa38a",
+    "ScheduleType.FRACTION": "sha256:00d89a2b31e5155ae7bfb099c21c20736c7feb93222e1c11aa002d683c094528",
+    "ScheduleType.ONOFF": "sha256:767a33fed3b7eec45baa4463546cc530953e0e3fce66d9140b9f84dd0a6e90c3",
+    "ScheduleType.REAL": "sha256:daaa37fac4fc602f11bc3fba7684dbd4a2c4613929219c46a94d3f70997fbb0e",
+    "ScheduleType.TEMPERATURE": "sha256:a85b41c57a152b9e1164b77ca6289d10e5d640d50e2f3b7d82f64e2172b2166a",
+    "ScheduleType.idf_objname": "sha256:6922ec3fabc53f7c283f0626837f483147071358be52745fd4542adce1cfff70",
+    "ScheduleType.lower_limit": "sha256:e4bfd0fa9092e8a15c109936aca87b8563ad28e785e0d4d3bf31f9271b8dacf2",
+    "ScheduleType.numeric_type": "sha256:723a16400cd165414a5b9f146557550742fbca24da2d3b341633ff7374c81389",
+    "ScheduleType.to_idf_object": "sha256:7f67c4b1b5f76c37aa6fb6355d194b08fad513d38bae331c65f645677fa3e1a5",
+    "ScheduleType.unit_type": "sha256:66ea929d97c87c709bfffcf03a76c7c8ad86b75c844cbff09074e99f8ce339f0",
+    "ScheduleType.upper_limit": "sha256:e921c8faee5d3b8fa3190333c18831f18e1ff4afc0e2b5ea332156933159c48b",
+    "ScheduleType.validate": "sha256:b09903103bf95c771eb228f80666fb264e176204c332873795c2d96f86056bcb"
+  },
+  "types": [
+    {
+      "enum_name": "TEMPERATURE",
+      "idf_object": {
+        "fields": [
+          "ScheduleTypeLimits:Temperature",
+          -50,
+          200,
+          "Continuous",
+          "Temperature"
+        ],
+        "object_type": "ScheduleTypeLimits"
+      },
+      "idf_objname": "ScheduleTypeLimits:Temperature",
+      "lower_limit": -50,
+      "numeric_type": "Continuous",
+      "type": "temperature",
+      "unit_type": "Temperature",
+      "upper_limit": 200,
+      "validation_cases": [
+        {
+          "id": "boolean-false",
+          "input": {
+            "kind": "boolean",
+            "value": false
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "id": "boolean-true",
+          "input": {
+            "kind": "boolean",
+            "value": true
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": 1.0
+            }
+          }
+        },
+        {
+          "id": "interior-fractional",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "float",
+            "value": 20.5
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": 20.5
+            }
+          }
+        },
+        {
+          "id": "just-above-lower",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "float",
+            "value": -49.99999999999999
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": -49.99999999999999
+            }
+          }
+        },
+        {
+          "id": "just-above-upper",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "float",
+            "value": 200.00000000000003
+          },
+          "outcome": {
+            "error_category": "domain",
+            "python_exception": "ValueError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "just-below-lower",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "float",
+            "value": -50.00000000000001
+          },
+          "outcome": {
+            "error_category": "domain",
+            "python_exception": "ValueError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "just-below-upper",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "float",
+            "value": 199.99999999999997
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": 199.99999999999997
+            }
+          }
+        },
+        {
+          "id": "lower-bound",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "int",
+            "value": -50
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": -50.0
+            }
+          }
+        },
+        {
+          "id": "nan",
+          "input": {
+            "kind": "nonfinite",
+            "value": "nan"
+          },
+          "outcome": {
+            "error_category": "domain",
+            "python_exception": "ValueError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "negative-infinity",
+          "input": {
+            "kind": "nonfinite",
+            "value": "negative-infinity"
+          },
+          "outcome": {
+            "error_category": "domain",
+            "python_exception": "ValueError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "positive-infinity",
+          "input": {
+            "kind": "nonfinite",
+            "value": "positive-infinity"
+          },
+          "outcome": {
+            "error_category": "domain",
+            "python_exception": "ValueError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "string-input",
+          "input": {
+            "kind": "string",
+            "value": "20"
+          },
+          "outcome": {
+            "error_category": "type",
+            "python_exception": "TypeError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "upper-bound",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "int",
+            "value": 200
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": 200.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "enum_name": "ONOFF",
+      "idf_object": {
+        "fields": [
+          "ScheduleTypeLimits:Onoff",
+          0,
+          1,
+          "Discrete",
+          "Dimensionless"
+        ],
+        "object_type": "ScheduleTypeLimits"
+      },
+      "idf_objname": "ScheduleTypeLimits:Onoff",
+      "lower_limit": 0,
+      "numeric_type": "Discrete",
+      "type": "onoff",
+      "unit_type": "Dimensionless",
+      "upper_limit": 1,
+      "validation_cases": [
+        {
+          "id": "above-domain",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "int",
+            "value": 2
+          },
+          "outcome": {
+            "error_category": "domain",
+            "python_exception": "ValueError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "below-domain",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "int",
+            "value": -1
+          },
+          "outcome": {
+            "error_category": "domain",
+            "python_exception": "ValueError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "boolean-false",
+          "input": {
+            "kind": "boolean",
+            "value": false
+          },
+          "outcome": {
+            "numeric_kind": "int",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": 0
+            }
+          }
+        },
+        {
+          "id": "boolean-true",
+          "input": {
+            "kind": "boolean",
+            "value": true
+          },
+          "outcome": {
+            "numeric_kind": "int",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": 1
+            }
+          }
+        },
+        {
+          "id": "fractional",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "float",
+            "value": 0.5
+          },
+          "outcome": {
+            "error_category": "domain",
+            "python_exception": "ValueError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "nan",
+          "input": {
+            "kind": "nonfinite",
+            "value": "nan"
+          },
+          "outcome": {
+            "error_category": "domain",
+            "python_exception": "ValueError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "negative-infinity",
+          "input": {
+            "kind": "nonfinite",
+            "value": "negative-infinity"
+          },
+          "outcome": {
+            "error_category": "domain",
+            "python_exception": "ValueError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "one",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "int",
+            "value": 1
+          },
+          "outcome": {
+            "numeric_kind": "int",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": 1
+            }
+          }
+        },
+        {
+          "id": "positive-infinity",
+          "input": {
+            "kind": "nonfinite",
+            "value": "positive-infinity"
+          },
+          "outcome": {
+            "error_category": "domain",
+            "python_exception": "ValueError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "string-input",
+          "input": {
+            "kind": "string",
+            "value": "1"
+          },
+          "outcome": {
+            "error_category": "type",
+            "python_exception": "TypeError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "zero",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "int",
+            "value": 0
+          },
+          "outcome": {
+            "numeric_kind": "int",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": 0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "enum_name": "FRACTION",
+      "idf_object": {
+        "fields": [
+          "ScheduleTypeLimits:Fraction",
+          0,
+          1,
+          "Continuous",
+          "Dimensionless"
+        ],
+        "object_type": "ScheduleTypeLimits"
+      },
+      "idf_objname": "ScheduleTypeLimits:Fraction",
+      "lower_limit": 0,
+      "numeric_type": "Continuous",
+      "type": "fraction",
+      "unit_type": "Dimensionless",
+      "upper_limit": 1,
+      "validation_cases": [
+        {
+          "id": "boolean-false",
+          "input": {
+            "kind": "boolean",
+            "value": false
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "id": "boolean-true",
+          "input": {
+            "kind": "boolean",
+            "value": true
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": 1.0
+            }
+          }
+        },
+        {
+          "id": "interior-fractional",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "float",
+            "value": 0.375
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": 0.375
+            }
+          }
+        },
+        {
+          "id": "just-above-upper",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "float",
+            "value": 1.0000000000000002
+          },
+          "outcome": {
+            "error_category": "domain",
+            "python_exception": "ValueError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "just-below-lower",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "float",
+            "value": -5e-324
+          },
+          "outcome": {
+            "error_category": "domain",
+            "python_exception": "ValueError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "lower-bound",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "int",
+            "value": 0
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "id": "nan",
+          "input": {
+            "kind": "nonfinite",
+            "value": "nan"
+          },
+          "outcome": {
+            "error_category": "domain",
+            "python_exception": "ValueError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "negative-infinity",
+          "input": {
+            "kind": "nonfinite",
+            "value": "negative-infinity"
+          },
+          "outcome": {
+            "error_category": "domain",
+            "python_exception": "ValueError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "positive-infinity",
+          "input": {
+            "kind": "nonfinite",
+            "value": "positive-infinity"
+          },
+          "outcome": {
+            "error_category": "domain",
+            "python_exception": "ValueError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "string-input",
+          "input": {
+            "kind": "string",
+            "value": "0.375"
+          },
+          "outcome": {
+            "error_category": "type",
+            "python_exception": "TypeError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "upper-bound",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "int",
+            "value": 1
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": 1.0
+            }
+          }
+        }
+      ]
+    },
+    {
+      "enum_name": "REAL",
+      "idf_object": {
+        "fields": [
+          "ScheduleTypeLimits:Real",
+          null,
+          null,
+          "Continuous",
+          "Dimensionless"
+        ],
+        "object_type": "ScheduleTypeLimits"
+      },
+      "idf_objname": "ScheduleTypeLimits:Real",
+      "lower_limit": null,
+      "numeric_type": "Continuous",
+      "type": "real",
+      "unit_type": "Dimensionless",
+      "upper_limit": null,
+      "validation_cases": [
+        {
+          "id": "boolean-false",
+          "input": {
+            "kind": "boolean",
+            "value": false
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": 0.0
+            }
+          }
+        },
+        {
+          "id": "boolean-true",
+          "input": {
+            "kind": "boolean",
+            "value": true
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": 1.0
+            }
+          }
+        },
+        {
+          "id": "nan",
+          "input": {
+            "kind": "nonfinite",
+            "value": "nan"
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "nonfinite",
+              "value": "nan"
+            }
+          }
+        },
+        {
+          "id": "negative",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "float",
+            "value": -12.5
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": -12.5
+            }
+          }
+        },
+        {
+          "id": "negative-infinity",
+          "input": {
+            "kind": "nonfinite",
+            "value": "negative-infinity"
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "nonfinite",
+              "value": "negative-infinity"
+            }
+          }
+        },
+        {
+          "id": "positive",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "float",
+            "value": 19.75
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": 19.75
+            }
+          }
+        },
+        {
+          "id": "positive-infinity",
+          "input": {
+            "kind": "nonfinite",
+            "value": "positive-infinity"
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "nonfinite",
+              "value": "positive-infinity"
+            }
+          }
+        },
+        {
+          "id": "string-input",
+          "input": {
+            "kind": "string",
+            "value": "19.75"
+          },
+          "outcome": {
+            "error_category": "type",
+            "python_exception": "TypeError",
+            "status": "error"
+          }
+        },
+        {
+          "id": "zero",
+          "input": {
+            "kind": "number",
+            "numeric_kind": "int",
+            "value": 0
+          },
+          "outcome": {
+            "numeric_kind": "float",
+            "status": "value",
+            "value": {
+              "kind": "finite",
+              "value": 0.0
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b"
+}

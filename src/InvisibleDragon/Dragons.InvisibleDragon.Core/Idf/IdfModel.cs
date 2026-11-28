@@ -263,7 +263,7 @@ public sealed class IdfObjectCollection : IReadOnlyList<IdfObject>
     public void Append(IdfObject value)
     {
         EnsureType(value);
-        document.Append(value);
+        document.Insert(document.Count, value);
     }
 
     public void Insert(int index, IdfObject value)
@@ -328,7 +328,7 @@ public sealed class IdfDocument : IReadOnlyList<IdfObject>
         TrailingComments = new ReadOnlyCollection<string>(this.trailingComments);
         foreach (IdfObject item in objects ?? Array.Empty<IdfObject>())
         {
-            Append(item);
+            Insert(this.objects.Count, item);
         }
     }
 
@@ -353,12 +353,21 @@ public sealed class IdfDocument : IReadOnlyList<IdfObject>
         }
     }
 
+    /// <summary>
+    /// Appends an authored object. For IDD objects with a Name field, an existing exact name
+    /// in the same object type takes precedence. Insert preserves repeated names explicitly.
+    /// </summary>
     public void Append(IdfObject value)
     {
-        Insert(objects.Count, value);
+        Insert(objects.Count, value, ignoreDuplicateNames: true);
     }
 
     public void Insert(int index, IdfObject value)
+    {
+        Insert(index, value, ignoreDuplicateNames: false);
+    }
+
+    private void Insert(int index, IdfObject value, bool ignoreDuplicateNames)
     {
         Guard.NotNull(value, nameof(value));
         if (index < 0 || index > objects.Count)
@@ -367,6 +376,11 @@ public sealed class IdfDocument : IReadOnlyList<IdfObject>
         }
 
         Bind(value);
+        if (ignoreDuplicateNames && value.Definition?.TryGetField("Name", out _) == true
+            && GetObjects(value.ObjectType).Any(item => string.Equals(item.Name, value.Name, StringComparison.Ordinal)))
+        {
+            return;
+        }
         objects.Insert(index, value);
         RebuildIndex();
     }

@@ -1,0 +1,5524 @@
+{
+  "examples": [
+    {
+      "grm": "fixtures/compatibility/0.8.1/boiler-heating-fuel-shared-matrix.grm",
+      "objects": {
+        "BranchList": [
+          [
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand BranchList",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand Inlet",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand Bypass",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand MainChiller",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand Outlet"
+          ],
+          [
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand BranchList",
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand Inlet",
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand Bypass",
+            "NonUsed_Loop_for_SRCE-0x500001 Demand Main_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000_for_ZONE-0x500000",
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand Outlet"
+          ],
+          [
+            "Loop_for_SRCE-0x500000 Demand BranchList",
+            "Loop_for_SRCE-0x500000 Demand Inlet",
+            "Loop_for_SRCE-0x500000 Demand Bypass",
+            "Loop_for_SRCE-0x500000 Demand Main_Radiator_named_SUPL-0x500000_for_ZONE-0x500000_for_ZONE-0x500000",
+            "Loop_for_SRCE-0x500000 Demand Main_RadiantFloor_named_SUPL-0x500001_for_ZONE-0x500000_for_ZONE-0x500000",
+            "Loop_for_SRCE-0x500000 Demand Outlet"
+          ],
+          [
+            "Loop_for_SRCE-0x500001 Demand BranchList",
+            "Loop_for_SRCE-0x500001 Demand Inlet",
+            "Loop_for_SRCE-0x500001 Demand Bypass",
+            "Loop_for_SRCE-0x500001 Demand Main_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000_for_ZONE-0x500000",
+            "Loop_for_SRCE-0x500001 Demand Outlet"
+          ],
+          [
+            "Loop_for_SRCE-0x500002 Demand BranchList",
+            "Loop_for_SRCE-0x500002 Demand Inlet",
+            "Loop_for_SRCE-0x500002 Demand Bypass",
+            "Loop_for_SRCE-0x500002 Demand Main_Radiator_named_SUPL-0x500003_for_ZONE-0x500000_for_ZONE-0x500000",
+            "Loop_for_SRCE-0x500002 Demand Outlet"
+          ],
+          [
+            "Loop_for_SRCE-0x500003 Demand BranchList",
+            "Loop_for_SRCE-0x500003 Demand Inlet",
+            "Loop_for_SRCE-0x500003 Demand Bypass",
+            "Loop_for_SRCE-0x500003 Demand Main_Radiator_named_SUPL-0x500004_for_ZONE-0x500000_for_ZONE-0x500000",
+            "Loop_for_SRCE-0x500003 Demand Outlet"
+          ],
+          [
+            "Loop_for_SRCE-0x500004 Demand BranchList",
+            "Loop_for_SRCE-0x500004 Demand Inlet",
+            "Loop_for_SRCE-0x500004 Demand Bypass",
+            "Loop_for_SRCE-0x500004 Demand Main_Radiator_named_SUPL-0x500005_for_ZONE-0x500000_for_ZONE-0x500000",
+            "Loop_for_SRCE-0x500004 Demand Outlet"
+          ]
+        ],
+        "Connector:Mixer": [
+          [
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand Mixer",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand Outlet",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand Bypass",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand MainChiller"
+          ],
+          [
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand Mixer",
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand Outlet",
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand Bypass",
+            "NonUsed_Loop_for_SRCE-0x500001 Demand Main_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000_for_ZONE-0x500000"
+          ],
+          [
+            "Loop_for_SRCE-0x500000 Demand Mixer",
+            "Loop_for_SRCE-0x500000 Demand Outlet",
+            "Loop_for_SRCE-0x500000 Demand Bypass",
+            "Loop_for_SRCE-0x500000 Demand Main_Radiator_named_SUPL-0x500000_for_ZONE-0x500000_for_ZONE-0x500000",
+            "Loop_for_SRCE-0x500000 Demand Main_RadiantFloor_named_SUPL-0x500001_for_ZONE-0x500000_for_ZONE-0x500000"
+          ],
+          [
+            "Loop_for_SRCE-0x500001 Demand Mixer",
+            "Loop_for_SRCE-0x500001 Demand Outlet",
+            "Loop_for_SRCE-0x500001 Demand Bypass",
+            "Loop_for_SRCE-0x500001 Demand Main_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000_for_ZONE-0x500000"
+          ],
+          [
+            "Loop_for_SRCE-0x500002 Demand Mixer",
+            "Loop_for_SRCE-0x500002 Demand Outlet",
+            "Loop_for_SRCE-0x500002 Demand Bypass",
+            "Loop_for_SRCE-0x500002 Demand Main_Radiator_named_SUPL-0x500003_for_ZONE-0x500000_for_ZONE-0x500000"
+          ],
+          [
+            "Loop_for_SRCE-0x500003 Demand Mixer",
+            "Loop_for_SRCE-0x500003 Demand Outlet",
+            "Loop_for_SRCE-0x500003 Demand Bypass",
+            "Loop_for_SRCE-0x500003 Demand Main_Radiator_named_SUPL-0x500004_for_ZONE-0x500000_for_ZONE-0x500000"
+          ],
+          [
+            "Loop_for_SRCE-0x500004 Demand Mixer",
+            "Loop_for_SRCE-0x500004 Demand Outlet",
+            "Loop_for_SRCE-0x500004 Demand Bypass",
+            "Loop_for_SRCE-0x500004 Demand Main_Radiator_named_SUPL-0x500005_for_ZONE-0x500000_for_ZONE-0x500000"
+          ]
+        ],
+        "Connector:Splitter": [
+          [
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand Splitter",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand Inlet",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand Bypass",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand MainChiller"
+          ],
+          [
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand Splitter",
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand Inlet",
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Demand Bypass",
+            "NonUsed_Loop_for_SRCE-0x500001 Demand Main_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000_for_ZONE-0x500000"
+          ],
+          [
+            "Loop_for_SRCE-0x500000 Demand Splitter",
+            "Loop_for_SRCE-0x500000 Demand Inlet",
+            "Loop_for_SRCE-0x500000 Demand Bypass",
+            "Loop_for_SRCE-0x500000 Demand Main_Radiator_named_SUPL-0x500000_for_ZONE-0x500000_for_ZONE-0x500000",
+            "Loop_for_SRCE-0x500000 Demand Main_RadiantFloor_named_SUPL-0x500001_for_ZONE-0x500000_for_ZONE-0x500000"
+          ],
+          [
+            "Loop_for_SRCE-0x500001 Demand Splitter",
+            "Loop_for_SRCE-0x500001 Demand Inlet",
+            "Loop_for_SRCE-0x500001 Demand Bypass",
+            "Loop_for_SRCE-0x500001 Demand Main_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000_for_ZONE-0x500000"
+          ],
+          [
+            "Loop_for_SRCE-0x500002 Demand Splitter",
+            "Loop_for_SRCE-0x500002 Demand Inlet",
+            "Loop_for_SRCE-0x500002 Demand Bypass",
+            "Loop_for_SRCE-0x500002 Demand Main_Radiator_named_SUPL-0x500003_for_ZONE-0x500000_for_ZONE-0x500000"
+          ],
+          [
+            "Loop_for_SRCE-0x500003 Demand Splitter",
+            "Loop_for_SRCE-0x500003 Demand Inlet",
+            "Loop_for_SRCE-0x500003 Demand Bypass",
+            "Loop_for_SRCE-0x500003 Demand Main_Radiator_named_SUPL-0x500004_for_ZONE-0x500000_for_ZONE-0x500000"
+          ],
+          [
+            "Loop_for_SRCE-0x500004 Demand Splitter",
+            "Loop_for_SRCE-0x500004 Demand Inlet",
+            "Loop_for_SRCE-0x500004 Demand Bypass",
+            "Loop_for_SRCE-0x500004 Demand Main_Radiator_named_SUPL-0x500005_for_ZONE-0x500000_for_ZONE-0x500000"
+          ]
+        ],
+        "NodeList": [
+          [
+            "ZONE-0x500000 Air ExhaustNode List",
+            "FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Air InletNode"
+          ],
+          [
+            "ZONE-0x500000 Air InletNode List",
+            "FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000 Air OutletNode"
+          ]
+        ],
+        "Schedule:Compact": [
+          [
+            "heating_fraction_for_ElectricRadiator_named_SUPL-0x500006_for_ZONE-0x500000",
+            "ScheduleTypeLimits:Real",
+            "Through: 12/31",
+            "For: Monday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Tuesday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Wednesday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Thursday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Friday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Saturday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Sunday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Holiday SummerDesignDay WinterDesignDay CustomDay1 CustomDay2",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8"
+          ],
+          [
+            "heating_fraction_for_ElectricRadiator_named_SUPL-0x500007_for_ZONE-0x500000",
+            "ScheduleTypeLimits:Real",
+            "Through: 12/31",
+            "For: Monday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Tuesday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Wednesday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Thursday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Friday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Saturday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Sunday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Holiday SummerDesignDay WinterDesignDay CustomDay1 CustomDay2",
+            "Until: 24:00",
+            "f64:3feffffffff24190"
+          ],
+          [
+            "heating_fraction_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000",
+            "ScheduleTypeLimits:Real",
+            "Through: 12/31",
+            "For: Monday",
+            "Until: 24:00",
+            "f64:3fc555555553ce65",
+            "For: Tuesday",
+            "Until: 24:00",
+            "f64:3fc555555553ce65",
+            "For: Wednesday",
+            "Until: 24:00",
+            "f64:3fc555555553ce65",
+            "For: Thursday",
+            "Until: 24:00",
+            "f64:3fc555555553ce65",
+            "For: Friday",
+            "Until: 24:00",
+            "f64:3fc555555553ce65",
+            "For: Saturday",
+            "Until: 24:00",
+            "f64:3fc555555553ce65",
+            "For: Sunday",
+            "Until: 24:00",
+            "f64:3fc555555553ce65",
+            "For: Holiday SummerDesignDay WinterDesignDay CustomDay1 CustomDay2",
+            "Until: 24:00",
+            "f64:3fc555555553ce65"
+          ],
+          [
+            "heating_fraction_for_RadiantFloor_named_SUPL-0x500001_for_ZONE-0x500000",
+            "ScheduleTypeLimits:Real",
+            "Through: 12/31",
+            "For: Monday",
+            "Until: 24:00",
+            "f64:3fc249249248055a",
+            "For: Tuesday",
+            "Until: 24:00",
+            "f64:3fc249249248055a",
+            "For: Wednesday",
+            "Until: 24:00",
+            "f64:3fc249249248055a",
+            "For: Thursday",
+            "Until: 24:00",
+            "f64:3fc249249248055a",
+            "For: Friday",
+            "Until: 24:00",
+            "f64:3fc249249248055a",
+            "For: Saturday",
+            "Until: 24:00",
+            "f64:3fc249249248055a",
+            "For: Sunday",
+            "Until: 24:00",
+            "f64:3fc249249248055a",
+            "For: Holiday SummerDesignDay WinterDesignDay CustomDay1 CustomDay2",
+            "Until: 24:00",
+            "f64:3fc249249248055a"
+          ],
+          [
+            "heating_fraction_for_Radiator_named_SUPL-0x500000_for_ZONE-0x500000",
+            "ScheduleTypeLimits:Real",
+            "Through: 12/31",
+            "For: Monday",
+            "Until: 24:00",
+            "f64:3fbffffffffe4832",
+            "For: Tuesday",
+            "Until: 24:00",
+            "f64:3fbffffffffe4832",
+            "For: Wednesday",
+            "Until: 24:00",
+            "f64:3fbffffffffe4832",
+            "For: Thursday",
+            "Until: 24:00",
+            "f64:3fbffffffffe4832",
+            "For: Friday",
+            "Until: 24:00",
+            "f64:3fbffffffffe4832",
+            "For: Saturday",
+            "Until: 24:00",
+            "f64:3fbffffffffe4832",
+            "For: Sunday",
+            "Until: 24:00",
+            "f64:3fbffffffffe4832",
+            "For: Holiday SummerDesignDay WinterDesignDay CustomDay1 CustomDay2",
+            "Until: 24:00",
+            "f64:3fbffffffffe4832"
+          ],
+          [
+            "heating_fraction_for_Radiator_named_SUPL-0x500003_for_ZONE-0x500000",
+            "ScheduleTypeLimits:Real",
+            "Through: 12/31",
+            "For: Monday",
+            "Until: 24:00",
+            "f64:3fc99999999766a6",
+            "For: Tuesday",
+            "Until: 24:00",
+            "f64:3fc99999999766a6",
+            "For: Wednesday",
+            "Until: 24:00",
+            "f64:3fc99999999766a6",
+            "For: Thursday",
+            "Until: 24:00",
+            "f64:3fc99999999766a6",
+            "For: Friday",
+            "Until: 24:00",
+            "f64:3fc99999999766a6",
+            "For: Saturday",
+            "Until: 24:00",
+            "f64:3fc99999999766a6",
+            "For: Sunday",
+            "Until: 24:00",
+            "f64:3fc99999999766a6",
+            "For: Holiday SummerDesignDay WinterDesignDay CustomDay1 CustomDay2",
+            "Until: 24:00",
+            "f64:3fc99999999766a6"
+          ],
+          [
+            "heating_fraction_for_Radiator_named_SUPL-0x500004_for_ZONE-0x500000",
+            "ScheduleTypeLimits:Real",
+            "Through: 12/31",
+            "For: Monday",
+            "Until: 24:00",
+            "f64:3fcffffffffc9064",
+            "For: Tuesday",
+            "Until: 24:00",
+            "f64:3fcffffffffc9064",
+            "For: Wednesday",
+            "Until: 24:00",
+            "f64:3fcffffffffc9064",
+            "For: Thursday",
+            "Until: 24:00",
+            "f64:3fcffffffffc9064",
+            "For: Friday",
+            "Until: 24:00",
+            "f64:3fcffffffffc9064",
+            "For: Saturday",
+            "Until: 24:00",
+            "f64:3fcffffffffc9064",
+            "For: Sunday",
+            "Until: 24:00",
+            "f64:3fcffffffffc9064",
+            "For: Holiday SummerDesignDay WinterDesignDay CustomDay1 CustomDay2",
+            "Until: 24:00",
+            "f64:3fcffffffffc9064"
+          ],
+          [
+            "heating_fraction_for_Radiator_named_SUPL-0x500005_for_ZONE-0x500000",
+            "ScheduleTypeLimits:Real",
+            "Through: 12/31",
+            "For: Monday",
+            "Until: 24:00",
+            "f64:3fd5555555524775",
+            "For: Tuesday",
+            "Until: 24:00",
+            "f64:3fd5555555524775",
+            "For: Wednesday",
+            "Until: 24:00",
+            "f64:3fd5555555524775",
+            "For: Thursday",
+            "Until: 24:00",
+            "f64:3fd5555555524775",
+            "For: Friday",
+            "Until: 24:00",
+            "f64:3fd5555555524775",
+            "For: Saturday",
+            "Until: 24:00",
+            "f64:3fd5555555524775",
+            "For: Sunday",
+            "Until: 24:00",
+            "f64:3fd5555555524775",
+            "For: Holiday SummerDesignDay WinterDesignDay CustomDay1 CustomDay2",
+            "Until: 24:00",
+            "f64:3fd5555555524775"
+          ]
+        ],
+        "ZoneHVAC:EquipmentConnections": [
+          [
+            "ZONE-0x500000",
+            "EquipmentList_for_ZONE-0x500000",
+            "ZONE-0x500000 Air InletNode List",
+            "ZONE-0x500000 Air ExhaustNode List",
+            "ZONE-0x500000 Zone Air Node"
+          ]
+        ],
+        "ZoneHVAC:EquipmentList": [
+          [
+            "EquipmentList_for_ZONE-0x500000",
+            "SequentialLoad",
+            "ZoneHVAC:Baseboard:RadiantConvective:Water",
+            "Radiator_named_SUPL-0x500000_for_ZONE-0x500000",
+            "1",
+            "1",
+            "ALLOFF",
+            "heating_fraction_for_Radiator_named_SUPL-0x500000_for_ZONE-0x500000",
+            "ZoneHVAC:LowTemperatureRadiant:VariableFlow",
+            "RadiantFloor_named_SUPL-0x500001_for_ZONE-0x500000",
+            "2",
+            "2",
+            "ALLOFF",
+            "heating_fraction_for_RadiantFloor_named_SUPL-0x500001_for_ZONE-0x500000",
+            "ZoneHVAC:FourPipeFanCoil",
+            "FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000",
+            "3",
+            "3",
+            "ALLOFF",
+            "heating_fraction_for_FanCoilUnit_named_SUPL-0x500002_for_ZONE-0x500000",
+            "ZoneHVAC:Baseboard:RadiantConvective:Water",
+            "Radiator_named_SUPL-0x500003_for_ZONE-0x500000",
+            "4",
+            "4",
+            "ALLOFF",
+            "heating_fraction_for_Radiator_named_SUPL-0x500003_for_ZONE-0x500000",
+            "ZoneHVAC:Baseboard:RadiantConvective:Water",
+            "Radiator_named_SUPL-0x500004_for_ZONE-0x500000",
+            "5",
+            "5",
+            "ALLOFF",
+            "heating_fraction_for_Radiator_named_SUPL-0x500004_for_ZONE-0x500000",
+            "ZoneHVAC:Baseboard:RadiantConvective:Water",
+            "Radiator_named_SUPL-0x500005_for_ZONE-0x500000",
+            "6",
+            "6",
+            "ALLOFF",
+            "heating_fraction_for_Radiator_named_SUPL-0x500005_for_ZONE-0x500000",
+            "ZoneHVAC:Baseboard:RadiantConvective:Electric",
+            "ElectricRadiator_named_SUPL-0x500006_for_ZONE-0x500000",
+            "7",
+            "7",
+            "ALLOFF",
+            "heating_fraction_for_ElectricRadiator_named_SUPL-0x500006_for_ZONE-0x500000",
+            "ZoneHVAC:Baseboard:RadiantConvective:Electric",
+            "ElectricRadiator_named_SUPL-0x500007_for_ZONE-0x500000",
+            "8",
+            "8",
+            "ALLOFF",
+            "heating_fraction_for_ElectricRadiator_named_SUPL-0x500007_for_ZONE-0x500000"
+          ]
+        ],
+        "ZoneTerminalUnitList": []
+      },
+      "sha256": "e9011834fe855ea4da64c557c36600c64e27e7e3ad2f8612d9f3bfd9018ae70c"
+    },
+    {
+      "grm": "fixtures/compatibility/0.8.1/district-shared-fcu-radiator-radiant-dhw.grm",
+      "objects": {
+        "BranchList": [
+          [
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand BranchList",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand Inlet",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand Bypass",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand MainChiller",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand Outlet"
+          ],
+          [
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand BranchList",
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand Inlet",
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand Bypass",
+            "NonUsed_Loop_for_SRCE-0x700000 Demand Main_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000_for_ZONE-0x700000",
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand Outlet"
+          ],
+          [
+            "Loop_for_SRCE-0x700000 Demand BranchList",
+            "Loop_for_SRCE-0x700000 Demand Inlet",
+            "Loop_for_SRCE-0x700000 Demand Bypass",
+            "Loop_for_SRCE-0x700000 Demand Main_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000_for_ZONE-0x700000",
+            "Loop_for_SRCE-0x700000 Demand Main_Radiator_named_SUPL-0x700001_for_ZONE-0x700000_for_ZONE-0x700000",
+            "Loop_for_SRCE-0x700000 Demand Main_RadiantFloor_named_SUPL-0x700002_for_ZONE-0x700000_for_ZONE-0x700000",
+            "Loop_for_SRCE-0x700000 Demand Outlet"
+          ]
+        ],
+        "Connector:Mixer": [
+          [
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand Mixer",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand Outlet",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand Bypass",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand MainChiller"
+          ],
+          [
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand Mixer",
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand Outlet",
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand Bypass",
+            "NonUsed_Loop_for_SRCE-0x700000 Demand Main_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000_for_ZONE-0x700000"
+          ],
+          [
+            "Loop_for_SRCE-0x700000 Demand Mixer",
+            "Loop_for_SRCE-0x700000 Demand Outlet",
+            "Loop_for_SRCE-0x700000 Demand Bypass",
+            "Loop_for_SRCE-0x700000 Demand Main_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000_for_ZONE-0x700000",
+            "Loop_for_SRCE-0x700000 Demand Main_Radiator_named_SUPL-0x700001_for_ZONE-0x700000_for_ZONE-0x700000",
+            "Loop_for_SRCE-0x700000 Demand Main_RadiantFloor_named_SUPL-0x700002_for_ZONE-0x700000_for_ZONE-0x700000"
+          ]
+        ],
+        "Connector:Splitter": [
+          [
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand Splitter",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand Inlet",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand Bypass",
+            "Loop_for_CT_for_Chiller_named_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand MainChiller"
+          ],
+          [
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand Splitter",
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand Inlet",
+            "Loop_for_NonUsedChiller_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Demand Bypass",
+            "NonUsed_Loop_for_SRCE-0x700000 Demand Main_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000_for_ZONE-0x700000"
+          ],
+          [
+            "Loop_for_SRCE-0x700000 Demand Splitter",
+            "Loop_for_SRCE-0x700000 Demand Inlet",
+            "Loop_for_SRCE-0x700000 Demand Bypass",
+            "Loop_for_SRCE-0x700000 Demand Main_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000_for_ZONE-0x700000",
+            "Loop_for_SRCE-0x700000 Demand Main_Radiator_named_SUPL-0x700001_for_ZONE-0x700000_for_ZONE-0x700000",
+            "Loop_for_SRCE-0x700000 Demand Main_RadiantFloor_named_SUPL-0x700002_for_ZONE-0x700000_for_ZONE-0x700000"
+          ]
+        ],
+        "NodeList": [
+          [
+            "ZONE-0x700000 Air ExhaustNode List",
+            "FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Air InletNode"
+          ],
+          [
+            "ZONE-0x700000 Air InletNode List",
+            "FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000 Air OutletNode"
+          ]
+        ],
+        "Schedule:Compact": [
+          [
+            "heating_fraction_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000",
+            "ScheduleTypeLimits:Real",
+            "Through: 12/31",
+            "For: Monday",
+            "Until: 24:00",
+            "f64:3fd5555555524775",
+            "For: Tuesday",
+            "Until: 24:00",
+            "f64:3fd5555555524775",
+            "For: Wednesday",
+            "Until: 24:00",
+            "f64:3fd5555555524775",
+            "For: Thursday",
+            "Until: 24:00",
+            "f64:3fd5555555524775",
+            "For: Friday",
+            "Until: 24:00",
+            "f64:3fd5555555524775",
+            "For: Saturday",
+            "Until: 24:00",
+            "f64:3fd5555555524775",
+            "For: Sunday",
+            "Until: 24:00",
+            "f64:3fd5555555524775",
+            "For: Holiday SummerDesignDay WinterDesignDay CustomDay1 CustomDay2",
+            "Until: 24:00",
+            "f64:3fd5555555524775"
+          ],
+          [
+            "heating_fraction_for_RadiantFloor_named_SUPL-0x700002_for_ZONE-0x700000",
+            "ScheduleTypeLimits:Real",
+            "Through: 12/31",
+            "For: Monday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Tuesday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Wednesday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Thursday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Friday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Saturday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Sunday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Holiday SummerDesignDay WinterDesignDay CustomDay1 CustomDay2",
+            "Until: 24:00",
+            "f64:3feffffffff24190"
+          ],
+          [
+            "heating_fraction_for_Radiator_named_SUPL-0x700001_for_ZONE-0x700000",
+            "ScheduleTypeLimits:Real",
+            "Through: 12/31",
+            "For: Monday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Tuesday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Wednesday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Thursday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Friday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Saturday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Sunday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Holiday SummerDesignDay WinterDesignDay CustomDay1 CustomDay2",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8"
+          ]
+        ],
+        "ZoneHVAC:EquipmentConnections": [
+          [
+            "ZONE-0x700000",
+            "EquipmentList_for_ZONE-0x700000",
+            "ZONE-0x700000 Air InletNode List",
+            "ZONE-0x700000 Air ExhaustNode List",
+            "ZONE-0x700000 Zone Air Node"
+          ]
+        ],
+        "ZoneHVAC:EquipmentList": [
+          [
+            "EquipmentList_for_ZONE-0x700000",
+            "SequentialLoad",
+            "ZoneHVAC:FourPipeFanCoil",
+            "FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000",
+            "1",
+            "1",
+            "ALLOFF",
+            "heating_fraction_for_FanCoilUnit_named_SUPL-0x700000_for_ZONE-0x700000",
+            "ZoneHVAC:Baseboard:RadiantConvective:Water",
+            "Radiator_named_SUPL-0x700001_for_ZONE-0x700000",
+            "2",
+            "2",
+            "ALLOFF",
+            "heating_fraction_for_Radiator_named_SUPL-0x700001_for_ZONE-0x700000",
+            "ZoneHVAC:LowTemperatureRadiant:VariableFlow",
+            "RadiantFloor_named_SUPL-0x700002_for_ZONE-0x700000",
+            "3",
+            "3",
+            "ALLOFF",
+            "heating_fraction_for_RadiantFloor_named_SUPL-0x700002_for_ZONE-0x700000"
+          ]
+        ],
+        "ZoneTerminalUnitList": []
+      },
+      "sha256": "d4c628e933db9b9b8f28a9fc0d8df89ae6f30498527292385e900ea5615758da"
+    },
+    {
+      "grm": "fixtures/compatibility/0.8.1/dx-erv-pv-openings.grm",
+      "objects": {
+        "BranchList": [],
+        "Connector:Mixer": [],
+        "Connector:Splitter": [],
+        "NodeList": [
+          [
+            "ZONE-0x300000 Air ExhaustNode List",
+            "DXIndoorUnit_named_SUPL-0x300000_for_ZONE-0x300000 Air InletNode"
+          ],
+          [
+            "ZONE-0x300000 Air InletNode List",
+            "DXIndoorUnit_named_SUPL-0x300000_for_ZONE-0x300000 Air OutletNode"
+          ]
+        ],
+        "Schedule:Compact": [
+          [
+            "cooling_fraction_for_DXIndoorUnit_named_SUPL-0x300000_for_ZONE-0x300000",
+            "ScheduleTypeLimits:Real",
+            "Through: 12/31",
+            "For: Monday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Tuesday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Wednesday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Thursday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Friday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Saturday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Sunday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Holiday SummerDesignDay WinterDesignDay CustomDay1 CustomDay2",
+            "Until: 24:00",
+            "f64:3ff0000000000000"
+          ],
+          [
+            "heating_fraction_for_DXIndoorUnit_named_SUPL-0x300000_for_ZONE-0x300000",
+            "ScheduleTypeLimits:Real",
+            "Through: 12/31",
+            "For: Monday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Tuesday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Wednesday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Thursday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Friday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Saturday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Sunday",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8",
+            "For: Holiday SummerDesignDay WinterDesignDay CustomDay1 CustomDay2",
+            "Until: 24:00",
+            "f64:3fdffffffff920c8"
+          ],
+          [
+            "heating_fraction_for_ElectricRadiator_named_SUPL-0x300001_for_ZONE-0x300000",
+            "ScheduleTypeLimits:Real",
+            "Through: 12/31",
+            "For: Monday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Tuesday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Wednesday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Thursday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Friday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Saturday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Sunday",
+            "Until: 24:00",
+            "f64:3feffffffff24190",
+            "For: Holiday SummerDesignDay WinterDesignDay CustomDay1 CustomDay2",
+            "Until: 24:00",
+            "f64:3feffffffff24190"
+          ]
+        ],
+        "ZoneHVAC:EquipmentConnections": [
+          [
+            "ZONE-0x300000",
+            "EquipmentList_for_ZONE-0x300000",
+            "ZONE-0x300000 Air InletNode List",
+            "ZONE-0x300000 Air ExhaustNode List",
+            "ZONE-0x300000 Zone Air Node"
+          ]
+        ],
+        "ZoneHVAC:EquipmentList": [
+          [
+            "EquipmentList_for_ZONE-0x300000",
+            "SequentialLoad",
+            "ZoneHVAC:TerminalUnit:VariableRefrigerantFlow",
+            "DXIndoorUnit_named_SUPL-0x300000_for_ZONE-0x300000",
+            "1",
+            "1",
+            "cooling_fraction_for_DXIndoorUnit_named_SUPL-0x300000_for_ZONE-0x300000",
+            "heating_fraction_for_DXIndoorUnit_named_SUPL-0x300000_for_ZONE-0x300000",
+            "ZoneHVAC:Baseboard:RadiantConvective:Electric",
+            "ElectricRadiator_named_SUPL-0x300001_for_ZONE-0x300000",
+            "2",
+            "2",
+            "ALLOFF",
+            "heating_fraction_for_ElectricRadiator_named_SUPL-0x300001_for_ZONE-0x300000"
+          ]
+        ],
+        "ZoneTerminalUnitList": [
+          [
+            "Terminal_Units_for_HeatPump_named_SRCE-for-SUPL-0x300000",
+            "DXIndoorUnit_named_SUPL-0x300000_for_ZONE-0x300000"
+          ]
+        ]
+      },
+      "sha256": "7b355141b9492b905166f372aad580aece14f92ea5803da21d2040f04c4f3ee9"
+    },
+    {
+      "grm": "fixtures/compatibility/0.8.1/two-zone-one-sided-adjacency-shared-hp.grm",
+      "objects": {
+        "BranchList": [],
+        "Connector:Mixer": [],
+        "Connector:Splitter": [],
+        "NodeList": [
+          [
+            "ZONE-0x100000 Air ExhaustNode List",
+            "DXIndoorUnit_named_SUPL-0x100000_for_ZONE-0x100000 Air InletNode"
+          ],
+          [
+            "ZONE-0x100000 Air InletNode List",
+            "DXIndoorUnit_named_SUPL-0x100000_for_ZONE-0x100000 Air OutletNode"
+          ],
+          [
+            "ZONE-0x100001 Air ExhaustNode List",
+            "DXIndoorUnit_named_SUPL-0x100001_for_ZONE-0x100001 Air InletNode"
+          ],
+          [
+            "ZONE-0x100001 Air InletNode List",
+            "DXIndoorUnit_named_SUPL-0x100001_for_ZONE-0x100001 Air OutletNode"
+          ]
+        ],
+        "Schedule:Compact": [
+          [
+            "cooling_fraction_for_DXIndoorUnit_named_SUPL-0x100000_for_ZONE-0x100000",
+            "ScheduleTypeLimits:Real",
+            "Through: 12/31",
+            "For: Monday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Tuesday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Wednesday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Thursday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Friday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Saturday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Sunday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Holiday SummerDesignDay WinterDesignDay CustomDay1 CustomDay2",
+            "Until: 24:00",
+            "f64:3ff0000000000000"
+          ],
+          [
+            "cooling_fraction_for_DXIndoorUnit_named_SUPL-0x100001_for_ZONE-0x100001",
+            "ScheduleTypeLimits:Real",
+            "Through: 12/31",
+            "For: Monday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Tuesday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Wednesday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Thursday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Friday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Saturday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Sunday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Holiday SummerDesignDay WinterDesignDay CustomDay1 CustomDay2",
+            "Until: 24:00",
+            "f64:3ff0000000000000"
+          ],
+          [
+            "heating_fraction_for_DXIndoorUnit_named_SUPL-0x100000_for_ZONE-0x100000",
+            "ScheduleTypeLimits:Real",
+            "Through: 12/31",
+            "For: Monday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Tuesday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Wednesday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Thursday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Friday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Saturday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Sunday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Holiday SummerDesignDay WinterDesignDay CustomDay1 CustomDay2",
+            "Until: 24:00",
+            "f64:3ff0000000000000"
+          ],
+          [
+            "heating_fraction_for_DXIndoorUnit_named_SUPL-0x100001_for_ZONE-0x100001",
+            "ScheduleTypeLimits:Real",
+            "Through: 12/31",
+            "For: Monday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Tuesday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Wednesday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Thursday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Friday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Saturday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Sunday",
+            "Until: 24:00",
+            "f64:3ff0000000000000",
+            "For: Holiday SummerDesignDay WinterDesignDay CustomDay1 CustomDay2",
+            "Until: 24:00",
+            "f64:3ff0000000000000"
+          ]
+        ],
+        "ZoneHVAC:EquipmentConnections": [
+          [
+            "ZONE-0x100000",
+            "EquipmentList_for_ZONE-0x100000",
+            "ZONE-0x100000 Air InletNode List",
+            "ZONE-0x100000 Air ExhaustNode List",
+            "ZONE-0x100000 Zone Air Node"
+          ],
+          [
+            "ZONE-0x100001",
+            "EquipmentList_for_ZONE-0x100001",
+            "ZONE-0x100001 Air InletNode List",
+            "ZONE-0x100001 Air ExhaustNode List",
+            "ZONE-0x100001 Zone Air Node"
+          ]
+        ],
+        "ZoneHVAC:EquipmentList": [
+          [
+            "EquipmentList_for_ZONE-0x100000",
+            "SequentialLoad",
+            "ZoneHVAC:TerminalUnit:VariableRefrigerantFlow",
+            "DXIndoorUnit_named_SUPL-0x100000_for_ZONE-0x100000",
+            "1",
+            "1",
+            "cooling_fraction_for_DXIndoorUnit_named_SUPL-0x100000_for_ZONE-0x100000",
+            "heating_fraction_for_DXIndoorUnit_named_SUPL-0x100000_for_ZONE-0x100000"
+          ],
+          [
+            "EquipmentList_for_ZONE-0x100001",
+            "SequentialLoad",
+            "ZoneHVAC:TerminalUnit:VariableRefrigerantFlow",
+            "DXIndoorUnit_named_SUPL-0x100001_for_ZONE-0x100001",
+            "1",
+            "1",
+            "cooling_fraction_for_DXIndoorUnit_named_SUPL-0x100001_for_ZONE-0x100001",
+            "heating_fraction_for_DXIndoorUnit_named_SUPL-0x100001_for_ZONE-0x100001"
+          ]
+        ],
+        "ZoneTerminalUnitList": [
+          [
+            "Terminal_Units_for_HeatPump_named_SRCE-0x100000",
+            "DXIndoorUnit_named_SUPL-0x100000_for_ZONE-0x100000",
+            "DXIndoorUnit_named_SUPL-0x100001_for_ZONE-0x100001"
+          ]
+        ]
+      },
+      "sha256": "f9d091a6c069e0001f8de58b9bdc16fa7ce445fb01fa92166cf524a49ca05f8d"
+    }
+  ],
+  "families": [
+    {
+      "class": "DemandBranchAppender",
+      "python_postprocessor": {
+        "DemandBranchAppender": {
+          "first_events": [
+            {
+              "event": "field.set",
+              "field": "Outlet Branch 2 Name",
+              "object": "DemandSplitter_for_Demand Source",
+              "value": {
+                "kind": "str",
+                "value": "DemandBranch_Demand Supply_for_Demand Zone"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Inlet Branch 2 Name",
+              "object": "DemandMixer_for_Demand Source",
+              "value": {
+                "kind": "str",
+                "value": "DemandBranch_Demand Supply_for_Demand Zone"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Branch 3 Name",
+              "object": "DemandBranchList_for_Demand Source",
+              "value": {
+                "kind": "str",
+                "value": "DemandBranch_Demand Supply_for_Demand Zone"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Branch 4 Name",
+              "object": "DemandBranchList_for_Demand Source",
+              "value": {
+                "kind": "str",
+                "value": "Demand Outlet"
+              }
+            }
+          ],
+          "first_return": {
+            "kind": "none"
+          },
+          "first_state": {
+            "BranchList": [
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "DemandBranchList_for_Demand Source"
+                    }
+                  },
+                  {
+                    "name": "Branch 1 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Demand Inlet"
+                    }
+                  },
+                  {
+                    "name": "Branch 2 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Demand Bypass"
+                    }
+                  },
+                  {
+                    "name": "Branch 3 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                    }
+                  },
+                  {
+                    "name": "Branch 4 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Demand Outlet"
+                    }
+                  }
+                ],
+                "object_type": "BranchList"
+              }
+            ],
+            "Connector:Mixer": [
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "DemandMixer_for_Demand Source"
+                    }
+                  },
+                  {
+                    "name": "Outlet Branch Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Demand Outlet"
+                    }
+                  },
+                  {
+                    "name": "Inlet Branch 1 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Demand Bypass"
+                    }
+                  },
+                  {
+                    "name": "Inlet Branch 2 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                    }
+                  }
+                ],
+                "object_type": "Connector:Mixer"
+              }
+            ],
+            "Connector:Splitter": [
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "DemandSplitter_for_Demand Source"
+                    }
+                  },
+                  {
+                    "name": "Inlet Branch Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Demand Inlet"
+                    }
+                  },
+                  {
+                    "name": "Outlet Branch 1 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Demand Bypass"
+                    }
+                  },
+                  {
+                    "name": "Outlet Branch 2 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                    }
+                  }
+                ],
+                "object_type": "Connector:Splitter"
+              }
+            ]
+          },
+          "second_events": [
+            {
+              "event": "field.set",
+              "field": "Outlet Branch 3 Name",
+              "object": "DemandSplitter_for_Demand Source",
+              "value": {
+                "kind": "str",
+                "value": "DemandBranch_Demand Supply_for_Demand Zone"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Inlet Branch 3 Name",
+              "object": "DemandMixer_for_Demand Source",
+              "value": {
+                "kind": "str",
+                "value": "DemandBranch_Demand Supply_for_Demand Zone"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Branch 4 Name",
+              "object": "DemandBranchList_for_Demand Source",
+              "value": {
+                "kind": "str",
+                "value": "DemandBranch_Demand Supply_for_Demand Zone"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Branch 5 Name",
+              "object": "DemandBranchList_for_Demand Source",
+              "value": {
+                "kind": "str",
+                "value": "Demand Outlet"
+              }
+            }
+          ],
+          "second_return": {
+            "kind": "none"
+          },
+          "second_state": {
+            "BranchList": [
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "DemandBranchList_for_Demand Source"
+                    }
+                  },
+                  {
+                    "name": "Branch 1 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Demand Inlet"
+                    }
+                  },
+                  {
+                    "name": "Branch 2 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Demand Bypass"
+                    }
+                  },
+                  {
+                    "name": "Branch 3 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                    }
+                  },
+                  {
+                    "name": "Branch 4 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                    }
+                  },
+                  {
+                    "name": "Branch 5 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Demand Outlet"
+                    }
+                  }
+                ],
+                "object_type": "BranchList"
+              }
+            ],
+            "Connector:Mixer": [
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "DemandMixer_for_Demand Source"
+                    }
+                  },
+                  {
+                    "name": "Outlet Branch Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Demand Outlet"
+                    }
+                  },
+                  {
+                    "name": "Inlet Branch 1 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Demand Bypass"
+                    }
+                  },
+                  {
+                    "name": "Inlet Branch 2 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                    }
+                  },
+                  {
+                    "name": "Inlet Branch 3 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                    }
+                  }
+                ],
+                "object_type": "Connector:Mixer"
+              }
+            ],
+            "Connector:Splitter": [
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "DemandSplitter_for_Demand Source"
+                    }
+                  },
+                  {
+                    "name": "Inlet Branch Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Demand Inlet"
+                    }
+                  },
+                  {
+                    "name": "Outlet Branch 1 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Demand Bypass"
+                    }
+                  },
+                  {
+                    "name": "Outlet Branch 2 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                    }
+                  },
+                  {
+                    "name": "Outlet Branch 3 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                    }
+                  }
+                ],
+                "object_type": "Connector:Splitter"
+              }
+            ]
+          }
+        },
+        "DemandBranchAppender.append_to_branchlist": [
+          {
+            "fields": [
+              {
+                "name": "Name",
+                "value": {
+                  "kind": "str",
+                  "value": "DemandBranchList_for_Demand Source"
+                }
+              },
+              {
+                "name": "Branch 1 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Demand Inlet"
+                }
+              },
+              {
+                "name": "Branch 2 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Demand Bypass"
+                }
+              },
+              {
+                "name": "Branch 3 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                }
+              },
+              {
+                "name": "Branch 4 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Demand Outlet"
+                }
+              }
+            ],
+            "object_type": "BranchList"
+          }
+        ],
+        "DemandBranchAppender.append_to_mixer": [
+          {
+            "fields": [
+              {
+                "name": "Name",
+                "value": {
+                  "kind": "str",
+                  "value": "DemandMixer_for_Demand Source"
+                }
+              },
+              {
+                "name": "Outlet Branch Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Demand Outlet"
+                }
+              },
+              {
+                "name": "Inlet Branch 1 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Demand Bypass"
+                }
+              },
+              {
+                "name": "Inlet Branch 2 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                }
+              }
+            ],
+            "object_type": "Connector:Mixer"
+          }
+        ],
+        "DemandBranchAppender.append_to_spliter": [
+          {
+            "fields": [
+              {
+                "name": "Name",
+                "value": {
+                  "kind": "str",
+                  "value": "DemandSplitter_for_Demand Source"
+                }
+              },
+              {
+                "name": "Inlet Branch Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Demand Inlet"
+                }
+              },
+              {
+                "name": "Outlet Branch 1 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Demand Bypass"
+                }
+              },
+              {
+                "name": "Outlet Branch 2 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                }
+              }
+            ],
+            "object_type": "Connector:Splitter"
+          }
+        ],
+        "DemandBranchAppender.count_current_branches_branchlist": 2,
+        "DemandBranchAppender.count_current_branches_connector": {
+          "connector_extra_nonbranch_is_counted": 2,
+          "connector_one": 1,
+          "connector_zero": 0
+        },
+        "DemandBranchAppender.run": {
+          "failure_prefix_missing_mixer": {
+            "branchlist_unchanged": [
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "DemandBranchList_for_Demand Source"
+                    }
+                  },
+                  {
+                    "name": "Branch 1 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Demand Inlet"
+                    }
+                  },
+                  {
+                    "name": "Branch 2 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Demand Bypass"
+                    }
+                  },
+                  {
+                    "name": "Branch 3 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Demand Outlet"
+                    }
+                  }
+                ],
+                "object_type": "BranchList"
+              }
+            ],
+            "events": [
+              {
+                "event": "field.set",
+                "field": "Outlet Branch 2 Name",
+                "object": "DemandSplitter_for_Demand Source",
+                "value": {
+                  "kind": "str",
+                  "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                }
+              }
+            ],
+            "outcome": {
+              "args": [
+                "DemandMixer_for_Demand Source"
+              ],
+              "message": "'DemandMixer_for_Demand Source'",
+              "outcome": "raised",
+              "type": "KeyError"
+            },
+            "splitter": [
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "DemandSplitter_for_Demand Source"
+                    }
+                  },
+                  {
+                    "name": "Inlet Branch Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Demand Inlet"
+                    }
+                  },
+                  {
+                    "name": "Outlet Branch 1 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Demand Bypass"
+                    }
+                  },
+                  {
+                    "name": "Outlet Branch 2 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                    }
+                  }
+                ],
+                "object_type": "Connector:Splitter"
+              }
+            ]
+          },
+          "run_and_rerun": {
+            "first_events": [
+              {
+                "event": "field.set",
+                "field": "Outlet Branch 2 Name",
+                "object": "DemandSplitter_for_Demand Source",
+                "value": {
+                  "kind": "str",
+                  "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Inlet Branch 2 Name",
+                "object": "DemandMixer_for_Demand Source",
+                "value": {
+                  "kind": "str",
+                  "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Branch 3 Name",
+                "object": "DemandBranchList_for_Demand Source",
+                "value": {
+                  "kind": "str",
+                  "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Branch 4 Name",
+                "object": "DemandBranchList_for_Demand Source",
+                "value": {
+                  "kind": "str",
+                  "value": "Demand Outlet"
+                }
+              }
+            ],
+            "first_return": {
+              "kind": "none"
+            },
+            "first_state": {
+              "BranchList": [
+                {
+                  "fields": [
+                    {
+                      "name": "Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "DemandBranchList_for_Demand Source"
+                      }
+                    },
+                    {
+                      "name": "Branch 1 Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "Demand Inlet"
+                      }
+                    },
+                    {
+                      "name": "Branch 2 Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "Demand Bypass"
+                      }
+                    },
+                    {
+                      "name": "Branch 3 Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                      }
+                    },
+                    {
+                      "name": "Branch 4 Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "Demand Outlet"
+                      }
+                    }
+                  ],
+                  "object_type": "BranchList"
+                }
+              ],
+              "Connector:Mixer": [
+                {
+                  "fields": [
+                    {
+                      "name": "Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "DemandMixer_for_Demand Source"
+                      }
+                    },
+                    {
+                      "name": "Outlet Branch Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "Demand Outlet"
+                      }
+                    },
+                    {
+                      "name": "Inlet Branch 1 Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "Demand Bypass"
+                      }
+                    },
+                    {
+                      "name": "Inlet Branch 2 Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                      }
+                    }
+                  ],
+                  "object_type": "Connector:Mixer"
+                }
+              ],
+              "Connector:Splitter": [
+                {
+                  "fields": [
+                    {
+                      "name": "Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "DemandSplitter_for_Demand Source"
+                      }
+                    },
+                    {
+                      "name": "Inlet Branch Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "Demand Inlet"
+                      }
+                    },
+                    {
+                      "name": "Outlet Branch 1 Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "Demand Bypass"
+                      }
+                    },
+                    {
+                      "name": "Outlet Branch 2 Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                      }
+                    }
+                  ],
+                  "object_type": "Connector:Splitter"
+                }
+              ]
+            },
+            "second_events": [
+              {
+                "event": "field.set",
+                "field": "Outlet Branch 3 Name",
+                "object": "DemandSplitter_for_Demand Source",
+                "value": {
+                  "kind": "str",
+                  "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Inlet Branch 3 Name",
+                "object": "DemandMixer_for_Demand Source",
+                "value": {
+                  "kind": "str",
+                  "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Branch 4 Name",
+                "object": "DemandBranchList_for_Demand Source",
+                "value": {
+                  "kind": "str",
+                  "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Branch 5 Name",
+                "object": "DemandBranchList_for_Demand Source",
+                "value": {
+                  "kind": "str",
+                  "value": "Demand Outlet"
+                }
+              }
+            ],
+            "second_return": {
+              "kind": "none"
+            },
+            "second_state": {
+              "BranchList": [
+                {
+                  "fields": [
+                    {
+                      "name": "Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "DemandBranchList_for_Demand Source"
+                      }
+                    },
+                    {
+                      "name": "Branch 1 Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "Demand Inlet"
+                      }
+                    },
+                    {
+                      "name": "Branch 2 Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "Demand Bypass"
+                      }
+                    },
+                    {
+                      "name": "Branch 3 Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                      }
+                    },
+                    {
+                      "name": "Branch 4 Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                      }
+                    },
+                    {
+                      "name": "Branch 5 Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "Demand Outlet"
+                      }
+                    }
+                  ],
+                  "object_type": "BranchList"
+                }
+              ],
+              "Connector:Mixer": [
+                {
+                  "fields": [
+                    {
+                      "name": "Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "DemandMixer_for_Demand Source"
+                      }
+                    },
+                    {
+                      "name": "Outlet Branch Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "Demand Outlet"
+                      }
+                    },
+                    {
+                      "name": "Inlet Branch 1 Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "Demand Bypass"
+                      }
+                    },
+                    {
+                      "name": "Inlet Branch 2 Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                      }
+                    },
+                    {
+                      "name": "Inlet Branch 3 Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                      }
+                    }
+                  ],
+                  "object_type": "Connector:Mixer"
+                }
+              ],
+              "Connector:Splitter": [
+                {
+                  "fields": [
+                    {
+                      "name": "Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "DemandSplitter_for_Demand Source"
+                      }
+                    },
+                    {
+                      "name": "Inlet Branch Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "Demand Inlet"
+                      }
+                    },
+                    {
+                      "name": "Outlet Branch 1 Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "Demand Bypass"
+                      }
+                    },
+                    {
+                      "name": "Outlet Branch 2 Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                      }
+                    },
+                    {
+                      "name": "Outlet Branch 3 Name",
+                      "value": {
+                        "kind": "str",
+                        "value": "DemandBranch_Demand Supply_for_Demand Zone"
+                      }
+                    }
+                  ],
+                  "object_type": "Connector:Splitter"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "symbols": {
+        "DemandBranchAppender": "sha256:cdbb9fb813c5f881612be9e30cd352d75ef4fc6a96147f71c4ae45861c580a5c",
+        "DemandBranchAppender.append_to_branchlist": "sha256:72c53b16d16f58ba8c517aa34fd494dc87785aaf6b30f76c9f0f64fd9d292990",
+        "DemandBranchAppender.append_to_mixer": "sha256:bf8d6bd141adb7bd3badb080765547123ad1a22464d89240750c3c66b5de2806",
+        "DemandBranchAppender.append_to_spliter": "sha256:29bdd382c4d5b2f21939a2395dc791ce3ee21903f0a2c0db8b58334ad90ae501",
+        "DemandBranchAppender.count_current_branches_branchlist": "sha256:2fb356913b47383bea1c194d3a5809d939e4100199dfdd8d6684f8944a2ff22d",
+        "DemandBranchAppender.count_current_branches_connector": "sha256:4531204ed44673efc4828037c45c8dc6234cc91bd4f04dc1de473be2c99b0c55",
+        "DemandBranchAppender.run": "sha256:3d176f2ca99d74e31ee8b0c3e8effa6553327480db87260dc794dc0d8cfde33e"
+      },
+      "types": [
+        "BranchList",
+        "Connector:Splitter",
+        "Connector:Mixer"
+      ]
+    },
+    {
+      "class": "EquipmentListAppender",
+      "python_postprocessor": {
+        "EquipmentListAppender": {
+          "first_events": [
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 2 Object Type",
+              "object": "EquipmentList_for_Equipment Zone",
+              "value": {
+                "kind": "str",
+                "value": "Stub:Supply:Equipment Supply"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 2 Name",
+              "object": "EquipmentList_for_Equipment Zone",
+              "value": {
+                "kind": "str",
+                "value": "Equipment Supply_for_Equipment Zone"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 2 Cooling Sequence",
+              "object": "EquipmentList_for_Equipment Zone",
+              "value": {
+                "kind": "int",
+                "value": "2"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 2 Heating or No-Load Sequence",
+              "object": "EquipmentList_for_Equipment Zone",
+              "value": {
+                "kind": "int",
+                "value": "2"
+              }
+            }
+          ],
+          "first_return": {
+            "kind": "none"
+          },
+          "first_state": {
+            "fields": [
+              {
+                "name": "Name",
+                "value": {
+                  "kind": "str",
+                  "value": "EquipmentList_for_Equipment Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Existing"
+                }
+              },
+              {
+                "name": "Zone Equipment 2 Object Type",
+                "value": {
+                  "kind": "str",
+                  "value": "Stub:Supply:Equipment Supply"
+                }
+              },
+              {
+                "name": "Zone Equipment 2 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Equipment Supply_for_Equipment Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 2 Cooling Sequence",
+                "value": {
+                  "kind": "int",
+                  "value": "2"
+                }
+              },
+              {
+                "name": "Zone Equipment 2 Heating or No-Load Sequence",
+                "value": {
+                  "kind": "int",
+                  "value": "2"
+                }
+              }
+            ],
+            "object_type": "ZoneHVAC:EquipmentList"
+          },
+          "second_events": [
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 3 Object Type",
+              "object": "EquipmentList_for_Equipment Zone",
+              "value": {
+                "kind": "str",
+                "value": "Stub:Supply:Equipment Supply"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 3 Name",
+              "object": "EquipmentList_for_Equipment Zone",
+              "value": {
+                "kind": "str",
+                "value": "Equipment Supply_for_Equipment Zone"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 3 Cooling Sequence",
+              "object": "EquipmentList_for_Equipment Zone",
+              "value": {
+                "kind": "int",
+                "value": "3"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 3 Heating or No-Load Sequence",
+              "object": "EquipmentList_for_Equipment Zone",
+              "value": {
+                "kind": "int",
+                "value": "3"
+              }
+            }
+          ],
+          "second_return": {
+            "kind": "none"
+          },
+          "second_state": {
+            "fields": [
+              {
+                "name": "Name",
+                "value": {
+                  "kind": "str",
+                  "value": "EquipmentList_for_Equipment Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Existing"
+                }
+              },
+              {
+                "name": "Zone Equipment 2 Object Type",
+                "value": {
+                  "kind": "str",
+                  "value": "Stub:Supply:Equipment Supply"
+                }
+              },
+              {
+                "name": "Zone Equipment 2 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Equipment Supply_for_Equipment Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 2 Cooling Sequence",
+                "value": {
+                  "kind": "int",
+                  "value": "2"
+                }
+              },
+              {
+                "name": "Zone Equipment 2 Heating or No-Load Sequence",
+                "value": {
+                  "kind": "int",
+                  "value": "2"
+                }
+              },
+              {
+                "name": "Zone Equipment 3 Object Type",
+                "value": {
+                  "kind": "str",
+                  "value": "Stub:Supply:Equipment Supply"
+                }
+              },
+              {
+                "name": "Zone Equipment 3 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Equipment Supply_for_Equipment Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 3 Cooling Sequence",
+                "value": {
+                  "kind": "int",
+                  "value": "3"
+                }
+              },
+              {
+                "name": "Zone Equipment 3 Heating or No-Load Sequence",
+                "value": {
+                  "kind": "int",
+                  "value": "3"
+                }
+              }
+            ],
+            "object_type": "ZoneHVAC:EquipmentList"
+          }
+        },
+        "EquipmentListAppender.count_current_equipments": {
+          "empty": {
+            "kind": "int",
+            "value": "0"
+          },
+          "first_hole_stops_scan": {
+            "kind": "int",
+            "value": "1"
+          },
+          "full_98": {
+            "kind": "int",
+            "value": "98"
+          },
+          "full_99_falls_through": {
+            "kind": "int",
+            "value": "99"
+          },
+          "groups_998": 998,
+          "groups_999": null,
+          "one": {
+            "kind": "int",
+            "value": "1"
+          }
+        },
+        "EquipmentListAppender.run": {
+          "missing_equipment_list": {
+            "args": [
+              "EquipmentList_for_Equipment Zone"
+            ],
+            "message": "'EquipmentList_for_Equipment Zone'",
+            "outcome": "raised",
+            "type": "KeyError"
+          },
+          "run_and_rerun": {
+            "first_events": [
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 2 Object Type",
+                "object": "EquipmentList_for_Equipment Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "Stub:Supply:Equipment Supply"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 2 Name",
+                "object": "EquipmentList_for_Equipment Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "Equipment Supply_for_Equipment Zone"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 2 Cooling Sequence",
+                "object": "EquipmentList_for_Equipment Zone",
+                "value": {
+                  "kind": "int",
+                  "value": "2"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 2 Heating or No-Load Sequence",
+                "object": "EquipmentList_for_Equipment Zone",
+                "value": {
+                  "kind": "int",
+                  "value": "2"
+                }
+              }
+            ],
+            "first_return": {
+              "kind": "none"
+            },
+            "first_state": {
+              "fields": [
+                {
+                  "name": "Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "EquipmentList_for_Equipment Zone"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 1 Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "Existing"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 2 Object Type",
+                  "value": {
+                    "kind": "str",
+                    "value": "Stub:Supply:Equipment Supply"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 2 Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "Equipment Supply_for_Equipment Zone"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 2 Cooling Sequence",
+                  "value": {
+                    "kind": "int",
+                    "value": "2"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 2 Heating or No-Load Sequence",
+                  "value": {
+                    "kind": "int",
+                    "value": "2"
+                  }
+                }
+              ],
+              "object_type": "ZoneHVAC:EquipmentList"
+            },
+            "second_events": [
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 3 Object Type",
+                "object": "EquipmentList_for_Equipment Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "Stub:Supply:Equipment Supply"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 3 Name",
+                "object": "EquipmentList_for_Equipment Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "Equipment Supply_for_Equipment Zone"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 3 Cooling Sequence",
+                "object": "EquipmentList_for_Equipment Zone",
+                "value": {
+                  "kind": "int",
+                  "value": "3"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 3 Heating or No-Load Sequence",
+                "object": "EquipmentList_for_Equipment Zone",
+                "value": {
+                  "kind": "int",
+                  "value": "3"
+                }
+              }
+            ],
+            "second_return": {
+              "kind": "none"
+            },
+            "second_state": {
+              "fields": [
+                {
+                  "name": "Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "EquipmentList_for_Equipment Zone"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 1 Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "Existing"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 2 Object Type",
+                  "value": {
+                    "kind": "str",
+                    "value": "Stub:Supply:Equipment Supply"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 2 Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "Equipment Supply_for_Equipment Zone"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 2 Cooling Sequence",
+                  "value": {
+                    "kind": "int",
+                    "value": "2"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 2 Heating or No-Load Sequence",
+                  "value": {
+                    "kind": "int",
+                    "value": "2"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 3 Object Type",
+                  "value": {
+                    "kind": "str",
+                    "value": "Stub:Supply:Equipment Supply"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 3 Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "Equipment Supply_for_Equipment Zone"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 3 Cooling Sequence",
+                  "value": {
+                    "kind": "int",
+                    "value": "3"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 3 Heating or No-Load Sequence",
+                  "value": {
+                    "kind": "int",
+                    "value": "3"
+                  }
+                }
+              ],
+              "object_type": "ZoneHVAC:EquipmentList"
+            }
+          },
+          "run_first_hole_overwrites_slot": {
+            "events": [
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 2 Object Type",
+                "object": "EquipmentList_for_Equipment Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "Stub:Supply:Equipment Supply"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 2 Name",
+                "object": "EquipmentList_for_Equipment Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "Equipment Supply_for_Equipment Zone"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 2 Cooling Sequence",
+                "object": "EquipmentList_for_Equipment Zone",
+                "value": {
+                  "kind": "int",
+                  "value": "2"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 2 Heating or No-Load Sequence",
+                "object": "EquipmentList_for_Equipment Zone",
+                "value": {
+                  "kind": "int",
+                  "value": "2"
+                }
+              }
+            ],
+            "return": {
+              "kind": "none"
+            },
+            "state": {
+              "fields": [
+                {
+                  "name": "Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "EquipmentList_for_Equipment Zone"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 1 Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "First"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 2 Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "Equipment Supply_for_Equipment Zone"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 3 Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "Third"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 2 Object Type",
+                  "value": {
+                    "kind": "str",
+                    "value": "Stub:Supply:Equipment Supply"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 2 Cooling Sequence",
+                  "value": {
+                    "kind": "int",
+                    "value": "2"
+                  }
+                },
+                {
+                  "name": "Zone Equipment 2 Heating or No-Load Sequence",
+                  "value": {
+                    "kind": "int",
+                    "value": "2"
+                  }
+                }
+              ],
+              "object_type": "ZoneHVAC:EquipmentList"
+            }
+          }
+        }
+      },
+      "symbols": {
+        "EquipmentListAppender": "sha256:268e7fb5a1453489ae6ec23facd2b3766674779c8bf2d4300f1970fd2ff3db79",
+        "EquipmentListAppender.count_current_equipments": "sha256:5c43628e7eb50519af2e7769de2d76db8582430fa58828a519820e347bd7ed86",
+        "EquipmentListAppender.run": "sha256:9fbbb80eb23fdb62c9da0da36936230ef78de8eb2f1814fb2663372892cb0a1f"
+      },
+      "types": [
+        "ZoneHVAC:EquipmentList"
+      ]
+    },
+    {
+      "class": "SequentialLoadFractionController",
+      "python_postprocessor": {
+        "SequentialLoadFractionController": {
+          "appended_schedules": [
+            {
+              "fields": [
+                {
+                  "name": "Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "heating_fraction_for_Dual_for_Fraction Zone"
+                  }
+                },
+                {
+                  "name": "Observed Expression",
+                  "value": {
+                    "kind": "str",
+                    "value": "(changetype(availability-dual,REAL)*(1/(((constant(0)+changetype(availability-dual,REAL))+changetype(availability-heat,REAL))+1e-10)))"
+                  }
+                },
+                {
+                  "name": "Observed Value",
+                  "value": {
+                    "hex": "0x1.ffffffff24190p-3",
+                    "kind": "float",
+                    "repr": "0.249999999975"
+                  }
+                }
+              ],
+              "object_type": "Schedule:Compact"
+            },
+            {
+              "fields": [
+                {
+                  "name": "Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "heating_fraction_for_Heat_for_Fraction Zone"
+                  }
+                },
+                {
+                  "name": "Observed Expression",
+                  "value": {
+                    "kind": "str",
+                    "value": "(changetype(availability-heat,REAL)*(1/((((constant(0)+changetype(availability-dual,REAL))+changetype(availability-heat,REAL))-changetype(availability-dual,REAL))+1e-10)))"
+                  }
+                },
+                {
+                  "name": "Observed Value",
+                  "value": {
+                    "hex": "0x1.fffffffedacc0p-1",
+                    "kind": "float",
+                    "repr": "0.9999999998666667"
+                  }
+                }
+              ],
+              "object_type": "Schedule:Compact"
+            },
+            {
+              "fields": [
+                {
+                  "name": "Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+                  }
+                },
+                {
+                  "name": "Observed Expression",
+                  "value": {
+                    "kind": "str",
+                    "value": "(changetype(availability-dual,REAL)*(1/(((constant(0)+changetype(availability-dual,REAL))+constant(1))+1e-10)))"
+                  }
+                },
+                {
+                  "name": "Observed Value",
+                  "value": {
+                    "hex": "0x1.999999990cdcdp-3",
+                    "kind": "float",
+                    "repr": "0.199999999984"
+                  }
+                }
+              ],
+              "object_type": "Schedule:Compact"
+            },
+            {
+              "fields": [
+                {
+                  "name": "Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+                  }
+                },
+                {
+                  "name": "Observed Expression",
+                  "value": {
+                    "kind": "str",
+                    "value": "(constant(1)*(1/((((constant(0)+changetype(availability-dual,REAL))+constant(1))-changetype(availability-dual,REAL))+1e-10)))"
+                  }
+                },
+                {
+                  "name": "Observed Value",
+                  "value": {
+                    "hex": "0x1.ffffffff24190p-1",
+                    "kind": "float",
+                    "repr": "0.9999999999"
+                  }
+                }
+              ],
+              "object_type": "Schedule:Compact"
+            },
+            {
+              "fields": [
+                {
+                  "name": "Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "heating_fraction_for_Dual_for_Fraction Zone"
+                  }
+                },
+                {
+                  "name": "Observed Expression",
+                  "value": {
+                    "kind": "str",
+                    "value": "(changetype(availability-dual,REAL)*(1/(((constant(0)+changetype(availability-dual,REAL))+changetype(availability-heat,REAL))+1e-10)))"
+                  }
+                },
+                {
+                  "name": "Observed Value",
+                  "value": {
+                    "hex": "0x1.ffffffff24190p-3",
+                    "kind": "float",
+                    "repr": "0.249999999975"
+                  }
+                }
+              ],
+              "object_type": "Schedule:Compact"
+            },
+            {
+              "fields": [
+                {
+                  "name": "Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "heating_fraction_for_Heat_for_Fraction Zone"
+                  }
+                },
+                {
+                  "name": "Observed Expression",
+                  "value": {
+                    "kind": "str",
+                    "value": "(changetype(availability-heat,REAL)*(1/((((constant(0)+changetype(availability-dual,REAL))+changetype(availability-heat,REAL))-changetype(availability-dual,REAL))+1e-10)))"
+                  }
+                },
+                {
+                  "name": "Observed Value",
+                  "value": {
+                    "hex": "0x1.fffffffedacc0p-1",
+                    "kind": "float",
+                    "repr": "0.9999999998666667"
+                  }
+                }
+              ],
+              "object_type": "Schedule:Compact"
+            },
+            {
+              "fields": [
+                {
+                  "name": "Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+                  }
+                },
+                {
+                  "name": "Observed Expression",
+                  "value": {
+                    "kind": "str",
+                    "value": "(changetype(availability-dual,REAL)*(1/(((constant(0)+changetype(availability-dual,REAL))+constant(1))+1e-10)))"
+                  }
+                },
+                {
+                  "name": "Observed Value",
+                  "value": {
+                    "hex": "0x1.999999990cdcdp-3",
+                    "kind": "float",
+                    "repr": "0.199999999984"
+                  }
+                }
+              ],
+              "object_type": "Schedule:Compact"
+            },
+            {
+              "fields": [
+                {
+                  "name": "Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+                  }
+                },
+                {
+                  "name": "Observed Expression",
+                  "value": {
+                    "kind": "str",
+                    "value": "(constant(1)*(1/((((constant(0)+changetype(availability-dual,REAL))+constant(1))-changetype(availability-dual,REAL))+1e-10)))"
+                  }
+                },
+                {
+                  "name": "Observed Value",
+                  "value": {
+                    "hex": "0x1.ffffffff24190p-1",
+                    "kind": "float",
+                    "repr": "0.9999999999"
+                  }
+                }
+              ],
+              "object_type": "Schedule:Compact"
+            }
+          ],
+          "equipment_fields_after_first": [
+            {
+              "name": "Name",
+              "value": {
+                "kind": "str",
+                "value": "EquipmentList_for_Fraction Zone"
+              }
+            },
+            {
+              "name": "Zone Equipment 1 Name",
+              "value": {
+                "kind": "str",
+                "value": "Dual_for_Fraction Zone"
+              }
+            },
+            {
+              "name": "Zone Equipment 2 Name",
+              "value": {
+                "kind": "str",
+                "value": "Heat_for_Fraction Zone"
+              }
+            },
+            {
+              "name": "Zone Equipment 3 Name",
+              "value": {
+                "kind": "str",
+                "value": "Cool_for_Fraction Zone"
+              }
+            },
+            {
+              "name": "Zone Equipment 1 Sequential Heating Fraction Schedule Name",
+              "value": {
+                "kind": "str",
+                "value": "heating_fraction_for_Dual_for_Fraction Zone"
+              }
+            },
+            {
+              "name": "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+              "value": {
+                "kind": "str",
+                "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+              }
+            },
+            {
+              "name": "Zone Equipment 2 Sequential Heating Fraction Schedule Name",
+              "value": {
+                "kind": "str",
+                "value": "heating_fraction_for_Heat_for_Fraction Zone"
+              }
+            },
+            {
+              "name": "Zone Equipment 2 Sequential Cooling Fraction Schedule Name",
+              "value": {
+                "kind": "str",
+                "value": "ALLOFF"
+              }
+            },
+            {
+              "name": "Zone Equipment 3 Sequential Heating Fraction Schedule Name",
+              "value": {
+                "kind": "str",
+                "value": "ALLOFF"
+              }
+            },
+            {
+              "name": "Zone Equipment 3 Sequential Cooling Fraction Schedule Name",
+              "value": {
+                "kind": "str",
+                "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+              }
+            }
+          ],
+          "equipment_fields_final": [
+            {
+              "name": "Name",
+              "value": {
+                "kind": "str",
+                "value": "EquipmentList_for_Fraction Zone"
+              }
+            },
+            {
+              "name": "Zone Equipment 1 Name",
+              "value": {
+                "kind": "str",
+                "value": "Dual_for_Fraction Zone"
+              }
+            },
+            {
+              "name": "Zone Equipment 2 Name",
+              "value": {
+                "kind": "str",
+                "value": "Heat_for_Fraction Zone"
+              }
+            },
+            {
+              "name": "Zone Equipment 3 Name",
+              "value": {
+                "kind": "str",
+                "value": "Cool_for_Fraction Zone"
+              }
+            },
+            {
+              "name": "Zone Equipment 1 Sequential Heating Fraction Schedule Name",
+              "value": {
+                "kind": "str",
+                "value": "heating_fraction_for_Dual_for_Fraction Zone"
+              }
+            },
+            {
+              "name": "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+              "value": {
+                "kind": "str",
+                "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+              }
+            },
+            {
+              "name": "Zone Equipment 2 Sequential Heating Fraction Schedule Name",
+              "value": {
+                "kind": "str",
+                "value": "heating_fraction_for_Heat_for_Fraction Zone"
+              }
+            },
+            {
+              "name": "Zone Equipment 2 Sequential Cooling Fraction Schedule Name",
+              "value": {
+                "kind": "str",
+                "value": "ALLOFF"
+              }
+            },
+            {
+              "name": "Zone Equipment 3 Sequential Heating Fraction Schedule Name",
+              "value": {
+                "kind": "str",
+                "value": "ALLOFF"
+              }
+            },
+            {
+              "name": "Zone Equipment 3 Sequential Cooling Fraction Schedule Name",
+              "value": {
+                "kind": "str",
+                "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+              }
+            }
+          ],
+          "first_append_count": 4,
+          "first_events": [
+            {
+              "event": "idf.append",
+              "names": [
+                {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Dual_for_Fraction Zone"
+                }
+              ]
+            },
+            {
+              "event": "idf.append",
+              "names": [
+                {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Heat_for_Fraction Zone"
+                }
+              ]
+            },
+            {
+              "event": "idf.append",
+              "names": [
+                {
+                  "kind": "str",
+                  "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+                }
+              ]
+            },
+            {
+              "event": "idf.append",
+              "names": [
+                {
+                  "kind": "str",
+                  "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+                }
+              ]
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 1 Sequential Heating Fraction Schedule Name",
+              "object": "EquipmentList_for_Fraction Zone",
+              "value": {
+                "kind": "str",
+                "value": "heating_fraction_for_Dual_for_Fraction Zone"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+              "object": "EquipmentList_for_Fraction Zone",
+              "value": {
+                "kind": "str",
+                "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 2 Sequential Heating Fraction Schedule Name",
+              "object": "EquipmentList_for_Fraction Zone",
+              "value": {
+                "kind": "str",
+                "value": "heating_fraction_for_Heat_for_Fraction Zone"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 2 Sequential Cooling Fraction Schedule Name",
+              "object": "EquipmentList_for_Fraction Zone",
+              "value": {
+                "kind": "str",
+                "value": "ALLOFF"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 3 Sequential Heating Fraction Schedule Name",
+              "object": "EquipmentList_for_Fraction Zone",
+              "value": {
+                "kind": "str",
+                "value": "ALLOFF"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 3 Sequential Cooling Fraction Schedule Name",
+              "object": "EquipmentList_for_Fraction Zone",
+              "value": {
+                "kind": "str",
+                "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+              }
+            }
+          ],
+          "first_outcome": {
+            "outcome": "returned",
+            "value": {
+              "kind": "none"
+            }
+          },
+          "rerun_events": [
+            {
+              "event": "idf.append",
+              "names": [
+                {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Dual_for_Fraction Zone"
+                }
+              ]
+            },
+            {
+              "event": "idf.append",
+              "names": [
+                {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Heat_for_Fraction Zone"
+                }
+              ]
+            },
+            {
+              "event": "idf.append",
+              "names": [
+                {
+                  "kind": "str",
+                  "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+                }
+              ]
+            },
+            {
+              "event": "idf.append",
+              "names": [
+                {
+                  "kind": "str",
+                  "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+                }
+              ]
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 1 Sequential Heating Fraction Schedule Name",
+              "object": "EquipmentList_for_Fraction Zone",
+              "value": {
+                "kind": "str",
+                "value": "heating_fraction_for_Dual_for_Fraction Zone"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+              "object": "EquipmentList_for_Fraction Zone",
+              "value": {
+                "kind": "str",
+                "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 2 Sequential Heating Fraction Schedule Name",
+              "object": "EquipmentList_for_Fraction Zone",
+              "value": {
+                "kind": "str",
+                "value": "heating_fraction_for_Heat_for_Fraction Zone"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 2 Sequential Cooling Fraction Schedule Name",
+              "object": "EquipmentList_for_Fraction Zone",
+              "value": {
+                "kind": "str",
+                "value": "ALLOFF"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 3 Sequential Heating Fraction Schedule Name",
+              "object": "EquipmentList_for_Fraction Zone",
+              "value": {
+                "kind": "str",
+                "value": "ALLOFF"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Equipment 3 Sequential Cooling Fraction Schedule Name",
+              "object": "EquipmentList_for_Fraction Zone",
+              "value": {
+                "kind": "str",
+                "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+              }
+            }
+          ],
+          "rerun_outcome": {
+            "outcome": "returned",
+            "value": {
+              "kind": "none"
+            }
+          },
+          "schedule_trace": [
+            {
+              "event": "schedule.changetype",
+              "name": {
+                "kind": "str",
+                "value": "Availability Dual"
+              },
+              "schedule_type": "REAL",
+              "value": {
+                "hex": "0x1.0000000000000p-2",
+                "kind": "float",
+                "repr": "0.25"
+              }
+            },
+            {
+              "event": "schedule.changetype",
+              "name": {
+                "kind": "str",
+                "value": "Availability Heat"
+              },
+              "schedule_type": "REAL",
+              "value": {
+                "hex": "0x1.8000000000000p-1",
+                "kind": "float",
+                "repr": "0.75"
+              }
+            },
+            {
+              "event": "schedule.from_constant",
+              "name": {
+                "kind": "none"
+              },
+              "value": {
+                "hex": "0x0.0p+0",
+                "kind": "float",
+                "repr": "0.0"
+              }
+            },
+            {
+              "event": "schedule.changetype",
+              "name": {
+                "kind": "str",
+                "value": "Availability Dual"
+              },
+              "schedule_type": "REAL",
+              "value": {
+                "hex": "0x1.0000000000000p-2",
+                "kind": "float",
+                "repr": "0.25"
+              }
+            },
+            {
+              "event": "schedule.from_constant",
+              "name": {
+                "kind": "none"
+              },
+              "value": {
+                "hex": "0x1.0000000000000p+0",
+                "kind": "float",
+                "repr": "1.0"
+              }
+            },
+            {
+              "event": "schedule.from_constant",
+              "name": {
+                "kind": "none"
+              },
+              "value": {
+                "hex": "0x0.0p+0",
+                "kind": "float",
+                "repr": "0.0"
+              }
+            },
+            {
+              "event": "schedule.to_idf_object",
+              "expression": "(changetype(availability-dual,REAL)*(1/(((constant(0)+changetype(availability-dual,REAL))+changetype(availability-heat,REAL))+1e-10)))",
+              "name": {
+                "kind": "str",
+                "value": "heating_fraction_for_Dual_for_Fraction Zone"
+              },
+              "value": {
+                "hex": "0x1.ffffffff24190p-3",
+                "kind": "float",
+                "repr": "0.249999999975"
+              }
+            },
+            {
+              "event": "schedule.to_idf_object",
+              "expression": "(changetype(availability-heat,REAL)*(1/((((constant(0)+changetype(availability-dual,REAL))+changetype(availability-heat,REAL))-changetype(availability-dual,REAL))+1e-10)))",
+              "name": {
+                "kind": "str",
+                "value": "heating_fraction_for_Heat_for_Fraction Zone"
+              },
+              "value": {
+                "hex": "0x1.fffffffedacc0p-1",
+                "kind": "float",
+                "repr": "0.9999999998666667"
+              }
+            },
+            {
+              "event": "schedule.to_idf_object",
+              "expression": "(changetype(availability-dual,REAL)*(1/(((constant(0)+changetype(availability-dual,REAL))+constant(1))+1e-10)))",
+              "name": {
+                "kind": "str",
+                "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+              },
+              "value": {
+                "hex": "0x1.999999990cdcdp-3",
+                "kind": "float",
+                "repr": "0.199999999984"
+              }
+            },
+            {
+              "event": "schedule.to_idf_object",
+              "expression": "(constant(1)*(1/((((constant(0)+changetype(availability-dual,REAL))+constant(1))-changetype(availability-dual,REAL))+1e-10)))",
+              "name": {
+                "kind": "str",
+                "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+              },
+              "value": {
+                "hex": "0x1.ffffffff24190p-1",
+                "kind": "float",
+                "repr": "0.9999999999"
+              }
+            },
+            {
+              "event": "schedule.changetype",
+              "name": {
+                "kind": "str",
+                "value": "Availability Dual"
+              },
+              "schedule_type": "REAL",
+              "value": {
+                "hex": "0x1.0000000000000p-2",
+                "kind": "float",
+                "repr": "0.25"
+              }
+            },
+            {
+              "event": "schedule.changetype",
+              "name": {
+                "kind": "str",
+                "value": "Availability Heat"
+              },
+              "schedule_type": "REAL",
+              "value": {
+                "hex": "0x1.8000000000000p-1",
+                "kind": "float",
+                "repr": "0.75"
+              }
+            },
+            {
+              "event": "schedule.from_constant",
+              "name": {
+                "kind": "none"
+              },
+              "value": {
+                "hex": "0x0.0p+0",
+                "kind": "float",
+                "repr": "0.0"
+              }
+            },
+            {
+              "event": "schedule.changetype",
+              "name": {
+                "kind": "str",
+                "value": "Availability Dual"
+              },
+              "schedule_type": "REAL",
+              "value": {
+                "hex": "0x1.0000000000000p-2",
+                "kind": "float",
+                "repr": "0.25"
+              }
+            },
+            {
+              "event": "schedule.from_constant",
+              "name": {
+                "kind": "none"
+              },
+              "value": {
+                "hex": "0x1.0000000000000p+0",
+                "kind": "float",
+                "repr": "1.0"
+              }
+            },
+            {
+              "event": "schedule.from_constant",
+              "name": {
+                "kind": "none"
+              },
+              "value": {
+                "hex": "0x0.0p+0",
+                "kind": "float",
+                "repr": "0.0"
+              }
+            },
+            {
+              "event": "schedule.to_idf_object",
+              "expression": "(changetype(availability-dual,REAL)*(1/(((constant(0)+changetype(availability-dual,REAL))+changetype(availability-heat,REAL))+1e-10)))",
+              "name": {
+                "kind": "str",
+                "value": "heating_fraction_for_Dual_for_Fraction Zone"
+              },
+              "value": {
+                "hex": "0x1.ffffffff24190p-3",
+                "kind": "float",
+                "repr": "0.249999999975"
+              }
+            },
+            {
+              "event": "schedule.to_idf_object",
+              "expression": "(changetype(availability-heat,REAL)*(1/((((constant(0)+changetype(availability-dual,REAL))+changetype(availability-heat,REAL))-changetype(availability-dual,REAL))+1e-10)))",
+              "name": {
+                "kind": "str",
+                "value": "heating_fraction_for_Heat_for_Fraction Zone"
+              },
+              "value": {
+                "hex": "0x1.fffffffedacc0p-1",
+                "kind": "float",
+                "repr": "0.9999999998666667"
+              }
+            },
+            {
+              "event": "schedule.to_idf_object",
+              "expression": "(changetype(availability-dual,REAL)*(1/(((constant(0)+changetype(availability-dual,REAL))+constant(1))+1e-10)))",
+              "name": {
+                "kind": "str",
+                "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+              },
+              "value": {
+                "hex": "0x1.999999990cdcdp-3",
+                "kind": "float",
+                "repr": "0.199999999984"
+              }
+            },
+            {
+              "event": "schedule.to_idf_object",
+              "expression": "(constant(1)*(1/((((constant(0)+changetype(availability-dual,REAL))+constant(1))-changetype(availability-dual,REAL))+1e-10)))",
+              "name": {
+                "kind": "str",
+                "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+              },
+              "value": {
+                "hex": "0x1.ffffffff24190p-1",
+                "kind": "float",
+                "repr": "0.9999999999"
+              }
+            }
+          ]
+        },
+        "SequentialLoadFractionController.find_target_equipment_number": {
+          "found_second": 2,
+          "last_of_998": 998,
+          "last_of_999": 999,
+          "missing_at_first_empty": {
+            "args": [
+              "Cannot find 'Gamma' in 'EquipmentList_for_Lookup Zone'."
+            ],
+            "message": "Cannot find 'Gamma' in 'EquipmentList_for_Lookup Zone'.",
+            "outcome": "raised",
+            "type": "ValueError"
+          },
+          "missing_from_998": {
+            "args": [
+              "Cannot find 'Absent' in 'EquipmentList_for_Capacity'."
+            ],
+            "message": "Cannot find 'Absent' in 'EquipmentList_for_Capacity'.",
+            "outcome": "raised",
+            "type": "ValueError"
+          },
+          "missing_from_999": {
+            "args": [
+              "Too many equipment entries in 'EquipmentList_for_Capacity'."
+            ],
+            "message": "Too many equipment entries in 'EquipmentList_for_Capacity'.",
+            "outcome": "raised",
+            "type": "ValueError"
+          },
+          "overflow_after_99": {
+            "args": [
+              "Cannot find 'Not Present' in 'EquipmentList_for_Lookup Zone'."
+            ],
+            "message": "Cannot find 'Not Present' in 'EquipmentList_for_Lookup Zone'.",
+            "outcome": "raised",
+            "type": "ValueError"
+          }
+        },
+        "SequentialLoadFractionController.run": {
+          "multi_active": {
+            "appended_schedules": [
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "heating_fraction_for_Dual_for_Fraction Zone"
+                    }
+                  },
+                  {
+                    "name": "Observed Expression",
+                    "value": {
+                      "kind": "str",
+                      "value": "(changetype(availability-dual,REAL)*(1/(((constant(0)+changetype(availability-dual,REAL))+changetype(availability-heat,REAL))+1e-10)))"
+                    }
+                  },
+                  {
+                    "name": "Observed Value",
+                    "value": {
+                      "hex": "0x1.ffffffff24190p-3",
+                      "kind": "float",
+                      "repr": "0.249999999975"
+                    }
+                  }
+                ],
+                "object_type": "Schedule:Compact"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "heating_fraction_for_Heat_for_Fraction Zone"
+                    }
+                  },
+                  {
+                    "name": "Observed Expression",
+                    "value": {
+                      "kind": "str",
+                      "value": "(changetype(availability-heat,REAL)*(1/((((constant(0)+changetype(availability-dual,REAL))+changetype(availability-heat,REAL))-changetype(availability-dual,REAL))+1e-10)))"
+                    }
+                  },
+                  {
+                    "name": "Observed Value",
+                    "value": {
+                      "hex": "0x1.fffffffedacc0p-1",
+                      "kind": "float",
+                      "repr": "0.9999999998666667"
+                    }
+                  }
+                ],
+                "object_type": "Schedule:Compact"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+                    }
+                  },
+                  {
+                    "name": "Observed Expression",
+                    "value": {
+                      "kind": "str",
+                      "value": "(changetype(availability-dual,REAL)*(1/(((constant(0)+changetype(availability-dual,REAL))+constant(1))+1e-10)))"
+                    }
+                  },
+                  {
+                    "name": "Observed Value",
+                    "value": {
+                      "hex": "0x1.999999990cdcdp-3",
+                      "kind": "float",
+                      "repr": "0.199999999984"
+                    }
+                  }
+                ],
+                "object_type": "Schedule:Compact"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+                    }
+                  },
+                  {
+                    "name": "Observed Expression",
+                    "value": {
+                      "kind": "str",
+                      "value": "(constant(1)*(1/((((constant(0)+changetype(availability-dual,REAL))+constant(1))-changetype(availability-dual,REAL))+1e-10)))"
+                    }
+                  },
+                  {
+                    "name": "Observed Value",
+                    "value": {
+                      "hex": "0x1.ffffffff24190p-1",
+                      "kind": "float",
+                      "repr": "0.9999999999"
+                    }
+                  }
+                ],
+                "object_type": "Schedule:Compact"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "heating_fraction_for_Dual_for_Fraction Zone"
+                    }
+                  },
+                  {
+                    "name": "Observed Expression",
+                    "value": {
+                      "kind": "str",
+                      "value": "(changetype(availability-dual,REAL)*(1/(((constant(0)+changetype(availability-dual,REAL))+changetype(availability-heat,REAL))+1e-10)))"
+                    }
+                  },
+                  {
+                    "name": "Observed Value",
+                    "value": {
+                      "hex": "0x1.ffffffff24190p-3",
+                      "kind": "float",
+                      "repr": "0.249999999975"
+                    }
+                  }
+                ],
+                "object_type": "Schedule:Compact"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "heating_fraction_for_Heat_for_Fraction Zone"
+                    }
+                  },
+                  {
+                    "name": "Observed Expression",
+                    "value": {
+                      "kind": "str",
+                      "value": "(changetype(availability-heat,REAL)*(1/((((constant(0)+changetype(availability-dual,REAL))+changetype(availability-heat,REAL))-changetype(availability-dual,REAL))+1e-10)))"
+                    }
+                  },
+                  {
+                    "name": "Observed Value",
+                    "value": {
+                      "hex": "0x1.fffffffedacc0p-1",
+                      "kind": "float",
+                      "repr": "0.9999999998666667"
+                    }
+                  }
+                ],
+                "object_type": "Schedule:Compact"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+                    }
+                  },
+                  {
+                    "name": "Observed Expression",
+                    "value": {
+                      "kind": "str",
+                      "value": "(changetype(availability-dual,REAL)*(1/(((constant(0)+changetype(availability-dual,REAL))+constant(1))+1e-10)))"
+                    }
+                  },
+                  {
+                    "name": "Observed Value",
+                    "value": {
+                      "hex": "0x1.999999990cdcdp-3",
+                      "kind": "float",
+                      "repr": "0.199999999984"
+                    }
+                  }
+                ],
+                "object_type": "Schedule:Compact"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+                    }
+                  },
+                  {
+                    "name": "Observed Expression",
+                    "value": {
+                      "kind": "str",
+                      "value": "(constant(1)*(1/((((constant(0)+changetype(availability-dual,REAL))+constant(1))-changetype(availability-dual,REAL))+1e-10)))"
+                    }
+                  },
+                  {
+                    "name": "Observed Value",
+                    "value": {
+                      "hex": "0x1.ffffffff24190p-1",
+                      "kind": "float",
+                      "repr": "0.9999999999"
+                    }
+                  }
+                ],
+                "object_type": "Schedule:Compact"
+              }
+            ],
+            "equipment_fields_after_first": [
+              {
+                "name": "Name",
+                "value": {
+                  "kind": "str",
+                  "value": "EquipmentList_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Dual_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 2 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Heat_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 3 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Cool_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Sequential Heating Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Dual_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 2 Sequential Heating Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Heat_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 2 Sequential Cooling Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              },
+              {
+                "name": "Zone Equipment 3 Sequential Heating Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              },
+              {
+                "name": "Zone Equipment 3 Sequential Cooling Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+                }
+              }
+            ],
+            "equipment_fields_final": [
+              {
+                "name": "Name",
+                "value": {
+                  "kind": "str",
+                  "value": "EquipmentList_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Dual_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 2 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Heat_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 3 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Cool_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Sequential Heating Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Dual_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 2 Sequential Heating Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Heat_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 2 Sequential Cooling Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              },
+              {
+                "name": "Zone Equipment 3 Sequential Heating Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              },
+              {
+                "name": "Zone Equipment 3 Sequential Cooling Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+                }
+              }
+            ],
+            "first_append_count": 4,
+            "first_events": [
+              {
+                "event": "idf.append",
+                "names": [
+                  {
+                    "kind": "str",
+                    "value": "heating_fraction_for_Dual_for_Fraction Zone"
+                  }
+                ]
+              },
+              {
+                "event": "idf.append",
+                "names": [
+                  {
+                    "kind": "str",
+                    "value": "heating_fraction_for_Heat_for_Fraction Zone"
+                  }
+                ]
+              },
+              {
+                "event": "idf.append",
+                "names": [
+                  {
+                    "kind": "str",
+                    "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+                  }
+                ]
+              },
+              {
+                "event": "idf.append",
+                "names": [
+                  {
+                    "kind": "str",
+                    "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+                  }
+                ]
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 1 Sequential Heating Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Dual_for_Fraction Zone"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 2 Sequential Heating Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Heat_for_Fraction Zone"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 2 Sequential Cooling Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 3 Sequential Heating Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 3 Sequential Cooling Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+                }
+              }
+            ],
+            "first_outcome": {
+              "outcome": "returned",
+              "value": {
+                "kind": "none"
+              }
+            },
+            "rerun_events": [
+              {
+                "event": "idf.append",
+                "names": [
+                  {
+                    "kind": "str",
+                    "value": "heating_fraction_for_Dual_for_Fraction Zone"
+                  }
+                ]
+              },
+              {
+                "event": "idf.append",
+                "names": [
+                  {
+                    "kind": "str",
+                    "value": "heating_fraction_for_Heat_for_Fraction Zone"
+                  }
+                ]
+              },
+              {
+                "event": "idf.append",
+                "names": [
+                  {
+                    "kind": "str",
+                    "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+                  }
+                ]
+              },
+              {
+                "event": "idf.append",
+                "names": [
+                  {
+                    "kind": "str",
+                    "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+                  }
+                ]
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 1 Sequential Heating Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Dual_for_Fraction Zone"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 2 Sequential Heating Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Heat_for_Fraction Zone"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 2 Sequential Cooling Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 3 Sequential Heating Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 3 Sequential Cooling Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+                }
+              }
+            ],
+            "rerun_outcome": {
+              "outcome": "returned",
+              "value": {
+                "kind": "none"
+              }
+            },
+            "schedule_trace": [
+              {
+                "event": "schedule.changetype",
+                "name": {
+                  "kind": "str",
+                  "value": "Availability Dual"
+                },
+                "schedule_type": "REAL",
+                "value": {
+                  "hex": "0x1.0000000000000p-2",
+                  "kind": "float",
+                  "repr": "0.25"
+                }
+              },
+              {
+                "event": "schedule.changetype",
+                "name": {
+                  "kind": "str",
+                  "value": "Availability Heat"
+                },
+                "schedule_type": "REAL",
+                "value": {
+                  "hex": "0x1.8000000000000p-1",
+                  "kind": "float",
+                  "repr": "0.75"
+                }
+              },
+              {
+                "event": "schedule.from_constant",
+                "name": {
+                  "kind": "none"
+                },
+                "value": {
+                  "hex": "0x0.0p+0",
+                  "kind": "float",
+                  "repr": "0.0"
+                }
+              },
+              {
+                "event": "schedule.changetype",
+                "name": {
+                  "kind": "str",
+                  "value": "Availability Dual"
+                },
+                "schedule_type": "REAL",
+                "value": {
+                  "hex": "0x1.0000000000000p-2",
+                  "kind": "float",
+                  "repr": "0.25"
+                }
+              },
+              {
+                "event": "schedule.from_constant",
+                "name": {
+                  "kind": "none"
+                },
+                "value": {
+                  "hex": "0x1.0000000000000p+0",
+                  "kind": "float",
+                  "repr": "1.0"
+                }
+              },
+              {
+                "event": "schedule.from_constant",
+                "name": {
+                  "kind": "none"
+                },
+                "value": {
+                  "hex": "0x0.0p+0",
+                  "kind": "float",
+                  "repr": "0.0"
+                }
+              },
+              {
+                "event": "schedule.to_idf_object",
+                "expression": "(changetype(availability-dual,REAL)*(1/(((constant(0)+changetype(availability-dual,REAL))+changetype(availability-heat,REAL))+1e-10)))",
+                "name": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Dual_for_Fraction Zone"
+                },
+                "value": {
+                  "hex": "0x1.ffffffff24190p-3",
+                  "kind": "float",
+                  "repr": "0.249999999975"
+                }
+              },
+              {
+                "event": "schedule.to_idf_object",
+                "expression": "(changetype(availability-heat,REAL)*(1/((((constant(0)+changetype(availability-dual,REAL))+changetype(availability-heat,REAL))-changetype(availability-dual,REAL))+1e-10)))",
+                "name": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Heat_for_Fraction Zone"
+                },
+                "value": {
+                  "hex": "0x1.fffffffedacc0p-1",
+                  "kind": "float",
+                  "repr": "0.9999999998666667"
+                }
+              },
+              {
+                "event": "schedule.to_idf_object",
+                "expression": "(changetype(availability-dual,REAL)*(1/(((constant(0)+changetype(availability-dual,REAL))+constant(1))+1e-10)))",
+                "name": {
+                  "kind": "str",
+                  "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+                },
+                "value": {
+                  "hex": "0x1.999999990cdcdp-3",
+                  "kind": "float",
+                  "repr": "0.199999999984"
+                }
+              },
+              {
+                "event": "schedule.to_idf_object",
+                "expression": "(constant(1)*(1/((((constant(0)+changetype(availability-dual,REAL))+constant(1))-changetype(availability-dual,REAL))+1e-10)))",
+                "name": {
+                  "kind": "str",
+                  "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+                },
+                "value": {
+                  "hex": "0x1.ffffffff24190p-1",
+                  "kind": "float",
+                  "repr": "0.9999999999"
+                }
+              },
+              {
+                "event": "schedule.changetype",
+                "name": {
+                  "kind": "str",
+                  "value": "Availability Dual"
+                },
+                "schedule_type": "REAL",
+                "value": {
+                  "hex": "0x1.0000000000000p-2",
+                  "kind": "float",
+                  "repr": "0.25"
+                }
+              },
+              {
+                "event": "schedule.changetype",
+                "name": {
+                  "kind": "str",
+                  "value": "Availability Heat"
+                },
+                "schedule_type": "REAL",
+                "value": {
+                  "hex": "0x1.8000000000000p-1",
+                  "kind": "float",
+                  "repr": "0.75"
+                }
+              },
+              {
+                "event": "schedule.from_constant",
+                "name": {
+                  "kind": "none"
+                },
+                "value": {
+                  "hex": "0x0.0p+0",
+                  "kind": "float",
+                  "repr": "0.0"
+                }
+              },
+              {
+                "event": "schedule.changetype",
+                "name": {
+                  "kind": "str",
+                  "value": "Availability Dual"
+                },
+                "schedule_type": "REAL",
+                "value": {
+                  "hex": "0x1.0000000000000p-2",
+                  "kind": "float",
+                  "repr": "0.25"
+                }
+              },
+              {
+                "event": "schedule.from_constant",
+                "name": {
+                  "kind": "none"
+                },
+                "value": {
+                  "hex": "0x1.0000000000000p+0",
+                  "kind": "float",
+                  "repr": "1.0"
+                }
+              },
+              {
+                "event": "schedule.from_constant",
+                "name": {
+                  "kind": "none"
+                },
+                "value": {
+                  "hex": "0x0.0p+0",
+                  "kind": "float",
+                  "repr": "0.0"
+                }
+              },
+              {
+                "event": "schedule.to_idf_object",
+                "expression": "(changetype(availability-dual,REAL)*(1/(((constant(0)+changetype(availability-dual,REAL))+changetype(availability-heat,REAL))+1e-10)))",
+                "name": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Dual_for_Fraction Zone"
+                },
+                "value": {
+                  "hex": "0x1.ffffffff24190p-3",
+                  "kind": "float",
+                  "repr": "0.249999999975"
+                }
+              },
+              {
+                "event": "schedule.to_idf_object",
+                "expression": "(changetype(availability-heat,REAL)*(1/((((constant(0)+changetype(availability-dual,REAL))+changetype(availability-heat,REAL))-changetype(availability-dual,REAL))+1e-10)))",
+                "name": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Heat_for_Fraction Zone"
+                },
+                "value": {
+                  "hex": "0x1.fffffffedacc0p-1",
+                  "kind": "float",
+                  "repr": "0.9999999998666667"
+                }
+              },
+              {
+                "event": "schedule.to_idf_object",
+                "expression": "(changetype(availability-dual,REAL)*(1/(((constant(0)+changetype(availability-dual,REAL))+constant(1))+1e-10)))",
+                "name": {
+                  "kind": "str",
+                  "value": "cooling_fraction_for_Dual_for_Fraction Zone"
+                },
+                "value": {
+                  "hex": "0x1.999999990cdcdp-3",
+                  "kind": "float",
+                  "repr": "0.199999999984"
+                }
+              },
+              {
+                "event": "schedule.to_idf_object",
+                "expression": "(constant(1)*(1/((((constant(0)+changetype(availability-dual,REAL))+constant(1))-changetype(availability-dual,REAL))+1e-10)))",
+                "name": {
+                  "kind": "str",
+                  "value": "cooling_fraction_for_Cool_for_Fraction Zone"
+                },
+                "value": {
+                  "hex": "0x1.ffffffff24190p-1",
+                  "kind": "float",
+                  "repr": "0.9999999999"
+                }
+              }
+            ]
+          },
+          "one_active": {
+            "appended_schedules": [
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "heating_fraction_for_Heat Only_for_Fraction Zone"
+                    }
+                  },
+                  {
+                    "name": "Observed Expression",
+                    "value": {
+                      "kind": "str",
+                      "value": "constant(1)"
+                    }
+                  },
+                  {
+                    "name": "Observed Value",
+                    "value": {
+                      "hex": "0x1.0000000000000p+0",
+                      "kind": "float",
+                      "repr": "1.0"
+                    }
+                  }
+                ],
+                "object_type": "Schedule:Compact"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "heating_fraction_for_Heat Only_for_Fraction Zone"
+                    }
+                  },
+                  {
+                    "name": "Observed Expression",
+                    "value": {
+                      "kind": "str",
+                      "value": "constant(1)"
+                    }
+                  },
+                  {
+                    "name": "Observed Value",
+                    "value": {
+                      "hex": "0x1.0000000000000p+0",
+                      "kind": "float",
+                      "repr": "1.0"
+                    }
+                  }
+                ],
+                "object_type": "Schedule:Compact"
+              }
+            ],
+            "equipment_fields_after_first": [
+              {
+                "name": "Name",
+                "value": {
+                  "kind": "str",
+                  "value": "EquipmentList_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Heat Only_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Sequential Heating Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Heat Only_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              }
+            ],
+            "equipment_fields_final": [
+              {
+                "name": "Name",
+                "value": {
+                  "kind": "str",
+                  "value": "EquipmentList_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Heat Only_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Sequential Heating Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Heat Only_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              }
+            ],
+            "first_append_count": 1,
+            "first_events": [
+              {
+                "event": "idf.append",
+                "names": [
+                  {
+                    "kind": "str",
+                    "value": "heating_fraction_for_Heat Only_for_Fraction Zone"
+                  }
+                ]
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 1 Sequential Heating Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Heat Only_for_Fraction Zone"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              }
+            ],
+            "first_outcome": {
+              "outcome": "returned",
+              "value": {
+                "kind": "none"
+              }
+            },
+            "rerun_events": [
+              {
+                "event": "idf.append",
+                "names": [
+                  {
+                    "kind": "str",
+                    "value": "heating_fraction_for_Heat Only_for_Fraction Zone"
+                  }
+                ]
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 1 Sequential Heating Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Heat Only_for_Fraction Zone"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              }
+            ],
+            "rerun_outcome": {
+              "outcome": "returned",
+              "value": {
+                "kind": "none"
+              }
+            },
+            "schedule_trace": [
+              {
+                "event": "schedule.changetype",
+                "name": {
+                  "kind": "str",
+                  "value": "Ignored Availability"
+                },
+                "schedule_type": "REAL",
+                "value": {
+                  "hex": "0x1.0000000000000p-2",
+                  "kind": "float",
+                  "repr": "0.25"
+                }
+              },
+              {
+                "event": "schedule.from_constant",
+                "name": {
+                  "kind": "none"
+                },
+                "value": {
+                  "hex": "0x1.0000000000000p+0",
+                  "kind": "float",
+                  "repr": "1.0"
+                }
+              },
+              {
+                "event": "schedule.to_idf_object",
+                "expression": "constant(1)",
+                "name": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Heat Only_for_Fraction Zone"
+                },
+                "value": {
+                  "hex": "0x1.0000000000000p+0",
+                  "kind": "float",
+                  "repr": "1.0"
+                }
+              },
+              {
+                "event": "schedule.changetype",
+                "name": {
+                  "kind": "str",
+                  "value": "Ignored Availability"
+                },
+                "schedule_type": "REAL",
+                "value": {
+                  "hex": "0x1.0000000000000p-2",
+                  "kind": "float",
+                  "repr": "0.25"
+                }
+              },
+              {
+                "event": "schedule.from_constant",
+                "name": {
+                  "kind": "none"
+                },
+                "value": {
+                  "hex": "0x1.0000000000000p+0",
+                  "kind": "float",
+                  "repr": "1.0"
+                }
+              },
+              {
+                "event": "schedule.to_idf_object",
+                "expression": "constant(1)",
+                "name": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Heat Only_for_Fraction Zone"
+                },
+                "value": {
+                  "hex": "0x1.0000000000000p+0",
+                  "kind": "float",
+                  "repr": "1.0"
+                }
+              }
+            ]
+          },
+          "partial_failure_after_schedule_append": {
+            "appended_schedules": [
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "heating_fraction_for_Present_for_Fraction Zone"
+                    }
+                  },
+                  {
+                    "name": "Observed Expression",
+                    "value": {
+                      "kind": "str",
+                      "value": "(constant(1)*(1/(((constant(0)+constant(1))+constant(1))+1e-10)))"
+                    }
+                  },
+                  {
+                    "name": "Observed Value",
+                    "value": {
+                      "hex": "0x1.ffffffff920c8p-2",
+                      "kind": "float",
+                      "repr": "0.499999999975"
+                    }
+                  }
+                ],
+                "object_type": "Schedule:Compact"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "heating_fraction_for_Missing_for_Fraction Zone"
+                    }
+                  },
+                  {
+                    "name": "Observed Expression",
+                    "value": {
+                      "kind": "str",
+                      "value": "(constant(1)*(1/((((constant(0)+constant(1))+constant(1))-constant(1))+1e-10)))"
+                    }
+                  },
+                  {
+                    "name": "Observed Value",
+                    "value": {
+                      "hex": "0x1.ffffffff24190p-1",
+                      "kind": "float",
+                      "repr": "0.9999999999"
+                    }
+                  }
+                ],
+                "object_type": "Schedule:Compact"
+              }
+            ],
+            "equipment_fields_after_first": [
+              {
+                "name": "Name",
+                "value": {
+                  "kind": "str",
+                  "value": "EquipmentList_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Present_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Sequential Heating Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Present_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              }
+            ],
+            "equipment_fields_final": [
+              {
+                "name": "Name",
+                "value": {
+                  "kind": "str",
+                  "value": "EquipmentList_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Present_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Sequential Heating Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Present_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              }
+            ],
+            "first_append_count": 2,
+            "first_events": [
+              {
+                "event": "idf.append",
+                "names": [
+                  {
+                    "kind": "str",
+                    "value": "heating_fraction_for_Present_for_Fraction Zone"
+                  }
+                ]
+              },
+              {
+                "event": "idf.append",
+                "names": [
+                  {
+                    "kind": "str",
+                    "value": "heating_fraction_for_Missing_for_Fraction Zone"
+                  }
+                ]
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 1 Sequential Heating Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Present_for_Fraction Zone"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              }
+            ],
+            "first_outcome": {
+              "args": [
+                "Cannot find 'Missing_for_Fraction Zone' in 'EquipmentList_for_Fraction Zone'."
+              ],
+              "message": "Cannot find 'Missing_for_Fraction Zone' in 'EquipmentList_for_Fraction Zone'.",
+              "outcome": "raised",
+              "type": "ValueError"
+            },
+            "rerun_events": [],
+            "rerun_outcome": {
+              "outcome": "not-run"
+            },
+            "schedule_trace": [
+              {
+                "event": "schedule.from_constant",
+                "name": {
+                  "kind": "none"
+                },
+                "value": {
+                  "hex": "0x1.0000000000000p+0",
+                  "kind": "float",
+                  "repr": "1.0"
+                }
+              },
+              {
+                "event": "schedule.from_constant",
+                "name": {
+                  "kind": "none"
+                },
+                "value": {
+                  "hex": "0x1.0000000000000p+0",
+                  "kind": "float",
+                  "repr": "1.0"
+                }
+              },
+              {
+                "event": "schedule.from_constant",
+                "name": {
+                  "kind": "none"
+                },
+                "value": {
+                  "hex": "0x0.0p+0",
+                  "kind": "float",
+                  "repr": "0.0"
+                }
+              },
+              {
+                "event": "schedule.to_idf_object",
+                "expression": "(constant(1)*(1/(((constant(0)+constant(1))+constant(1))+1e-10)))",
+                "name": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Present_for_Fraction Zone"
+                },
+                "value": {
+                  "hex": "0x1.ffffffff920c8p-2",
+                  "kind": "float",
+                  "repr": "0.499999999975"
+                }
+              },
+              {
+                "event": "schedule.to_idf_object",
+                "expression": "(constant(1)*(1/((((constant(0)+constant(1))+constant(1))-constant(1))+1e-10)))",
+                "name": {
+                  "kind": "str",
+                  "value": "heating_fraction_for_Missing_for_Fraction Zone"
+                },
+                "value": {
+                  "hex": "0x1.ffffffff24190p-1",
+                  "kind": "float",
+                  "repr": "0.9999999999"
+                }
+              }
+            ]
+          },
+          "zero_active": {
+            "appended_schedules": [],
+            "equipment_fields_after_first": [
+              {
+                "name": "Name",
+                "value": {
+                  "kind": "str",
+                  "value": "EquipmentList_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Idle_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Sequential Heating Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              }
+            ],
+            "equipment_fields_final": [
+              {
+                "name": "Name",
+                "value": {
+                  "kind": "str",
+                  "value": "EquipmentList_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Idle_for_Fraction Zone"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Sequential Heating Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              },
+              {
+                "name": "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              }
+            ],
+            "first_append_count": 0,
+            "first_events": [
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 1 Sequential Heating Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              }
+            ],
+            "first_outcome": {
+              "outcome": "returned",
+              "value": {
+                "kind": "none"
+              }
+            },
+            "rerun_events": [
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 1 Sequential Heating Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Zone Equipment 1 Sequential Cooling Fraction Schedule Name",
+                "object": "EquipmentList_for_Fraction Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "ALLOFF"
+                }
+              }
+            ],
+            "rerun_outcome": {
+              "outcome": "returned",
+              "value": {
+                "kind": "none"
+              }
+            },
+            "schedule_trace": []
+          }
+        }
+      },
+      "symbols": {
+        "SequentialLoadFractionController": "sha256:35b327ea68293db8e0f2830f83396e2de06f40196120d1693d6f2c964e6abced",
+        "SequentialLoadFractionController.find_target_equipment_number": "sha256:c2b443043aefeed01ca6bc58c40d5cf1b1de9874fe5c15e53a72e32f9201b79f",
+        "SequentialLoadFractionController.run": "sha256:efc3dc2d2373986328ef6a81fd419b9145c067c8cd18d36d3b060a974cfb0fe9"
+      },
+      "types": [
+        "ZoneHVAC:EquipmentList",
+        "Schedule:Compact"
+      ]
+    },
+    {
+      "class": "SupplySystemToIdfPostProcessor",
+      "python_postprocessor": {
+        "SupplySystemToIdfPostProcessor": {
+          "args": [
+            "Can't instantiate abstract class SupplySystemToIdfPostProcessor without an implementation for abstract method 'run'"
+          ],
+          "message": "Can't instantiate abstract class SupplySystemToIdfPostProcessor without an implementation for abstract method 'run'",
+          "outcome": "raised",
+          "type": "TypeError"
+        },
+        "SupplySystemToIdfPostProcessor.__init__": {
+          "supply_alias_preserved": true,
+          "zone_alias_preserved": true
+        },
+        "SupplySystemToIdfPostProcessor.run": {
+          "abstract_run_body": {
+            "outcome": "returned",
+            "value": {
+              "kind": "none"
+            }
+          },
+          "argument_alias": true
+        },
+        "SupplySystemToIdfPostProcessor.source": {
+          "source_dynamic_after_supply_mutation": true,
+          "source_identity_before_mutation": true
+        }
+      },
+      "symbols": {
+        "SupplySystemToIdfPostProcessor": "sha256:9b4492ed688d7beab83704f7dcce0560fea6cfe33ba8b044fe009be250445ed3",
+        "SupplySystemToIdfPostProcessor.__init__": "sha256:c63e7515154905c4132cbb5ff86a27635bf3ca984e0c7748912a05bf04d16e2a",
+        "SupplySystemToIdfPostProcessor.run": "sha256:582cf3ef7c7552e3ea67ec22b70765e587eb5cfeab3c01682c588daf47bbed2c",
+        "SupplySystemToIdfPostProcessor.source": "sha256:ce40cc1385a0fcca3b2abaf36b154852aebb21db3b95d69b692c6ded990809a3"
+      },
+      "types": [
+        "BranchList",
+        "Connector:Splitter",
+        "Connector:Mixer",
+        "ZoneHVAC:EquipmentList",
+        "NodeList",
+        "ZoneHVAC:EquipmentConnections",
+        "ZoneTerminalUnitList",
+        "Schedule:Compact"
+      ]
+    },
+    {
+      "class": "ZoneAirNodeAppender",
+      "python_postprocessor": {
+        "ZoneAirNodeAppender": {
+          "connection_unchanged": {
+            "fields": [
+              {
+                "name": "Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Existing Connection"
+                }
+              },
+              {
+                "name": "Zone Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Air Zone"
+                }
+              },
+              {
+                "name": "Zone Air Inlet Node or NodeList Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Authored Inlet"
+                }
+              },
+              {
+                "name": "Zone Air Exhaust Node or NodeList Name",
+                "value": {
+                  "kind": "str",
+                  "value": "Authored Exhaust"
+                }
+              }
+            ],
+            "object_type": "ZoneHVAC:EquipmentConnections"
+          },
+          "events": [
+            {
+              "event": "field.set",
+              "field": "Node 2 Name",
+              "object": "AirInletNodeList_for_Air Zone",
+              "value": {
+                "kind": "str",
+                "value": "Air Supply_for_Air Zone Air OutletNode"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Node 2 Name",
+              "object": "AirExhaustNodeList_for_Air Zone",
+              "value": {
+                "kind": "str",
+                "value": "Air Supply_for_Air Zone Air InletNode"
+              }
+            }
+          ],
+          "nodelists": [
+            {
+              "fields": [
+                {
+                  "name": "Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "AirInletNodeList_for_Air Zone"
+                  }
+                },
+                {
+                  "name": "Node 1 Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "Existing Inlet"
+                  }
+                },
+                {
+                  "name": "Node 2 Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "Air Supply_for_Air Zone Air OutletNode"
+                  }
+                }
+              ],
+              "object_type": "NodeList"
+            },
+            {
+              "fields": [
+                {
+                  "name": "Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "AirExhaustNodeList_for_Air Zone"
+                  }
+                },
+                {
+                  "name": "Node 1 Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "Existing Exhaust"
+                  }
+                },
+                {
+                  "name": "Node 2 Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "Air Supply_for_Air Zone Air InletNode"
+                  }
+                }
+              ],
+              "object_type": "NodeList"
+            }
+          ],
+          "return": {
+            "kind": "none"
+          }
+        },
+        "ZoneAirNodeAppender.count_current_nodes": {
+          "two": 2,
+          "zero_none_ignored": 0
+        },
+        "ZoneAirNodeAppender.ensure_nodelist_existence": {
+          "existing_lists": {
+            "connection_unchanged": {
+              "fields": [
+                {
+                  "name": "Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "Existing Connection"
+                  }
+                },
+                {
+                  "name": "Zone Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "Air Zone"
+                  }
+                },
+                {
+                  "name": "Zone Air Inlet Node or NodeList Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "Authored Inlet"
+                  }
+                },
+                {
+                  "name": "Zone Air Exhaust Node or NodeList Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "Authored Exhaust"
+                  }
+                }
+              ],
+              "object_type": "ZoneHVAC:EquipmentConnections"
+            },
+            "events": [
+              {
+                "event": "field.set",
+                "field": "Node 2 Name",
+                "object": "AirInletNodeList_for_Air Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "Air Supply_for_Air Zone Air OutletNode"
+                }
+              },
+              {
+                "event": "field.set",
+                "field": "Node 2 Name",
+                "object": "AirExhaustNodeList_for_Air Zone",
+                "value": {
+                  "kind": "str",
+                  "value": "Air Supply_for_Air Zone Air InletNode"
+                }
+              }
+            ],
+            "nodelists": [
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "AirInletNodeList_for_Air Zone"
+                    }
+                  },
+                  {
+                    "name": "Node 1 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Existing Inlet"
+                    }
+                  },
+                  {
+                    "name": "Node 2 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Air Supply_for_Air Zone Air OutletNode"
+                    }
+                  }
+                ],
+                "object_type": "NodeList"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "AirExhaustNodeList_for_Air Zone"
+                    }
+                  },
+                  {
+                    "name": "Node 1 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Existing Exhaust"
+                    }
+                  },
+                  {
+                    "name": "Node 2 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Air Supply_for_Air Zone Air InletNode"
+                    }
+                  }
+                ],
+                "object_type": "NodeList"
+              }
+            ],
+            "return": {
+              "kind": "none"
+            }
+          },
+          "missing_connection_failure_prefix": {
+            "events": [
+              {
+                "event": "collection.append",
+                "name": {
+                  "kind": "str",
+                  "value": "AirInletNodeList_for_Air Zone"
+                },
+                "object_type": "NodeList"
+              }
+            ],
+            "nodelists": [
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "AirInletNodeList_for_Air Zone"
+                    }
+                  }
+                ],
+                "object_type": "NodeList"
+              }
+            ],
+            "outcome": {
+              "args": [
+                "list index out of range"
+              ],
+              "message": "list index out of range",
+              "outcome": "raised",
+              "type": "IndexError"
+            }
+          }
+        },
+        "ZoneAirNodeAppender.run": {
+          "first_events": [
+            {
+              "event": "collection.append",
+              "name": {
+                "kind": "str",
+                "value": "AirInletNodeList_for_Air Zone"
+              },
+              "object_type": "NodeList"
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Air Inlet Node or NodeList Name",
+              "object": "Air Zone Connection",
+              "value": {
+                "kind": "str",
+                "value": "AirInletNodeList_for_Air Zone"
+              }
+            },
+            {
+              "event": "collection.append",
+              "name": {
+                "kind": "str",
+                "value": "AirExhaustNodeList_for_Air Zone"
+              },
+              "object_type": "NodeList"
+            },
+            {
+              "event": "field.set",
+              "field": "Zone Air Exhaust Node or NodeList Name",
+              "object": "Air Zone Connection",
+              "value": {
+                "kind": "str",
+                "value": "AirExhaustNodeList_for_Air Zone"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Node 1 Name",
+              "object": "AirInletNodeList_for_Air Zone",
+              "value": {
+                "kind": "str",
+                "value": "Air Supply_for_Air Zone Air OutletNode"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Node 1 Name",
+              "object": "AirExhaustNodeList_for_Air Zone",
+              "value": {
+                "kind": "str",
+                "value": "Air Supply_for_Air Zone Air InletNode"
+              }
+            }
+          ],
+          "first_return": {
+            "kind": "none"
+          },
+          "first_state": {
+            "connection": {
+              "fields": [
+                {
+                  "name": "Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "Air Zone Connection"
+                  }
+                },
+                {
+                  "name": "Zone Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "Air Zone"
+                  }
+                },
+                {
+                  "name": "Zone Air Inlet Node or NodeList Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "AirInletNodeList_for_Air Zone"
+                  }
+                },
+                {
+                  "name": "Zone Air Exhaust Node or NodeList Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "AirExhaustNodeList_for_Air Zone"
+                  }
+                }
+              ],
+              "object_type": "ZoneHVAC:EquipmentConnections"
+            },
+            "nodelists": [
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "AirInletNodeList_for_Air Zone"
+                    }
+                  },
+                  {
+                    "name": "Node 1 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Air Supply_for_Air Zone Air OutletNode"
+                    }
+                  }
+                ],
+                "object_type": "NodeList"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "AirExhaustNodeList_for_Air Zone"
+                    }
+                  },
+                  {
+                    "name": "Node 1 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Air Supply_for_Air Zone Air InletNode"
+                    }
+                  }
+                ],
+                "object_type": "NodeList"
+              }
+            ]
+          },
+          "second_events": [
+            {
+              "event": "field.set",
+              "field": "Node 2 Name",
+              "object": "AirInletNodeList_for_Air Zone",
+              "value": {
+                "kind": "str",
+                "value": "Air Supply_for_Air Zone Air OutletNode"
+              }
+            },
+            {
+              "event": "field.set",
+              "field": "Node 2 Name",
+              "object": "AirExhaustNodeList_for_Air Zone",
+              "value": {
+                "kind": "str",
+                "value": "Air Supply_for_Air Zone Air InletNode"
+              }
+            }
+          ],
+          "second_return": {
+            "kind": "none"
+          },
+          "second_state": {
+            "connection": {
+              "fields": [
+                {
+                  "name": "Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "Air Zone Connection"
+                  }
+                },
+                {
+                  "name": "Zone Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "Air Zone"
+                  }
+                },
+                {
+                  "name": "Zone Air Inlet Node or NodeList Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "AirInletNodeList_for_Air Zone"
+                  }
+                },
+                {
+                  "name": "Zone Air Exhaust Node or NodeList Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "AirExhaustNodeList_for_Air Zone"
+                  }
+                }
+              ],
+              "object_type": "ZoneHVAC:EquipmentConnections"
+            },
+            "nodelists": [
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "AirInletNodeList_for_Air Zone"
+                    }
+                  },
+                  {
+                    "name": "Node 1 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Air Supply_for_Air Zone Air OutletNode"
+                    }
+                  },
+                  {
+                    "name": "Node 2 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Air Supply_for_Air Zone Air OutletNode"
+                    }
+                  }
+                ],
+                "object_type": "NodeList"
+              },
+              {
+                "fields": [
+                  {
+                    "name": "Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "AirExhaustNodeList_for_Air Zone"
+                    }
+                  },
+                  {
+                    "name": "Node 1 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Air Supply_for_Air Zone Air InletNode"
+                    }
+                  },
+                  {
+                    "name": "Node 2 Name",
+                    "value": {
+                      "kind": "str",
+                      "value": "Air Supply_for_Air Zone Air InletNode"
+                    }
+                  }
+                ],
+                "object_type": "NodeList"
+              }
+            ]
+          }
+        }
+      },
+      "symbols": {
+        "ZoneAirNodeAppender": "sha256:bff1883c812160a7b15704f26c165de22c212f7e2c86a5707b24d7b1f53c98c3",
+        "ZoneAirNodeAppender.count_current_nodes": "sha256:fc0fbad24db77297df3ec35658bbff52503e53521172cda4c5659b1a5ba61395",
+        "ZoneAirNodeAppender.ensure_nodelist_existence": "sha256:e3fabdb5fc73caf314398e1ac5792a03346b56c8eb8f301b4293eeac16e166f3",
+        "ZoneAirNodeAppender.run": "sha256:7cd1f8e90346e58cf43b9bee0ebc660158fc04b9ec09896317cdf239f9ed5d87"
+      },
+      "types": [
+        "NodeList",
+        "ZoneHVAC:EquipmentConnections"
+      ]
+    },
+    {
+      "class": "ZoneTerminalUnitAppender",
+      "python_postprocessor": {
+        "ZoneTerminalUnitAppender": {
+          "first_events": [
+            {
+              "event": "field.set",
+              "field": "Zone Terminal Unit Name 2",
+              "object": "TerminalUnitList_for_Terminal Source",
+              "value": {
+                "kind": "str",
+                "value": "Terminal Supply_for_Terminal Zone"
+              }
+            }
+          ],
+          "first_return": {
+            "kind": "none"
+          },
+          "first_state": {
+            "fields": [
+              {
+                "name": "Zone Terminal Unit List Name",
+                "value": {
+                  "kind": "str",
+                  "value": "TerminalUnitList_for_Terminal Source"
+                }
+              },
+              {
+                "name": "Zone Terminal Unit Name 1",
+                "value": {
+                  "kind": "str",
+                  "value": "Existing Terminal"
+                }
+              },
+              {
+                "name": "Zone Terminal Unit Name 2",
+                "value": {
+                  "kind": "str",
+                  "value": "Terminal Supply_for_Terminal Zone"
+                }
+              }
+            ],
+            "object_type": "ZoneTerminalUnitList"
+          },
+          "second_events": [
+            {
+              "event": "field.set",
+              "field": "Zone Terminal Unit Name 3",
+              "object": "TerminalUnitList_for_Terminal Source",
+              "value": {
+                "kind": "str",
+                "value": "Terminal Supply_for_Terminal Zone"
+              }
+            }
+          ],
+          "second_return": {
+            "kind": "none"
+          },
+          "second_state": {
+            "fields": [
+              {
+                "name": "Zone Terminal Unit List Name",
+                "value": {
+                  "kind": "str",
+                  "value": "TerminalUnitList_for_Terminal Source"
+                }
+              },
+              {
+                "name": "Zone Terminal Unit Name 1",
+                "value": {
+                  "kind": "str",
+                  "value": "Existing Terminal"
+                }
+              },
+              {
+                "name": "Zone Terminal Unit Name 2",
+                "value": {
+                  "kind": "str",
+                  "value": "Terminal Supply_for_Terminal Zone"
+                }
+              },
+              {
+                "name": "Zone Terminal Unit Name 3",
+                "value": {
+                  "kind": "str",
+                  "value": "Terminal Supply_for_Terminal Zone"
+                }
+              }
+            ],
+            "object_type": "ZoneTerminalUnitList"
+          }
+        },
+        "ZoneTerminalUnitAppender.count_current_units": {
+          "existing_one": 1,
+          "three_after_rerun": 3,
+          "zero_none_ignored": 0
+        },
+        "ZoneTerminalUnitAppender.run": {
+          "missing_list": {
+            "events": [],
+            "outcome": {
+              "args": [
+                "list index out of range"
+              ],
+              "message": "list index out of range",
+              "outcome": "raised",
+              "type": "IndexError"
+            }
+          },
+          "run_and_rerun": {
+            "first_events": [
+              {
+                "event": "field.set",
+                "field": "Zone Terminal Unit Name 2",
+                "object": "TerminalUnitList_for_Terminal Source",
+                "value": {
+                  "kind": "str",
+                  "value": "Terminal Supply_for_Terminal Zone"
+                }
+              }
+            ],
+            "first_return": {
+              "kind": "none"
+            },
+            "first_state": {
+              "fields": [
+                {
+                  "name": "Zone Terminal Unit List Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "TerminalUnitList_for_Terminal Source"
+                  }
+                },
+                {
+                  "name": "Zone Terminal Unit Name 1",
+                  "value": {
+                    "kind": "str",
+                    "value": "Existing Terminal"
+                  }
+                },
+                {
+                  "name": "Zone Terminal Unit Name 2",
+                  "value": {
+                    "kind": "str",
+                    "value": "Terminal Supply_for_Terminal Zone"
+                  }
+                }
+              ],
+              "object_type": "ZoneTerminalUnitList"
+            },
+            "second_events": [
+              {
+                "event": "field.set",
+                "field": "Zone Terminal Unit Name 3",
+                "object": "TerminalUnitList_for_Terminal Source",
+                "value": {
+                  "kind": "str",
+                  "value": "Terminal Supply_for_Terminal Zone"
+                }
+              }
+            ],
+            "second_return": {
+              "kind": "none"
+            },
+            "second_state": {
+              "fields": [
+                {
+                  "name": "Zone Terminal Unit List Name",
+                  "value": {
+                    "kind": "str",
+                    "value": "TerminalUnitList_for_Terminal Source"
+                  }
+                },
+                {
+                  "name": "Zone Terminal Unit Name 1",
+                  "value": {
+                    "kind": "str",
+                    "value": "Existing Terminal"
+                  }
+                },
+                {
+                  "name": "Zone Terminal Unit Name 2",
+                  "value": {
+                    "kind": "str",
+                    "value": "Terminal Supply_for_Terminal Zone"
+                  }
+                },
+                {
+                  "name": "Zone Terminal Unit Name 3",
+                  "value": {
+                    "kind": "str",
+                    "value": "Terminal Supply_for_Terminal Zone"
+                  }
+                }
+              ],
+              "object_type": "ZoneTerminalUnitList"
+            }
+          }
+        }
+      },
+      "symbols": {
+        "ZoneTerminalUnitAppender": "sha256:4ae8642769a58a270ea00d02bb69019941a9a0fbf63c719aa5a20f2ea9279830",
+        "ZoneTerminalUnitAppender.count_current_units": "sha256:fc0fbad24db77297df3ec35658bbff52503e53521172cda4c5659b1a5ba61395",
+        "ZoneTerminalUnitAppender.run": "sha256:46d42798013a898988c7e73338a1997b78b5030605563f6fae57cd7228909295"
+      },
+      "types": [
+        "ZoneTerminalUnitList"
+      ]
+    }
+  ],
+  "schema": "dragons.python-reference.hvac-appender-runtime.v1",
+  "source": "src/idragon/dragon/hvac.py",
+  "source_sha256": "sha256:9f847c96c896e7d7586acb4acc450a381f295c079687eb88c389f5cc0112f66a",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b"
+}

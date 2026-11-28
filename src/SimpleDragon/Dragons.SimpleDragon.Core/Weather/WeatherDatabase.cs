@@ -176,8 +176,8 @@ public sealed class WeatherDatabase
 
     internal LookupResult<WeatherSelection> FindByAddress(string? address, DateTime vintage, bool requireExactRegion)
     {
-        string normalizedAddress = NormalizeAddress(address);
-        if (normalizedAddress.Length == 0)
+        string lookupAddress = requireExactRegion ? address ?? string.Empty : NormalizeAddress(address);
+        if (string.IsNullOrWhiteSpace(lookupAddress))
         {
             return LookupResults.Failure<WeatherSelection>(new Diagnostic(
                 "SD.WEATHER.ADDRESS_REQUIRED",
@@ -189,8 +189,8 @@ public sealed class WeatherDatabase
         string? administrativeArea = null;
         foreach (string candidate in _addressesByDescendingLength)
         {
-            if (StringComparer.Ordinal.Equals(normalizedAddress, candidate)
-                || !requireExactRegion && normalizedAddress.StartsWith(candidate + " ", StringComparison.Ordinal))
+            if (StringComparer.Ordinal.Equals(lookupAddress, candidate)
+                || !requireExactRegion && lookupAddress.StartsWith(candidate + " ", StringComparison.Ordinal))
             {
                 administrativeArea = candidate;
                 break;
@@ -203,7 +203,7 @@ public sealed class WeatherDatabase
             return LookupResults.Failure<WeatherSelection>(new Diagnostic(
                 "SD.WEATHER.ADDRESS_NOT_FOUND",
                 DiagnosticSeverity.Error,
-                "No packaged weather metadata matches address '" + normalizedAddress + "'.",
+                "No packaged weather metadata matches address '" + lookupAddress + "'.",
                 suggestedAction: "Begin the address with a Korean administrative district listed in WeatherDatabase.Items."));
         }
 

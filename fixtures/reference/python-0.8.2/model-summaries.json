@@ -1,0 +1,545 @@
+{
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "models": [
+    {
+      "grm": "fixtures/compatibility/0.8.1/absorption-default-explicit-electric-radiant.grm",
+      "sha256": "c680002d0ab589822b9e6d6a0fd579a1f9aa623700a84bbbfb8413518533f5bc",
+      "summary": {
+        "area": 56.25,
+        "averaged_exteriorwall_Uvalue": 0,
+        "averaged_exteriorroof_Uvalue": 0,
+        "averaged_window_Uvalue": 0,
+        "averaged_lightdensity": 10.0,
+        "averaged_infiltration": 0.0,
+        "current_climate": "중부2",
+        "vintage_climate": "중부2",
+        "terrain": "Suburbs",
+        "weather": "서울 기상대",
+        "address": "서울특별시 관악구",
+        "north_axis": 15.0,
+        "vintage": "2019-01-01",
+        "weather_filepath": "KOR_SO_Seoul.WS.471080_TMYx.2009-2023.epw"
+      },
+      "projections": {
+        "exteriorfloors": [
+          "SURF-0x600000"
+        ],
+        "exteriorwalls": [],
+        "exteriorroofs": [],
+        "exteriorwindows": [],
+        "conditioned_zones": [
+          "ZONE-0x600000"
+        ],
+        "unconditioned_zones": []
+      },
+      "zones": {
+        "ZONE-0x600000": {
+          "is_conditioned": true,
+          "get_area": 56.25
+        }
+      }
+    },
+    {
+      "grm": "fixtures/compatibility/0.8.1/boiler-heating-fuel-shared-matrix.grm",
+      "sha256": "e9011834fe855ea4da64c557c36600c64e27e7e3ad2f8612d9f3bfd9018ae70c",
+      "summary": {
+        "area": 64.0,
+        "averaged_exteriorwall_Uvalue": 0.43104111824381536,
+        "averaged_exteriorroof_Uvalue": 0.43104111824381536,
+        "averaged_window_Uvalue": 0,
+        "averaged_lightdensity": 8.5,
+        "averaged_infiltration": 0.0,
+        "current_climate": "중부2",
+        "vintage_climate": "중부2",
+        "terrain": "Suburbs",
+        "weather": "서울 기상대",
+        "address": "서울특별시 관악구",
+        "north_axis": 0,
+        "vintage": "2020-01-01",
+        "weather_filepath": "KOR_SO_Seoul.WS.471080_TMYx.2009-2023.epw"
+      },
+      "projections": {
+        "exteriorfloors": [
+          "SURF-0x500000"
+        ],
+        "exteriorwalls": [
+          "SURF-0x500001",
+          "SURF-0x500002",
+          "SURF-0x500003",
+          "SURF-0x500004"
+        ],
+        "exteriorroofs": [
+          "SURF-0x500005"
+        ],
+        "exteriorwindows": [],
+        "conditioned_zones": [
+          "ZONE-0x500000"
+        ],
+        "unconditioned_zones": []
+      },
+      "zones": {
+        "ZONE-0x500000": {
+          "is_conditioned": true,
+          "get_area": 64.0
+        }
+      }
+    },
+    {
+      "grm": "fixtures/compatibility/0.8.1/district-shared-fcu-radiator-radiant-dhw.grm",
+      "sha256": "d4c628e933db9b9b8f28a9fc0d8df89ae6f30498527292385e900ea5615758da",
+      "summary": {
+        "area": 49.0,
+        "averaged_exteriorwall_Uvalue": 0.43104111824381536,
+        "averaged_exteriorroof_Uvalue": 0.43104111824381536,
+        "averaged_window_Uvalue": 0,
+        "averaged_lightdensity": 7.5,
+        "averaged_infiltration": 0.0,
+        "current_climate": "중부2",
+        "vintage_climate": "중부2",
+        "terrain": "Suburbs",
+        "weather": "서울 기상대",
+        "address": "서울특별시 관악구",
+        "north_axis": 0,
+        "vintage": "2021-01-01",
+        "weather_filepath": "KOR_SO_Seoul.WS.471080_TMYx.2009-2023.epw"
+      },
+      "projections": {
+        "exteriorfloors": [
+          "SURF-0x700000"
+        ],
+        "exteriorwalls": [
+          "SURF-0x700001",
+          "SURF-0x700002",
+          "SURF-0x700003",
+          "SURF-0x700004"
+        ],
+        "exteriorroofs": [
+          "SURF-0x700005"
+        ],
+        "exteriorwindows": [],
+        "conditioned_zones": [
+          "ZONE-0x700000"
+        ],
+        "unconditioned_zones": []
+      },
+      "zones": {
+        "ZONE-0x700000": {
+          "is_conditioned": true,
+          "get_area": 49.0
+        }
+      }
+    },
+    {
+      "grm": "fixtures/compatibility/0.8.1/dx-erv-pv-openings.grm",
+      "sha256": "7b355141b9492b905166f372aad580aece14f92ea5803da21d2040f04c4f3ee9",
+      "summary": {
+        "area": 48.0,
+        "averaged_exteriorwall_Uvalue": 0.422990349502643,
+        "averaged_exteriorroof_Uvalue": 0.30366768038083497,
+        "averaged_window_Uvalue": 1.5,
+        "averaged_lightdensity": 8.0,
+        "averaged_infiltration": 1.5,
+        "current_climate": "중부2",
+        "vintage_climate": "중부2",
+        "terrain": "Suburbs",
+        "weather": "서울 기상대",
+        "address": "서울특별시 관악구",
+        "north_axis": 22.5,
+        "vintage": "2022-01-01",
+        "weather_filepath": "KOR_SO_Seoul.WS.471080_TMYx.2009-2023.epw"
+      },
+      "projections": {
+        "exteriorfloors": [
+          "SURF-0x300000"
+        ],
+        "exteriorwalls": [
+          "SURF-0x300001",
+          "SURF-0x300002",
+          "SURF-0x300003",
+          "SURF-0x300004"
+        ],
+        "exteriorroofs": [
+          "SURF-0x300005"
+        ],
+        "exteriorwindows": [
+          "FNST-0x300000",
+          "FNST-0x300001",
+          "FNST-0x300002"
+        ],
+        "conditioned_zones": [
+          "ZONE-0x300000"
+        ],
+        "unconditioned_zones": []
+      },
+      "zones": {
+        "ZONE-0x300000": {
+          "is_conditioned": true,
+          "get_area": 48.0
+        }
+      }
+    },
+    {
+      "grm": "fixtures/compatibility/0.8.1/screw-chiller-closed-two-speed-fcu.grm",
+      "sha256": "a03a26d134e35ec0cd9f51ea40e785e143c577d6d58943c1046f3fbfd06011de",
+      "summary": {
+        "area": 48.0,
+        "averaged_exteriorwall_Uvalue": 0.43104111824381536,
+        "averaged_exteriorroof_Uvalue": 0.30366768038083497,
+        "averaged_window_Uvalue": 1.8,
+        "averaged_lightdensity": 9.0,
+        "averaged_infiltration": 1.5,
+        "current_climate": "중부2",
+        "vintage_climate": "중부2",
+        "terrain": "Suburbs",
+        "weather": "서울 기상대",
+        "address": "서울특별시 관악구",
+        "north_axis": 0,
+        "vintage": "2020-01-01",
+        "weather_filepath": "KOR_SO_Seoul.WS.471080_TMYx.2009-2023.epw"
+      },
+      "projections": {
+        "exteriorfloors": [
+          "SURF-0x200000"
+        ],
+        "exteriorwalls": [
+          "SURF-0x200001",
+          "SURF-0x200002",
+          "SURF-0x200003",
+          "SURF-0x200004"
+        ],
+        "exteriorroofs": [
+          "SURF-0x200005"
+        ],
+        "exteriorwindows": [
+          "FNST-0x200000"
+        ],
+        "conditioned_zones": [
+          "ZONE-0x200000"
+        ],
+        "unconditioned_zones": []
+      },
+      "zones": {
+        "ZONE-0x200000": {
+          "is_conditioned": true,
+          "get_area": 48.0
+        }
+      }
+    },
+    {
+      "grm": "fixtures/compatibility/0.8.1/two-zone-one-sided-adjacency-shared-hp.grm",
+      "sha256": "f9d091a6c069e0001f8de58b9bdc16fa7ce445fb01fa92166cf524a49ca05f8d",
+      "summary": {
+        "area": 60.0,
+        "averaged_exteriorwall_Uvalue": 0.42299034950264297,
+        "averaged_exteriorroof_Uvalue": 0.30366768038083497,
+        "averaged_window_Uvalue": 1.7999999999999998,
+        "averaged_lightdensity": 9.0,
+        "averaged_infiltration": 1.5,
+        "current_climate": "중부2",
+        "vintage_climate": "중부",
+        "terrain": "Suburbs",
+        "weather": "서울 기상대",
+        "address": "서울특별시 관악구",
+        "north_axis": 15,
+        "vintage": "2018-01-01",
+        "weather_filepath": "KOR_SO_Seoul.WS.471080_TMYx.2009-2023.epw"
+      },
+      "projections": {
+        "exteriorfloors": [
+          "SURF-0x100000",
+          "SURF-0x100006"
+        ],
+        "exteriorwalls": [
+          "SURF-0x100001",
+          "SURF-0x100002",
+          "SURF-0x100003",
+          "SURF-0x100007",
+          "SURF-0x100008",
+          "SURF-0x100009"
+        ],
+        "exteriorroofs": [
+          "SURF-0x100005",
+          "SURF-0x100010"
+        ],
+        "exteriorwindows": [
+          "FNST-0x100000",
+          "FNST-0x100001"
+        ],
+        "conditioned_zones": [
+          "ZONE-0x100000",
+          "ZONE-0x100001"
+        ],
+        "unconditioned_zones": []
+      },
+      "zones": {
+        "ZONE-0x100000": {
+          "is_conditioned": true,
+          "get_area": 30.0
+        },
+        "ZONE-0x100001": {
+          "is_conditioned": true,
+          "get_area": 30.0
+        }
+      }
+    },
+    {
+      "grm": "fixtures/simple-dragon/0.8.2/grm/ASHRAE 140 modified.grm",
+      "sha256": "c074c2267672ee1ea2f6a2fa9df17cb7d205ee373d3436f3dbc7a67fb8b760be",
+      "summary": {
+        "area": 48.0,
+        "averaged_exteriorwall_Uvalue": 0.5148573109738158,
+        "averaged_exteriorroof_Uvalue": 0.3178423048107703,
+        "averaged_window_Uvalue": 2.1,
+        "averaged_lightdensity": 10.0,
+        "averaged_infiltration": 1.5,
+        "current_climate": "중부2",
+        "vintage_climate": "중부",
+        "terrain": "Suburbs",
+        "weather": "서울 기상대",
+        "address": "서울특별시 관악구",
+        "north_axis": 0,
+        "vintage": "2000-01-01",
+        "weather_filepath": "KOR_SO_Seoul.WS.471080_TMYx.2009-2023.epw"
+      },
+      "projections": {
+        "exteriorfloors": [
+          "SURF-0x000000"
+        ],
+        "exteriorwalls": [
+          "SURF-0x000001",
+          "SURF-0x000002",
+          "SURF-0x000003",
+          "SURF-0x000004"
+        ],
+        "exteriorroofs": [
+          "SURF-0x000005"
+        ],
+        "exteriorwindows": [
+          "FNST-0x000000",
+          "FNST-0x000001"
+        ],
+        "conditioned_zones": [
+          "ZONE-0x000000"
+        ],
+        "unconditioned_zones": []
+      },
+      "zones": {
+        "ZONE-0x000000": {
+          "is_conditioned": true,
+          "get_area": 48.0
+        }
+      }
+    },
+    {
+      "grm": "fixtures/simple-dragon/0.8.2/grm/Kitchen-Sink example.grm",
+      "sha256": "5d27b31550675ab9786580e30d8b4392746a7b98846d1f8f63f3aeb0da74d7b1",
+      "summary": {
+        "area": 96.0,
+        "averaged_exteriorwall_Uvalue": 0.5252801412180054,
+        "averaged_exteriorroof_Uvalue": 0.23392115240538516,
+        "averaged_window_Uvalue": 2.1,
+        "averaged_lightdensity": 10.0,
+        "averaged_infiltration": 1.5,
+        "current_climate": "중부2",
+        "vintage_climate": "중부",
+        "terrain": "Suburbs",
+        "weather": "서울 기상대",
+        "address": "서울특별시 관악구",
+        "north_axis": 0,
+        "vintage": "2000-01-01",
+        "weather_filepath": "KOR_SO_Seoul.WS.471080_TMYx.2009-2023.epw"
+      },
+      "projections": {
+        "exteriorfloors": [
+          "SURF-0x000000",
+          "SURF-0x000006"
+        ],
+        "exteriorwalls": [
+          "SURF-0x000001",
+          "SURF-0x000002",
+          "SURF-0x000003",
+          "SURF-0x000004",
+          "SURF-0x000007",
+          "SURF-0x000009",
+          "SURF-0x000010"
+        ],
+        "exteriorroofs": [
+          "SURF-0x000005",
+          "SURF-0x000011"
+        ],
+        "exteriorwindows": [
+          "FNST-0x000000",
+          "FNST-0x000001",
+          "FNST-0x000000",
+          "FNST-0x000001"
+        ],
+        "conditioned_zones": [
+          "ZONE-0x000000",
+          "ZONE-0x000001"
+        ],
+        "unconditioned_zones": []
+      },
+      "zones": {
+        "ZONE-0x000000": {
+          "is_conditioned": true,
+          "get_area": 48.0
+        },
+        "ZONE-0x000001": {
+          "is_conditioned": true,
+          "get_area": 48.0
+        }
+      }
+    }
+  ],
+  "addresses": [
+    {
+      "address": "서울특별시 종로구",
+      "expected": [
+        "Suburbs",
+        "중부",
+        "중부2",
+        "서울 기상대",
+        "KOR_SO_Seoul.WS.471080_TMYx.2009-2023.epw"
+      ]
+    },
+    {
+      "address": "전남광주통합특별시 신안군",
+      "expected": [
+        "Suburbs",
+        "남부",
+        "남부",
+        "목포",
+        "KOR_CN_Mokpo.471650_TMYx.2009-2023.epw"
+      ]
+    },
+    {
+      "address": "충청북도 진천군",
+      "expected": [
+        "Suburbs",
+        "중부",
+        "중부2",
+        "천안",
+        "KOR_HN_Cheonan.471450_TMYx.2009-2023.epw"
+      ]
+    },
+    {
+      "address": "전북특별자치도 부안군",
+      "expected": [
+        "Suburbs",
+        "남부",
+        "중부2",
+        "정읍",
+        "KOR_CB_Jeongeup.471710_TMYx.2009-2023.epw"
+      ]
+    },
+    {
+      "address": "서울특별시 관악구",
+      "expected": [
+        "Suburbs",
+        "중부",
+        "중부2",
+        "서울 기상대",
+        "KOR_SO_Seoul.WS.471080_TMYx.2009-2023.epw"
+      ]
+    },
+    {
+      "address": "서울특별시 관악구 ",
+      "expected": null
+    },
+    {
+      "address": " 서울특별시 관악구",
+      "expected": null
+    },
+    {
+      "address": "서울특별시  관악구",
+      "expected": null
+    },
+    {
+      "address": "서울특별시 관악구 101",
+      "expected": null
+    }
+  ],
+  "conditioning": {
+    "grm": "fixtures/compatibility/0.8.1/two-zone-one-sided-adjacency-shared-hp.grm",
+    "unassigned": "ZONE-0x100001",
+    "heated": [
+      "ZONE-0x100000"
+    ],
+    "unheated": [
+      "ZONE-0x100001"
+    ]
+  },
+  "setters": [
+    {
+      "property": "north_axis",
+      "input": -360,
+      "accepted": false
+    },
+    {
+      "property": "north_axis",
+      "input": -359.99999999999994,
+      "accepted": true
+    },
+    {
+      "property": "north_axis",
+      "input": -90,
+      "accepted": true
+    },
+    {
+      "property": "north_axis",
+      "input": 0,
+      "accepted": true
+    },
+    {
+      "property": "north_axis",
+      "input": 350,
+      "accepted": true
+    },
+    {
+      "property": "north_axis",
+      "input": 359.99999999999994,
+      "accepted": true
+    },
+    {
+      "property": "north_axis",
+      "input": 360,
+      "accepted": false
+    },
+    {
+      "property": "vintage",
+      "input": [
+        2018,
+        1,
+        1
+      ],
+      "accepted": true
+    },
+    {
+      "property": "vintage",
+      "input": [
+        2024,
+        2,
+        29
+      ],
+      "accepted": true
+    },
+    {
+      "property": "vintage",
+      "input": [
+        2023,
+        2,
+        29
+      ],
+      "accepted": false
+    },
+    {
+      "property": "vintage",
+      "input": [
+        2018,
+        13,
+        1
+      ],
+      "accepted": false
+    }
+  ]
+}

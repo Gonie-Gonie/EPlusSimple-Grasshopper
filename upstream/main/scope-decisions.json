@@ -1,5 +1,5 @@
 {
-  "content_sha256": "sha256:f23a7a548ee351ced818a79c0bb60f4af35e615345fc046bc54e1b1952c2e735",
+  "content_sha256": "sha256:5a882a06332f1a3ca800ed7ed9cf8d6ae77a3738c9dd944cd01138773920f16a",
   "decisions": [
     {
       "approval": "approved",
@@ -59,6 +59,17 @@
     {
       "approval": "approved",
       "decision": "out_of_scope",
+      "id": "scope-src-epsimple-api-py-convert-inputformat-7b123b5c",
+      "path": "src/epsimple/api.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "This Python file-format dispatcher routes workbook input to the Excel-only adapter and GRM-to-IDF conversion to the separately verified model reader and compiler. Python function signatures and spreadsheet conversion are outside the compiled product scope.",
+      "symbol": "convert_inputformat",
+      "upstream_symbol_hash": "sha256:7b123b5cad78d87a320c0b598018d560d760f7af1be0dcd944492cd40cd77dd8"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
       "id": "scope-src-epsimple-api-py-debug-85461a95",
       "path": "src/epsimple/api.py",
       "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
@@ -70,6 +81,17 @@
     {
       "approval": "approved",
       "decision": "out_of_scope",
+      "id": "scope-src-epsimple-api-py-get-database-10703ad5",
+      "path": "src/epsimple/api.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "This Python API dispatches to the database methods for materials, construction and usage profiles. The compiled product exposes the corresponding typed databases and covers their engineering items separately.",
+      "symbol": "get_database",
+      "upstream_symbol_hash": "sha256:10703ad51c7980603bfcfb1327b963d26bb30d223861a0e4011b00bcd9c9b1ea"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
       "id": "scope-src-epsimple-api-py-run-grexcel-3f55c60b",
       "path": "src/epsimple/api.py",
       "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
@@ -77,6 +99,17 @@
       "rationale": "This Python entry point orchestrates the Excel reader and its worksheet validation before invoking the model runner. GRM execution and demand remain in scope.",
       "symbol": "run_grexcel",
       "upstream_symbol_hash": "sha256:3f55c60b7cc9b4c32be0d1b76775b5e0c78831f0f532a8b565e1314f044a91db"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-api-py-run-grjson-767e1b7a",
+      "path": "src/epsimple/api.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The Python API wrapper selects input/output filenames, calls the model run with the demand flag, and returns a filename or Python dict. Native model execution, result writing and GRR content have their own required verification.",
+      "symbol": "run_grjson",
+      "upstream_symbol_hash": "sha256:767e1b7afa2030773c1593a7b28c46dd06ceecb39c2c8275d6393703176a4ab8"
     },
     {
       "approval": "approved",
@@ -187,6 +220,17 @@
       "rationale": "The reviewed call sites use this result only for human summaries/errors (or do not call it at all); engineering tokens for this type are obtained through .value, explicit mapping, or a separately retained writer symbol. Console/display formatting is outside scope.",
       "symbol": "Material.__str__",
       "upstream_symbol_hash": "sha256:4df0e2868a1f89c96d734e2ba7baee7973c83fba02825bde4e0656e9a32ffa7a"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-construction-py-surfaceconstruction-eq-f67f065a",
+      "path": "src/epsimple/core/construction.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "No epsimple conversion call site uses this object equality/hash protocol. Model collection and reference topology are keyed explicitly by ID strings in epsimple/core/model.py and shape.py, so the Python comparison surface can be excluded while ID/reference outcomes remain gated.",
+      "symbol": "SurfaceConstruction.__eq__",
+      "upstream_symbol_hash": "sha256:f67f065adcd167eaa77c494fd9785fc585889b76a3b5b9c4e5afa44bf3a02ce5"
     },
     {
       "approval": "approved",
@@ -697,6 +741,17 @@
     {
       "approval": "approved",
       "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-model-py-greenretrofitmodel-str-d0ea30cd",
+      "path": "src/epsimple/core/model.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "This representation formats the model name, zone count and area for display. The reader, simulation and GRR serialization obtain those values through their own model properties.",
+      "symbol": "GreenRetrofitModel.__str__",
+      "upstream_symbol_hash": "sha256:d0ea30cdd0772c7effd37381d06a57e53ed8b41df1403cb397052b6eb392b929"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
       "id": "scope-src-epsimple-core-model-py-greenretrofitmodel-from-excel-46935cc1",
       "path": "src/epsimple/core/model.py",
       "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
@@ -726,6 +781,17 @@
       "rationale": "Human/debug representation only. The body is not consumed by GRM/IDF writing or conversion; many variants include process memory addresses. Python representation syntax is outside the native Grasshopper interface.",
       "symbol": "KoreanUsageProfile.__repr__",
       "upstream_symbol_hash": "sha256:31503d34ab5b4af7d3d0bca34219669e688b01b96cd8e3310e8d69d7503d3ccb"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-epsimple-core-profile-py-koreanusageprofile-str-48558d12",
+      "path": "src/epsimple/core/profile.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The reviewed call sites use this result only for human summaries/errors (or do not call it at all); engineering tokens for this type are obtained through .value, explicit mapping, or a separately retained writer symbol. Console/display formatting is outside scope.",
+      "symbol": "KoreanUsageProfile.__str__",
+      "upstream_symbol_hash": "sha256:48558d12f5fb466fbca56f5a9ccb1e21ad97137ccddd627608b17e204d6b61ac"
     },
     {
       "approval": "approved",
@@ -1973,6 +2039,17 @@
     {
       "approval": "approved",
       "decision": "out_of_scope",
+      "id": "scope-src-idragon-constants-py-specialtag-03bc4944",
+      "path": "src/idragon/constants.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The pinned IDragon class declares zero enum members; class formatting is a Python representation protocol. The product uses the separately qualified EPlusSimple SpecialTag family. The compiled product scope decision remains applicable.",
+      "symbol": "SpecialTag",
+      "upstream_symbol_hash": "sha256:03bc49447fde9ffd5296490ffc6b4cf15d5573e021866c06e1280e27c30d164d"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
       "id": "scope-src-idragon-constants-py-specialtag-format-4ef932bb",
       "path": "src/idragon/constants.py",
       "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
@@ -2057,6 +2134,17 @@
       "rationale": "Human/debug representation only. The body is not consumed by GRM/IDF writing or conversion; many variants include process memory addresses. Python representation syntax is outside the native Grasshopper interface.",
       "symbol": "NoMassConstruction.__repr__",
       "upstream_symbol_hash": "sha256:70c42194eb457530cc3749426132df717b90dc162d37ea1fbf45cb4a0c03a8a6"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-idragon-dragon-construction-py-nomassconstruction-str-f0bb6eaf",
+      "path": "src/idragon/dragon/construction.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The reviewed call sites use this result only for human summaries/errors (or do not call it at all); engineering tokens for this type are obtained through .value, explicit mapping, or a separately retained writer symbol. Console/display formatting is outside scope.",
+      "symbol": "NoMassConstruction.__str__",
+      "upstream_symbol_hash": "sha256:f0bb6eaf5a400e51f201824f44790e551c01cc11611d5381edfdd89dd9038ae5"
     },
     {
       "approval": "approved",
@@ -2292,6 +2380,17 @@
     {
       "approval": "approved",
       "decision": "out_of_scope",
+      "id": "scope-src-idragon-dragon-profile-py-schedule-insert-10931dbb",
+      "path": "src/idragon/dragon/profile.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "This method only rejects a Python list-style size mutation with AttributeError. No production caller invokes it, and mutable-container behavior is explicitly outside scope; fixed-length schedule values remain covered through constructors and writers.",
+      "symbol": "Schedule.insert",
+      "upstream_symbol_hash": "sha256:10931dbb190c39de2c1265adeca755ba207c16d78c2b7da7c97f5de8d4da6373"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
       "id": "scope-src-idragon-dragon-profile-py-schedule-pop-8358340e",
       "path": "src/idragon/dragon/profile.py",
       "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
@@ -2325,6 +2424,17 @@
     {
       "approval": "approved",
       "decision": "out_of_scope",
+      "id": "scope-src-idragon-dragon-shape-py-surface-str-01e4950a",
+      "path": "src/idragon/dragon/shape.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "This representation prints polygon vertices, area and normal for human diagnostics. EnergyPlus surface geometry is serialized from the physical vertices and has separate authoring checks.",
+      "symbol": "Surface.__str__",
+      "upstream_symbol_hash": "sha256:01e4950a6502e3b9f24090eac17429b1a245978fefd6ef2ec765ce541cfad128"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
       "id": "scope-src-idragon-dragon-shape-py-vertex-eq-d11d670e",
       "path": "src/idragon/dragon/shape.py",
       "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
@@ -2354,6 +2464,17 @@
       "rationale": "The reviewed call sites use this result only for human summaries/errors (or do not call it at all); engineering tokens for this type are obtained through .value, explicit mapping, or a separately retained writer symbol. Console/display formatting is outside scope.",
       "symbol": "Vertex.__str__",
       "upstream_symbol_hash": "sha256:9779419576d9079a0e31f6b35890909599cb608d896bd5631bc7717b77a15e2d"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-idragon-imugi-py-idd-eq-5f45c589",
+      "path": "src/idragon/imugi.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The active whole-schema comparison ignores version when field definitions match, and distinguishes a changed field. Current authoring comparisons in Imugi use IddObject definitions for inserted IDF objects.",
+      "symbol": "IDD.__eq__",
+      "upstream_symbol_hash": "sha256:5f45c58933a0f1a2444df3b2df5ac48d1521265b0b73f5902e9f30644f2d955c"
     },
     {
       "approval": "approved",
@@ -2468,6 +2589,17 @@
     {
       "approval": "approved",
       "decision": "out_of_scope",
+      "id": "scope-src-idragon-imugi-py-idfobject-deepcopy-7f44238d",
+      "path": "src/idragon/imugi.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The 0.8.2 Python copy is detached and its values change independently. The Python object-copy protocol is excluded; resulting authored field values and IDF identity remain in scope.",
+      "symbol": "IdfObject.__deepcopy__",
+      "upstream_symbol_hash": "sha256:7f44238d88c569857ad983f96d99ec45f2e44711121899f6d49fd58cc7ae1311"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
       "id": "scope-src-idragon-imugi-py-idfobject-eq-1cbdc9a3",
       "path": "src/idragon/imugi.py",
       "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
@@ -2486,6 +2618,39 @@
       "rationale": "This exact declaration is a Python representation/copy protocol entry point. Only the Python protocol surface is excluded; when it produces IDF text, the same authoring meaning remains covered by the semantic IDF gate.",
       "symbol": "IdfObject.__repr__",
       "upstream_symbol_hash": "sha256:61d42a6b18ca0942f4a7180fdc4067b435c1830e085b3c82f02b4652da5ce07d"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-idragon-imugi-py-idfobjectlinkeddataframe-5fefc0a1",
+      "path": "src/idragon/imugi.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "Python constructs a pandas subclass with named Building columns and a live collection link. The compiled product excludes this pandas editing adapter.",
+      "symbol": "IdfObjectLinkedDataFrame",
+      "upstream_symbol_hash": "sha256:5fefc0a1b6f4e7a45f612e74790b52467dcd74cae2b82eabf0f969b09cf3f45d"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-idragon-imugi-py-idfobjectlinkeddataframe-enter-1acea885",
+      "path": "src/idragon/imugi.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The Python context manager returns the same pandas-linked frame; the document still has its original names during the edit. Entering this Python editing protocol is excluded.",
+      "symbol": "IdfObjectLinkedDataFrame.__enter__",
+      "upstream_symbol_hash": "sha256:1acea8858615b1b87101f96efaad5488c01bf4d73f56680adb684de75d47b30a"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-idragon-imugi-py-idfobjectlinkeddataframe-exit-614722d1",
+      "path": "src/idragon/imugi.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "On the pinned context exit the two Building names become NONE after changing the first cell. This pandas-linked mutation belongs to the existing editing-adapter exclusion. The native file and authored model remain subject to independent engineering checks.",
+      "symbol": "IdfObjectLinkedDataFrame.__exit__",
+      "upstream_symbol_hash": "sha256:614722d10c842dca6eaa4c167e8b5396ea7ce61d724368606fa6659f30ff85b1"
     },
     {
       "approval": "approved",
@@ -2563,14 +2728,58 @@
       "rationale": "This exact declaration is a Python representation/copy protocol entry point. Only the Python protocol surface is excluded; when it produces IDF text, the same authoring meaning remains covered by the semantic IDF gate.",
       "symbol": "IdfObjectList.__repr__",
       "upstream_symbol_hash": "sha256:7ea313e286a02d2b5d91dbad013147073955ae7a8d62af949c54743dcf862a70"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-idragon-imugi-py-idfobjectlist-as-dataframe-f575f9bb",
+      "path": "src/idragon/imugi.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The active method returns an IdfObjectLinkedDataFrame connected to the Python collection. Compiled authoring and IDF field semantics are independently in scope.",
+      "symbol": "IdfObjectList.as_dataframe",
+      "upstream_symbol_hash": "sha256:f575f9bb5a6c3c2627fb4aaa02f647a856dff5d1f015c98ffe33e51d78cef87d"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-idragon-imugi-py-idfobjectlist-clear-1e39b04f",
+      "path": "src/idragon/imugi.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "Clearing the current Python collection replaces the document view while old references retain two rows. Mutable-container reference-identity behavior is explicitly outside the compiled product contract.",
+      "symbol": "IdfObjectList.clear",
+      "upstream_symbol_hash": "sha256:1e39b04fd53393206dcf3de4abafb22913144913e6c35ff99bfd616331a033a8"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-idragon-imugi-py-idfobjectlist-pop-fdc89b9b",
+      "path": "src/idragon/imugi.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "Selecting Annex by name returns a detached Python object. Python indexed pop syntax is excluded; typed IDF removal and resulting data can be checked through the document.",
+      "symbol": "IdfObjectList.pop",
+      "upstream_symbol_hash": "sha256:fdc89b9bf56b0c2ef39ea7fb00ad3ac2bbf04072ba19c69b3075a14fed144ad3"
+    },
+    {
+      "approval": "approved",
+      "decision": "out_of_scope",
+      "id": "scope-src-idragon-imugi-py-idfobjectlist-to-dataframe-f1420cc0",
+      "path": "src/idragon/imugi.py",
+      "policy_reference": "docs/development/compatibility-policy.md#declared-product-compatibility-scope",
+      "product_contract": "compiled_rhino_grasshopper_product",
+      "rationale": "The current method projects two Building names into a pandas DataFrame. This tabular editing adapter belongs to the documented pandas exclusion.",
+      "symbol": "IdfObjectList.to_dataframe",
+      "upstream_symbol_hash": "sha256:f1420cc06dff91c04c5e822aceb6ca12c7ae028ac77bb94f406b86af866cdb3d"
     }
   ],
   "inventory_sha256": "sha256:fe2d1299447b65fa50c5d3816459be5345171e363966baf53697a7196df6a26c",
   "schema": "dragons.upstream-scope-decisions.v1",
   "summary": {
-    "approved_count": 233,
-    "decision_count": 233,
-    "out_of_scope_count": 233
+    "approved_count": 252,
+    "decision_count": 252,
+    "out_of_scope_count": 252
   },
   "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b"
 }

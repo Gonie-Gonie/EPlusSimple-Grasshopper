@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Dragons.UpstreamTracker;
 
 namespace Dragons.SimpleDragon.Tests;
 
@@ -173,6 +174,7 @@ public sealed class DatabaseParityOracleTests
             Assert.Equal(expected.EpwFileName, actual.EpwFileName);
         }
 
+        var climateRows = new List<string[]>(oracle.QueryCount);
         foreach (WeatherQuery query in oracle.Queries)
         {
             WeatherSelection actual = database.FindByAddress(
@@ -186,7 +188,11 @@ public sealed class DatabaseParityOracleTests
             Assert.Equal(query.CurrentClimateRegion, actual.CurrentClimateRegion);
             Assert.Equal(query.WeatherLocation, actual.WeatherLocation);
             Assert.Equal(query.EpwFileName, actual.EpwFileName);
+            climateRows.Add(new[] {query.AdministrativeArea, query.Vintage, actual.ClimateRegion, actual.CurrentClimateRegion});
         }
+        string method = typeof(DatabaseParityOracleTests).FullName + "." + nameof(WeatherDatabaseMatchesEveryPinnedRowAndClimateBoundary);
+        TrustedEvidenceRecorder.Record("epsimple-address-weather-table", method, "not_applicable", database.Items);
+        TrustedEvidenceRecorder.Record("epsimple-climate-table", method, "not_applicable", climateRows);
     }
 
     private static void AssertClimateBoundaryCoverage(WeatherQueryOracle oracle)

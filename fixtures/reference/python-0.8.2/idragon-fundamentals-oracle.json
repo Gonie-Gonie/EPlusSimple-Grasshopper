@@ -1,0 +1,568 @@
+{
+  "schema": "dragons.python-reference.idragon-fundamentals.v1",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "symbols": {
+    "src/idragon/common.py": {
+      "Setting": "sha256:6e21a2020f51e224497609cab212d06906e185320247c6604a763f2498b8a965",
+      "Setting.DEFAULT_EP_VERSION": "sha256:c60405f4ab3f73765001e5bae342e1d4937408d706efc86c79de11b19ce1df4c",
+      "Setting.DEFAULT_YEAR": "sha256:06415c37d66501858c44650d009662b50212cac62baf713ca9e75276e737eb14",
+      "Version": "sha256:1c497416f9054aec72cc23eb32f3740e6001e70183471e0453128ec74d7770c8",
+      "Version.__format__": "sha256:e1ca510a38e3cac7d3c2286cba5ac3836a929c7bbdc92e816bd1d97496e02572",
+      "Version.__init__": "sha256:39fa54de5c88b989096c316b2c97500577b5ad04a03e6a773c269571c8592a4d",
+      "Version.__iter__": "sha256:6d3a4baddd16fa313692dee29016da7b507b724a99f3e96f90b3def0b20c84e0",
+      "Version.ep_dirname": "sha256:4b01fd15706bc10675d11074bffb225f0ff0cf52d42c9367e9f815e420c43f38",
+      "Version.iddname": "sha256:301962d07769cf3507845491ca3b32e1c9a12fb429a1bf54272ffd0639669a99",
+      "Version.major": "sha256:eb78e2b16110644dbb1186f0957d03be39f3b277422c81019a9da6b15d4e8723",
+      "Version.minor": "sha256:2574c06325619eff67f689a237849ff548f990cc4f121556aa1b8a563d9828c0",
+      "Version.patch": "sha256:e799dbd50398b1bce90539df69a7c61165ec72ea1933bba3cf17bbdea580b8de",
+      "Version.to_version_anyway": "sha256:fe65bfbdb62cd9b6390dbc9e6f3faac7a91db42c2abc15e8787a09bca7cadff0"
+    },
+    "src/idragon/constants.py": {
+      "Directory": "sha256:5b876ad7fd9b11f66cc01ecb6c43d4e143b6f0258ba070c02551d968dd68aaf6",
+      "Directory.ENERGYPLUS_DIR": "sha256:7e01ceac3f311fa9fbf2fde2b25cc1c7cd16c3b3f16a3dae9f55531d25ecef5d",
+      "Directory.IDD_DIR": "sha256:1f0c2815e4e0732316c71edc653a9a35e5081466805dfbf900c10971f1d171d5",
+      "Directory.PROFILE_DIR": "sha256:f65d5eaefa2bc1cbb6f0c9b5904624194a1551f48e7966c7973d35526bad4fa6",
+      "PackageInfo": "sha256:aaf5b98d4a7dc29f83b698f1fb2881b7bb258885bd2aaf17a53b6da902d1eda1",
+      "PackageInfo.NAME": "sha256:3942a963fcf59af7b1a181bea940b7a883dec4f7059b042451842334e47768cd",
+      "PackageInfo.REQUIRED_PYTHON": "sha256:cf74d0eb707a3668aa515bdd31d767109337841bcf28f03b96c6e9264d9407a4",
+      "SpecialTag": "sha256:03bc49447fde9ffd5296490ffc6b4cf15d5573e021866c06e1280e27c30d164d",
+      "THERMAL": "sha256:c55d90e3a5f7120226dc556d856b18c8070aac02531b2632e56ee15f8d8dcdcd",
+      "THERMAL.PEOPLE_ACTIVITY_LEVEL": "sha256:5a39d884ca1bdfa92fe0568bc4b11f8164ed3b50ed783378becec0c18147d946",
+      "Unit": "sha256:82eeceb9e427512d5ed45c6139c5fb92859289547ded26e7e410b3be3f591b70",
+      "Unit.L2M3": "sha256:91d7c58294dae00c815dbf158fb57990500db567405a7b2c31350eef60ea7102",
+      "Unit.MM2M": "sha256:4f90e5dec4746b485bf2d2b35f73b00ca8b742d8ca1babed858dc04fddc01e69",
+      "Unit.NONE2PRC": "sha256:743aa08ade92de4311700e7e29b0bcfd084735a36520906bec9e74acd373c31a",
+      "Unit.PRC2NONE": "sha256:48e9d7619e573e8c55d44bbd640558260c077144a4b24fe384a91b7c433e6306",
+      "Unit.W2KW": "sha256:f00a14847f11df61238d82b56c9a31ecc8453877c7bda1eb12fbe13573f0f3eb"
+    },
+    "src/idragon/dragon/model.py": {
+      "EnergyModel.create_default_idf": "sha256:3907ce525ef46fd7e979bb73a362fb651d14d447abd55fa0a5cc133a6d256bcc",
+      "Terrain": "sha256:c6163ac59051a6638838c9f9b2953585bf6825942dfa79b46af3be27279e5799",
+      "Terrain.CITY": "sha256:86bbbeccfdcac8147f1ea09090065c8567a1a910715d4679b1059b02a27839bc",
+      "Terrain.COUNTRY": "sha256:b5cce6c9c3dbcbe551d86663ed5d7b4615451b5b9841f0fd6c8ddc6c6a5b5eae",
+      "Terrain.OCEAN": "sha256:4fb458afdad96d03018c848e08a853065cf2ff1f71d110175a13e18481c6b20a",
+      "Terrain.SUBURBS": "sha256:3de90284fe1a6b5e8b582cd04c07cd01da2a3fc6d097bce30b2c3d23144167e6",
+      "Terrain.URBAN": "sha256:a4c4bc7a7a67f1165956614348dde48e687d79001443487b879f5abf1cbf5a62"
+    }
+  },
+  "versions": [
+    {
+      "input": "V26-2-0",
+      "components": [
+        26,
+        2,
+        0
+      ],
+      "properties": [
+        26,
+        2,
+        0
+      ],
+      "formats": {
+        "-": "26-2-0",
+        ".": "26.2.0",
+        "": "2620",
+        "::": "26::2::0"
+      },
+      "iddname": "V26-2-0-Energy+.idd",
+      "ep_dirname": "EnergyPlusV26-2-0",
+      "coercion": [
+        26,
+        2,
+        0
+      ],
+      "same_version": true
+    },
+    {
+      "input": "26.2",
+      "components": [
+        26,
+        2,
+        0
+      ],
+      "properties": [
+        26,
+        2,
+        0
+      ],
+      "formats": {
+        "-": "26-2-0",
+        ".": "26.2.0",
+        "": "2620",
+        "::": "26::2::0"
+      },
+      "iddname": "V26-2-0-Energy+.idd",
+      "ep_dirname": "EnergyPlusV26-2-0",
+      "coercion": [
+        26,
+        2,
+        0
+      ],
+      "same_version": true
+    },
+    {
+      "input": "V9.06.0",
+      "components": [
+        9,
+        6,
+        0
+      ],
+      "properties": [
+        9,
+        6,
+        0
+      ],
+      "formats": {
+        "-": "9-6-0",
+        ".": "9.6.0",
+        "": "960",
+        "::": "9::6::0"
+      },
+      "iddname": "V9-6-0-Energy+.idd",
+      "ep_dirname": "EnergyPlusV9-6-0",
+      "coercion": [
+        9,
+        6,
+        0
+      ],
+      "same_version": true
+    },
+    {
+      "input": "٢٦_٢",
+      "components": [
+        26,
+        2,
+        0
+      ],
+      "properties": [
+        26,
+        2,
+        0
+      ],
+      "formats": {
+        "-": "26-2-0",
+        ".": "26.2.0",
+        "": "2620",
+        "::": "26::2::0"
+      },
+      "iddname": "V26-2-0-Energy+.idd",
+      "ep_dirname": "EnergyPlusV26-2-0",
+      "coercion": [
+        26,
+        2,
+        0
+      ],
+      "same_version": true
+    },
+    {
+      "input": "pre007x11b000",
+      "components": [
+        7,
+        11,
+        0
+      ],
+      "properties": [
+        7,
+        11,
+        0
+      ],
+      "formats": {
+        "-": "7-11-0",
+        ".": "7.11.0",
+        "": "7110",
+        "::": "7::11::0"
+      },
+      "iddname": "V7-11-0-Energy+.idd",
+      "ep_dirname": "EnergyPlusV7-11-0",
+      "coercion": [
+        7,
+        11,
+        0
+      ],
+      "same_version": true
+    },
+    {
+      "input": "2026",
+      "error": "ValueError"
+    },
+    {
+      "input": "1.2.3.4",
+      "error": "ValueError"
+    }
+  ],
+  "negative_components": [
+    -1,
+    2,
+    0
+  ],
+  "wide_components": [
+    2147483648,
+    2,
+    0
+  ],
+  "defaults": {
+    "version": [
+      26,
+      2,
+      0
+    ],
+    "year": 2026
+  },
+  "coefficients": {
+    "Unit.MM2M": {
+      "name": "MM2M",
+      "value": 0.001,
+      "type": "float",
+      "scaled": 0.0125
+    },
+    "Unit.NONE2PRC": {
+      "name": "NONE2PRC",
+      "value": 100.0,
+      "type": "float",
+      "scaled": 1250.0
+    },
+    "Unit.PRC2NONE": {
+      "name": "PRC2NONE",
+      "value": 0.01,
+      "type": "float",
+      "scaled": 0.125
+    },
+    "Unit.W2KW": {
+      "name": "MM2M",
+      "value": 0.001,
+      "type": "float",
+      "scaled": 0.0125
+    },
+    "Unit.L2M3": {
+      "name": "MM2M",
+      "value": 0.001,
+      "type": "float",
+      "scaled": 0.0125
+    },
+    "THERMAL.PEOPLE_ACTIVITY_LEVEL": {
+      "name": "PEOPLE_ACTIVITY_LEVEL",
+      "value": 107.0,
+      "type": "float",
+      "scaled": 1337.5
+    }
+  },
+  "unit_iteration": [
+    "MM2M",
+    "NONE2PRC",
+    "PRC2NONE"
+  ],
+  "directories": {
+    "ENERGYPLUS_DIR": "runtime",
+    "IDD_DIR": "src/idragon/_data/idd",
+    "PROFILE_DIR": "src/idragon/_data/profile"
+  },
+  "package": {
+    "name": "invisible-dragon",
+    "version": [
+      0,
+      8,
+      2
+    ],
+    "required_python": [
+      3,
+      12
+    ]
+  },
+  "special_tags": [],
+  "terrain": [
+    {
+      "name": "COUNTRY",
+      "value": "Country",
+      "stored": "Country",
+      "rendered": "Terrain.COUNTRY"
+    },
+    {
+      "name": "SUBURBS",
+      "value": "Suburbs",
+      "stored": "Suburbs",
+      "rendered": "Terrain.SUBURBS"
+    },
+    {
+      "name": "CITY",
+      "value": "City",
+      "stored": "City",
+      "rendered": "Terrain.CITY"
+    },
+    {
+      "name": "OCEAN",
+      "value": "Ocean",
+      "stored": "Ocean",
+      "rendered": "Terrain.OCEAN"
+    },
+    {
+      "name": "URBAN",
+      "value": "Urban",
+      "stored": "Urban",
+      "rendered": "Terrain.URBAN"
+    }
+  ],
+  "default_rows": [
+    {
+      "type": "Version",
+      "fields": [
+        26.2
+      ]
+    },
+    {
+      "type": "SimulationControl",
+      "fields": [
+        "Yes",
+        "Yes",
+        "Yes",
+        "No",
+        "Yes",
+        "No"
+      ]
+    },
+    {
+      "type": "Timestep",
+      "fields": [
+        6
+      ]
+    },
+    {
+      "type": "SizingPeriod:WeatherFileDays",
+      "fields": [
+        "DesignWinter",
+        1,
+        1,
+        1,
+        31
+      ]
+    },
+    {
+      "type": "SizingPeriod:WeatherFileDays",
+      "fields": [
+        "DesignSummer",
+        8,
+        1,
+        8,
+        31
+      ]
+    },
+    {
+      "type": "RunPeriod",
+      "fields": [
+        "Year-Round",
+        1,
+        1,
+        2026,
+        12,
+        31,
+        2026
+      ]
+    },
+    {
+      "type": "ScheduleTypeLimits",
+      "fields": [
+        "ScheduleTypeLimits:Temperature",
+        -50,
+        200,
+        "Continuous",
+        "Temperature"
+      ]
+    },
+    {
+      "type": "ScheduleTypeLimits",
+      "fields": [
+        "ScheduleTypeLimits:Onoff",
+        0,
+        1,
+        "Discrete",
+        "Dimensionless"
+      ]
+    },
+    {
+      "type": "ScheduleTypeLimits",
+      "fields": [
+        "ScheduleTypeLimits:Fraction",
+        0,
+        1,
+        "Continuous",
+        "Dimensionless"
+      ]
+    },
+    {
+      "type": "ScheduleTypeLimits",
+      "fields": [
+        "ScheduleTypeLimits:Real",
+        null,
+        null,
+        "Continuous",
+        "Dimensionless"
+      ]
+    },
+    {
+      "type": "Schedule:Compact",
+      "fields": [
+        "ALLON",
+        null,
+        "Through: 12/31",
+        "For: AllDays",
+        "Until: 24:00",
+        1
+      ]
+    },
+    {
+      "type": "Schedule:Compact",
+      "fields": [
+        "ALLOFF",
+        null,
+        "Through: 12/31",
+        "For: AllDays",
+        "Until: 24:00",
+        0
+      ]
+    },
+    {
+      "type": "Schedule:Constant",
+      "fields": [
+        "$DEFAULT$PEOPLEACTIVITY",
+        "real",
+        107.0
+      ]
+    },
+    {
+      "type": "GlobalGeometryRules",
+      "fields": [
+        "UpperLeftCorner",
+        "Counterclockwise",
+        "Relative",
+        "Relative",
+        "Relative"
+      ]
+    },
+    {
+      "type": "Output:Table:SummaryReports",
+      "fields": [
+        "EndUseEnergyConsumptionElectricityMonthly",
+        "EndUseEnergyConsumptionNaturalGasMonthly",
+        "EndUseEnergyConsumptionDieselMonthly",
+        "EndUseEnergyConsumptionFuelOilMonthly",
+        "EndUseEnergyConsumptionCoalMonthly",
+        "EndUseEnergyConsumptionPropaneMonthly",
+        "EndUseEnergyConsumptionGasolineMonthly",
+        "EndUseEnergyConsumptionOtherFuelsMonthly"
+      ]
+    },
+    {
+      "type": "Output:Table:Monthly",
+      "fields": [
+        "ElectricityBalanceMonthly",
+        3,
+        "ElectricityProduced:Facility",
+        "SumOrAverage",
+        "ElectricitySurplusSold:Facility",
+        "SumOrAverage",
+        "ElectricityPurchased:Facility",
+        "SumOrAverage"
+      ]
+    },
+    {
+      "type": "Output:Table:Monthly",
+      "fields": [
+        "EPS_DISTRICT_MONTHLY",
+        3,
+        "DistrictHeatingWater:Plant",
+        "SumOrAverage",
+        "DistrictCooling:Plant",
+        "SumOrAverage"
+      ]
+    },
+    {
+      "type": "OutputControl:Table:Style",
+      "fields": [
+        "Comma",
+        "JtoKWH"
+      ]
+    }
+  ],
+  "published_case_hashes": {
+    "setting-default-ep-version.components": "sha256:4150a54be81aa11016d6a25c6c95358128299f442e3d464c40c82d9078dd25c4",
+    "setting-default-ep-version.formatted-identities": "sha256:f87bb832e38cfde01c616e5023933af806ca7ba35332f94bcd87da575e11307f",
+    "setting-default-ep-version.semantic-shape": "sha256:bb1564f2b856a98ddd1e05c311ee1fe7fde561cdd187cf5bd581fd6109898d0c",
+    "setting-default-year.calendar": "sha256:e649174d6aff488475ab258ba746071f903e7a63bb06703107f3032564d38a6b",
+    "setting-default-year.run-period": "sha256:678613d9372e4d186b61dd29034a4bb3b2c19c8be3f23f58bde2eb2d7746b823",
+    "setting-default-year.scalar": "sha256:4317db889f1b62987faeefd60ef7645a2ed01d1089d039b9e832d3f1e4361214",
+    "setting.baseline-values": "sha256:108cd3f42c236d39360e5726864f1889195efd3b38f2724418c94adbe1a05118",
+    "setting.default-version-roundtrip": "sha256:957af09edcf3a07561c393d99158d39f7bc379cd6c770bead2bb7fdb27a9ada9",
+    "setting.engineering-shape": "sha256:407c5fa669a383ce282af8b364420eafcd1b1c582ac01d27d3226bdac3c1c0db",
+    "version-class.descriptor": "sha256:9136b1f76fd7bab3e8b0bb82f46e451bbbe351f5a3db2b706a2a7f344c8e7a7c",
+    "version-class.identity-equality": "sha256:3234d8309829f24407ee9f4ea59faec493d8851e9a01c8e43a21a5400b4da89c",
+    "version-class.readonly-properties": "sha256:2a8009069d18ed7fc1e766ba0ac03a9d23e82ecb86ac92838e7fedfa456f7ee5",
+    "version-coerce.existing-identity": "sha256:738f2cdd9fd3a3d736295072e141597dcfa5e3957cdc98586f772b7c17c4ac7c",
+    "version-coerce.failure-surface": "sha256:432287a5f8801f084e31ab40346bfaa5c7c17d5b3b06fc8769cc309c58a76b2b",
+    "version-coerce.strings-and-sequences": "sha256:80d98407a2c63302a62b63d5235ca48e36dbe2f718f792f1e87022ed258e504f",
+    "version-ep-dirname.default": "sha256:8aac8a4dce41b4137b0fbf13803734b6373d0733106b6bb06f752e39ee410386",
+    "version-ep-dirname.legacy": "sha256:d30c47e6b82c4a906fa736dfa1a00e0c12f3f932f5ecea4c6aded94c05b8842b",
+    "version-ep-dirname.zero-and-large": "sha256:273911afe4d643880aad5213fc738e65cc735e7078a7fd6b218a107c2a85c043",
+    "version-format.default-direct": "sha256:146fc5ca86fe57be91c7c7a1308a78995045c37058d2ef7b2b8b652368109cc3",
+    "version-format.delimiters": "sha256:ebc26d3c376d1bcb00216d9dc4c719ec0fa1a609a92b554c2454ecda4078dc02",
+    "version-format.empty-spec": "sha256:ac21ec3a69b3515d2b63bf3c62dbdcb7305fe1104fd18f15fc59213f9b2db13f",
+    "version-iddname.default": "sha256:90094985f351a2303bdb07b1393c4cab4037939c6b70a9e97f2c5d1e10ce6ab3",
+    "version-iddname.legacy": "sha256:b0c11ed3e974215b4d949704caa7df6c09efeafcf2a0f87d09b0b363a8426d4a",
+    "version-iddname.zero-and-large": "sha256:393ba20af0e75c320f5b384cab91a3d14df77d8b1c974a665fdf2214abecea54",
+    "version-init.failure-surface": "sha256:41b514bb5ca2dcc4e83d3b325195cc081b08ef0d8f505af8e0432bd8c36205d2",
+    "version-init.integer-overloads": "sha256:da8136525962e0eeadf0bee6efcda23b8ca8ee5f43a35a12186c64908ba27392",
+    "version-init.string-tokenization": "sha256:448a392f5be430dcb99328bae1456cf73c9325a3f83812b269963ad2bcb8d73a",
+    "version-iter.conversions": "sha256:4371db3f16cb674069f83d3628d4f0151a8c36f152ee373645d3154bdd119750",
+    "version-iter.fresh-generators": "sha256:18d236a244c3cded5b36a6f1a06a7ebf005c208ece70654843380b02f664b26e",
+    "version-iter.ordered-exhaustion": "sha256:a734a0fcf3685f09c46e383bba7dc12efb77775a228a3a0a16e800f3fda39808",
+    "version-major.default-baseline": "sha256:4eac5be099070dde80b2d888cbc0264adc31230aa7ce48bc682c5084b62b04ec",
+    "version-major.explicit-three": "sha256:152cda58076fabf74117436ecee6554ad03e06be2d74ef1291190ed027b5e8f8",
+    "version-major.two-component-default": "sha256:11058c418ea02c2d1e1ad847c79769a180622dacb1e44e9ce94e52752adee60a",
+    "version-minor.default-baseline": "sha256:e2e55b638d7815ee2b05dac1ff0a6697a8d76babda59810b75a7937df2a31c60",
+    "version-minor.explicit-three": "sha256:b3e945901ce45f95ff4f2691429577309fc23103ade049b73add64fc8db7ad24",
+    "version-minor.two-component-default": "sha256:01343e00d03e202d20042360e77fea307b0e1505ee80a1cedbeed3b9fe8b83c3",
+    "version-patch.default-baseline": "sha256:7a9dbe7dd0f579d0c3b1a97b2cc49c76359940cd8f75e83794179c81f8dc4157",
+    "version-patch.explicit-three": "sha256:83c3196034ff648e41e9d0b114762a442629e47ab29ca1362fdd887baafedb84",
+    "version-patch.two-component-default": "sha256:50cbb011d85befa49215fd9d7e8da6f929b895a878e182c48dd3e7e8376eac1d",
+    "constants-engineering.thermal.class.construction": "sha256:ca4c381afce0b5284a0da5c3f0656f14c693d23cb7691ea94053496f9b189022",
+    "constants-engineering.thermal.class.member-topology": "sha256:1bf88103d43daf2057b5ac05241b9cc8756da17d4478772813ea5041e77d0840",
+    "constants-engineering.thermal.class.type-topology": "sha256:f10bd5a6b0af92743dceaf37b496eec62e0cb598a88ddebccb56ea43d62f407f",
+    "constants-engineering.thermal.people-activity-level.idf-default": "sha256:cf32272e673cc67ad5913cb8ced00b666cc516145ad415d18edfec3da2ffb959",
+    "constants-engineering.thermal.people-activity-level.numeric-semantics": "sha256:75ebbab4b996cf1f89f1c6d9352b40277400893f6f77df404b3f66425f937cca",
+    "constants-engineering.thermal.people-activity-level.value": "sha256:0ac083855ce5ecf6d51e93305071e2b9c9f6a7d2a01ec38311763b40c02e098d",
+    "constants-engineering.unit.class.alias-topology": "sha256:a150d6eec33f9ca63f078630870e7bd7e105b9bf131368dd75f1ddc10ef470fd",
+    "constants-engineering.unit.class.member-order": "sha256:a7b074d052e93b4c0335dc4a8f7829178735e99aa5380492a59849326806d6b4",
+    "constants-engineering.unit.class.type-topology": "sha256:168e4b49d46b04b6be343628733fee5c4735a6d84b2874be03f019ae32d44c53",
+    "constants-engineering.unit.l2m3.engineering-probe": "sha256:2c2d746e5775d3b46750bcb2df0649ddf7b2f5badeaff02d07c0cb936cbff8f7",
+    "constants-engineering.unit.l2m3.numeric-semantics": "sha256:9d73e2a6f173199da0b47e59a1785b2cbf7dc8529c1679dbd0c6c7a1cf45908b",
+    "constants-engineering.unit.l2m3.value": "sha256:5c5ff0a8357c1410c74acfde139a5783874860eb56da2471eea87e2b85cb8cd4",
+    "constants-engineering.unit.mm2m.engineering-probe": "sha256:e9c3a67261f2143557d2ed7d7a464936018a86def1a80e950e10a573a1f7e9ce",
+    "constants-engineering.unit.mm2m.numeric-semantics": "sha256:a5f08e68c782a71381f4f9bf01dc5c8ebbef1bbbc4f85e06e62117d449f86fb3",
+    "constants-engineering.unit.mm2m.value": "sha256:c739bf184850e1ae7c691944679a6e5ba4e23ed6ee6d78d009f22cee48a10293",
+    "constants-engineering.unit.none2prc.engineering-probe": "sha256:fdffaecb0c6a3be872dfc1297bca8e589e3a02a896bf9868254a8d318042e6d7",
+    "constants-engineering.unit.none2prc.numeric-semantics": "sha256:3a4aaef75eefad41f5ae8a7b49426f1049967f1830f0ac6bfa8201c2b746177b",
+    "constants-engineering.unit.none2prc.value": "sha256:7f7eab7309557b36bf8f2f5e5d3db1bf5b5bd795a566df10d2ebf1ae80373841",
+    "constants-engineering.unit.prc2none.engineering-probe": "sha256:ba9735a7d5c5571abf022aa51b76a7bc0670b4f864e4ad92053ee4f92731ee6d",
+    "constants-engineering.unit.prc2none.numeric-semantics": "sha256:11ef048377fb64ff6d70d927c144a5d75190205fff2cf9516f81aee5805ae135",
+    "constants-engineering.unit.prc2none.value": "sha256:22e650eab7d3036b1c2e0f79a4cd36c2372db974517e38b6f9ef06848a65baab",
+    "constants-engineering.unit.w2kw.engineering-probe": "sha256:f2284f8e1c8632a52446f4fe2254125e9af14a8ed2e0c1e4cee9012f9b020520",
+    "constants-engineering.unit.w2kw.numeric-semantics": "sha256:72cbe25ab4b44e0a030c5dcc6e0d9acae8140fe5ecb256d1b8f7108fcd57c59d",
+    "constants-engineering.unit.w2kw.value": "sha256:ea6eaf51a3a5f8b3a735187e17305a51fc48b8fa8e7f02f780163f1abae27017",
+    "dragon-model-terrain.enum.construction": "sha256:6dcbe9fcfe430d35693cae86ee6f7351544da247f12b6128d042960e97054aa6",
+    "dragon-model-terrain.enum.member-topology": "sha256:a7a3f917f772e96e9e191b8e67695a3ccaa6372d4c1175ab7996498f718b683d",
+    "dragon-model-terrain.enum.text-projection": "sha256:d573517a605ccdb65fa1d06dcf528acbdaba8d0dc2658fd2f7fe06300bcd139a",
+    "dragon-model-terrain.member.city.engineering-token": "sha256:a21304a3fcc3dbec2efdd25b43005efe26765248a252a231bd41bedbe5a6e470",
+    "dragon-model-terrain.member.city.roundtrip": "sha256:78d865d55e6f966a331b8668adf657f3d645913a96df138585acd4e8b21a39d2",
+    "dragon-model-terrain.member.city.value": "sha256:fbb244dac287aa6d762164c7449e80781aee7ba59fcf2b7502c4ff7f9277b4db",
+    "dragon-model-terrain.member.country.engineering-token": "sha256:c3e9b6dd99fdfb049e3d6e7f24f9572b446a18c287590d7ee18ebe62157dc1b1",
+    "dragon-model-terrain.member.country.roundtrip": "sha256:77ba65984683f6bbc48bf8b35aa2a6cfb69f1affd727e971afec11d692015ae0",
+    "dragon-model-terrain.member.country.value": "sha256:5a8c101196d3f6365e59493c9049408513a442bcca3f22e72356155c02d02f2c",
+    "dragon-model-terrain.member.ocean.engineering-token": "sha256:36027234ff08b277a765333e2bec6c32c8b856674435b19cdf69b54b8b0639c9",
+    "dragon-model-terrain.member.ocean.roundtrip": "sha256:c6ad3ecce4c5c21e4057f3697de5eec8b9d4fdf970a91ff2300f5d0389592f36",
+    "dragon-model-terrain.member.ocean.value": "sha256:1488af571428473918d24d05d64966c71446c2adab9ca0ae908d778895a89d64",
+    "dragon-model-terrain.member.suburbs.engineering-token": "sha256:2b245074d120cc8c0f4c74194f6c25b2042eb45e14762f83b3a982df7198a83d",
+    "dragon-model-terrain.member.suburbs.roundtrip": "sha256:849f648eda7a2ed892bbf424346d0943d94180194934ab9b1c28b38936865e70",
+    "dragon-model-terrain.member.suburbs.value": "sha256:bd5b59b8885e3c07f238d1a6743088945ef9e1aaa654bc853500093ed0f13c78",
+    "dragon-model-terrain.member.urban.engineering-token": "sha256:90032479121e944186a1d7185131ac37d832f984dadd86e5f0aeeda367d42d83",
+    "dragon-model-terrain.member.urban.roundtrip": "sha256:f58e3018c7ebed8090b67ab0541c79dce0053ef38fa0bc7c8abf5c0e53ba16f4",
+    "dragon-model-terrain.member.urban.value": "sha256:335e6db969ffc12417526ca31da7842f308af326af70deeb4ebe9496c888c076"
+  }
+}

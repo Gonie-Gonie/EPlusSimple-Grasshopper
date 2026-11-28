@@ -1,0 +1,461 @@
+{
+  "schema": "dragons.python-reference.imugi-objects.v1",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "source_sha256": "sha256:51ae9a0d72d942ab59c8330411ba567da79f6429a791dbfddc6241109aac6044",
+  "symbols": {
+    "IDF": "sha256:3b57fb0ae1ece36517350784c4c56c534df083858c4a0d4010df4b3e253ccc16",
+    "IDF.__init__": "sha256:c700a17970f0f3bb8a72a13fe0870918420f26972050f67af794564c48ce5202",
+    "IDF.__str__": "sha256:962d66d19e385a72b51806d8d60533521234f0d4036a2d2bf8d77f951fb52071",
+    "IDF.check_validity": "sha256:0d2a4fc88a16ed213a4c7b8ee73fd864c6b2113f8894d97c1248e2aa77ab9f6c",
+    "IDF.default_filename": "sha256:ff88765dd7e9e8cefab195959a9556c51ccfab563cb91c02584b05d6c8601f27",
+    "IDF.idd": "sha256:2df95cae787c062c618a6c1e8ea4b313a986a0d09460818ec186eab4a35d4c5c",
+    "IDF.run": "sha256:7eabf8a58d7336cafc8bf3bb697a921633640d99df9d8aeae26212f9cd1e0c5a",
+    "IDF.version": "sha256:648c3654122ab1f1e2bb8a23bcf79105c8067f09b687259cdec9bf9319f06dcc",
+    "IDF.write": "sha256:48821092927e48be387c65acdf682d3d488b421abfbccca60c74287c1097028e",
+    "IdfObject": "sha256:923e8b98b7404f2913c39c209e69107afef566f97e4fea01b63317999f146460",
+    "IdfObject.__getitem__": "sha256:1d95c9caa0fe30516384250da39a2287bde86a556871f48c139177bc111ffd4f",
+    "IdfObject.__init__": "sha256:83dc984234eab7a24d12fc9dd8b0f73b3d96634211da63b91fec6210c31c44ef",
+    "IdfObject.__setitem__": "sha256:9e35e079929afd51bffbd32897beb200c7d52269e26eca169b1d04d57d84d1fe",
+    "IdfObject.__str__": "sha256:c106cbb369f7a75933c3074e0b7a5a19fe2fafff321ca6c75ae9e57b9f971718",
+    "IdfObject.check_field_validity": "sha256:353ce8c8212ff9b5ccb19e8faaa4295ff902e3e31d44e30bb8d779f4a10ce008",
+    "IdfObject.check_validity": "sha256:1df929f199087462fbc42dca6de3d680556c53ff71d34d67f4a00f7168ba56f1",
+    "IdfObject.choices": "sha256:b43dc127fcf387611a53565cb901ce20394b95b5bc691df6c038f07cf3b65d1d",
+    "IdfObject.ensure_validity": "sha256:776f5dda560d26eac176ab6659d00b43d969bbf5d19a15ffc33b31d7df07c8ce",
+    "IdfObject.grandparent": "sha256:2a48d91b401044a56b95b63655c48162c770f6a9bd01b5cbfef3db2f75ed7223",
+    "IdfObject.has_parent": "sha256:ef080548568039a631fbf6748fa9eb0eddae83d945f2930ad2d8ab706f8d8897",
+    "IdfObject.idd": "sha256:c86632ef98a7d8d50a5d3b541a48c04413f14a7a7d31022919dfaf0acaba50d7",
+    "IdfObject.parent": "sha256:42cae948f6b910a8aa6eccaa4bff7915c3eb625371bb9468a522d0fdd8d6f24f",
+    "IdfObject.rename": "sha256:a00419ab1bef9b421414b0d631602075a52958819b10b2d8499da41364d0ce16",
+    "IdfObjectList": "sha256:da5dd51b290e6b9f52eaa3b1d526b591512a0c5d41372b4354c1287fb1a57e33",
+    "IdfObjectList.__getitem__": "sha256:77a083d68af0a906fccb645820ce6e41cc6acf84958fb022b73f8c18175a1545",
+    "IdfObjectList.__init__": "sha256:0ba8255aca2e1ed7825e6456ee2027d1cd2e56f630a66ba3743f349ce1e36e36",
+    "IdfObjectList.__setitem__": "sha256:c359709ede5a363cc0c1bcb06198714888e6e39346d33cbbca7887416d33883b",
+    "IdfObjectList.__str__": "sha256:f43cff6d764e37b0f92cba9991c6c250f2780f1170fd021acb23235fd73679d1",
+    "IdfObjectList.check_validity": "sha256:1da2f24305cb8c190a7fe5e9d554ba2007310db6f51a35ebdf517ce95a19796e",
+    "IdfObjectList.ensure_validity": "sha256:7c164fd72e797db5dc15cf66c309c52584184157dfd8af15d0fdefad5e7cdd08",
+    "IdfObjectList.fieldnames": "sha256:61fda4e421328534378d69da459edf84223c61fbd9308a943a27b5606d297134",
+    "IdfObjectList.get_fields": "sha256:10365edcd1414b192880de0df98aefc9a645ee8aa9450e1aee7aba480ce25165",
+    "IdfObjectList.has_name": "sha256:11099959227efbbabdd38815778051908e21aa198a626d08e80c27c6bd3e0e8b",
+    "IdfObjectList.has_parent": "sha256:ef080548568039a631fbf6748fa9eb0eddae83d945f2930ad2d8ab706f8d8897",
+    "IdfObjectList.idd": "sha256:c86632ef98a7d8d50a5d3b541a48c04413f14a7a7d31022919dfaf0acaba50d7",
+    "IdfObjectList.insert": "sha256:84956742b06d64ed5de1b1cd4d61cd7aabd6f177bf35fc6801e821c845311d0c",
+    "IdfObjectList.is_containor": "sha256:fc71ddc4bbfdf0f3fa5766a5afafb8207229fb3791332251d24edc3044460d9c",
+    "IdfObjectList.names": "sha256:41302cfede9ceff50f51e8075a0ecbe32f3bec5ae9bfaa105eb7fc2765f8b4ff",
+    "IdfObjectList.parent": "sha256:f2aee26ad07b6cf1e6859c6234cad2be89520ef13a2135c6d99cb00ce50f5f1d",
+    "IdfObjectList.set_fields": "sha256:bca2bc7c8dc46628faf1a98e345a63f85e8002148e51ee5e9e5ba869d4f4fc78",
+    "IdfObjectList.set_wwr": "sha256:0544091527e65a91af5b260fc692dec59371d5ad7fcde2cb33869123fa01ecd2"
+  },
+  "document": {
+    "input": "Version,26.2;\nZone,Main,30;\nZone,Annex,60;\n",
+    "default_version": [
+      26,
+      2,
+      0
+    ],
+    "empty_count": 0,
+    "schema_version": [
+      26,
+      2,
+      0
+    ],
+    "names_and_angles": [
+      [
+        "Main",
+        30.0
+      ],
+      [
+        "Annex",
+        60.0
+      ]
+    ],
+    "roundtrip": [
+      [
+        "Main",
+        30.0
+      ],
+      [
+        "Annex",
+        60.0
+      ]
+    ],
+    "rendered_body": "!- All objects in class: Version\n\nVersion,\n  26.2;                          !- Version Identifier\n\n!- All objects in class: Zone\n\nZone,\n  Main,                          !- Name\n  30.0;                          !- Direction of Relative North\n\n\nZone,\n  Annex,                         !- Name\n  60.0;                          !- Direction of Relative North\n\n",
+    "written_has_runtime_header": true,
+    "automatic_filenames_distinct": true,
+    "missing_runtime": {
+      "type": "FileNotFoundError",
+      "file": "ExpandObjects.exe"
+    }
+  },
+  "attached": {
+    "named": "Second",
+    "names": [
+      "Zero",
+      "Second"
+    ],
+    "fields": [
+      "Name",
+      "Mode",
+      "Size"
+    ],
+    "has_parent": true,
+    "is_owner": true,
+    "has_document": false,
+    "schema_identity": true
+  },
+  "grouped": {
+    "before": [
+      "Off",
+      "On"
+    ],
+    "after": [
+      "On",
+      "On"
+    ],
+    "first_fields": [
+      "Zero",
+      "On",
+      0.0
+    ],
+    "rendered": "!- All objects in class: Oracle:Object\n\nOracle:Object,\n  Zero,                          !- Name\n  On,                            !- Mode\n  0.0;                           !- Size\n\nOracle:Object,\n  Second,                        !- Name\n  On,                            !- Mode\n  2.0;                           !- Size\n",
+    "valid_return": null,
+    "wwr": {
+      "result": null,
+      "names_preserved": true,
+      "fields_after": [
+        "Zero",
+        "On",
+        0.0
+      ]
+    }
+  },
+  "scenarios": {
+    "imugi-idf-object-core.idf-construction-and-properties": {
+      "symbols": [
+        "IDF",
+        "IDF.__init__",
+        "IDF.default_filename",
+        "IDF.idd",
+        "IDF.version"
+      ],
+      "python": {
+        "class_shape": {
+          "abstract": false,
+          "abstract_methods": [],
+          "bases": [
+            "StaticIndexedDict"
+          ],
+          "mro": [
+            "IDF",
+            "StaticIndexedDict",
+            "UserDict",
+            "MutableMapping",
+            "Mapping",
+            "Collection",
+            "Sized",
+            "Iterable",
+            "Container",
+            "object"
+          ],
+          "signature": "(version: 'Version | str | tuple' = (26, 2, 0), *, ensure_validity: 'bool' = True, create_required: 'bool' = True) -> 'None'"
+        },
+        "constructor_signature": "(self, version: 'Version | str | tuple' = (26, 2, 0), *, ensure_validity: 'bool' = True, create_required: 'bool' = True) -> 'None'",
+        "default_filename_samples_differ": true,
+        "idd_type": "IDD",
+        "key_count": 848,
+        "required_objects_created": 0,
+        "version": "EnergyPlus Version V24-2-0"
+      }
+    },
+    "imugi-idf-object-core.idf-text-append-and-validity": {
+      "symbols": [
+        "IDF.__str__",
+        "IDF.append",
+        "IDF.check_validity"
+      ],
+      "python": {
+        "append_duplicate_ignored": false,
+        "check_validity_without_required": {
+          "args": [
+            "There is no required object 'Building'"
+          ],
+          "message": "There is no required object 'Building'",
+          "outcome": "raised",
+          "type": "ValueError"
+        },
+        "object_count": 2,
+        "render_sha256": "sha256:7b57fb28c165e10cd3dbe8eb7a188958a5af55ae722ba28fcd70a9e2daf50d24",
+        "render_stable": false,
+        "version_fields": [
+          {
+            "kind": "str",
+            "value": "24.2"
+          }
+        ]
+      }
+    },
+    "imugi-idf-object-core.idf-read-and-write": {
+      "symbols": [
+        "IDF.read_idf",
+        "IDF.write"
+      ],
+      "python": {
+        "parsed_count": 2,
+        "parsed_types": [
+          "Version",
+          "GlobalGeometryRules"
+        ],
+        "read_signature": "(filepath: 'str', *, ensure_validity: 'bool' = True, verbose: 'bool' = False, encoding: 'str' = 'cp949') -> 'IDF'",
+        "write_body_sha256": "sha256:0996f5d69e3677fe77881d90f04e20f1da236467ec05f62f2de9264577103822",
+        "write_header_contains_runtime_metadata": true,
+        "write_signature": "(self, filepath: 'str | None' = None) -> 'None'"
+      }
+    },
+    "imugi-idf-object-core.idf-run-signature": {
+      "symbols": [
+        "IDF.run"
+      ],
+      "python": {
+        "run_signature": "(self, weather: 'str', *, ep_dir: 'str' = None, verbose: 'bool' = True) -> 'EnergyPlusResult'",
+        "run_executed": false,
+        "active_energyplus_process_claim": false,
+        "native_route": "Dragons.EnergyPlus.Runtime.EnergyPlusRunner.RunAsync"
+      }
+    },
+    "imugi-idf-object-core.idf-object-construction-indexing-and-text": {
+      "symbols": [
+        "IdfObject",
+        "IdfObject.__getitem__",
+        "IdfObject.__init__",
+        "IdfObject.__setitem__",
+        "IdfObject.__str__"
+      ],
+      "python": {
+        "class_shape": {
+          "abstract": false,
+          "abstract_methods": [],
+          "bases": [
+            "StaticIndexedDict"
+          ],
+          "mro": [
+            "IdfObject",
+            "StaticIndexedDict",
+            "UserDict",
+            "MutableMapping",
+            "Mapping",
+            "Collection",
+            "Sized",
+            "Iterable",
+            "Container",
+            "object"
+          ],
+          "signature": "(*args, version: 'Version | tuple | str' = (26, 2, 0), ensure_validity: 'bool' = True, ignore_default: 'bool' = False) -> 'None'"
+        },
+        "constructor_signature": "(self, *args, version: 'Version | tuple | str' = (26, 2, 0), ensure_validity: 'bool' = True, ignore_default: 'bool' = False) -> 'None'",
+        "getitem_name": {
+          "kind": "str",
+          "value": "Oracle Name"
+        },
+        "normalized_mode": {
+          "kind": "str",
+          "value": "Off"
+        },
+        "normalized_size": {
+          "hex": "0x1.2000000000000p+2",
+          "kind": "float",
+          "repr": "4.5"
+        },
+        "render_before_sha256": "sha256:b09e2361d9d3a2751d7cb998c1dcdfd93064ddf367f4f01fe43822457fbfc4d8",
+        "render_after_sha256": "sha256:24858b562125d6249f711fde71e230579fcbe5192668b827bd61f7ebe3f73180"
+      }
+    },
+    "imugi-idf-object-core.idf-object-validation-and-choices": {
+      "symbols": [
+        "IdfObject.check_field_validity",
+        "IdfObject.check_validity",
+        "IdfObject.choices",
+        "IdfObject.ensure_validity"
+      ],
+      "python": {
+        "choices_mode": [
+          {
+            "kind": "str",
+            "value": "On"
+          },
+          {
+            "kind": "str",
+            "value": "Off"
+          }
+        ],
+        "ensure_validity_getter": {
+          "kind": "none"
+        },
+        "instance_check": {
+          "outcome": "returned",
+          "result_type": "bool"
+        },
+        "static_valid": {
+          "outcome": "returned",
+          "result_type": "bool"
+        },
+        "static_invalid": {
+          "args": [
+            "'Maybe' is not a valid choice for the field 'Mode' in 'Mode'.\\n- available choices are: ['On', 'Off']"
+          ],
+          "message": "'Maybe' is not a valid choice for the field 'Mode' in 'Mode'.\\n- available choices are: ['On', 'Off']",
+          "outcome": "raised",
+          "type": "InvalidFieldValue"
+        }
+      }
+    },
+    "imugi-idf-object-core.idf-object-relationships-and-rename": {
+      "symbols": [
+        "IdfObject.grandparent",
+        "IdfObject.has_parent",
+        "IdfObject.idd",
+        "IdfObject.parent",
+        "IdfObject.rename"
+      ],
+      "python": {
+        "grandparent": {
+          "kind": "none"
+        },
+        "has_parent": false,
+        "idd_identity_preserved": true,
+        "parent": {
+          "kind": "none"
+        },
+        "rename_without_referenceable_is_noop": true,
+        "relationship_property_names": [
+          "grandparent",
+          "has_parent",
+          "idd",
+          "parent"
+        ]
+      }
+    },
+    "imugi-idf-object-list-core.construction-and-properties": {
+      "symbols": [
+        "IdfObjectList",
+        "IdfObjectList.__init__",
+        "IdfObjectList.ensure_validity",
+        "IdfObjectList.has_name",
+        "IdfObjectList.has_parent",
+        "IdfObjectList.idd",
+        "IdfObjectList.is_containor",
+        "IdfObjectList.parent"
+      ],
+      "python": {
+        "class_shape": {
+          "abstract": false,
+          "abstract_methods": [],
+          "bases": [
+            "UserList"
+          ],
+          "mro": [
+            "IdfObjectList",
+            "UserList",
+            "MutableSequence",
+            "Sequence",
+            "Reversible",
+            "Collection",
+            "Sized",
+            "Iterable",
+            "Container",
+            "object"
+          ],
+          "signature": "(idd_object: 'IddObject', parent: 'IDF | None', *, as_containor: 'bool' = False, ensure_validity: 'bool' = True) -> 'None'"
+        },
+        "constructor_signature": "(self, idd_object: 'IddObject', parent: 'IDF | None', *, as_containor: 'bool' = False, ensure_validity: 'bool' = True) -> 'None'",
+        "ensure_validity": false,
+        "fieldnames": [
+          "Name",
+          "Mode",
+          "Size"
+        ],
+        "has_name": true,
+        "has_parent": false,
+        "idd_identity": "Oracle:Object",
+        "is_containor": false,
+        "parent_is_none": true
+      }
+    },
+    "imugi-idf-object-list-core.append-insert-index-and-set": {
+      "symbols": [
+        "IdfObjectList.__getitem__",
+        "IdfObjectList.__setitem__",
+        "IdfObjectList.append",
+        "IdfObjectList.insert"
+      ],
+      "python": {
+        "count": 2,
+        "integer_name": "Zero",
+        "name_index_identity": true,
+        "names": [
+          "Zero",
+          "Second"
+        ],
+        "setitem_name": "Second",
+        "slice_count": 1,
+        "slice_is_containor": true
+      }
+    },
+    "imugi-idf-object-list-core.fields-and-names": {
+      "symbols": [
+        "IdfObjectList.fieldnames",
+        "IdfObjectList.get_fields",
+        "IdfObjectList.names",
+        "IdfObjectList.set_fields"
+      ],
+      "python": {
+        "fieldnames": [
+          "Name",
+          "Mode",
+          "Size"
+        ],
+        "modes_before": [
+          "On",
+          "Off"
+        ],
+        "modes_after": [
+          "On",
+          "On"
+        ],
+        "names": [
+          "One",
+          "Two"
+        ]
+      }
+    },
+    "imugi-idf-object-list-core.text-and-validity": {
+      "symbols": [
+        "IdfObjectList.__str__",
+        "IdfObjectList.check_validity"
+      ],
+      "python": {
+        "check_validity_result": {
+          "outcome": "returned",
+          "result_type": "NoneType"
+        },
+        "render_sha256": "sha256:5fe3f99889edb8d35cf0a893e4916e0ce3d47d4d2ae860b105c52e6a3ad769d0",
+        "render_header": "!- All objects in class: Oracle:Object"
+      }
+    },
+    "imugi-idf-object-list-core.set-window-wall-ratio-placeholder": {
+      "symbols": [
+        "IdfObjectList.set_wwr"
+      ],
+      "python": {
+        "input": {
+          "hex": "0x1.999999999999ap-2",
+          "kind": "float",
+          "repr": "0.4"
+        },
+        "result": {
+          "kind": "none"
+        },
+        "state_unchanged": true,
+        "placeholder_behavior": true
+      }
+    }
+  }
+}

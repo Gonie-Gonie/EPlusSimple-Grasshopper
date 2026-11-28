@@ -8,6 +8,7 @@ import importlib.metadata
 import json
 import os
 import re
+import runpy
 import subprocess
 import sys
 from datetime import datetime, timedelta
@@ -652,6 +653,15 @@ def generate() -> None:
     if actual_commit.lower() != str(lock["commit"]).lower():
         raise SystemExit(f"Upstream commit mismatch: expected {lock['commit']}, found {actual_commit}.")
     verify_ported_data(repository_root, upstream_root, lock)
+    for generator_name, fixture_name in (
+        ("generate_main_imugi_oracle.py", "imugi-definitions-oracle.json"),
+        ("generate_main_imugi_schema_oracle.py", "imugi-schema-oracle.json"),
+        ("generate_main_imugi_append_oracle.py", "imugi-append-oracle.json"),
+        ("generate_main_idragon_fundamentals.py", "idragon-fundamentals-oracle.json"),
+        ("generate_main_imugi_objects_oracle.py", "imugi-objects-oracle.json"),
+    ):
+        generator = runpy.run_path(str(Path(__file__).with_name(generator_name)))
+        write_json(output / fixture_name, generator["generate"](repository_root, upstream_root, actual_commit))
     write_json(output / "epsimple-constant-values.json", epsimple_constants(repository_root, upstream_root, actual_commit))
     write_json(output / "day-schedule-metrics-oracle.json",
                day_schedule_metrics(repository_root, upstream_root, actual_commit))

@@ -1,0 +1,205 @@
+{
+  "schema": "dragons.python-reference.main-hvac-enums.v1",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "groups": [
+    {
+      "source": "src/epsimple/core/hvac.py",
+      "source_sha256": "sha256:97b7e3e9caa698b1d965aecf96e1fd7913d54ea9250422866c7d7301552b99fb",
+      "name": "Fuel",
+      "hash": "sha256:66a9b58b66331699893ea17fec4d94a5b9cd95e109774f0d31464255e1e445f9",
+      "members": [
+        {
+          "symbol": "Fuel.ELECTRICITY",
+          "token": "electricity",
+          "hash": "sha256:dece9e858b853989bfd0ec919c8a06b11ad855c43ea68b022a3cceab563c33f6"
+        },
+        {
+          "symbol": "Fuel.NATURALGAS",
+          "token": "natural_gas",
+          "hash": "sha256:501607887107fbad216e2e24aa4cfbe86101dcbd066bac82718df38a608b0b90"
+        },
+        {
+          "symbol": "Fuel.LPG",
+          "token": "lpg",
+          "hash": "sha256:c70f84e9bfa4fbe3a6d4136ae396aabfadf1727b1bc5fa24322f4651603371aa"
+        },
+        {
+          "symbol": "Fuel.OIL",
+          "token": "oil",
+          "hash": "sha256:24bb42a15323a13a7af5293bb7623ee5403ecdca81a2abc2aa5020e57b1125d8"
+        },
+        {
+          "symbol": "Fuel.BIOMASS",
+          "token": "biomass",
+          "hash": "sha256:cab7377cf778f0f3a0fd75a6134b932005c6b135cab865a74c3c659548878a2d"
+        },
+        {
+          "symbol": "Fuel.DISTRICTHEATING",
+          "token": "district_heating",
+          "hash": "sha256:806c9ca0ad5437ea710337989299e205820b791b56cd74060ad0b745b7b96763"
+        },
+        {
+          "symbol": "Fuel.DISTRICTCOOLING",
+          "token": "district_cooling",
+          "hash": "sha256:c8db5827a6486809dd89f2ba0a9be9a449fa6338c23ef01fc51e0bff4602d83b"
+        }
+      ]
+    },
+    {
+      "source": "src/epsimple/core/hvac.py",
+      "source_sha256": "sha256:97b7e3e9caa698b1d965aecf96e1fd7913d54ea9250422866c7d7301552b99fb",
+      "name": "CompressorType",
+      "hash": "sha256:8785ee6da143dbc022e1a9cdb6096fa870f2d9d99804c2ab5ba18641319dfd74",
+      "members": [
+        {
+          "symbol": "CompressorType.TURBO",
+          "token": "turbo",
+          "hash": "sha256:5074351dd266b5054fd70ac52d608a348ca3d3bd121be79c7aeb6655f9ad1449"
+        },
+        {
+          "symbol": "CompressorType.SCREW",
+          "token": "screw",
+          "hash": "sha256:2947a21386fbbd0393dfc0670795aba5ddb05be02e511da37cd0118a5d70573c"
+        },
+        {
+          "symbol": "CompressorType.RECIPROCATING",
+          "token": "reciprocating",
+          "hash": "sha256:dfd51671c84116479c9ee96bf61343e6c32edc7a675ef8eb6127cb9b579c42a4"
+        }
+      ]
+    },
+    {
+      "source": "src/epsimple/core/hvac.py",
+      "source_sha256": "sha256:97b7e3e9caa698b1d965aecf96e1fd7913d54ea9250422866c7d7301552b99fb",
+      "name": "CoolingTowerType",
+      "hash": "sha256:9dd879be9b468d09c8ccb2a0c555fac28472d037d6168b5c71147d9e70fda4cc",
+      "members": [
+        {
+          "symbol": "CoolingTowerType.CLOSED",
+          "token": "closed",
+          "hash": "sha256:ec6ad133c786c44f7d733ecfcc2c1cfb0148623df362a105ffd7c6504e07ba17"
+        },
+        {
+          "symbol": "CoolingTowerType.OPEN",
+          "token": "open",
+          "hash": "sha256:0496e7cdd8ccf3a93d3007e6cbebcc3dc266029777e07dc717040659ea0d1fc0"
+        }
+      ]
+    },
+    {
+      "source": "src/epsimple/core/hvac.py",
+      "source_sha256": "sha256:97b7e3e9caa698b1d965aecf96e1fd7913d54ea9250422866c7d7301552b99fb",
+      "name": "CoolingTowerControl",
+      "hash": "sha256:31f279b79019dfa39dedafb34b19d67eb9d77fdec455c45d5ac2b04e7cf0ed32",
+      "members": [
+        {
+          "symbol": "CoolingTowerControl.SINGLESPEED",
+          "token": "single-speed",
+          "hash": "sha256:536f3586055ed157420436c6769db9d49ab058d1a510fc446e2a36334663635c"
+        },
+        {
+          "symbol": "CoolingTowerControl.TWOSPEED",
+          "token": "two-speed",
+          "hash": "sha256:bc3d3c6f75384b8448aee861fd14f0fb7c3899495493b91e83f29b46966bf4fd"
+        }
+      ]
+    },
+    {
+      "source": "src/idragon/dragon/hvac.py",
+      "source_sha256": "sha256:9f847c96c896e7d7586acb4acc450a381f295c079687eb88c389f5cc0112f66a",
+      "name": "Fuel",
+      "hash": "sha256:66a9b58b66331699893ea17fec4d94a5b9cd95e109774f0d31464255e1e445f9",
+      "members": [
+        {
+          "symbol": "Fuel.ELECTRICITY",
+          "token": "Electricity",
+          "idf_fuel": "Electricity",
+          "hash": "sha256:8d1b877f8cdd948498d498dea25445e3d0a335e5a3b261fcf32ef7df73b0c0de"
+        },
+        {
+          "symbol": "Fuel.NATURALGAS",
+          "token": "NaturalGas",
+          "idf_fuel": "NaturalGas",
+          "hash": "sha256:5afbce03942e7a8a61570fbc3c7f29fd97952918e48bf4eb55df3436a9d21da6"
+        },
+        {
+          "symbol": "Fuel.PROPANE",
+          "token": "Propane",
+          "idf_fuel": "Propane",
+          "hash": "sha256:dea3dce676a70c85c8b6e9b7d0383fb749a90762e6d4df1e2186f65be5f1ad80"
+        },
+        {
+          "symbol": "Fuel.FUELOILNO1",
+          "token": "FuelOilNo1",
+          "idf_fuel": "FuelOilNo1",
+          "hash": "sha256:b26b58083d2317b2160b27f4d1defa93ed10bdb68e3c51c95ee2811e7352391d"
+        },
+        {
+          "symbol": "Fuel.FUELOILNO2",
+          "token": "FuelOilNo2",
+          "idf_fuel": "FuelOilNo2",
+          "hash": "sha256:1f61e381090e3233feac9d6b6b17d2982faabc0dab1594dc8b9fda344afe6a37"
+        },
+        {
+          "symbol": "Fuel.COAL",
+          "token": "Coal",
+          "idf_fuel": "Coal",
+          "hash": "sha256:4d234c1e90b9d77f72b2ee53651b2ecfe7a79cc897e62c8319c1ad509a30651f"
+        },
+        {
+          "symbol": "Fuel.DIESEL",
+          "token": "Diesel",
+          "idf_fuel": "Diesel",
+          "hash": "sha256:a3ee9ef5126f8a62a22e0e47b2c83bf720b19f04a523424dfb9dcebb806a515d"
+        },
+        {
+          "symbol": "Fuel.GASOLINE",
+          "token": "Gasoline",
+          "idf_fuel": "Gasoline",
+          "hash": "sha256:7fc1afe43aa4a0e78138bb637d15285c6b96b0ca70e7b3dd49cefbed7472b8ce"
+        },
+        {
+          "symbol": "Fuel.OTHERFUEL1",
+          "token": "OtherFuel1",
+          "idf_fuel": "OtherFuel1",
+          "hash": "sha256:42a148cb292041f0a0644d3c93f87ec78a4f066afbc95014fcfbc60a43d04d5c"
+        },
+        {
+          "symbol": "Fuel.OTHERFUEL2",
+          "token": "OtherFuel2",
+          "idf_fuel": "OtherFuel2",
+          "hash": "sha256:914d30a548e2e4bcc1eec25b7223ba33fd3d836a2943a309aa0efcf71f4b1e8f"
+        }
+      ]
+    },
+    {
+      "source": "src/idragon/dragon/hvac.py",
+      "source_sha256": "sha256:9f847c96c896e7d7586acb4acc450a381f295c079687eb88c389f5cc0112f66a",
+      "name": "CompressorType",
+      "hash": "sha256:8785ee6da143dbc022e1a9cdb6096fa870f2d9d99804c2ab5ba18641319dfd74",
+      "members": [
+        {
+          "symbol": "CompressorType.TURBO",
+          "token": "turbo",
+          "curve_name": "Curve_for_Chiller_named_Trial:CoolingCapaTemp",
+          "curve_constant": 0.257183345,
+          "hash": "sha256:5074351dd266b5054fd70ac52d608a348ca3d3bd121be79c7aeb6655f9ad1449"
+        },
+        {
+          "symbol": "CompressorType.SCREW",
+          "token": "screw",
+          "curve_name": "Curve_for_Chiller_named_Trial:CoolingCapaTemp",
+          "curve_constant": 0.907133913,
+          "hash": "sha256:2947a21386fbbd0393dfc0670795aba5ddb05be02e511da37cd0118a5d70573c"
+        },
+        {
+          "symbol": "CompressorType.RECIPROCATING",
+          "token": "reciprocating",
+          "curve_name": "Curve_for_Chiller_named_Trial:CoolingCapaTemp",
+          "curve_constant": 0.9441897,
+          "hash": "sha256:dfd51671c84116479c9ee96bf61343e6c32edc7a675ef8eb6127cb9b579c42a4"
+        }
+      ]
+    }
+  ]
+}

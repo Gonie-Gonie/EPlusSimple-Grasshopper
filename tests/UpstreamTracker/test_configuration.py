@@ -26,8 +26,11 @@ class ConfigurationTests(unittest.TestCase):
         )
         self.assertEqual(tracker.lock.commit, compatibility.inventory.upstream_commit)
         self.assertEqual(1341, len(compatibility.inventory.symbols))
-        self.assertEqual(233, len(compatibility.scope_decisions.decisions))
         classified = {entry.key: entry.classification for entry in compatibility.matrix.entries}
+        self.assertEqual(
+            {entry.key for entry in compatibility.scope_decisions.decisions},
+            {key for key, value in classified.items() if value == "out_of_scope"},
+        )
         self.assertEqual("equivalent", classified[("src/idragon/dragon/profile.py", "DaySchedule.average")])
         self.assertEqual("equivalent", classified[("src/epsimple/core/model.py", "GreenRetrofitModel.averaged_exteriorfloor_Uvalue")])
         self.assertEqual("exception", classified[("src/idragon/idd_capacity_hotfix.py", "check_idf")])
