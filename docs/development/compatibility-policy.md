@@ -144,3 +144,16 @@ either engine returns a zero active-load result.
 
 The repository's own code is offered under MIT and the public support address
 is confirmed. Runtime and weather provenance remain recorded in `NOTICE.md`.
+
+## Reproducing the radiant baseboard design-day comparison
+
+After `dev.cmd setup -InstallEnergyPlus -RequireEnergyPlus` and
+`dev.cmd reference -Mode Verify`, run
+`powershell -ExecutionPolicy Bypass -File scripts/verify-radiant-design-days.ps1`
+from the repository root. The probe generates complete models for water, steam,
+and electric baseboards from the pinned ASHRAE 140 GRM. For each kind it runs
+the original Python export, the same export with explicit radiant receivers,
+and the native export against the Golden summer and winter design days.
+Each run retains its IDF and EnergyPlus diagnostics beneath
+`temp/radiant-design-days/`. The `design-day-summary.json` file records the
+input hashes, exit outcomes, and severe-error titles.

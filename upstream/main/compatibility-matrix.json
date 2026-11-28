@@ -742,6 +742,52 @@
     "equivalent",
     "equivalent",
     "equivalent",
+    "exception",
+    "exception",
+    "exception",
+    "exception",
+    "exception",
+    "exception",
+    "exception",
+    "exception",
+    "exception",
+    "equivalent",
+    "exception",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "exception",
+    "exception",
+    "equivalent",
+    "equivalent",
+    "exception",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "exception",
+    "exception",
+    "exception",
+    "out_of_scope",
+    "out_of_scope",
+    "equivalent",
+    "exception",
+    "equivalent",
+    "exception",
+    "exception",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "exception",
+    "equivalent",
+    "exception",
+    "exception",
+    "exception",
+    "equivalent",
+    "equivalent",
+    "exception",
+    "equivalent",
     "needs_reverification",
     "exception",
     "exception",
@@ -752,80 +798,34 @@
     "exception",
     "exception",
     "equivalent",
-    "exception",
-    "equivalent",
-    "equivalent",
     "equivalent",
     "exception",
     "exception",
     "equivalent",
     "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "out_of_scope",
+    "exception",
     "exception",
     "equivalent",
+    "exception",
+    "exception",
     "equivalent",
+    "exception",
+    "exception",
     "equivalent",
     "exception",
     "exception",
     "exception",
     "out_of_scope",
-    "out_of_scope",
-    "equivalent",
-    "exception",
-    "equivalent",
-    "exception",
-    "exception",
-    "equivalent",
-    "equivalent",
-    "equivalent",
-    "equivalent",
-    "equivalent",
-    "exception",
-    "equivalent",
-    "needs_reverification",
-    "exception",
-    "exception",
-    "equivalent",
-    "equivalent",
-    "exception",
-    "equivalent",
-    "needs_reverification",
-    "exception",
-    "exception",
-    "exception",
-    "exception",
-    "exception",
-    "exception",
-    "exception",
-    "exception",
-    "equivalent",
-    "equivalent",
-    "exception",
-    "needs_reverification",
-    "equivalent",
-    "equivalent",
-    "equivalent",
-    "equivalent",
-    "equivalent",
-    "equivalent",
-    "equivalent",
-    "equivalent",
-    "equivalent",
-    "equivalent",
-    "equivalent",
-    "out_of_scope",
-    "exception",
-    "exception",
-    "equivalent",
-    "exception",
-    "exception",
-    "equivalent",
-    "exception",
-    "exception",
-    "equivalent",
-    "exception",
-    "exception",
-    "exception",
-    "out_of_scope",
     "equivalent",
     "equivalent",
     "equivalent",
@@ -840,9 +840,9 @@
     "equivalent",
     "equivalent",
     "exception",
-    "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
+    "exception",
+    "exception",
+    "equivalent",
     "exception",
     "exception",
     "equivalent",
@@ -1342,7 +1342,7 @@
     "exception",
     "exception"
   ],
-  "content_sha256": "sha256:2601aba66dcff71261713b070408351f22346072790199109de7ad88bc8ea9b8",
+  "content_sha256": "sha256:80c82740b4cf68959aa1888f70969a070eb89acda4160f756c1a34d33ee14c87",
   "details": [
     {
       "evidence": [
@@ -7054,6 +7054,15 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-terminal-idf-dxindoorunit-to-idf-object-69553d54",
+        "upstream/main/symbol-evidence.json#idragon-hvac-terminal-emission-dxindoorunit-to-idf-object-69553d54"
+      ],
+      "exception_id": "typed-terminal-idf-dxindoorunit-to-idf-object-69553d54",
+      "index": 742,
+      "rationale": "Checks all emitted object fields and applicable assembled equipment-list, node, source-loop and radiant-construction fields in 2 current DXIndoorUnit cases, with IDD defaults and binary numeric comparison."
+    },
+    {
+      "evidence": [
         "upstream/main/compatibility-exceptions.yml#immutable-hvac-postprocessing-demandbranchappender-cdbb9fb8",
         "upstream/main/symbol-evidence.json#idragon-hvac-appender-demandbranchappender-cdbb9fb8"
       ],
@@ -7358,6 +7367,15 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-terminal-idf-electricradiantfloor-to-idf-object-ee6ed718",
+        "upstream/main/symbol-evidence.json#idragon-hvac-terminal-emission-electricradiantfloor-to-idf-object-ee6ed718"
+      ],
+      "exception_id": "typed-terminal-idf-electricradiantfloor-to-idf-object-ee6ed718",
+      "index": 781,
+      "rationale": "Checks all emitted object fields and applicable assembled equipment-list, node, source-loop and radiant-construction fields in 2 current ElectricRadiantFloor cases, with IDD defaults and binary numeric comparison."
+    },
+    {
+      "evidence": [
         "upstream/main/compatibility-exceptions.yml#typed-terminal-electricradiator-6e4ce6d4",
         "upstream/main/symbol-evidence.json#idragon-hvac-terminal-electricradiator-6e4ce6d4"
       ],
@@ -7498,6 +7516,15 @@
       "exception_id": "typed-terminal-fancoilunit-idf-objtypename-efb4de9d",
       "index": 799,
       "rationale": "Every tested FanCoilUnit terminal resolves to an emitted native EnergyPlus object of the exact current Python equipment type."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-terminal-idf-fancoilunit-to-idf-object-c46a171d",
+        "upstream/main/symbol-evidence.json#idragon-hvac-terminal-emission-fancoilunit-to-idf-object-c46a171d"
+      ],
+      "exception_id": "typed-terminal-idf-fancoilunit-to-idf-object-c46a171d",
+      "index": 800,
+      "rationale": "Checks all emitted object fields and applicable assembled equipment-list, node, source-loop and radiant-construction fields in 10 current FanCoilUnit cases, with IDD defaults and binary numeric comparison."
     },
     {
       "evidence": [
@@ -7800,6 +7827,31 @@
     },
     {
       "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-terminal-idf-radiantfloor-to-idf-object-45c13225",
+        "upstream/main/symbol-evidence.json#idragon-hvac-terminal-emission-radiantfloor-to-idf-object-45c13225"
+      ],
+      "exception_id": "typed-terminal-idf-radiantfloor-to-idf-object-45c13225",
+      "index": 840,
+      "rationale": "Checks all emitted object fields and applicable assembled equipment-list, node, source-loop and radiant-construction fields in 4 current RadiantFloor cases, with IDD defaults and binary numeric comparison."
+    },
+    {
+      "evidence": [
+        "upstream/main/compatibility-exceptions.yml#typed-terminal-idf-radiantfloorconstructionappender-f2aecfa7",
+        "upstream/main/symbol-evidence.json#idragon-hvac-terminal-emission-radiantfloorconstructionappender-f2aecfa7"
+      ],
+      "exception_id": "typed-terminal-idf-radiantfloorconstructionappender-f2aecfa7",
+      "index": 841,
+      "rationale": "The native appender takes a typed zone, floor and adjacent-surface lookup, then the complete construction-layer state agrees on all ten current input combinations and both calls."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#idragon-hvac-terminal-emission-radiantfloorconstructionappender-run-8852087d"
+      ],
+      "index": 842,
+      "rationale": "Direct, reverse-adjacent, sparse and absent constructions and the ten-layer IDD boundary match in two consecutive in-place calls for both radiant floor types, including the partial state at overflow."
+    },
+    {
+      "evidence": [
         "upstream/main/compatibility-exceptions.yml#typed-terminal-radiator-abc2c799",
         "upstream/main/symbol-evidence.json#idragon-hvac-terminal-radiator-abc2c799"
       ],
@@ -7860,7 +7912,8 @@
     {
       "evidence": [
         "upstream/main/compatibility-exceptions.yml#immutable-hvac-postprocessing-sequentialloadfractioncontroller-run-efc3dc2d",
-        "upstream/main/symbol-evidence.json#idragon-hvac-appender-sequentialloadfractioncontroller-run-efc3dc2d"
+        "upstream/main/symbol-evidence.json#idragon-hvac-appender-sequentialloadfractioncontroller-run-efc3dc2d",
+        "upstream/main/symbol-evidence.json#idragon-hvac-terminal-emission-sequentialloadfractioncontroller-run-efc3dc2d"
       ],
       "exception_id": "immutable-hvac-postprocessing-sequentialloadfractioncontroller-run-efc3dc2d",
       "index": 851,
@@ -11816,9 +11869,9 @@
   "schema": "dragons.upstream-compatibility-matrix.v1",
   "summary": {
     "classification_counts": {
-      "equivalent": 487,
-      "exception": 574,
-      "needs_reverification": 10,
+      "equivalent": 488,
+      "exception": 579,
+      "needs_reverification": 4,
       "out_of_scope": 270
     },
     "entry_count": 1341

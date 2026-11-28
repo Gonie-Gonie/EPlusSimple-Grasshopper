@@ -1,5 +1,5 @@
 {
-  "content_sha256": "sha256:badb37c64b69c5b55e7452e64dc1de553d5e6e640d28515a9af4fef9a6c66c22",
+  "content_sha256": "sha256:fec7ae6991175b1d50b914c681b33ec1d7af66f16e4af352ec8f719c819433bd",
   "entries": [
     {
       "implementation": {
@@ -13576,7 +13576,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.DXIndoorUnit"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -13602,7 +13602,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.DXIndoorUnit.DeepCopy"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -13628,7 +13628,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.DXIndoorUnit"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -13654,7 +13654,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.AirHandlingUnit.CanCool"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -13680,7 +13680,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.AirHandlingUnit.CanHeat"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -13706,7 +13706,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.AirHandlingUnit.IdfObjectType"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -13728,6 +13728,32 @@
       ],
       "symbol": "DXIndoorUnit.idf_objtypename",
       "upstream_symbol_hash": "sha256:0845568f05ccaf9cc73c6fa6f8dc56166527245cf42b47e10feaac9d5705ad88"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
+        "symbol": "Dragons.InvisibleDragon.Hvac.AirHandlingUnit.Generate"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "Checks all emitted object fields and applicable assembled equipment-list, node, source-loop and radiant-construction fields in 2 current DXIndoorUnit cases, with IDD defaults and binary numeric comparison.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:0e62761f710098c00c26222420281644fb46a68675f800bebfaa80541d9f3fc5",
+          "id": "idragon-hvac-terminal-emission-dxindoorunit-to-idf-object-69553d54",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalEmissionTests.cs",
+          "test_source_sha256": "sha256:c14ab8c668520e81b953660aa9cc51c7bea6c90b347b70a7c023c51d3c3e16db",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalEmissionTests.EmitsTerminalEquipmentAndAppliesFloorLayersInPlace",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "DXIndoorUnit.to_idf_object",
+      "upstream_symbol_hash": "sha256:69553d54e7191ddd63d0850087b71f24517f983ba4950573aaaf132c9701d41d"
     },
     {
       "implementation": {
@@ -14434,7 +14460,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.ElectricRadiantFloor"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -14460,7 +14486,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.ElectricRadiantFloor"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -14486,7 +14512,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.ElectricRadiantFloor.CanCool"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -14512,7 +14538,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.ElectricRadiantFloor.GetTargetSurfaces"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -14538,7 +14564,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.ElectricRadiantFloor.CanHeat"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -14564,7 +14590,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.ElectricRadiantFloor.LowerLayerNameFor"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -14590,7 +14616,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.ElectricRadiantFloor.UpperLayerNameFor"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -14668,7 +14694,33 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
+        "symbol": "Dragons.InvisibleDragon.Hvac.ElectricRadiantFloor.Generate"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "Checks all emitted object fields and applicable assembled equipment-list, node, source-loop and radiant-construction fields in 2 current ElectricRadiantFloor cases, with IDD defaults and binary numeric comparison.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:86c8bdb61ba1b5cdfef3c3a135ac022177506924b48a6815c8522777274c9646",
+          "id": "idragon-hvac-terminal-emission-electricradiantfloor-to-idf-object-ee6ed718",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalEmissionTests.cs",
+          "test_source_sha256": "sha256:c14ab8c668520e81b953660aa9cc51c7bea6c90b347b70a7c023c51d3c3e16db",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalEmissionTests.EmitsTerminalEquipmentAndAppliesFloorLayersInPlace",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "ElectricRadiantFloor.to_idf_object",
+      "upstream_symbol_hash": "sha256:ee6ed71818215ac0f952e4997d5c1d7fa56d8fa93bb036b41a0a293bf01ddd05"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.ElectricRadiator"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -14694,7 +14746,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.ElectricRadiator"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -14720,7 +14772,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.ElectricRadiator.CanCool"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -14746,7 +14798,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.ElectricRadiator.CanHeat"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -14980,7 +15032,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/HydronicSupplySystems.cs",
-        "source_sha256": "sha256:b5249627adeb31f547408b467b113e7eda9067d081437006e03ece4a4446cbe1",
+        "source_sha256": "sha256:c8e27de5f81cf6ba017765b001df115a3e60f0d98a87d40d9b1cc4eca0e6c58b",
         "symbol": "Dragons.InvisibleDragon.Hvac.FanCoilUnit"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -15006,7 +15058,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/HydronicSupplySystems.cs",
-        "source_sha256": "sha256:b5249627adeb31f547408b467b113e7eda9067d081437006e03ece4a4446cbe1",
+        "source_sha256": "sha256:c8e27de5f81cf6ba017765b001df115a3e60f0d98a87d40d9b1cc4eca0e6c58b",
         "symbol": "Dragons.InvisibleDragon.Hvac.FanCoilUnit"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -15032,7 +15084,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/HydronicSupplySystems.cs",
-        "source_sha256": "sha256:b5249627adeb31f547408b467b113e7eda9067d081437006e03ece4a4446cbe1",
+        "source_sha256": "sha256:c8e27de5f81cf6ba017765b001df115a3e60f0d98a87d40d9b1cc4eca0e6c58b",
         "symbol": "Dragons.InvisibleDragon.Hvac.FanCoilUnit.CanCool"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -15058,7 +15110,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/HydronicSupplySystems.cs",
-        "source_sha256": "sha256:b5249627adeb31f547408b467b113e7eda9067d081437006e03ece4a4446cbe1",
+        "source_sha256": "sha256:c8e27de5f81cf6ba017765b001df115a3e60f0d98a87d40d9b1cc4eca0e6c58b",
         "symbol": "Dragons.InvisibleDragon.Hvac.FanCoilUnit.CanHeat"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -15106,6 +15158,32 @@
       ],
       "symbol": "FanCoilUnit.idf_objtypename",
       "upstream_symbol_hash": "sha256:efb4de9d2381a1d947e222042ef668067bf17a29a519c6181b9e3185378cc65b"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/HydronicSupplySystems.cs",
+        "source_sha256": "sha256:c8e27de5f81cf6ba017765b001df115a3e60f0d98a87d40d9b1cc4eca0e6c58b",
+        "symbol": "Dragons.InvisibleDragon.Hvac.FanCoilUnit.Generate"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "Checks all emitted object fields and applicable assembled equipment-list, node, source-loop and radiant-construction fields in 10 current FanCoilUnit cases, with IDD defaults and binary numeric comparison.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:45178f1c82c5241f9a38e496733e4bd3abeab279d56cf03838e5a5506980d915",
+          "id": "idragon-hvac-terminal-emission-fancoilunit-to-idf-object-c46a171d",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalEmissionTests.cs",
+          "test_source_sha256": "sha256:c14ab8c668520e81b953660aa9cc51c7bea6c90b347b70a7c023c51d3c3e16db",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalEmissionTests.EmitsTerminalEquipmentAndAppliesFloorLayersInPlace",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "FanCoilUnit.to_idf_object",
+      "upstream_symbol_hash": "sha256:c46a171d406e558b24be0b4eb4902878a5bdd00fbe3b1232e252d1532519c411"
     },
     {
       "implementation": {
@@ -15864,7 +15942,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.RadiantFloor"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -15890,7 +15968,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.RadiantFloor"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -15916,7 +15994,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.RadiantFloor.CanCool"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -15942,7 +16020,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.RadiantFloor.GetTargetSurfaces"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -15968,7 +16046,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.RadiantFloor.CanHeat"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -15994,7 +16072,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.RadiantFloor.LowerLayerNameFor"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -16020,7 +16098,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
-        "source_sha256": "sha256:c0586437fa6a30ff7990e69178135d1d242a5946c35d48b0c759e49ee1d3c7f0",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
         "symbol": "Dragons.InvisibleDragon.Hvac.RadiantFloor.UpperLayerNameFor"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -16071,8 +16149,86 @@
     },
     {
       "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/SupplySystems.cs",
+        "source_sha256": "sha256:41ce748e19c6488e7620b8842ff50444961677e4c018cdaf64d61bff9b4be090",
+        "symbol": "Dragons.InvisibleDragon.Hvac.RadiantFloor.Generate"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "Checks all emitted object fields and applicable assembled equipment-list, node, source-loop and radiant-construction fields in 4 current RadiantFloor cases, with IDD defaults and binary numeric comparison.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:c1eaaed13ec1a17fafff53a54c376e0de1a15d00eeac42dc958a240d9abd7736",
+          "id": "idragon-hvac-terminal-emission-radiantfloor-to-idf-object-45c13225",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalEmissionTests.cs",
+          "test_source_sha256": "sha256:c14ab8c668520e81b953660aa9cc51c7bea6c90b347b70a7c023c51d3c3e16db",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalEmissionTests.EmitsTerminalEquipmentAndAppliesFloorLayersInPlace",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RadiantFloor.to_idf_object",
+      "upstream_symbol_hash": "sha256:45c132255484d98bae819997aff4cb4ffce9e62f07d7c4ed3a0fac9d904c8c3b"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/RadiantFloorConstructionAppender.cs",
+        "source_sha256": "sha256:616e3c70f28a2e8c17deee831df0227b8bfab2a7b387229e369d8ff25c70716a",
+        "symbol": "Dragons.InvisibleDragon.Hvac.RadiantFloorConstructionAppender"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "The native appender takes a typed zone, floor and adjacent-surface lookup, then the complete construction-layer state agrees on all ten current input combinations and both calls.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:f713c463e9735d9aef9aac6d411645ddd2446cb0f017ab4ddbe77a196f30553f",
+          "id": "idragon-hvac-terminal-emission-radiantfloorconstructionappender-f2aecfa7",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalEmissionTests.cs",
+          "test_source_sha256": "sha256:c14ab8c668520e81b953660aa9cc51c7bea6c90b347b70a7c023c51d3c3e16db",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalEmissionTests.EmitsTerminalEquipmentAndAppliesFloorLayersInPlace",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RadiantFloorConstructionAppender",
+      "upstream_symbol_hash": "sha256:f2aecfa7e353d331bda81db7d3ef1821c9eebcf3e8e9ae58ed28f9b6aaf6c1a6"
+    },
+    {
+      "implementation": {
+        "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/RadiantFloorConstructionAppender.cs",
+        "source_sha256": "sha256:616e3c70f28a2e8c17deee831df0227b8bfab2a7b387229e369d8ff25c70716a",
+        "symbol": "Dragons.InvisibleDragon.Hvac.RadiantFloorConstructionAppender.Run"
+      },
+      "path": "src/idragon/dragon/hvac.py",
+      "receipts": [
+        {
+          "assertion": "Direct, reverse-adjacent, sparse and absent constructions and the ten-layer IDD boundary match in two consecutive in-place calls for both radiant floor types, including the partial state at overflow.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:898bf4cdff4e7512502be62d51c6fe1ab6ed1d301bcd2d8950faf4588e114a40",
+          "id": "idragon-hvac-terminal-emission-radiantfloorconstructionappender-run-8852087d",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalEmissionTests.cs",
+          "test_source_sha256": "sha256:c14ab8c668520e81b953660aa9cc51c7bea6c90b347b70a7c023c51d3c3e16db",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalEmissionTests.EmitsTerminalEquipmentAndAppliesFloorLayersInPlace",
+          "verification_kind": "cross_language"
+        }
+      ],
+      "symbol": "RadiantFloorConstructionAppender.run",
+      "upstream_symbol_hash": "sha256:8852087d4b0192d72f220b5b32f38fdac3959aea3dd8f80484acada44518d6df"
+    },
+    {
+      "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/HydronicSupplySystems.cs",
-        "source_sha256": "sha256:b5249627adeb31f547408b467b113e7eda9067d081437006e03ece4a4446cbe1",
+        "source_sha256": "sha256:c8e27de5f81cf6ba017765b001df115a3e60f0d98a87d40d9b1cc4eca0e6c58b",
         "symbol": "Dragons.InvisibleDragon.Hvac.Radiator"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -16098,7 +16254,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/HydronicSupplySystems.cs",
-        "source_sha256": "sha256:b5249627adeb31f547408b467b113e7eda9067d081437006e03ece4a4446cbe1",
+        "source_sha256": "sha256:c8e27de5f81cf6ba017765b001df115a3e60f0d98a87d40d9b1cc4eca0e6c58b",
         "symbol": "Dragons.InvisibleDragon.Hvac.Radiator"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -16124,7 +16280,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/HydronicSupplySystems.cs",
-        "source_sha256": "sha256:b5249627adeb31f547408b467b113e7eda9067d081437006e03ece4a4446cbe1",
+        "source_sha256": "sha256:c8e27de5f81cf6ba017765b001df115a3e60f0d98a87d40d9b1cc4eca0e6c58b",
         "symbol": "Dragons.InvisibleDragon.Hvac.Radiator.CanCool"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -16150,7 +16306,7 @@
     {
       "implementation": {
         "path": "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Hvac/HydronicSupplySystems.cs",
-        "source_sha256": "sha256:b5249627adeb31f547408b467b113e7eda9067d081437006e03ece4a4446cbe1",
+        "source_sha256": "sha256:c8e27de5f81cf6ba017765b001df115a3e60f0d98a87d40d9b1cc4eca0e6c58b",
         "symbol": "Dragons.InvisibleDragon.Hvac.Radiator.CanHeat"
       },
       "path": "src/idragon/dragon/hvac.py",
@@ -16271,6 +16427,20 @@
           "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacAppendersTests.cs",
           "test_source_sha256": "sha256:a65d43b716a46aa8079f2d0abf995a113f6a65ee6fa7d079dc0f732f078f0707",
           "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacAppendersTests.RecompilesThePinnedHvacConnectionsWithoutMutatingEarlierDocuments",
+          "verification_kind": "cross_language"
+        },
+        {
+          "assertion": "Explicitly disabling a lone electric heater with a real schedule leaves its native availability OFF and produces the same equipment-list and per-mode assignments as the otherwise identical implicit-availability control. The Python controller raises AttributeError when it calls its unavailable Schedule.changetype method.",
+          "claims_active_load": false,
+          "exercised_load": "not_applicable",
+          "expected_output_sha256": "sha256:60583ce1c2e562e16fc0813ee70708c218f0c52cb9fedf17792be4f5127ec830",
+          "id": "idragon-hvac-terminal-emission-sequentialloadfractioncontroller-run-efc3dc2d",
+          "outcome": "passed",
+          "skipped": false,
+          "structural_only": false,
+          "test_path": "tests/SimpleDragon/Dragons.SimpleDragon.Core.Tests/MainHvacTerminalEmissionTests.cs",
+          "test_source_sha256": "sha256:c14ab8c668520e81b953660aa9cc51c7bea6c90b347b70a7c023c51d3c3e16db",
+          "test_symbol": "Dragons.SimpleDragon.Tests.MainHvacTerminalEmissionTests.EmitsTerminalEquipmentAndAppliesFloorLayersInPlace",
           "verification_kind": "cross_language"
         }
       ],
@@ -27591,9 +27761,9 @@
   "inventory_sha256": "sha256:fe2d1299447b65fa50c5d3816459be5345171e363966baf53697a7196df6a26c",
   "schema": "dragons.upstream-symbol-evidence.v1",
   "summary": {
-    "entry_count": 1061,
-    "passed_receipt_count": 1061,
-    "receipt_count": 1061,
+    "entry_count": 1067,
+    "passed_receipt_count": 1068,
+    "receipt_count": 1068,
     "skipped_receipt_count": 0,
     "structural_only_receipt_count": 0,
     "zero_load_active_claim_count": 0

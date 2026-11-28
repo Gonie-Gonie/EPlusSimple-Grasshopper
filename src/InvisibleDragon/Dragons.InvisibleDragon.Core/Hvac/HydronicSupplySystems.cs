@@ -446,12 +446,7 @@ public sealed class Radiator : SupplySystem
                 IdfGenerationContext.Field(8, "Maximum Water Flow Rate", "autosize"));
         if (!omitLegacyZeroRadiantDistribution && (steam is null || RadiantFraction > 0d))
         {
-            double totalSurfaceArea = zone.Surfaces.Sum(surface => surface.GrossArea);
-            foreach (Surface surface in zone.Surfaces)
-            {
-                radiator.Add(surface.Name);
-                radiator.Add(IdfGenerationContext.Format(surface.GrossArea / totalSurfaceArea));
-            }
+            AppendRadiantSurfaceFractions(radiator, zone);
         }
 
         string demandBranchName = DemandBranchNameFor(zone);
@@ -465,6 +460,16 @@ public sealed class Radiator : SupplySystem
                 name,
                 inlet,
                 outlet));
+    }
+
+    internal static void AppendRadiantSurfaceFractions(IdfObject radiator, Zone zone)
+    {
+        double totalSurfaceArea = zone.Surfaces.Sum(surface => surface.GrossArea);
+        foreach (Surface surface in zone.Surfaces)
+        {
+            radiator.Add(surface.Name);
+            radiator.Add(IdfGenerationContext.Format(surface.GrossArea / totalSurfaceArea));
+        }
     }
 
     private static SourceSystem RequireHeatingSource(SourceSystem? source)

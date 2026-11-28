@@ -158,6 +158,11 @@
       "sha256": "a9f22a3864506ff28ae7798996a7bf9aabd1ba74bc43b2383e39f4bee05a01ff"
     },
     {
+      "path": "hvac-terminal-emission.json",
+      "bytes": 413477,
+      "sha256": "5fb15c9ebf02068a809312bf5420d5a4c6f106a9e26064ccfd812bdfbd46ff76"
+    },
+    {
       "path": "hvac-terminals.json",
       "bytes": 34231,
       "sha256": "96f5e2509fa3e649a49f5e511443ed12fea59b2bb3a0052d52f2489e154b4d08"

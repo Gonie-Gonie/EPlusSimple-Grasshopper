@@ -393,7 +393,7 @@ public sealed class ElectricRadiator : SupplySystem
             IdfGenerationContext.Field(6, "Efficiency", Efficiency),
             IdfGenerationContext.Field(7, "Fraction Radiant", RadiantFraction),
         };
-        if (!context.Options.UseLegacySimpleDragonHvacTopology)
+        if (!context.Options.UseLegacySimpleDragonHvacTopology || RadiantFraction > 0d)
         {
             fields.Add(IdfGenerationContext.Field(
                 8,
@@ -404,6 +404,10 @@ public sealed class ElectricRadiator : SupplySystem
         IdfObject radiator = context.Create(
             "ZoneHVAC:Baseboard:RadiantConvective:Electric",
             fields.ToArray());
+        if (RadiantFraction > 0d)
+        {
+            Radiator.AppendRadiantSurfaceFractions(radiator, zone);
+        }
         return new SupplyIdfFragment(
             new[] { radiator },
             new ZoneEquipmentDescriptor(radiator.ObjectType, name, 0, 1));

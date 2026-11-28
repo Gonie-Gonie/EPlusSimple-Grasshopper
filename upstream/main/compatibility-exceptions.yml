@@ -4750,10 +4750,10 @@
     symbol: SequentialLoadFractionController.run
     symbol_hash: sha256:efc3dc2d2373986328ef6a81fd419b9145c067c8cd18d36d3b060a974cfb0fe9
   difference:
-    upstream: Python appends fraction schedules before updating equipment, so a missing target can leave schedules in place. Native export generates fresh documents with matching exact fraction values and rejects unresolved GRM references.
-    dotnet: The public compiled route forms complete IDF objects from a read-only graph. Earlier published documents remain unchanged after repeated exports and failed reference resolution.
+    upstream: Python appends fraction schedules before updating equipment, so a missing target can leave schedules in place. Native export generates fresh documents with matching exact fraction values and rejects unresolved GRM references. With an explicit real Schedule, original 0.8.2 calls the unavailable Schedule.changetype and raises AttributeError even with one active participant per mode.
+    dotnet: The public compiled route forms complete IDF objects from a read-only graph. Earlier published documents remain unchanged after repeated exports and failed reference resolution. The compiled model preserves the explicit OFF availability and the successful control assignments when each mode has one participant.
   effect:
-    scope: The four complete GRM inputs exercise the paired IDF fields in ZoneHVAC:EquipmentList, Schedule:Compact. The live low-level probe is scoped to this declaration.
+    scope: The four complete GRM inputs exercise the paired IDF fields in ZoneHVAC:EquipmentList, Schedule:Compact. The live low-level probe is scoped to this declaration. One explicit-OFF electric heater with one district-cooling fan coil and the same group with implicit availability are covered by the dedicated terminal emission receipt.
     engineering_result: Ordered fields agree for each exercised system. The exact binary values of scheduled fractions across EnergyPlus day types are checked wherever the controller is exercised. This comparison makes no claim about annual HVAC results.
   approval: accepted-native-api-adaptation
 - id: immutable-hvac-postprocessing-supplysystemtoidfpostprocessor-9b4492ed
@@ -6147,6 +6147,66 @@
   effect:
     scope: Only SteamBoiler.to_idf_object in the current GRM compatibility export context across 2 exercised equipment/capacity selections is covered.
     engineering_result: Every named output object is present, all effective fields compare equal against the official IDD and all numeric fields agree bit for bit. This emission test does not claim annual thermal performance.
+  approval: accepted-native-api-adaptation
+- id: typed-terminal-idf-dxindoorunit-to-idf-object-69553d54
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: DXIndoorUnit.to_idf_object
+    symbol_hash: sha256:69553d54e7191ddd63d0850087b71f24517f983ba4950573aaaf132c9701d41d
+  difference:
+    upstream: Python returns IDF objects and separate mutable postprocessors.
+    dotnet: The public native model compiler emits fresh finalized equipment, plant topology and envelope objects from the typed equipment graph.
+  effect:
+    scope: Only DXIndoorUnit.to_idf_object for the independently exercised zone and equipment selections is covered.
+    engineering_result: Each compared primary and connected object agrees on every effective positional field.
+  approval: accepted-native-api-adaptation
+- id: typed-terminal-idf-electricradiantfloor-to-idf-object-ee6ed718
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: ElectricRadiantFloor.to_idf_object
+    symbol_hash: sha256:ee6ed71818215ac0f952e4997d5c1d7fa56d8fa93bb036b41a0a293bf01ddd05
+  difference:
+    upstream: Python returns IDF objects and separate mutable postprocessors.
+    dotnet: The public native model compiler emits fresh finalized equipment, plant topology and envelope objects from the typed equipment graph.
+  effect:
+    scope: Only ElectricRadiantFloor.to_idf_object for the independently exercised zone and equipment selections is covered.
+    engineering_result: Each compared primary and connected object agrees on every effective positional field.
+  approval: accepted-native-api-adaptation
+- id: typed-terminal-idf-fancoilunit-to-idf-object-c46a171d
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: FanCoilUnit.to_idf_object
+    symbol_hash: sha256:c46a171d406e558b24be0b4eb4902878a5bdd00fbe3b1232e252d1532519c411
+  difference:
+    upstream: Python returns IDF objects and separate mutable postprocessors.
+    dotnet: The public native model compiler emits fresh finalized equipment, plant topology and envelope objects from the typed equipment graph.
+  effect:
+    scope: Only FanCoilUnit.to_idf_object for the independently exercised zone and equipment selections is covered.
+    engineering_result: Each compared primary and connected object agrees on every effective positional field.
+  approval: accepted-native-api-adaptation
+- id: typed-terminal-idf-radiantfloor-to-idf-object-45c13225
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: RadiantFloor.to_idf_object
+    symbol_hash: sha256:45c132255484d98bae819997aff4cb4ffce9e62f07d7c4ed3a0fac9d904c8c3b
+  difference:
+    upstream: Python returns IDF objects and separate mutable postprocessors.
+    dotnet: The public native model compiler emits fresh finalized equipment, plant topology and envelope objects from the typed equipment graph.
+  effect:
+    scope: Only RadiantFloor.to_idf_object for the independently exercised zone and equipment selections is covered.
+    engineering_result: Each compared primary and connected object agrees on every effective positional field.
+  approval: accepted-native-api-adaptation
+- id: typed-terminal-idf-radiantfloorconstructionappender-f2aecfa7
+  upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: RadiantFloorConstructionAppender
+    symbol_hash: sha256:f2aecfa7e353d331bda81db7d3ef1821c9eebcf3e8e9ae58ed28f9b6aaf6c1a6
+  difference:
+    upstream: Python follows the mutable adjacent-surface object reference.
+    dotnet: Native constructor receives the typed zone, floor equipment and an EntityId-indexed surface lookup.
+  effect:
+    scope: Only construction mortar insertion for hydronic and electric floors, direct and adjacent surfaces, sparse cases, and observed ten-layer overflow is covered.
+    engineering_result: Exact layer order, reverse-side insertion, unrelated constructions and partial writes on overflow match the current original.
   approval: accepted-native-api-adaptation
 - id: untyped-python-vertex-algebra-a5c7ecea
   upstream:

@@ -711,6 +711,7 @@ else {
         'generate_current_physical_constructions.py' = 'current-physical-constructions.json.gz'
         'generate_main_hvac_plant_equipment.py' = 'hvac-plant-equipment.json'
         'generate_main_hvac_terminals.py' = 'hvac-terminals.json'
+        'generate_main_hvac_terminal_emission.py' = 'hvac-terminal-emission.json'
         'generate_main_hvac_generation.py' = 'hvac-generation.json'
         'generate_main_hvac_plant_names.py' = 'hvac-plant-names.json'
         'generate_current_grr.py' = 'current-grr.json.gz'
