@@ -47,6 +47,7 @@ public sealed class SimpleDragonPaletteContractTests
             ["SimpleDragonElectricRadiantFloorComponent"] = "Model",
             ["SimpleDragonEnergyRecoveryVentilatorComponent"] = "Model",
             ["SimpleDragonPhotovoltaicPanelComponent"] = "Model",
+            ["SimpleDragonWindTurbineComponent"] = "Model",
 
             ["RunSimpleDragonComponent"] = "Simulation",
             ["ReadGreenRetrofitModelComponent"] = "Simulation",
@@ -74,7 +75,7 @@ public sealed class SimpleDragonPaletteContractTests
             .OrderBy(component => component.GetType().Name, StringComparer.Ordinal)
             .ToArray();
 
-        Assert.Equal(41, components.Length);
+        Assert.Equal(42, components.Length);
         Assert.Equal(7, components.Count(component => component.SubCategory == "Geometry"));
         Assert.Equal(ExpectedSubcategories.Count, components.Length);
         Assert.Equal(

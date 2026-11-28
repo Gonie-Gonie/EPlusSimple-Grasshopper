@@ -8,6 +8,10 @@ $ErrorActionPreference = 'Stop'
 $toolRoot = Split-Path -Parent $PSCommandPath
 $repositoryRoot = (Resolve-Path (Join-Path $toolRoot '..\..')).Path
 $candidates = @()
+$localPython = Join-Path $repositoryRoot '.tools\python\3.12.7\python.exe'
+if (Test-Path -LiteralPath $localPython -PathType Leaf) {
+    $candidates += [pscustomobject]@{ Executable = $localPython; Prefix = @() }
+}
 $py = Get-Command py.exe -ErrorAction SilentlyContinue
 if ($null -ne $py) {
     $candidates += [pscustomobject]@{ Executable = $py.Source; Prefix = @('-3.12') }

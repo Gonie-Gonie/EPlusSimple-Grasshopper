@@ -383,7 +383,7 @@ public sealed class BoilerComponent : DragonComponent
         : base(
             "Boiler",
             "Boiler",
-            "Creates a hot-water boiler source with explicit fuel and plant-loop performance.",
+            "Creates a hot-water or steam boiler with fuel, capacity and pump settings.",
             "HVAC")
     {
     }
@@ -397,7 +397,9 @@ public sealed class BoilerComponent : DragonComponent
         pManager.AddNumberParameter("Thermal Efficiency", "Eff", "Nominal thermal efficiency from 0 to 1.", GH_ParamAccess.item, 0.9);
         pManager.AddNumberParameter("Nominal Capacity", "Cap", "Rated heating capacity in W; 0 means autosize.", GH_ParamAccess.item, 0);
         pManager.AddNumberParameter("Pump Motor Efficiency", "Pump", "Hot-water pump motor efficiency from 0 to 1.", GH_ParamAccess.item, 0.9);
-        pManager.AddNumberParameter("Hot Water Setpoint", "Tset", "Hot-water supply setpoint in degrees C.", GH_ParamAccess.item, 60.0);
+        pManager.AddNumberParameter("Supply Setpoint", "Tset", "Plant supply temperature in degrees C. Defaults to 60 for water and 100 for steam.", GH_ParamAccess.item);
+        pManager[5].Optional = true;
+        ChoiceInputs.Add(pManager, "Fluid", "Fluid", "Plant loop fluid.", "Water", "Water", "Steam");
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager pManager)
@@ -412,33 +414,33 @@ public sealed class BoilerComponent : DragonComponent
         double efficiency = 0.9;
         double nominalCapacity = 0;
         double pumpEfficiency = 0.9;
-        double setpoint = 60;
         if (!DA.GetData(0, ref name) ||
             !DA.GetData(1, ref fuelText) ||
             !DA.GetData(2, ref efficiency) ||
             !DA.GetData(3, ref nominalCapacity) ||
-            !DA.GetData(4, ref pumpEfficiency) ||
-            !DA.GetData(5, ref setpoint))
+            !DA.GetData(4, ref pumpEfficiency))
         {
             return;
         }
 
         Fuel fuel = ChoiceInputs.ParseEnum<Fuel>(fuelText, "Fuel");
-        var source = new Boiler(
-            StableIds.Create(
-                "boiler",
+        string fluid = "Water";
+        DA.GetData(6, ref fluid);
+        bool steam = ChoiceInputs.Parse(fluid, "Fluid", "Water", "Steam") == "Steam";
+        double setpoint = steam ? 100 : 60;
+        DA.GetData(5, ref setpoint);
+        var id = StableIds.Create(
+                steam ? "steam-boiler" : "boiler",
                 name,
                 fuel.ToString(),
                 HvacComponentSupport.Number(efficiency),
                 HvacComponentSupport.Number(nominalCapacity),
                 HvacComponentSupport.Number(pumpEfficiency),
-                HvacComponentSupport.Number(setpoint)),
-            name,
-            fuel,
-            efficiency,
-            HvacComponentSupport.OptionalPositive(nominalCapacity, "Nominal Capacity"),
-            pumpEfficiency,
-            setpoint);
+                HvacComponentSupport.Number(setpoint));
+        double? capacity = HvacComponentSupport.OptionalPositive(nominalCapacity, "Nominal Capacity");
+        SourceSystem source = steam
+            ? new SteamBoiler(id, name, fuel, efficiency, capacity, pumpEfficiency, setpoint)
+            : new Boiler(id, name, fuel, efficiency, capacity, pumpEfficiency, setpoint);
         DA.SetData(0, new DragonSourceSystemGoo(source));
     }
 }
@@ -447,9 +449,9 @@ public sealed class DistrictHeatingComponent : DragonComponent
 {
     public DistrictHeatingComponent()
         : base(
-            "District Heating",
-            "DistrictHeat",
-            "Creates a district hot-water source and distribution loop.",
+            "District Energy",
+            "District",
+            "Creates a purchased heating or cooling source and its distribution loop.",
             "HVAC")
     {
     }
@@ -459,9 +461,11 @@ public sealed class DistrictHeatingComponent : DragonComponent
     protected override void RegisterInputParams(GH_InputParamManager pManager)
     {
         pManager.AddTextParameter("Name", "N", "Source-system name.", GH_ParamAccess.item, "District Heating");
-        pManager.AddNumberParameter("Nominal Capacity", "Cap", "Available heating capacity in W; 0 means autosize.", GH_ParamAccess.item, 0);
+        pManager.AddNumberParameter("Nominal Capacity", "Cap", "Thermal capacity in W; 0 means autosize.", GH_ParamAccess.item, 0);
         pManager.AddNumberParameter("Pump Motor Efficiency", "Pump", "Distribution-pump motor efficiency from 0 to 1.", GH_ParamAccess.item, 0.9);
-        pManager.AddNumberParameter("Hot Water Setpoint", "Tset", "Hot-water supply setpoint in degrees C.", GH_ParamAccess.item, 60.0);
+        pManager.AddNumberParameter("Supply Setpoint", "Tset", "District supply temperature in degrees C. Defaults to 120 for heating and 3 for cooling.", GH_ParamAccess.item);
+        pManager[3].Optional = true;
+        ChoiceInputs.Add(pManager, "Service", "Type", "Purchased thermal energy.", "Heating", "Heating", "Cooling");
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager pManager)
@@ -474,26 +478,28 @@ public sealed class DistrictHeatingComponent : DragonComponent
         string name = "District Heating";
         double nominalCapacity = 0;
         double pumpEfficiency = 0.9;
-        double setpoint = 60;
         if (!DA.GetData(0, ref name) ||
             !DA.GetData(1, ref nominalCapacity) ||
-            !DA.GetData(2, ref pumpEfficiency) ||
-            !DA.GetData(3, ref setpoint))
+            !DA.GetData(2, ref pumpEfficiency))
         {
             return;
         }
 
-        var source = new DistrictHeating(
-            StableIds.Create(
-                "district-heating",
+        string service = "Heating";
+        DA.GetData(4, ref service);
+        bool cooling = ChoiceInputs.Parse(service, "Service", "Heating", "Cooling") == "Cooling";
+        double setpoint = cooling ? 3 : 120;
+        DA.GetData(3, ref setpoint);
+        var id = StableIds.Create(
+                cooling ? "district-cooling" : "district-heating",
                 name,
                 HvacComponentSupport.Number(nominalCapacity),
                 HvacComponentSupport.Number(pumpEfficiency),
-                HvacComponentSupport.Number(setpoint)),
-            name,
-            HvacComponentSupport.OptionalPositive(nominalCapacity, "Nominal Capacity"),
-            pumpEfficiency,
-            setpoint);
+                HvacComponentSupport.Number(setpoint));
+        double? capacity = HvacComponentSupport.OptionalPositive(nominalCapacity, "Nominal Capacity");
+        SourceSystem source = cooling
+            ? new DistrictCooling(id, name, capacity, pumpEfficiency, setpoint)
+            : new DistrictHeating(id, name, capacity, pumpEfficiency, setpoint);
         DA.SetData(0, new DragonSourceSystemGoo(source));
     }
 }

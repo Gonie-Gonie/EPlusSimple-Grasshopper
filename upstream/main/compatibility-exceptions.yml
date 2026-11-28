@@ -1,0 +1,12 @@
+- id: legacy-ashrae140-internal-source-material-severe
+  upstream:
+    path: null
+    symbol: null
+    symbol_hash: null
+  difference:
+    upstream: the pinned ASHRAE 140 modified GRM contains an internal-source construction layer that EnergyPlus 26.2 diagnoses as too thin or highly conductive
+    dotnet: preserves the exact fixture material and requires the single normalized Severe diagnostic to match by title and count in both engines
+  effect:
+    engineering_result: the paired EnergyPlus run completes and its results remain comparable, but the one registered Severe diagnostic must stay visible
+    diagnostic_policy: any additional Severe or Fatal diagnostic remains a compatibility failure
+  approval: accepted-upstream-fixture-parity

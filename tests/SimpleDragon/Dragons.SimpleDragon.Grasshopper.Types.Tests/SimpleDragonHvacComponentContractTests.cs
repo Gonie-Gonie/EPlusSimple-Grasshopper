@@ -33,7 +33,26 @@ public sealed class SimpleDragonHvacComponentContractTests
             ["SimpleDragonElectricRadiantFloorComponent"] = new("e7d20017-8999-4cc1-bc12-f288f3f2ceb7"),
             ["SimpleDragonEnergyRecoveryVentilatorComponent"] = new("15afd6e6-1c05-4715-909b-b6e98ef91375"),
             ["SimpleDragonPhotovoltaicPanelComponent"] = new("7fcb5c47-3d49-4aa0-8fbc-bd765711401f"),
+            ["SimpleDragonWindTurbineComponent"] = new("e347f752-7ecf-408d-823b-9c874ce693b3"),
         };
+
+    [Theory]
+    [InlineData("horizontal")]
+    [InlineData("vertical")]
+    public void WindAuthoringPreservesRotorTypeAndRatedWatts(string rotorType)
+    {
+        Assembly assembly = LoadPlugin();
+        GH_Component component = Component(assembly, "SimpleDragonWindTurbineComponent");
+        var access = new TestDataAccess(new Dictionary<int, object?>
+        {
+            [0] = "Roof turbine", [1] = 600d, [2] = rotorType,
+        });
+        InvokeSolve(component, access);
+        var turbine = Assert.IsType<SimpleDragonWindTurbineGoo>(access.Outputs[0]);
+        Assert.Equal(rotorType, turbine.Value.Type);
+        Assert.Equal(600d, turbine.Value.Capacity);
+        Assert.Equal("SimpleDragonWindTurbineParam", component.Params.Output[0].GetType().Name);
+    }
 
     [Fact]
     public void HvacAuthoringCatalogIsCompleteTypedAndGuidStable()
@@ -43,7 +62,7 @@ public sealed class SimpleDragonHvacComponentContractTests
             .Select(name => Component(assembly, name))
             .ToArray();
 
-        Assert.Equal(15, components.Length);
+        Assert.Equal(16, components.Length);
         Assert.All(components, component =>
         {
             Assert.Equal("SimpleDragon", component.Category);
@@ -95,7 +114,10 @@ public sealed class SimpleDragonHvacComponentContractTests
             IGH_Param parameter = Component(assembly, componentName).Params.Input[index];
             Assert.True(parameter.Optional);
             Assert.Contains("W", parameter.Description, StringComparison.Ordinal);
-            Assert.Contains("autosize/unset", parameter.Description, StringComparison.OrdinalIgnoreCase);
+            string sizingDescription = componentName == "SimpleDragonDistrictHeatingComponent"
+                ? "EnergyPlus sizes the district service"
+                : "autosize/unset";
+            Assert.Contains(sizingDescription, parameter.Description, StringComparison.OrdinalIgnoreCase);
         }
 
         GH_Component heatPump = Component(assembly, "SimpleDragonHeatPumpComponent");
@@ -160,9 +182,18 @@ public sealed class SimpleDragonHvacComponentContractTests
         {
             [0] = "District", [1] = 18_000d, [2] = false,
         });
+        SimpleDragonSourceSystemGoo districtCooling = Source(assembly, "SimpleDragonDistrictHeatingComponent", new Dictionary<int, object?>
+        {
+            [0] = "Purchased cooling", [1] = 18_000d, [2] = false, [3] = nameof(SourceSystemType.DistrictCooling),
+        });
+        SimpleDragonSourceSystemGoo steam = Source(assembly, "SimpleDragonBoilerComponent", new Dictionary<int, object?>
+        {
+            [0] = "Steam", [1] = nameof(FuelType.Biomass), [2] = 0.91d, [3] = 17_000d,
+            [4] = false, [5] = nameof(SourceSystemType.SteamBoiler),
+        });
         Assert.Equal(
             Enum.GetValues<SourceSystemType>(),
-            new[] { heatPump, geothermal, chiller, absorption, boiler, district }.Select(item => item.Value.Type));
+            new[] { heatPump, geothermal, chiller, absorption, boiler, district, districtCooling, steam }.Select(item => item.Value.Type));
         Assert.Equal(FuelType.Electricity, heatPump.Value.FuelType);
         Assert.Equal(3.2d, heatPump.Value.HeatingCop);
         Assert.Equal(4.3d, heatPump.Value.CoolingCop);

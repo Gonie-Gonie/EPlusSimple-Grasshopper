@@ -22,7 +22,7 @@ public sealed class EntityIdTests
     [InlineData("")]
     [InlineData("   ")]
     [InlineData(" ZONE-000001")]
-    [InlineData("ZONE 000001")]
+    [InlineData("ZONE\t000001")]
     [InlineData("ZONE-000001\n")]
     public void InvalidValuesAreRejected(string value)
     {
@@ -40,6 +40,16 @@ public sealed class EntityIdTests
 
         Assert.Equal("\"SURF-ZONE-000001-000007\"", json);
         Assert.Equal(original, restored);
+    }
+
+    [Fact]
+    public void RegulationDatabaseIdentifierPreservesInteriorSpaces()
+    {
+        const string value = "$FROM_DB$:20180901&외벽&외기 직접&공동주택 외&중부2";
+        var id = new EntityId(value);
+        var restored = JsonSerializer.Deserialize<EntityId>(JsonSerializer.Serialize(id));
+        Assert.Equal(value, restored!.Value);
+        Assert.Equal("SURF-" + value + "-000001", DeterministicIdGenerator.ForScope("SURF", id).Next().Value);
     }
 
     [Fact]
@@ -85,7 +95,7 @@ public sealed class EntityIdTests
 
     [Theory]
     [InlineData("ZONE-", 1, 6)]
-    [InlineData("ZONE NAME", 1, 6)]
+    [InlineData("ZONE\tNAME", 1, 6)]
     [InlineData("ZONE", -1, 6)]
     [InlineData("ZONE", 1, 0)]
     [InlineData("ZONE", 1, 33)]

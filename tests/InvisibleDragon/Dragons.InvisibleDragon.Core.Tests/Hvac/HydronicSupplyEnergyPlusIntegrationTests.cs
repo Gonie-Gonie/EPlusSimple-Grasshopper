@@ -15,27 +15,43 @@ namespace Dragons.InvisibleDragon.Tests.Hvac;
 public sealed class HydronicSupplyEnergyPlusIntegrationTests
 {
     [HydronicEnergyPlusFact]
-    public Task BoilerAndRadiatorModelRunsInEnergyPlus242()
+    public Task BoilerAndRadiatorModelRunsInEnergyPlus262()
     {
         return RunEnergyPlusAsync(CreateRunnableRadiatorModel(), "boiler-radiator");
     }
 
     [HydronicEnergyPlusFact]
-    public Task BoilerHeatingFanCoilModelRunsInEnergyPlus242()
+    public Task BoilerHeatingFanCoilModelRunsInEnergyPlus262()
     {
         return RunEnergyPlusAsync(CreateRunnableHeatingFanCoilModel(), "boiler-heating-fan-coil");
     }
 
     [HydronicEnergyPlusFact]
-    public Task ChillerCoolingFanCoilModelRunsInEnergyPlus242()
+    public Task ChillerCoolingFanCoilModelRunsInEnergyPlus262()
     {
         return RunEnergyPlusAsync(CreateRunnableCoolingFanCoilModel(), "chiller-cooling-fan-coil");
+    }
+
+    [HydronicEnergyPlusFact]
+    public Task SteamBoilerServesSteamRadiator()
+    {
+        var boiler = new SteamBoiler(new EntityId("STEAM"), "Steam boiler", Fuel.Coal);
+        var radiator = new Radiator(new EntityId("STEAM-RAD"), "Steam radiator", boiler, radiantFraction: 0.2);
+        return RunEnergyPlusAsync(ModelWith(CreateRunnableZone(), radiator, "Steam plant"), "steam-radiator");
+    }
+
+    [HydronicEnergyPlusFact]
+    public Task DistrictCoolingServesFanCoil()
+    {
+        var district = new DistrictCooling(new EntityId("DIST-COOL"), "District cooling");
+        var fanCoil = new FanCoilUnit(new EntityId("DIST-FCU"), "District fan coil", district);
+        return RunEnergyPlusAsync(ModelWith(CreateRunnableZone(), fanCoil, "District cooling plant"), "district-fan-coil");
     }
 
     private static async Task RunEnergyPlusAsync(EnergyModel model, string caseName)
     {
         string runtimeRoot = Environment.GetEnvironmentVariable("DRAGONS_ENERGYPLUS_ROOT")
-            ?? @"C:\EnergyPlusV24-2-0";
+            ?? @"C:\EnergyPlusV26-2-0";
         EnergyPlusRuntimeResolution resolution = await new RuntimeResolver().ResolveAsync(
             new EnergyPlusRuntimeResolveOptions
             {
@@ -228,7 +244,7 @@ public sealed class HydronicSupplyEnergyPlusIntegrationTests
                 "1",
                 StringComparison.Ordinal))
             {
-                Skip = "Set DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1 to run hydronic HVAC in EnergyPlus 24.2.";
+                Skip = "Set DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1 to run hydronic HVAC in EnergyPlus 26.2.";
             }
         }
     }

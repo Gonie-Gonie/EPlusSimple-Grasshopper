@@ -62,6 +62,10 @@ public sealed class SimpleDragonSimulationRequest
 
     public string TempRootPath { get; }
 
+    public EnergyPlusWeatherIdentity? ExpectedWeather { get; init; }
+
+    public bool CalculateDemand { get; init; } = true;
+
     public TimeSpan Timeout
     {
         get => _timeout;
@@ -238,7 +242,6 @@ public sealed class SimpleDragonSimulationExecutor : ISimpleDragonSimulationExec
 #endif
 
         var diagnostics = new List<Diagnostic>();
-        string? stagedIdfPath = null;
         try
         {
             Report(progress, SimpleDragonSimulationState.ConvertingModel, "Converting the SimpleDragon model.");
@@ -259,53 +262,40 @@ public sealed class SimpleDragonSimulationExecutor : ISimpleDragonSimulationExec
             cancellationToken.ThrowIfCancellationRequested();
             IddSchema schema = ResolveSchema(request.Runtime);
             cancellationToken.ThrowIfCancellationRequested();
-            IdfDocument document = conversion.ToIdfDocument(
-                schema,
-                SimpleDragonExecutionIdf.CreateOptions());
-            cancellationToken.ThrowIfCancellationRequested();
-            Directory.CreateDirectory(request.TempRootPath);
-            stagedIdfPath = Path.Combine(
-                request.TempRootPath,
-                "simpledragon-input-" + Guid.NewGuid().ToString("N") + ".idf");
-            IdfWriter.WriteFile(
-                stagedIdfPath,
-                document,
-                new IdfWriterOptions
-                {
-                    NewLine = "\n",
-                    IncludeSchemaFieldComments = true,
-                });
-
-            cancellationToken.ThrowIfCancellationRequested();
-            Report(progress, SimpleDragonSimulationState.RunningEnergyPlus, "Running EnergyPlus.");
-            var runtimeProgress = new ForwardRuntimeProgress(progress);
-            EnergyPlusRunResult runtimeResult = await _runner.RunAsync(
-                new EnergyPlusRunRequest(
-                    request.Runtime,
-                    stagedIdfPath,
-                    request.WeatherFilePath,
-                    request.TempRootPath)
-                {
-                    Timeout = request.Timeout,
-                    CleanupPolicy = request.CleanupPolicy,
-                    MaximumCapturedArtifactBytes = request.MaximumCapturedArtifactBytes,
-                },
-                runtimeProgress,
-                cancellationToken).ConfigureAwait(false);
-            if (!runtimeResult.IsSuccess)
+            EnergyPlusWeatherIdentity? weather = request.ExpectedWeather
+                ?? (File.Exists(request.WeatherFilePath) ? EnergyPlusWeatherIdentity.Read(request.WeatherFilePath) : null);
+            EnergyPlusSimulationResult? demand = null;
+            if (request.CalculateDemand)
             {
-                return FromRuntimeFailure(runtimeResult, diagnostics, progress);
+                EnergyPlusRunResult demandRun = await RunModelAsync(request, conversion, schema,
+                    true, weather, progress, cancellationToken).ConfigureAwait(false);
+                if (!demandRun.IsSuccess)
+                {
+                    return FromRuntimeFailure(demandRun, diagnostics, progress);
+                }
+
+                cancellationToken.ThrowIfCancellationRequested();
+                Report(progress, SimpleDragonSimulationState.ParsingResults, "Parsing ideal loads demand outputs.");
+                demand = _resultParser(demandRun);
+                diagnostics.AddRange(demand.Diagnostics.Diagnostics);
+            }
+
+            EnergyPlusRunResult useRun = await RunModelAsync(request, conversion, schema,
+                false, weather, progress, cancellationToken).ConfigureAwait(false);
+            if (!useRun.IsSuccess)
+            {
+                return FromRuntimeFailure(useRun, diagnostics, progress);
             }
 
             cancellationToken.ThrowIfCancellationRequested();
             Report(progress, SimpleDragonSimulationState.ParsingResults, "Parsing EnergyPlus outputs.");
-            EnergyPlusSimulationResult simulation = _resultParser(runtimeResult);
+            EnergyPlusSimulationResult simulation = _resultParser(useRun);
 
             cancellationToken.ThrowIfCancellationRequested();
             Report(progress, SimpleDragonSimulationState.BuildingResult, "Building the SimpleDragon GRR.");
             GreenRetrofitResultBuildResult build = GreenRetrofitResultBuilder.Build(
                 request.Model,
-                simulation);
+                simulation, demand, options: null);
             cancellationToken.ThrowIfCancellationRequested();
             diagnostics.AddRange(build.Diagnostics);
             diagnostics.AddRange(simulation.Diagnostics.Diagnostics);
@@ -341,9 +331,39 @@ public sealed class SimpleDragonSimulationExecutor : ISimpleDragonSimulationExec
                 SimpleDragonSimulationState.Failed,
                 diagnostics);
         }
+    }
+
+    private async Task<EnergyPlusRunResult> RunModelAsync(
+        SimpleDragonSimulationRequest request, GreenRetrofitConversionResult conversion, IddSchema schema,
+        bool calculateDemand, EnergyPlusWeatherIdentity? weather,
+        IProgress<SimpleDragonSimulationTransition>? progress, CancellationToken cancellationToken)
+    {
+        cancellationToken.ThrowIfCancellationRequested();
+        var options = SimpleDragonExecutionIdf.CreateOptions();
+        options.CalculateDemand = calculateDemand;
+        IdfDocument document = conversion.ToIdfDocument(schema, options);
+        Directory.CreateDirectory(request.TempRootPath);
+        string path = Path.Combine(request.TempRootPath, "simpledragon-input-" + Guid.NewGuid().ToString("N") + ".idf");
+        try
+        {
+            IdfWriter.WriteFile(path, document,
+                new IdfWriterOptions { NewLine = "\n", IncludeSchemaFieldComments = true });
+            cancellationToken.ThrowIfCancellationRequested();
+            Report(progress, SimpleDragonSimulationState.RunningEnergyPlus,
+                calculateDemand ? "Running the ideal loads demand simulation." : "Running the energy use simulation.");
+            return await _runner.RunAsync(
+                new EnergyPlusRunRequest(request.Runtime, path, request.WeatherFilePath, request.TempRootPath)
+                {
+                    Timeout = request.Timeout,
+                    ExpectedWeather = weather,
+                    CleanupPolicy = request.CleanupPolicy,
+                    MaximumCapturedArtifactBytes = request.MaximumCapturedArtifactBytes,
+                },
+                new ForwardRuntimeProgress(progress), cancellationToken).ConfigureAwait(false);
+        }
         finally
         {
-            TryDeleteStagedIdf(stagedIdfPath);
+            TryDeleteStagedIdf(path);
         }
     }
 

@@ -107,9 +107,7 @@ public class AirHandlingUnit : SupplySystem
                 IdfGenerationContext.Field(18, "Cooling Coil Object Type", "Coil:Cooling:DX:VariableRefrigerantFlow"),
                 IdfGenerationContext.Field(19, "Cooling Coil Object Name", coolingCoil),
                 IdfGenerationContext.Field(20, "Heating Coil Object Type", "Coil:Heating:DX:VariableRefrigerantFlow"),
-                IdfGenerationContext.Field(21, "Heating Coil Object Name", heatingCoil),
-                IdfGenerationContext.Field(24, "Zone Terminal Unit On Parasitic Electric Energy Use", 30),
-                IdfGenerationContext.Field(25, "Zone Terminal Unit Off Parasitic Electric Energy Use", 20)),
+                IdfGenerationContext.Field(21, "Heating Coil Object Name", heatingCoil)),
         };
 
         return new SupplyIdfFragment(
@@ -119,6 +117,16 @@ public class AirHandlingUnit : SupplySystem
     }
 
     private static string Curve(string name, string suffix) => $"Curve_for_{name}:{suffix}";
+}
+
+/// <summary>A direct-expansion indoor unit supplied by a heat pump.</summary>
+public sealed class DXIndoorUnit : AirHandlingUnit
+{
+    public DXIndoorUnit(EntityId id, string name, HeatPump source, double fanTotalEfficiency = 0.7,
+        double fanPressureRisePascals = 100, double motorEfficiency = 0.9)
+        : base(id, name, source, fanTotalEfficiency, fanPressureRisePascals, motorEfficiency)
+    {
+    }
 }
 
 /// <summary>
@@ -153,7 +161,7 @@ public sealed class RadiantFloor : SupplySystem
     public RadiantFloor(EntityId id, string name, SourceSystem source, double throttlingRangeCelsius = 2)
         : base(id, name, source ?? throw new ArgumentNullException(nameof(source)))
     {
-        if (source is HeatPump)
+        if (source is not Boiler and not DistrictHeating)
         {
             throw new ArgumentException("A radiant floor requires a hydronic source.", nameof(source));
         }
@@ -173,8 +181,9 @@ public sealed class RadiantFloor : SupplySystem
         RequireRadiantZone(zone);
         string name = ObjectNameFor(zone);
         string group = $"RadiantFloorSurfaceGroup_for_{zone.Name}";
-        List<IdfObject> objects = InternalHeatSourceObjects(context, zone).ToList();
-        objects.Add(SurfaceGroup(context, zone, group));
+        IReadOnlyList<Surface> targets = GetTargetSurfaces(zone);
+        List<IdfObject> objects = InternalHeatSourceObjects(context, targets, name).ToList();
+        objects.Add(SurfaceGroup(context, targets, group));
         objects.Add(context.Create(
             "ZoneHVAC:LowTemperatureRadiant:VariableFlow:Design",
             IdfGenerationContext.Field(0, "Name", $"DesignOf_{name}"),
@@ -198,23 +207,32 @@ public sealed class RadiantFloor : SupplySystem
             objects,
             new ZoneEquipmentDescriptor("ZoneHVAC:LowTemperatureRadiant:VariableFlow", name, 0, 1),
             new PlantDemandConnection(
-                $"{Source!.LoopName} Demand Main_{nameof(RadiantFloor)}_for_{zone.Name}",
+                DemandBranchNameFor(zone),
                 "ZoneHVAC:LowTemperatureRadiant:VariableFlow",
                 name,
                 inlet,
                 outlet));
     }
 
-    internal static IEnumerable<IdfObject> InternalHeatSourceObjects(IdfGenerationContext context, Zone zone)
+    internal static IReadOnlyList<Surface> GetTargetSurfaces(Zone zone) =>
+        zone.FloorSurfaces.Where(surface => surface.GrossArea > zone.FloorArea * 0.001).ToArray();
+
+    internal static string UpperLayerName(string equipment) => $"upper mortar layer for {equipment}";
+    internal static string LowerLayerName(string equipment) => $"lower mortar layer for {equipment}";
+
+    internal static IEnumerable<IdfObject> InternalHeatSourceObjects(
+        IdfGenerationContext context, IReadOnlyList<Surface> targets, string equipment)
     {
-        foreach (Surface surface in zone.FloorSurfaces)
+        yield return context.CreateRaw("Material", UpperLayerName(equipment), "Rough", 0.03, 1.2, 2000.0, 840.0, 0.9, 0.7, 0.7);
+        yield return context.CreateRaw("Material", LowerLayerName(equipment), "Rough", 0.01, 1.2, 2000.0, 840.0, 0.9, 0.7, 0.7);
+        foreach (Surface surface in targets)
         {
             if (surface.Construction is not Construction.Construction construction)
             {
                 continue;
             }
 
-            int sourceLayer = Math.Max(construction.Layers.Count - 1, 1);
+            int sourceLayer = construction.Layers.Count + 1;
             yield return context.CreateRaw(
                 "ConstructionProperty:InternalHeatSource",
                 $"{surface.Name} Internal Heat Source",
@@ -226,11 +244,11 @@ public sealed class RadiantFloor : SupplySystem
         }
     }
 
-    internal static IdfObject SurfaceGroup(IdfGenerationContext context, Zone zone, string groupName)
+    internal static IdfObject SurfaceGroup(IdfGenerationContext context, IReadOnlyList<Surface> targets, string groupName)
     {
         List<object?> values = new() { groupName };
-        double area = zone.FloorSurfaces.Sum(surface => surface.GrossArea);
-        foreach (Surface floor in zone.FloorSurfaces)
+        double area = targets.Sum(surface => surface.GrossArea);
+        foreach (Surface floor in targets)
         {
             values.Add(floor.Name);
             values.Add(floor.GrossArea / area);
@@ -279,8 +297,8 @@ public sealed class ElectricRadiantFloor : SupplySystem
         string group = context.Options.UseLegacySimpleDragonHvacTopology
             ? $"RadiantFloorSurfaceGroup_for_{zone.Name}"
             : $"ElectricRadiantFloorSurfaceGroup_for_{zone.Name}";
-        List<IdfObject> objects = RadiantFloor.InternalHeatSourceObjects(context, zone).ToList();
-        objects.Add(RadiantFloor.SurfaceGroup(context, zone, group));
+        List<IdfObject> objects = RadiantFloor.InternalHeatSourceObjects(context, zone.FloorSurfaces, name).ToList();
+        objects.Add(RadiantFloor.SurfaceGroup(context, zone.FloorSurfaces, group));
         objects.Add(context.Create(
             "ZoneHVAC:LowTemperatureRadiant:Electric",
             IdfGenerationContext.Field(0, "Name", name),

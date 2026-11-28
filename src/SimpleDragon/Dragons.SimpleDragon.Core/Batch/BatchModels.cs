@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using Dragons.BuildingEnergy.Contracts;
+using Dragons.EnergyPlus.Runtime;
 using Dragons.SimpleDragon.Internal;
 
 namespace Dragons.SimpleDragon.Batch;
@@ -36,6 +37,8 @@ public sealed class BatchCaseDefinition
     /// Gets the caller-supplied stable ID, or null when the runner should derive one.
     /// </summary>
     public string? CaseId { get; }
+
+    public EnergyPlusWeatherIdentity? ExpectedWeather { get; init; }
 
     public string? WeatherFilePath { get; }
 
@@ -283,6 +286,8 @@ public sealed class BatchCaseResult
     public string ModelSha256 { get; }
 
     public string? WeatherFileSha256 { get; }
+
+    public string? WeatherStatSha256 { get; internal init; }
 
     public BatchCaseStatus Status { get; }
 

@@ -10,6 +10,8 @@ internal static class GrmVocabulary
         SourceSystemType.AbsorptionChiller,
         SourceSystemType.Boiler,
         SourceSystemType.DistrictHeating,
+        SourceSystemType.DistrictCooling,
+        SourceSystemType.SteamBoiler,
     };
 
     public static readonly SupplySystemType[] SupplySystemOrder =
@@ -33,6 +35,8 @@ internal static class GrmVocabulary
             SourceSystemType.AbsorptionChiller => "absorption_chiller",
             SourceSystemType.Boiler => "boiler",
             SourceSystemType.DistrictHeating => "district_heating",
+            SourceSystemType.SteamBoiler => "steam_boiler",
+            SourceSystemType.DistrictCooling => "district_cooling",
             _ => throw new ArgumentOutOfRangeException(nameof(value), value, "Unknown source-system type."),
         };
     }
@@ -47,6 +51,8 @@ internal static class GrmVocabulary
             "absorption_chiller" => SourceSystemType.AbsorptionChiller,
             "boiler" => SourceSystemType.Boiler,
             "district_heating" => SourceSystemType.DistrictHeating,
+            "steam_boiler" => SourceSystemType.SteamBoiler,
+            "district_cooling" => SourceSystemType.DistrictCooling,
             _ => throw new ArgumentException("Unknown GRM source-system type '" + value + "'.", nameof(value)),
         };
     }
@@ -71,7 +77,7 @@ internal static class GrmVocabulary
         return value switch
         {
             "packaged_air_conditioner" => SupplySystemType.PackagedAirConditioner,
-            "air_handling_unit" => SupplySystemType.AirHandlingUnit,
+            "dx_indoor_unit" or "air_handling_unit" => SupplySystemType.AirHandlingUnit,
             "fan_coil_unit" => SupplySystemType.FanCoilUnit,
             "radiator" => SupplySystemType.Radiator,
             "electric_radiator" => SupplySystemType.ElectricRadiator,
@@ -90,6 +96,8 @@ internal static class GrmVocabulary
             FuelType.LiquefiedPetroleumGas => "lpg",
             FuelType.Oil => "oil",
             FuelType.DistrictHeating => "district_heating",
+            FuelType.Biomass => "biomass",
+            FuelType.DistrictCooling => "district_cooling",
             _ => throw new ArgumentOutOfRangeException(nameof(value), value, "Unknown fuel type."),
         };
     }
@@ -103,6 +111,8 @@ internal static class GrmVocabulary
             "lpg" => FuelType.LiquefiedPetroleumGas,
             "oil" => FuelType.Oil,
             "district_heating" => FuelType.DistrictHeating,
+            "biomass" => FuelType.Biomass,
+            "district_cooling" => FuelType.DistrictCooling,
             _ => throw new ArgumentException("Unknown GRM fuel type '" + value + "'.", nameof(value)),
         };
     }

@@ -162,7 +162,7 @@ internal static class CoolingPlantLoopAssembler
             "Sizing:Plant",
             loop,
             "Cooling",
-            context.Options.UseLegacySimpleDragonHvacTopology
+            context.Options.UseLegacySimpleDragonHvacTopology && source is not DistrictCooling
                 ? 6
                 : setpointTemperatureCelsius,
             4));

@@ -10,6 +10,8 @@ public enum FuelType
     LiquefiedPetroleumGas,
     Oil,
     DistrictHeating,
+    Biomass,
+    DistrictCooling,
 }
 
 public enum SourceSystemType
@@ -20,6 +22,8 @@ public enum SourceSystemType
     AbsorptionChiller,
     Boiler,
     DistrictHeating,
+    DistrictCooling,
+    SteamBoiler,
 }
 
 public enum CompressorType
@@ -42,7 +46,7 @@ public enum CoolingTowerControl
 }
 
 /// <summary>
-/// Simplified source-side HVAC system covering every GRM 0.7 source type.
+/// Simplified source-side HVAC system for a GRM model.
 /// </summary>
 public sealed class SourceSystem
 {
@@ -151,7 +155,8 @@ public sealed class SourceSystem
         if ((Type == SourceSystemType.HeatPump
              || Type == SourceSystemType.GeothermalHeatPump
              || Type == SourceSystemType.AbsorptionChiller
-             || Type == SourceSystemType.Boiler)
+             || Type == SourceSystemType.Boiler
+             || Type == SourceSystemType.SteamBoiler)
             && !FuelType.HasValue)
         {
             throw new ArgumentException("The selected source-system type requires a fuel type.", nameof(FuelType));
@@ -163,11 +168,22 @@ public sealed class SourceSystem
             throw new ArgumentException("A chiller requires compressor and cooling-tower types and control.");
         }
 
-        if ((Type == SourceSystemType.Boiler || Type == SourceSystemType.DistrictHeating)
-            && !HotWaterSupply.HasValue)
+        if (FuelType.HasValue && !SupportsFuel(Type, FuelType.Value))
         {
-            throw new ArgumentException("A boiler or district-heating source requires hot-water-supply status.");
+            throw new ArgumentException($"{Type} does not support {FuelType} as a fuel.", nameof(FuelType));
         }
+    }
+
+    public static bool SupportsFuel(SourceSystemType type, FuelType fuel)
+    {
+        return type switch
+        {
+            SourceSystemType.HeatPump or SourceSystemType.GeothermalHeatPump =>
+                fuel is SimpleDragon.FuelType.Electricity or SimpleDragon.FuelType.NaturalGas or SimpleDragon.FuelType.LiquefiedPetroleumGas,
+            SourceSystemType.Boiler or SourceSystemType.SteamBoiler or SourceSystemType.AbsorptionChiller =>
+                fuel is SimpleDragon.FuelType.Electricity or SimpleDragon.FuelType.NaturalGas or SimpleDragon.FuelType.LiquefiedPetroleumGas or SimpleDragon.FuelType.Oil or SimpleDragon.FuelType.Biomass,
+            _ => false,
+        };
     }
 
     private HashSet<string> CreateDefaultFields()

@@ -1,6 +1,6 @@
 # Dragons upstream tracker
 
-This Python 3.12 development tool compares the pinned historical source with a
+This Python 3.12 development tool compares the active source pin with a
 candidate source root. It classifies AST-level changes, maps affected
 InvisibleDragon and SimpleDragon code and tests, and produces stable
 JSON, Markdown, and sync-branch review files.
@@ -8,13 +8,92 @@ JSON, Markdown, and sync-branch review files.
 The tracker uses only the Python standard library. Generated files are allowed
 only beneath the repository `temp/` directory and can be deleted at any time.
 
-Validate the lock, coarse port map, compatibility exceptions, public-symbol
-scope/inventory, the exact one-to-one classification matrix, and the two
-hash-bound registries:
+The source pin is **upstream/main.lock.json**. The current reviewed inventory
+and matrix live in **upstream/main/**. After preparing the reference tree with
+`dev.cmd reference -Mode Verify`, run the following commands.
 
 ```text
-.\dev.cmd upstream validate
+dev.cmd upstream validate
+dev.cmd upstream compatibility-report --source-root temp/reference/upstream/main --require-verified-pin
 ```
+
+At the 0.8.1 pin, 204 hash-identical scope decisions carry forward from the
+historical baseline. The other 1,137 public symbols require new execution
+evidence. The release gate reports incomplete until those entries are reviewed.
+Focused tracker tests read 0.7.0 receipt hashes from their corresponding
+isolated native port commit.
+
+## Updating the pin from main
+
+The weekly **Check upstream drift** workflow fetches the branch in the lock
+from `refs/heads/`, compares it with the pinned commit, and uploads the
+symbol report and a repository-wide changed-file list. Changes to upstream
+setup, release tooling, launcher or package metadata also trigger review.
+To repeat the comparison in PowerShell, start with a current reference checkout.
+
+```powershell
+.\dev.cmd reference -Mode Verify
+$pin = Get-Content upstream/main.lock.json -Raw | ConvertFrom-Json
+$source = 'temp/upstream-tracker/next-source'
+if (-not (Test-Path "$source/.git")) {
+    git clone --config core.autocrlf=false --no-checkout $pin.repository $source
+}
+git -C $source fetch origin "refs/heads/$($pin.branch)"
+$next = (git -C $source rev-parse FETCH_HEAD).Trim()
+git -C $source checkout --detach $next
+git -C $source diff --name-status $pin.commit $next
+.\dev.cmd upstream compare --baseline-source temp/reference/upstream/main --current-source $source --require-verified-pin --output-dir temp/upstream-tracker/review
+$candidate = "temp/upstream-tracker/candidate-$next"
+.\dev.cmd upstream prepare-main --source-root $source --commit $next --output-dir $candidate
+```
+
+`prepare-main` reads each Python `PackageInfo.VERSION`, checks the declared
+source license, and stages the new lock, all packaged CSVs, selected GRM/GRR
+examples, byte hashes, public inventory, scope, matrix and evidence registry.
+Pass `--checked-at YYYY-MM-DD` to reproduce the lock's review date. Use a new
+output directory for each run. The candidate preserves only scope exclusions
+whose source path, declaration and symbol hash still match. A changed pin
+requires fresh implementation and test evidence. The port map and exception
+file are starting points for review. Compare each changed class and function
+against the matching C# code and tests in `review/report.md`, and update those
+two YAML files after checking the affected behavior.
+
+Review generated files and copy the approved candidate in PowerShell.
+
+```powershell
+git diff --no-index -- upstream/main.lock.json "$candidate/upstream/main.lock.json"
+git diff --no-index -- upstream/data-hashes.json "$candidate/upstream/data-hashes.json"
+Copy-Item "$candidate/upstream/*.json" upstream -Force
+Copy-Item "$candidate/upstream/main/*" upstream/main -Force
+Copy-Item "$candidate/data/simple-dragon/*" data/simple-dragon -Recurse -Force
+Copy-Item "$candidate/fixtures/simple-dragon/*" fixtures/simple-dragon -Recurse -Force
+```
+
+Remove any previously packaged CSV absent from the candidate manifest and
+review any renamed example paths. Update the current commit, versioned GRM
+paths and input hashes in `fixtures/compatibility/cases.json`. Review
+`scripts/setup/setup.ps1` and `scripts/setup/requirements-dev.txt` in the
+candidate source. For a changed EnergyPlus build or weather archive, update
+the corresponding `resources/runtime` manifests, local setup and packaging
+checks against the distributor's archives. Update the finite-count tests for
+changes in the upstream data and public declarations. Generate the new
+reference outputs, review them, then run both verification gates.
+
+```powershell
+.\dev.cmd setup -InstallEnergyPlus -RequireEnergyPlus
+.\dev.cmd reference
+.\dev.cmd reference -UpdateBaseline
+.\dev.cmd reference -Mode Verify
+.\dev.cmd compatibility -SkipReferencePreparation
+.\tests\UpstreamTracker\run-tests.cmd
+.\dev.cmd upstream validate
+.\dev.cmd upstream compatibility-report --source-root temp/reference/upstream/main --require-verified-pin
+```
+
+Run the tracker from the committed review checkout when inspecting release
+status. The scope policy document and source evidence bind to that checkout's
+Git blobs. `compatibility-gate` returns exit code 5 while declarations still
+require reverification.
 
 `validate` succeeds when every public inventory symbol has exactly one allowed
 classification. Its JSON output reports `compatibility.complete: false` while
@@ -27,7 +106,7 @@ output, then compare it byte-for-byte with the tracked manifest:
 
 ```text
 .\dev.cmd upstream inventory ^
-  --source-root temp/reference/upstream/eplussimple ^
+  --source-root temp/reference/upstream/main ^
   --output temp/upstream-tracker/public-symbol-inventory.json
 ```
 
@@ -43,7 +122,7 @@ policy includes public top-level declarations, public members of public
 classes, class dunder methods such as `__init__`, and uppercase assignment
 targets as constants (including computed constants); private names,
 imports/re-exports, lowercase runtime assignments, and function-local
-declarations are excluded explicitly in `upstream/compatibility-scope.json`.
+declarations are excluded explicitly in `upstream/main/compatibility-scope.json`.
 
 If a previously tracked inventory came from a line-ending-converted checkout,
 rebind its dependent registries only after proving the complete AST and symbol
@@ -59,7 +138,7 @@ The command fails if any path, AST hash, symbol, signature, body, or symbol hash
 changed; it writes generated candidates beneath `temp/` and never overwrites
 the reviewed manifests directly.
 
-`upstream/symbol-evidence.json` binds an implementation symbol and one or more
+`upstream/main/symbol-evidence.json` binds an implementation symbol and one or more
 exact assertion ids to that upstream symbol hash. A receipt definition must
 name one test file and one test symbol—globs and directory-level claims are
 rejected. Implementation and test files must be regular files committed in the
@@ -71,38 +150,14 @@ nonzero exercised load. The registry can contain prepared evidence for a
 `needs_reverification` symbol, but that does not change its matrix
 classification.
 
-`upstream/scope-decisions.json` records every `out_of_scope` decision separately
+`upstream/main/scope-decisions.json` records every `out_of_scope` decision separately
 by path, symbol, and upstream symbol hash. The matrix must reference the exact
 decision id. Missing, extra, duplicate, stale, or broad scope decisions fail
 configuration validation.
 
-Regenerate the reviewed native-product scope integration deterministically:
-
-```text
-.\dev.cmd upstream apply-safe-scope
-```
-
-The command writes candidate `scope-decisions.json` and
-`compatibility-matrix.json` files beneath `temp/upstream-tracker/safe-scope`.
-Its checked-in policy selects exactly 252 hash-bound symbols: the original 16
-approved decisions plus 236 reviewed Python adapter/protocol decisions. The
-selection-key and exact-symbol-contract digests are fixed, so an upstream API
-change fails closed instead of silently expanding the excluded surface. Eleven
-mixed or production authoring methods, including `IdfObjectList.insert` (`IDF.append`,
-the ordinary IDF field and container accessors/mutators/formatters, and
-`StaticIndexedDict` accessors)
-remain `needs_reverification` explicitly.
-
-After reviewing the generated candidates, apply the same byte-deterministic
-result to the canonical registries with:
-
-```text
-.\dev.cmd upstream apply-safe-scope --write-canonical
-```
-
-Canonical writes require the existing compatibility manifests to be clean,
-exact `HEAD` files. Re-running the generator after integration reports zero new
-decisions and produces files byte-identical to the canonical pair.
+The 252-symbol `apply-safe-scope` generator belongs to the historical 0.7.0
+inventory. Its fixed input digest rejects use with the 0.8.1 inventory.
+New or changed symbols require individual review.
 
 Create a review template for a newly generated inventory without inferring
 equivalence:
@@ -123,7 +178,7 @@ Write the machine-readable compatibility report using the exact pinned clone:
 
 ```text
 .\dev.cmd upstream compatibility-report ^
-  --source-root temp/reference/upstream/eplussimple ^
+  --source-root temp/reference/upstream/main ^
   --require-verified-pin
 ```
 
@@ -140,7 +195,7 @@ Supply one or more collector artifacts to the diagnostic report with:
 
 ```text
 .\dev.cmd upstream compatibility-report ^
-  --source-root temp/reference/upstream/eplussimple ^
+  --source-root temp/reference/upstream/main ^
   --evidence-results temp/test-results/core-symbol-receipts.json ^
   --evidence-results temp/test-results/energyplus-symbol-receipts.json
 ```
@@ -163,7 +218,7 @@ TRX and case records and seals the result only in memory:
 
 ```text
 .\dev.cmd upstream compatibility-report ^
-  --source-root temp/reference/upstream/eplussimple ^
+  --source-root temp/reference/upstream/main ^
   --require-verified-pin ^
   --collect-evidence
 ```
@@ -239,7 +294,7 @@ under `artifacts/release/trusted-evidence/<session>/artifacts`; the receipt and
 index are copied beside that directory. The release checksum inventory covers
 the complete self-contained bundle. Receipt/index request and child hashes must
 equal the actual held `q.json` and `z.json` bytes, not merely each other. The
-release also strict-reads the tracked and isolated `upstream/symbol-evidence.json`,
+release also strict-reads the tracked and isolated `upstream/main/symbol-evidence.json`,
 recomputes its canonical content hash, and requires an exact assertion-id and
 field bijection across its receipts, the request plan, aggregate child results,
 and per-project child results. Every assertion must be passed, non-skipped,
@@ -267,7 +322,7 @@ Run the fail-closed completion gate:
 
 ```text
 .\dev.cmd upstream compatibility-gate ^
-  --source-root temp/reference/upstream/eplussimple ^
+  --source-root temp/reference/upstream/main ^
   --collect-evidence
 ```
 

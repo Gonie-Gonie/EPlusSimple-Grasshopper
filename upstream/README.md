@@ -1,11 +1,24 @@
 # Upstream provenance
 
-This directory pins and maps the historical Python source used to validate the
-InvisibleDragon and SimpleDragon ports. Exact repository URLs, module keys,
-paths, and symbols from that source remain unchanged so hashes and compatibility
-mappings are auditable.
+`main.lock.json` pins both `epsimple` and `idragon` 0.8.1 to
+`03183298e7faac30a79c1345e3bbfd1aac295382` on `snu-bslab/EPlusSimple` main.
+`data-hashes.json` binds the eight packaged CSVs and four GRM/GRR files
+to the Git blob bytes of that revision. Run `dev.cmd reference -Mode Verify`
+to check those copies and regenerate the Python reference outputs.
 
-Accordingly, `snu-bslab/EPlusSimple`, `src/idragon`, and `src/epsimple` may
-appear in files in this directory only as upstream provenance. They are not
-project ownership, package, assembly, namespace, schema, or artifact names for
-the public products intended for this repository.
+`main/` contains the active port map, compatibility exceptions, public symbol
+inventory, scope decisions, matrix and evidence registry. The 25 Python files
+declare 1,341 public symbols. The matrix carries forward 204 exclusions whose
+path, name and upstream symbol hash still match their reviewed scope decision.
+The other 1,137 entries require fresh checks before a symbol-level release claim.
+
+`upstream.lock.json` and the sibling 0.7.0 registries preserve the paths and
+hashes cited in the historical oracle fixtures. Their 990 executed assertions
+belong to the previous port. See [the tracker](../tools/upstream-tracker/README.md)
+and [the reference workflow](../tools/python-reference/README.md).
+
+For the next update, fetch the upstream branch and stage the new lock, data
+and registries with `dev.cmd upstream prepare-main`. See the
+[PowerShell update procedure](../tools/upstream-tracker/README.md#updating-the-pin-from-main).
+
+[Upstream changes since 0.7.0](https://github.com/snu-bslab/EPlusSimple/compare/847b01f68f438f560a986072bcaa7768fbf67897...03183298e7faac30a79c1345e3bbfd1aac295382)

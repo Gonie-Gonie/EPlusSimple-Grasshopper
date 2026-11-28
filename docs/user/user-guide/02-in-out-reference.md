@@ -4,7 +4,7 @@ _Generated from the public runtime catalog; do not edit this chapter directly._
 
 This reference combines runtime-reflected Grasshopper ports with curated workflow guidance. It covers every public component in InvisibleDragon and SimpleDragon; port order, access mode, defaults, choices, and wire types come from the built plugins rather than a manually maintained list.
 
-**Coverage:** 78 components and 38 standalone typed parameters for `net48 + net7.0-windows + net8.0-windows`.
+**Coverage:** 80 components and 40 standalone typed parameters for `net48 + net7.0-windows + net8.0-windows`.
 
 A port marked optional accepts an omitted wire. A non-optional port can still show a persistent default; consult the Default / choices column before wiring a replacement. Choice inputs are selected directly on the component and are flagged so integer or identifier plumbing is unnecessary.
 
@@ -495,37 +495,6 @@ _This component has no inputs._
 | --- | --- | --- | --- | --- |
 | 0 | Source (`S`) | InvisibleDragon Source System | Item | InvisibleDragon absorption-chiller source. |
 
-##### Air Handling Unit (`AHU`)
-
-**Role:** Authoring
-
-**Purpose:** Turns an air-source or geothermal Heat Pump into a heating-and-cooling zone supply terminal.
-
-**How to use it:** Use the common path Heat Pump or Geothermal Heat Pump → Air Handling Unit → Thermal Zone HVAC. Adjust fan efficiency, pressure rise, and motor efficiency only when project data is available.
-
-**Canvas location:** InvisibleDragon → HVAC. Exposure: `primary`.
-
-**Important caveats:**
-
-- Boilers, chillers, and district sources belong to other terminal types.
-- The connected Heat Pump owns the heating/cooling COP and capacity behavior.
-
-**Inputs**
-
-| # | Input (nickname) | Wire type | Access | Optional | Default / choices | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0 | Name (`N`) | Text | Item | No | Default: `Air Handling Unit` | Supply-system name. |
-| 1 | Heat Pump (`HP`) | InvisibleDragon Source System | Item | No | — | HeatPump or GeothermalHeatPump source. |
-| 2 | Fan Total Efficiency (`FanEff`) | Number | Item | No | Default: `0.7` | Supply-fan total efficiency from 0 to 1. |
-| 3 | Fan Pressure Rise (`dP`) | Number | Item | No | Default: `100` | Supply-fan pressure rise in Pa. |
-| 4 | Motor Efficiency (`Motor`) | Number | Item | No | Default: `0.9` | Fan motor efficiency from 0 to 1. |
-
-**Outputs**
-
-| # | Output (nickname) | Wire type | Access | Description |
-| --- | --- | --- | --- | --- |
-| 0 | Supply (`S`) | InvisibleDragon Supply System | Item | InvisibleDragon air handling unit. |
-
 ##### Boiler (`Boiler`)
 
 **Role:** Authoring
@@ -553,7 +522,8 @@ _This component has no inputs._
 | 2 | Thermal Efficiency (`Eff`) | Number | Item | No | Default: `0.9` | Nominal thermal efficiency from 0 to 1. |
 | 3 | Nominal Capacity (`Cap`) | Number | Item | No | Default: `0` | Rated heating capacity in W; 0 means autosize. |
 | 4 | Pump Motor Efficiency (`Pump`) | Number | Item | No | Default: `0.9` | Hot-water pump motor efficiency from 0 to 1. |
-| 5 | Hot Water Setpoint (`Tset`) | Number | Item | No | Default: `60` | Hot-water supply setpoint in degrees C. |
+| 5 | Supply Setpoint (`Tset`) | Number | Item | Yes | — | Plant supply temperature in degrees C. Defaults to 60 for water and 100 for steam. |
+| 6 | Fluid (`Fluid`) | Text | Item | No | Default: `Water`; Choices: `Water`; `Steam` | Plant loop fluid. Choices: Water, Steam. |
 
 **Outputs**
 
@@ -629,9 +599,11 @@ _This component has no inputs._
 | --- | --- | --- | --- | --- |
 | 0 | Cooling Tower (`T`) | Generic Data | Item | CoolingTower domain value for Chiller components. |
 
-##### District Heating (`DistrictHeat`)
+##### District Energy (`District`)
 
 **Role:** Authoring
+
+**Flags:** `CHOICE INPUTS`
 
 **Purpose:** Represents purchased hot water whose fuel conversion occurs outside the modeled building.
 
@@ -649,9 +621,10 @@ _This component has no inputs._
 | # | Input (nickname) | Wire type | Access | Optional | Default / choices | Description |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Name (`N`) | Text | Item | No | Default: `District Heating` | Source-system name. |
-| 1 | Nominal Capacity (`Cap`) | Number | Item | No | Default: `0` | Available heating capacity in W; 0 means autosize. |
+| 1 | Nominal Capacity (`Cap`) | Number | Item | No | Default: `0` | Thermal capacity in W; 0 means autosize. |
 | 2 | Pump Motor Efficiency (`Pump`) | Number | Item | No | Default: `0.9` | Distribution-pump motor efficiency from 0 to 1. |
-| 3 | Hot Water Setpoint (`Tset`) | Number | Item | No | Default: `60` | Hot-water supply setpoint in degrees C. |
+| 3 | Supply Setpoint (`Tset`) | Number | Item | Yes | — | District supply temperature in degrees C. Defaults to 120 for heating and 3 for cooling. |
+| 4 | Service (`Type`) | Text | Item | No | Default: `Heating`; Choices: `Heating`; `Cooling` | Purchased thermal energy. Choices: Heating, Cooling. |
 
 **Outputs**
 
@@ -689,6 +662,37 @@ _This component has no inputs._
 | # | Output (nickname) | Wire type | Access | Description |
 | --- | --- | --- | --- | --- |
 | 0 | Domestic Hot Water (`DHW`) | InvisibleDragon Domestic Hot Water | Item | InvisibleDragon domestic-hot-water system. |
+
+##### DX Indoor Unit (`DX Unit`)
+
+**Role:** Authoring
+
+**Purpose:** Turns an air-source or geothermal Heat Pump into a heating-and-cooling zone supply terminal.
+
+**How to use it:** Use the common path Heat Pump or Geothermal Heat Pump → DX Indoor Unit → Thermal Zone HVAC. Adjust fan efficiency, pressure rise, and motor efficiency only when project data is available.
+
+**Canvas location:** InvisibleDragon → HVAC. Exposure: `primary`.
+
+**Important caveats:**
+
+- Boilers, chillers, and district sources belong to other terminal types.
+- The connected Heat Pump owns the heating/cooling COP and capacity behavior.
+
+**Inputs**
+
+| # | Input (nickname) | Wire type | Access | Optional | Default / choices | Description |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | Name (`N`) | Text | Item | No | Default: `DX Indoor Unit` | Supply-system name. |
+| 1 | Heat Pump (`HP`) | InvisibleDragon Source System | Item | No | — | HeatPump or GeothermalHeatPump source. |
+| 2 | Fan Total Efficiency (`FanEff`) | Number | Item | No | Default: `0.7` | Supply-fan total efficiency from 0 to 1. |
+| 3 | Fan Pressure Rise (`dP`) | Number | Item | No | Default: `100` | Supply-fan pressure rise in Pa. |
+| 4 | Motor Efficiency (`Motor`) | Number | Item | No | Default: `0.9` | Fan motor efficiency from 0 to 1. |
+
+**Outputs**
+
+| # | Output (nickname) | Wire type | Access | Description |
+| --- | --- | --- | --- | --- |
+| 0 | Supply (`S`) | InvisibleDragon Supply System | Item | InvisibleDragon direct-expansion indoor unit. |
 
 ##### Electric Radiant Floor (`ElecRadiantFloor`)
 
@@ -800,7 +804,7 @@ _This component has no inputs._
 | # | Input (nickname) | Wire type | Access | Optional | Default / choices | Description |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Name (`N`) | Text | Item | No | Default: `Fan Coil Unit` | Supply-system name. |
-| 1 | Plant Source (`Plant`) | InvisibleDragon Source System | Item | No | — | Boiler, DistrictHeating, Chiller, or AbsorptionChiller source. |
+| 1 | Plant Source (`Plant`) | InvisibleDragon Source System | Item | No | — | Boiler, DistrictHeating, DistrictCooling, Chiller, or AbsorptionChiller source. |
 | 2 | Fan Total Efficiency (`FanEff`) | Number | Item | No | Default: `0.7` | Fan total efficiency from 0 to 1. |
 | 3 | Fan Pressure Rise (`dP`) | Number | Item | No | Default: `100` | Fan pressure rise in Pa. |
 | 4 | Motor Efficiency (`Motor`) | Number | Item | No | Default: `0.9` | Fan motor efficiency from 0 to 1. |
@@ -853,7 +857,7 @@ _This component has no inputs._
 
 **Purpose:** Creates a reversible air-source heat-pump Source for packaged or air-handling terminals.
 
-**How to use it:** Use Heat Pump → Air Handling Unit → Zone for heating and cooling, or Heat Pump → Packaged Air Conditioner → Zone for the exposed cooling-only terminal path.
+**How to use it:** Use Heat Pump → DX Indoor Unit → Zone for heating and cooling, or Heat Pump → Packaged Air Conditioner → Zone for the exposed cooling-only terminal path.
 
 **Canvas location:** InvisibleDragon → HVAC. Exposure: `primary`.
 
@@ -892,7 +896,7 @@ _This component has no inputs._
 **Important caveats:**
 
 - The terminal exposes no separate heating mode in this abstraction.
-- Internal fan values use domain defaults; use Air Handling Unit when those fan inputs must be controlled.
+- Internal fan values use domain defaults; use DX Indoor Unit when those fan inputs must be controlled.
 
 **Inputs**
 
@@ -956,7 +960,7 @@ _This component has no inputs._
 | # | Input (nickname) | Wire type | Access | Optional | Default / choices | Description |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Name (`N`) | Text | Item | No | Default: `Radiator` | Supply-system name. |
-| 1 | Heating Source (`Plant`) | InvisibleDragon Source System | Item | No | — | Boiler or DistrictHeating source. |
+| 1 | Heating Source (`Plant`) | InvisibleDragon Source System | Item | No | — | Boiler, SteamBoiler, or DistrictHeating source. |
 | 2 | Heating Capacity (`Cap`) | Number | Item | No | Default: `0` | Rated heating capacity in W; 0 means autosize. |
 | 3 | Radiant Fraction (`Rad`) | Number | Item | No | Default: `0` | Fraction of heat emitted radiantly, from 0 to 1. |
 
@@ -974,7 +978,7 @@ _This component has no inputs._
 
 **Flags:** `UTILITY`
 
-**Purpose:** Compiles a typed InvisibleDragon Energy Model into the EnergyPlus 24.2 IDF used by the low-level runner.
+**Purpose:** Compiles a typed InvisibleDragon Energy Model into the EnergyPlus 26.2 IDF used by the low-level runner.
 
 **How to use it:** Connect Energy Model to Model, review Valid and Diagnostics, inspect Text in a Panel if needed, and pass IDF to Run InvisibleDragon. No EnergyPlus or IDD path is required.
 
@@ -983,7 +987,7 @@ _This component has no inputs._
 **Important caveats:**
 
 - A typed IDF may coexist with Valid=False, so gate execution on validity and diagnostics.
-- Managed IDD validation is used when available; otherwise the embedded 24.2 execution mapping reports deferred validation information.
+- Managed IDD validation is used when available; otherwise the embedded 26.2 execution mapping reports deferred validation information.
 
 **Inputs**
 
@@ -995,7 +999,7 @@ _This component has no inputs._
 
 | # | Output (nickname) | Wire type | Access | Description |
 | --- | --- | --- | --- | --- |
-| 0 | IDF (`IDF`) | InvisibleDragon IDF | Item | EnergyPlus 24.2 execution document. |
+| 0 | IDF (`IDF`) | InvisibleDragon IDF | Item | EnergyPlus 26.2 execution document. |
 | 1 | Text (`T`) | Text | Item | Deterministic IDF text. |
 | 2 | Valid (`V`) | Boolean | Item | True when model validation and any available managed-IDD validation pass. |
 | 3 | Diagnostics (`D`) | InvisibleDragon Diagnostic | List | Compilation diagnostics. |
@@ -1027,6 +1031,7 @@ _This component has no inputs._
 | 2 | North Axis (`North`) | Number | Item | No | Default: `0` | North-axis rotation in degrees. |
 | 3 | Terrain (`T`) | Text | Item | No | Default: `Suburbs`; Choices: `Country`; `Suburbs`; `City`; `Ocean`; `Urban` | Site terrain used by the EnergyPlus model. Choices: Country, Suburbs, City, Ocean, Urban. |
 | 4 | PV Panels (`PV`) | InvisibleDragon Photovoltaic Panel | List | Yes | — | Optional model-level photovoltaic panels. |
+| 5 | Wind Turbines (`Wind`) | InvisibleDragon Wind Turbine | List | Yes | — | Model-level wind turbines. |
 
 **Outputs**
 
@@ -1211,6 +1216,36 @@ _This component has no inputs._
 | # | Output (nickname) | Wire type | Access | Description |
 | --- | --- | --- | --- | --- |
 | 0 | PV Panel (`PV`) | InvisibleDragon Photovoltaic Panel | Item | InvisibleDragon photovoltaic panel. |
+
+##### Wind Turbine (`Wind`)
+
+**Role:** Authoring
+
+**Flags:** `CHOICE INPUTS`
+
+**Purpose:** Defines a wind turbine by rated electrical capacity and horizontal or vertical rotor axis.
+
+**How to use it:** Connect Wind Turbine to the model's Wind Turbines list.
+
+**Canvas location:** InvisibleDragon → Systems. Exposure: `primary`.
+
+**Important caveats:**
+
+- Capacity is rated electrical power in watts. Wind generation uses the simulation weather file.
+
+**Inputs**
+
+| # | Input (nickname) | Wire type | Access | Optional | Default / choices | Description |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | Name (`N`) | Text | Item | No | Default: `Wind Turbine` | Wind turbine name. |
+| 1 | Rated Capacity (`W`) | Number | Item | No | Default: `1000` | Rated electrical power in watts. |
+| 2 | Rotor Type (`Type`) | Text | Item | No | Default: `horizontal`; Choices: `horizontal`; `vertical` | Axis of the turbine rotor. Choices: horizontal, vertical. |
+
+**Outputs**
+
+| # | Output (nickname) | Wire type | Access | Description |
+| --- | --- | --- | --- | --- |
+| 0 | Wind Turbine (`Wind`) | InvisibleDragon Wind Turbine | Item | Authored wind turbine. |
 
 ## SimpleDragon
 
@@ -1798,7 +1833,7 @@ _This component has no inputs._
 
 | # | Input (nickname) | Wire type | Access | Optional | Default / choices | Description |
 | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Name (`N`) | Text | Item | No | Default: 주거공간; Choices: 주거공간; 소규모사무실; 대규모사무실; 회의실 및 세미나실; 강당; 구내식당; 화장실; 그 외 체류공간; 부속공간; 창고/설비/문서실; 전산실; 주방 및 조리실; 병실; 객실; 교실(초중고); 강의실(대학); 매장(상점/백화점); 전시실(전시관/박물관); 열람실(도서관); 체육시설; 구내식당(초중고); 주방 및 조리실(초중고); 체육시설(초중고); 교실(어린이집) | Packaged usage profile. Choices: 주거공간, 소규모사무실, 대규모사무실, 회의실 및 세미나실, 강당, 구내식당, 화장실, 그 외 체류공간, 부속공간, 창고/설비/문서실, 전산실, 주방 및 조리실, 병실, 객실, 교실(초중고), 강의실(대학), 매장(상점/백화점), 전시실(전시관/박물관), 열람실(도서관), 체육시설, 구내식당(초중고), 주방 및 조리실(초중고), 체육시설(초중고), 교실(어린이집). |
+| 0 | Name (`N`) | Text | Item | No | Default: 주거공간; Choices: 주거공간; 소규모사무실; 대규모사무실; 회의실 및 세미나실; 강당; 구내식당; 화장실; 그 외 체류공간; 부속공간; 창고/문서실; 설비실; 전산실; 주방 및 조리실; 병실; 객실; 교실(초중고); 강의실(대학); 매장(상점/백화점); 전시실(전시관/박물관); 열람실(도서관); 체육시설; 구내식당(초중고); 주방 및 조리실(초중고); 체육시설(초중고); 교실(어린이집) | Packaged usage profile. Choices: 주거공간, 소규모사무실, 대규모사무실, 회의실 및 세미나실, 강당, 구내식당, 화장실, 그 외 체류공간, 부속공간, 창고/문서실, 설비실, 전산실, 주방 및 조리실, 병실, 객실, 교실(초중고), 강의실(대학), 매장(상점/백화점), 전시실(전시관/박물관), 열람실(도서관), 체육시설, 구내식당(초중고), 주방 및 조리실(초중고), 체육시설(초중고), 교실(어린이집). |
 
 **Outputs**
 
@@ -1829,7 +1864,7 @@ _This component has no inputs._
 | # | Input (nickname) | Wire type | Access | Optional | Default / choices | Description |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Name (`N`) | Text | Item | No | Default: `Absorption Chiller` | Absorption-chiller name. |
-| 1 | Fuel (`Fuel`) | Text | Item | No | Default: `NaturalGas`; Choices: `Electricity`; Natural Gas (`NaturalGas`); Liquefied Petroleum Gas (`LiquefiedPetroleumGas`); `Oil`; District Heating (`DistrictHeating`) | Generator-boiler fuel. Choices: Electricity, Natural Gas, Liquefied Petroleum Gas, Oil, District Heating. |
+| 1 | Fuel (`Fuel`) | Text | Item | No | Default: `NaturalGas`; Choices: `Electricity`; Natural Gas (`NaturalGas`); Liquefied Petroleum Gas (`LiquefiedPetroleumGas`); `Oil`; `Biomass` | Generator-boiler fuel. Choices: Electricity, Natural Gas, Liquefied Petroleum Gas, Oil, Biomass. |
 | 2 | Thermal COP (`COP`) | Number | Item | No | Default: `0.9` | Dimensionless thermal cooling COP (> 0). |
 | 3 | Cooling Capacity (`Cap`) | Number | Item | Yes | — | Optional nominal cooling capacity in W; leave disconnected for autosize/unset. |
 | 4 | Boiler Efficiency (`Eff`) | Number | Item | No | Default: `0.85` | Generator-boiler thermal efficiency fraction in (0, 1]. |
@@ -1840,35 +1875,6 @@ _This component has no inputs._
 | --- | --- | --- | --- | --- |
 | 0 | Source (`S`) | SimpleDragon Source System | Item | Authored absorption-chiller source. |
 | 1 | Diagnostics (`D`) | SimpleDragon Diagnostic | List | Authoring diagnostics. |
-
-##### SimpleDragon Air Handling Unit (`SD AHU`)
-
-**Role:** Authoring
-
-**Purpose:** Turns a reversible Heat Pump or Geothermal Heat Pump Source into the zone-side AHU Supply accepted by a Zone.
-
-**How to use it:** Connect Heat Pump or Geothermal Heat Pump to Source, then wire the resulting Supply to the owning Zone's HVAC list.
-
-**Canvas location:** SimpleDragon → Model. Exposure: `primary`.
-
-**Important caveats:**
-
-- Boiler, District Heating, Chiller, and Absorption Chiller are rejected as incompatible AHU sources.
-- COP and capacity live on the connected Source; this compact AHU exposes no second sizing layer.
-
-**Inputs**
-
-| # | Input (nickname) | Wire type | Access | Optional | Default / choices | Description |
-| --- | --- | --- | --- | --- | --- | --- |
-| 0 | Name (`N`) | Text | Item | No | Default: `Air Handling Unit` | Supply-system name. |
-| 1 | Source (`Src`) | SimpleDragon Source System | Item | No | — | Required compatible SimpleDragon source system. |
-
-**Outputs**
-
-| # | Output (nickname) | Wire type | Access | Description |
-| --- | --- | --- | --- | --- |
-| 0 | Supply (`S`) | SimpleDragon Supply System | Item | Authored SimpleDragon supply system. |
-| 1 | Diagnostics (`D`) | SimpleDragon Diagnostic | List | Compatibility and authoring diagnostics. |
 
 ##### SimpleDragon Boiler (`SD Boiler`)
 
@@ -1892,10 +1898,11 @@ _This component has no inputs._
 | # | Input (nickname) | Wire type | Access | Optional | Default / choices | Description |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Name (`N`) | Text | Item | No | Default: `Boiler` | Boiler name. |
-| 1 | Fuel (`Fuel`) | Text | Item | No | Default: `NaturalGas`; Choices: `Electricity`; Natural Gas (`NaturalGas`); Liquefied Petroleum Gas (`LiquefiedPetroleumGas`); `Oil`; District Heating (`DistrictHeating`) | Boiler fuel. Choices: Electricity, Natural Gas, Liquefied Petroleum Gas, Oil, District Heating. |
+| 1 | Fuel (`Fuel`) | Text | Item | No | Default: `NaturalGas`; Choices: `Electricity`; Natural Gas (`NaturalGas`); Liquefied Petroleum Gas (`LiquefiedPetroleumGas`); `Oil`; `Biomass` | Boiler fuel. Choices: Electricity, Natural Gas, Liquefied Petroleum Gas, Oil, Biomass. |
 | 2 | Efficiency (`Eff`) | Number | Item | No | Default: `0.85` | Nominal thermal efficiency fraction in (0, 1]. |
 | 3 | Heating Capacity (`Cap`) | Number | Item | Yes | — | Optional nominal heating capacity in W; leave disconnected for autosize/unset. |
 | 4 | Hot Water Supply (`DHW`) | Boolean | Item | No | Default: `False` | Whether the boiler also serves domestic hot water metadata. |
+| 5 | Boiler Type (`Type`) | Text | Item | No | Default: `Boiler`; Choices: `Boiler`; Steam Boiler (`SteamBoiler`) | Distribution fluid. Choices: Boiler, Steam Boiler. |
 
 **Outputs**
 
@@ -1940,9 +1947,11 @@ _This component has no inputs._
 | 0 | Source (`S`) | SimpleDragon Source System | Item | Authored chiller source. |
 | 1 | Diagnostics (`D`) | SimpleDragon Diagnostic | List | Authoring diagnostics. |
 
-##### SimpleDragon District Heating (`SD District Heat`)
+##### SimpleDragon District Energy (`SD District`)
 
 **Role:** Authoring
+
+**Flags:** `CHOICE INPUTS`
 
 **Purpose:** Represents purchased district heat without disguising it as a local fuel-fired boiler.
 
@@ -1960,15 +1969,45 @@ _This component has no inputs._
 | # | Input (nickname) | Wire type | Access | Optional | Default / choices | Description |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Name (`N`) | Text | Item | No | Default: `District Heating` | District-heating service name. |
-| 1 | Heating Capacity (`Cap`) | Number | Item | Yes | — | Optional nominal heating capacity in W; leave disconnected for autosize/unset. |
+| 1 | Capacity (`Cap`) | Number | Item | Yes | — | Optional catalog capacity in watts. EnergyPlus sizes the district service from the connected loads. |
 | 2 | Hot Water Supply (`DHW`) | Boolean | Item | No | Default: `False` | Whether the service also supplies domestic hot water metadata. |
+| 3 | Service (`Type`) | Text | Item | No | Default: `DistrictHeating`; Choices: District Heating (`DistrictHeating`); District Cooling (`DistrictCooling`) | Purchased thermal energy. Choices: District Heating, District Cooling. |
 
 **Outputs**
 
 | # | Output (nickname) | Wire type | Access | Description |
 | --- | --- | --- | --- | --- |
-| 0 | Source (`S`) | SimpleDragon Source System | Item | Authored district-heating source. |
+| 0 | Source (`S`) | SimpleDragon Source System | Item | Authored district energy source. |
 | 1 | Diagnostics (`D`) | SimpleDragon Diagnostic | List | Authoring diagnostics. |
+
+##### SimpleDragon DX Indoor Unit (`SD DX Unit`)
+
+**Role:** Authoring
+
+**Purpose:** Turns a reversible Heat Pump or Geothermal Heat Pump Source into the zone-side AHU Supply accepted by a Zone.
+
+**How to use it:** Connect Heat Pump or Geothermal Heat Pump to Source, then wire the resulting Supply to the owning Zone's HVAC list.
+
+**Canvas location:** SimpleDragon → Model. Exposure: `primary`.
+
+**Important caveats:**
+
+- Boiler, District Heating, Chiller, and Absorption Chiller are rejected as incompatible AHU sources.
+- COP and capacity live on the connected Source; this compact AHU exposes no second sizing layer.
+
+**Inputs**
+
+| # | Input (nickname) | Wire type | Access | Optional | Default / choices | Description |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | Name (`N`) | Text | Item | No | Default: `DX Indoor Unit` | Supply-system name. |
+| 1 | Source (`Src`) | SimpleDragon Source System | Item | No | — | Required compatible SimpleDragon source system. |
+
+**Outputs**
+
+| # | Output (nickname) | Wire type | Access | Description |
+| --- | --- | --- | --- | --- |
+| 0 | Supply (`S`) | SimpleDragon Supply System | Item | Authored SimpleDragon supply system. |
+| 1 | Diagnostics (`D`) | SimpleDragon Diagnostic | List | Compatibility and authoring diagnostics. |
 
 ##### SimpleDragon Electric Radiant Floor (`SD Electric Floor`)
 
@@ -2096,7 +2135,7 @@ _This component has no inputs._
 
 **Purpose:** Creates a reversible geothermal-labeled Source while retaining the same compact COP and capacity authoring surface as the air-source heat pump.
 
-**How to use it:** Set heating/cooling COP and optional capacities, then use Geothermal Heat Pump → Air Handling Unit → Zone HVAC.
+**How to use it:** Set heating/cooling COP and optional capacities, then use Geothermal Heat Pump → DX Indoor Unit → Zone HVAC.
 
 **Canvas location:** SimpleDragon → Model. Exposure: `primary`.
 
@@ -2110,7 +2149,7 @@ _This component has no inputs._
 | # | Input (nickname) | Wire type | Access | Optional | Default / choices | Description |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Name (`N`) | Text | Item | No | Default: `Geothermal Heat Pump` | Source-system name. |
-| 1 | Fuel (`Fuel`) | Text | Item | No | Default: `Electricity`; Choices: `Electricity`; Natural Gas (`NaturalGas`); Liquefied Petroleum Gas (`LiquefiedPetroleumGas`); `Oil`; District Heating (`DistrictHeating`) | Energy carrier used by the heat pump. Choices: Electricity, Natural Gas, Liquefied Petroleum Gas, Oil, District Heating. |
+| 1 | Fuel (`Fuel`) | Text | Item | No | Default: `Electricity`; Choices: `Electricity`; Natural Gas (`NaturalGas`); Liquefied Petroleum Gas (`LiquefiedPetroleumGas`) | Energy carrier used by the heat pump. Choices: Electricity, Natural Gas, Liquefied Petroleum Gas. |
 | 2 | Heating COP (`HCOP`) | Number | Item | No | Default: `3` | Dimensionless heating coefficient of performance (> 0). |
 | 3 | Cooling COP (`CCOP`) | Number | Item | No | Default: `3` | Dimensionless cooling coefficient of performance (> 0). |
 | 4 | Heating Capacity (`HCap`) | Number | Item | Yes | — | Optional nominal heating capacity in W; leave disconnected for autosize/unset. |
@@ -2131,7 +2170,7 @@ _This component has no inputs._
 
 **Purpose:** Creates a reversible air-source heat-pump plant Source for the simplified AHU supply path.
 
-**How to use it:** Set heating and cooling COP, leave capacities disconnected for unset/autosize behavior when appropriate, then use Heat Pump → Air Handling Unit → Zone HVAC.
+**How to use it:** Set heating and cooling COP, leave capacities disconnected for unset/autosize behavior when appropriate, then use Heat Pump → DX Indoor Unit → Zone HVAC.
 
 **Canvas location:** SimpleDragon → Model. Exposure: `primary`.
 
@@ -2145,7 +2184,7 @@ _This component has no inputs._
 | # | Input (nickname) | Wire type | Access | Optional | Default / choices | Description |
 | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Name (`N`) | Text | Item | No | Default: `Heat Pump` | Source-system name. |
-| 1 | Fuel (`Fuel`) | Text | Item | No | Default: `Electricity`; Choices: `Electricity`; Natural Gas (`NaturalGas`); Liquefied Petroleum Gas (`LiquefiedPetroleumGas`); `Oil`; District Heating (`DistrictHeating`) | Energy carrier used by the heat pump. Choices: Electricity, Natural Gas, Liquefied Petroleum Gas, Oil, District Heating. |
+| 1 | Fuel (`Fuel`) | Text | Item | No | Default: `Electricity`; Choices: `Electricity`; Natural Gas (`NaturalGas`); Liquefied Petroleum Gas (`LiquefiedPetroleumGas`) | Energy carrier used by the heat pump. Choices: Electricity, Natural Gas, Liquefied Petroleum Gas. |
 | 2 | Heating COP (`HCOP`) | Number | Item | No | Default: `3` | Dimensionless heating coefficient of performance (> 0). |
 | 3 | Cooling COP (`CCOP`) | Number | Item | No | Default: `3` | Dimensionless cooling coefficient of performance (> 0). |
 | 4 | Heating Capacity (`HCap`) | Number | Item | Yes | — | Optional nominal heating capacity in W; leave disconnected for autosize/unset. |
@@ -2162,7 +2201,7 @@ _This component has no inputs._
 
 **Role:** Authoring
 
-**Purpose:** Resolves all Zone definitions together, infers geometry adjacency, derives every nested catalog, selects climate metadata, and creates the complete GRM 0.7 model.
+**Purpose:** Resolves all Zone definitions together, infers geometry adjacency, derives every nested catalog, selects climate metadata, and creates the complete GRM model.
 
 **How to use it:** Connect all completed Zone branches and optional model-level PV panels, set Address and Vintage, inspect Diagnostics, then wire GRM directly to Run SimpleDragon and Model Summary. Geometry provenance stays inside the typed GRM and follows it automatically into Run and CSV Export.
 
@@ -2185,15 +2224,16 @@ _This component has no inputs._
 | 4 | Vintage (`V`) | Text | Item | No | Default: `2020-01-01` | Building vintage as yyyy-MM-dd. |
 | 5 | Multifamily Housing (`MF`) | Boolean | Item | No | Default: `False` | True for multifamily housing. |
 | 6 | Photovoltaic Panels (`PV`) | SimpleDragon Photovoltaic Panel | List | Yes | — | Optional model-level photovoltaic panels. |
+| 7 | Wind Turbines (`Wind`) | SimpleDragon Wind Turbine | List | Yes | — | Model-level wind turbine assignments. |
 
 **Outputs**
 
 | # | Output (nickname) | Wire type | Access | Description |
 | --- | --- | --- | --- | --- |
-| 0 | GRM (`GRM`) | SimpleDragon GRM | Item | Complete GRM 0.7 model. |
+| 0 | GRM (`GRM`) | SimpleDragon GRM | Item | Complete GRM model. |
 | 1 | Zones (`Z`) | SimpleDragon Zone | List | Resolved immutable thermal zones. |
 | 2 | Surfaces (`S`) | SimpleDragon Surface | Tree | Resolved area-based surfaces, one branch per Zone. |
-| 3 | JSON (`J`) | Text | Item | Deterministic GRM 0.7 JSON. |
+| 3 | JSON (`J`) | Text | Item | Deterministic GRM JSON. |
 | 4 | Diagnostics (`D`) | SimpleDragon Diagnostic | List | Geometry, weather, and model diagnostics. |
 
 ##### SimpleDragon Packaged Air Conditioner (`SD Packaged AC`)
@@ -2248,7 +2288,7 @@ _This component has no inputs._
 | 0 | Name (`N`) | Text | Item | No | Default: `Photovoltaic Panel` | Photovoltaic-panel name. |
 | 1 | Area (`A`) | Number | Item | No | Default: `10` | Active panel area in m² (> 0). |
 | 2 | Efficiency (`Eff`) | Number | Item | No | Default: `0.2` | Conversion efficiency fraction in (0, 1]. |
-| 3 | Azimuth (`Az`) | Number | Item | No | Default: `180` | Clockwise azimuth from north in degrees [0, 360). |
+| 3 | Azimuth (`Az`) | Number | Item | No | Default: `180` | Counterclockwise azimuth from north in degrees [0, 360). |
 | 4 | Tilt (`Tilt`) | Number | Item | No | Default: `30` | Tilt above horizontal in degrees [0, 90]. |
 
 **Outputs**
@@ -2316,6 +2356,37 @@ _This component has no inputs._
 | --- | --- | --- | --- | --- |
 | 0 | Supply (`S`) | SimpleDragon Supply System | Item | Authored hydronic radiator. |
 | 1 | Diagnostics (`D`) | SimpleDragon Diagnostic | List | Compatibility and authoring diagnostics. |
+
+##### SimpleDragon Wind Turbine (`SD Wind`)
+
+**Role:** Authoring
+
+**Flags:** `CHOICE INPUTS`
+
+**Purpose:** Defines a wind turbine by rated electrical capacity and horizontal or vertical rotor axis.
+
+**How to use it:** Connect Wind Turbine to the model's Wind Turbines list. Repeat the same turbine in the list for multiple identical installations.
+
+**Canvas location:** SimpleDragon → Model. Exposure: `primary`.
+
+**Important caveats:**
+
+- Capacity is rated electrical power in watts. Wind generation uses the simulation weather file.
+
+**Inputs**
+
+| # | Input (nickname) | Wire type | Access | Optional | Default / choices | Description |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0 | Name (`N`) | Text | Item | No | Default: `Wind Turbine` | Wind turbine name. |
+| 1 | Rated Capacity (`W`) | Number | Item | No | Default: `1000` | Rated electrical power in watts. |
+| 2 | Rotor Type (`Type`) | Text | Item | No | Default: `horizontal`; Choices: `horizontal`; `vertical` | Axis of the turbine rotor. Choices: horizontal, vertical. |
+
+**Outputs**
+
+| # | Output (nickname) | Wire type | Access | Description |
+| --- | --- | --- | --- | --- |
+| 0 | Wind Turbine (`Wind`) | SimpleDragon Wind Turbine | Item | Authored wind turbine. |
+| 1 | Diagnostics (`D`) | SimpleDragon Diagnostic | List | Authoring diagnostics. |
 
 #### Subcategory: Simulation
 
@@ -2399,7 +2470,7 @@ _This component has no inputs._
 
 **Role:** Simulation
 
-**Purpose:** Loads an existing strict GRM 0.7 document into the same typed model used by the visual authoring workflow.
+**Purpose:** Loads an existing GRM document into the same typed model used by the visual authoring workflow.
 
 **How to use it:** Find Read GRM in the Simulation group, connect a .grm or JSON path, check Success and Diagnostics, and send GRM directly to Run SimpleDragon, Batch Case, or Write GRM. Use Canonical JSON when reviewing deterministic differences.
 
@@ -2430,7 +2501,7 @@ _This component has no inputs._
 
 **Role:** Simulation
 
-**Purpose:** Loads a strict GRR 0.7 artifact into the same typed result consumed by every SimpleDragon analysis component.
+**Purpose:** Loads a GRR artifact into the same typed result consumed by every SimpleDragon analysis component.
 
 **How to use it:** Find Read GRR in the Simulation group, connect a GRR path, check Success and Diagnostics, then fan GRR out to Analysis-group Summary, Data Tree, and Plots or to Write GRR and CSV Export without rerunning EnergyPlus.
 
@@ -2485,6 +2556,7 @@ _This component has no inputs._
 | 3 | Force Rerun (`Force`) | Boolean | Item | No | Default: `False` | Ignore the last result for an identical GRM and timeout. |
 | 4 | Timeout (`Min`) | Number | Item | No | Default: `30` | Positive EnergyPlus timeout in minutes. |
 | 5 | GRR Path (`P`) | Text | Item | Yes | — | Optional destination .grr or JSON path. Leave blank to keep the GRR in memory only. Relative paths use the saved Grasshopper document; unsaved definitions use the system temp directory. |
+| 6 | Calculate Demand (`Demand`) | Boolean | Item | No | Default: `True` | Run a second ideal-loads simulation to include monthly demand in the GRR. |
 
 **Outputs**
 
@@ -2526,7 +2598,7 @@ _This component has no inputs._
 
 **Role:** Simulation
 
-**Purpose:** Serializes a typed model as deterministic UTF-8 GRM 0.7 JSON for exchange, review, or versioned study records.
+**Purpose:** Serializes a typed model as deterministic UTF-8 GRM JSON for exchange, review, or versioned study records.
 
 **How to use it:** Connect GRM and a destination, inspect JSON and Full Path while the Write Button is unpressed, then press the Button once when the user-owned artifact should be created.
 
@@ -2557,7 +2629,7 @@ _This component has no inputs._
 
 **Role:** Simulation
 
-**Purpose:** Serializes a typed GRR as deterministic UTF-8 GRR 0.7 JSON for reproducible exchange or archival.
+**Purpose:** Serializes a typed GRR as deterministic UTF-8 GRR JSON for reproducible exchange or archival.
 
 **How to use it:** Connect GRR and a destination, inspect JSON and Full Path while the Write Button is unpressed, then press the Button once when the result artifact should be persisted.
 
@@ -2614,6 +2686,7 @@ Typed parameters are the native Grasshopper containers carried by component wire
 | InvisibleDragon Source System | `Source` | InvisibleDragon Source System | secondary | An InvisibleDragon HVAC source system. |
 | InvisibleDragon Supply System | `Supply` | InvisibleDragon Supply System | secondary | An InvisibleDragon zone HVAC supply system. |
 | InvisibleDragon Surface | `Surface` | InvisibleDragon Surface | secondary | An InvisibleDragon polygon surface. |
+| InvisibleDragon Wind Turbine | `Wind` | InvisibleDragon Wind Turbine | secondary | A wind turbine with rated electrical capacity and rotor type. |
 | InvisibleDragon Zone Definition | `Zone` | InvisibleDragon Zone Definition | secondary | An InvisibleDragon thermal zone with its owned HVAC and ventilation systems. |
 
 ### SimpleDragon
@@ -2629,7 +2702,7 @@ Typed parameters are the native Grasshopper containers carried by component wire
 | SimpleDragon Diagnostic | `Diagnostic` | SimpleDragon Diagnostic | secondary | A stable SimpleDragon validation or execution diagnostic. |
 | SimpleDragon Fenestration | `Fenestration` | SimpleDragon Fenestration | secondary | A SimpleDragon window, glass door, or opaque door. |
 | SimpleDragon Fenestration Construction | `Fenestration` | SimpleDragon Fenestration Construction | secondary | A SimpleDragon window or door construction. |
-| SimpleDragon GRM | `GRM` | SimpleDragon GRM | secondary | A complete GRM 0.7 SimpleDragon model. |
+| SimpleDragon GRM | `GRM` | SimpleDragon GRM | secondary | A complete SimpleDragon GRM. |
 | SimpleDragon GRR | `GRR` | SimpleDragon GRR | secondary | A complete GRR 0.7 SimpleDragon result. |
 | SimpleDragon Material | `Material` | SimpleDragon Material | secondary | A SimpleDragon opaque material. |
 | SimpleDragon Opening Definition | `Opening` | SimpleDragon Opening Definition | secondary | A geometry-backed opening connected directly to its owning SimpleDragon surface. |
@@ -2640,10 +2713,11 @@ Typed parameters are the native Grasshopper containers carried by component wire
 | SimpleDragon Surface Construction | `Construction` | SimpleDragon Surface Construction | secondary | A layered SimpleDragon opaque construction. |
 | SimpleDragon Surface Definition | `Surface Definition` | SimpleDragon Surface Definition | secondary | A geometry-backed surface with its construction, boundary intent, and openings. |
 | SimpleDragon Usage Profile | `Profile` | SimpleDragon Usage Profile | secondary | A SimpleDragon Korean usage profile. |
+| SimpleDragon Wind Turbine | `Wind` | SimpleDragon Wind Turbine | secondary | A wind turbine with rated electrical capacity and rotor type. |
 | SimpleDragon Zone | `Zone` | SimpleDragon Zone | secondary | An area-based SimpleDragon thermal zone. |
 | SimpleDragon Zone Definition | `Zone Definition` | SimpleDragon Zone Definition | secondary | A SimpleDragon zone composed from its owned surfaces, usage, and HVAC inputs. |
 | SimpleDragon Zone ERV | `Zone ERV` | SimpleDragon Zone ERV | secondary | An ERV owned by a SimpleDragon Zone, including its positive unit count. |
 
 ---
 
-Reference completeness: 78 of 78 public components documented; 38 standalone typed parameters listed.
+Reference completeness: 80 of 80 public components documented; 40 standalone typed parameters listed.

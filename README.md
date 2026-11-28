@@ -1,6 +1,6 @@
 # Dragons-Grasshopper
 
-This repository ports the upstream EPlusSimple 0.7.0 project and its IDragon
+This repository ports the upstream EPlusSimple 0.8.1 project and its IDragon
 layer to two independently installable Rhino 7+ / Grasshopper plugins written
 in C#. The public product names in this port are:
 
@@ -11,7 +11,7 @@ in C#. The public product names in this port are:
   through the InvisibleDragon engine when `Run SimpleDragon` is requested.
 
 The tracked upstream source is pinned in
-[`upstream/upstream.lock.json`](upstream/upstream.lock.json). Python supports the
+[`upstream/main.lock.json`](upstream/main.lock.json). Python supports the
 development oracle and PDF documentation toolchain; released plugins do not
 require Python.
 
@@ -22,10 +22,13 @@ require Python.
 | Windows | Windows 11 x64 |
 | Rhino 7 / Grasshopper | Rhino 7.0+, `net48` plugin target |
 | Rhino 8 / Grasshopper | Rhino 8.0+, `net7.0-windows` and `net8.0-windows` plugin targets |
-| .NET SDK | 8.0.424 |
+| .NET SDK | 8.0.428 |
 | C# | 12 |
-| EnergyPlus | 24.2.0, build `94a887817b` |
+| EnergyPlus | 26.2.0, build `4bd7a1f26f` |
 | Python oracle | 3.12.7 |
+
+These versions describe the current development tree. Published package
+versions and their bundled engines are recorded in the release notes.
 
 Rhino itself is licensed software and is never installed by repository scripts.
 The SDK packages are sufficient for a headless compile. Rhino 7 and Rhino 8 are
@@ -110,10 +113,10 @@ InvisibleDragon does not select or download weather.
 
 ## Development
 
-Repository contributors use the single root wrapper:
+For a development checkout with a working simulation engine, run
 
 ```text
-.\dev.cmd setup
+.\dev.cmd setup -InstallEnergyPlus -RequireEnergyPlus
 .\dev.cmd build
 ```
 

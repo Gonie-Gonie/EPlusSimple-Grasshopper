@@ -7,19 +7,19 @@ public sealed class VentilationSystem
 {
     public VentilationSystem(
         string name,
-        double airflowRate,
+        double? airflowRate,
         double heatingEfficiency = 0.7d,
         double coolingEfficiency = 0.45d,
         EntityId? id = null)
     {
         Name = DomainSupport.RequiredText(name, nameof(name));
-        AirflowRate = DomainSupport.FinitePositive(airflowRate, nameof(airflowRate));
+        DeclaredAirflowRate = airflowRate.HasValue ? DomainSupport.FinitePositive(airflowRate.Value, nameof(airflowRate)) : null;
         HeatingEfficiency = ValidateEfficiency(heatingEfficiency, nameof(heatingEfficiency));
         CoolingEfficiency = ValidateEfficiency(coolingEfficiency, nameof(coolingEfficiency));
         Id = id ?? DeterministicDomainId.Create(
             "ERVT",
             Name,
-            AirflowRate,
+            DeclaredAirflowRate,
             HeatingEfficiency,
             CoolingEfficiency);
     }
@@ -28,7 +28,9 @@ public sealed class VentilationSystem
 
     public string Name { get; }
 
-    public double AirflowRate { get; }
+    public double? DeclaredAirflowRate { get; }
+
+    public double AirflowRate => DeclaredAirflowRate ?? 1d;
 
     public double HeatingEfficiency { get; }
 
@@ -122,4 +124,27 @@ public sealed class PhotovoltaicSystem
     public double Azimuth { get; }
 
     public double Tilt { get; }
+}
+
+/// <summary>Wind generation resource specified by net electrical capacity in watts.</summary>
+public sealed class WindTurbineSystem
+{
+    public WindTurbineSystem(string name, double capacity, string type, EntityId? id = null)
+    {
+        Name = DomainSupport.RequiredText(name, nameof(name));
+        Capacity = DomainSupport.FinitePositive(capacity, nameof(capacity));
+        Type = type is "horizontal" or "vertical" ? type : throw new ArgumentOutOfRangeException(nameof(type));
+        Id = id ?? DeterministicDomainId.Create("WDTB", Name, Capacity, Type);
+    }
+
+    public string Name { get; }
+    public double Capacity { get; }
+    public string Type { get; }
+    public EntityId Id { get; }
+
+    public Dragons.InvisibleDragon.Hvac.WindTurbine ToDragon(int index)
+    {
+        string name = Id.Value + ":" + index.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        return new Dragons.InvisibleDragon.Hvac.WindTurbine(new EntityId(name), name, Capacity, Type);
+    }
 }

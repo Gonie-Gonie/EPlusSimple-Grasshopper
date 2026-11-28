@@ -134,12 +134,12 @@ internal static class TestRuntimeArchiveFactory
                 WriteEntry(archive, "../escaped.txt", Encoding.UTF8.GetBytes("must-not-escape"));
             }
 
-            const string archiveRoot = "EnergyPlus-24.2.0-94a887817b-Windows-x86_64/";
+            const string archiveRoot = "EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64/";
             WriteEntry(archive, archiveRoot + "energyplus.exe", EnergyPlusBytes);
             WriteEntry(archive, archiveRoot + "ExpandObjects.exe", ExpandObjectsBytes);
             WriteEntry(archive, archiveRoot + "Energy+.idd", IddBytes);
             WriteEntry(archive, archiveRoot + "Energy+.schema.epJSON", EpJsonSchemaBytes);
-            WriteEntry(archive, archiveRoot + "ExampleFiles/example.idf", Encoding.UTF8.GetBytes("Version,24.2;"));
+            WriteEntry(archive, archiveRoot + "ExampleFiles/example.idf", Encoding.UTF8.GetBytes("Version,26.2;"));
         }
 
         var manifest = EnergyPlusRuntimeManifest.Supported with

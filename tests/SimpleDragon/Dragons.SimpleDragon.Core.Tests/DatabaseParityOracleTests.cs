@@ -6,7 +6,7 @@ namespace Dragons.SimpleDragon.Tests;
 
 public sealed class DatabaseParityOracleTests
 {
-    private const string UpstreamCommit = "847b01f68f438f560a986072bcaa7768fbf67897";
+    private const string UpstreamCommit = "03183298e7faac30a79c1345e3bbfd1aac295382";
 
     private static readonly JsonSerializerOptions SerializerOptions = new()
     {
@@ -25,7 +25,7 @@ public sealed class DatabaseParityOracleTests
         Assert.Equal("dragons.python-reference.surface-construction-database.v1", sourceOracle.Schema);
         Assert.Equal("dragons.python-reference.database-query-oracle.v1", queryOracle.Schema);
         Assert.Equal(UpstreamCommit, queryOracle.UpstreamCommit);
-        Assert.Equal(1344, sourceOracle.Count);
+        Assert.Equal(912, sourceOracle.Count);
         Assert.Equal(sourceOracle.Count, sourceOracle.Items.Count);
         Assert.Equal(sourceOracle.Count, database.Entries.Count);
 
@@ -40,22 +40,14 @@ public sealed class DatabaseParityOracleTests
 
         SurfaceQueryOracle surface = queryOracle.Surface;
         Assert.Equal(14, surface.RegulationDates.Count);
-        Assert.Equal(4, surface.Climates.Count);
+        Assert.Equal(7, surface.Climates.Count);
         Assert.Equal(2, surface.HousingValues.Count);
         Assert.Equal(3, surface.SurfaceTypes.Count);
         Assert.Equal(4, surface.BoundaryConditions.Count);
         Assert.Equal(2, surface.RadiantValues.Count);
-        Assert.Equal(2688, surface.QueryCount);
-        Assert.Equal(672, surface.UniqueResultCount);
+        Assert.Equal(1824, surface.QueryCount);
+        Assert.Equal(456, surface.UniqueResultCount);
         Assert.Equal(surface.QueryCount, surface.Queries.Count);
-        Assert.Equal(
-            surface.QueryCount,
-            surface.RegulationDates.Count
-            * surface.Climates.Count
-            * surface.HousingValues.Count
-            * surface.SurfaceTypes.Count
-            * surface.BoundaryConditions.Count
-            * surface.RadiantValues.Count);
         Assert.Equal(
             surface.QueryCount,
             surface.Queries
@@ -112,6 +104,7 @@ public sealed class DatabaseParityOracleTests
 
             Assert.Equal(expected.Name, actual.Key.ToString());
             Assert.Equal(expected.Name, actual.Construction.Name);
+            Assert.Equal("$FROM_DB$:" + expected.Name, actual.Construction.Id.Value);
             Assert.Equal(expected.UValue, actual.Construction.UValue, 12);
             Assert.Equal(
                 expected.SolarHeatGainCoefficient,
@@ -147,12 +140,12 @@ public sealed class DatabaseParityOracleTests
             "database-query-oracle.json").Weather;
         WeatherDatabase database = SimpleDragonDatabase.Default.Weather;
 
-        Assert.Equal(252, oracle.MetadataCount);
+        Assert.Equal(229, oracle.MetadataCount);
         Assert.Equal(oracle.MetadataCount, oracle.Metadata.Count);
         Assert.Equal(oracle.MetadataCount, database.Items.Count);
         Assert.Equal(5, oracle.ClimateEffectiveDates.Count);
         Assert.Equal(14, oracle.BoundaryVintages.Count);
-        Assert.Equal(3528, oracle.QueryCount);
+        Assert.Equal(3206, oracle.QueryCount);
         Assert.Equal(oracle.QueryCount, oracle.Queries.Count);
         Assert.Equal(oracle.MetadataCount * oracle.BoundaryVintages.Count, oracle.QueryCount);
         Assert.Equal(
@@ -190,6 +183,7 @@ public sealed class DatabaseParityOracleTests
             Assert.Equal(ParseDate(query.ClimateEffectiveDate), actual.ClimateEffectiveDate);
             Assert.Equal(query.Terrain, actual.Terrain);
             Assert.Equal(query.ClimateRegion, actual.ClimateRegion);
+            Assert.Equal(query.CurrentClimateRegion, actual.CurrentClimateRegion);
             Assert.Equal(query.WeatherLocation, actual.WeatherLocation);
             Assert.Equal(query.EpwFileName, actual.EpwFileName);
         }
@@ -231,6 +225,7 @@ public sealed class DatabaseParityOracleTests
         SurfaceConstruction actual)
     {
         Assert.Equal(expected.Name, actual.Name);
+        Assert.Equal("$FROM_DB$:" + expected.Name, actual.Id.Value);
         Assert.Equal(expected.Layers.Count, actual.Layers.Count);
         for (int index = 0; index < expected.Layers.Count; index++)
         {
@@ -241,6 +236,7 @@ public sealed class DatabaseParityOracleTests
                 material => StringComparer.Ordinal.Equals(material.Name, expectedLayer.Material));
 
             Assert.Equal(expectedLayer.Material, actualLayer.Material.Name);
+            Assert.Equal("$FROM_DB$:" + expectedLayer.Material, actualLayer.Material.Id.Value);
             Assert.Equal(expectedLayer.Thickness, actualLayer.Thickness, 14);
             Assert.Equal(expectedMaterial.Conductivity, actualLayer.Material.Conductivity, 14);
             Assert.Equal(expectedMaterial.Density, actualLayer.Material.Density, 12);
@@ -289,7 +285,7 @@ public sealed class DatabaseParityOracleTests
             FindRepositoryRoot().FullName,
             "fixtures",
             "reference",
-            "python-0.7.0",
+            "python-0.8.1",
             fileName);
         return JsonSerializer.Deserialize<T>(File.ReadAllText(path), SerializerOptions)
             ?? throw new InvalidDataException("Could not deserialize database parity oracle: " + path);
@@ -527,6 +523,8 @@ public sealed class DatabaseParityOracleTests
         public string ClimateEffectiveDate { get; init; } = string.Empty;
 
         public string Terrain { get; init; } = string.Empty;
+
+        public string CurrentClimateRegion { get; init; } = string.Empty;
 
         public string ClimateRegion { get; init; } = string.Empty;
 

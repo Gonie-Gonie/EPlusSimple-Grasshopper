@@ -30,14 +30,14 @@ public sealed class EnergyModelLegacyAssemblyTests
         Assert.False(new EnergyModelIdfOptions().UseLegacySimpleDragonDefaultObjectFields);
         AssertFields(
             Assert.Single(safe["GlobalGeometryRules"]),
-            "UpperLeftCorner", "CounterClockwise", "World");
+            "UpperLeftCorner", "CounterClockwise", "Relative");
         AssertFields(
             Assert.Single(safe["Schedule:Constant"]),
             "$DEFAULT$PEOPLEACTIVITY", "ScheduleTypeLimits:Real", "107.0");
 
         AssertFields(
             Assert.Single(metadataOnly["GlobalGeometryRules"]),
-            "UpperLeftCorner", "CounterClockwise", "World");
+            "UpperLeftCorner", "CounterClockwise", "Relative");
         AssertFields(
             Assert.Single(metadataOnly["Schedule:Constant"]),
             "$DEFAULT$PEOPLEACTIVITY", "Real", "107.0");
@@ -46,7 +46,7 @@ public sealed class EnergyModelLegacyAssemblyTests
 
         AssertFields(
             Assert.Single(exact["GlobalGeometryRules"]),
-            "UpperLeftCorner", "Counterclockwise", "World", "Relative", "Relative");
+            "UpperLeftCorner", "Counterclockwise", "Relative", "Relative", "Relative");
         AssertFields(
             Assert.Single(exact["Schedule:Constant"]),
             "$DEFAULT$PEOPLEACTIVITY", "real", "107.0");

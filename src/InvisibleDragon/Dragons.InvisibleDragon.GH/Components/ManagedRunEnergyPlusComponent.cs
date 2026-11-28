@@ -204,7 +204,7 @@ public sealed class ManagedRunEnergyPlusComponent : DragonComponent
         {
             AddRuntimeMessage(
                 GH_RuntimeMessageLevel.Error,
-                "The EPW artifact is missing or no longer matches its verified SHA-256. Recompute ID Weather before running InvisibleDragon again.");
+                "The EPW or its companion STAT has changed since verification. Recompute ID Weather before running InvisibleDragon again.");
             return;
         }
 
@@ -221,7 +221,7 @@ public sealed class ManagedRunEnergyPlusComponent : DragonComponent
             IdfWriter.Write(idfGoo.Value),
             weatherArtifactPath!,
             weather.Sha256,
-            TimeSpan.FromMinutes(timeoutMinutes));
+            TimeSpan.FromMinutes(timeoutMinutes)) { StatSha256 = weather.StatSha256 };
         string runKey = ComputeRunKey(inputs);
         if (triggers.Start && !triggers.Cancel)
         {
@@ -429,6 +429,7 @@ public sealed class ManagedRunEnergyPlusComponent : DragonComponent
                 inputs.WeatherPath,
                 tempRoot)
             {
+                ExpectedWeather = new EnergyPlusWeatherIdentity(inputs.WeatherSha256, inputs.StatSha256),
                 Timeout = inputs.Timeout,
                 CleanupPolicy = EnergyPlusCleanupPolicy.DeleteOnSuccess,
             };
@@ -472,6 +473,7 @@ public sealed class ManagedRunEnergyPlusComponent : DragonComponent
             "\n",
             inputs.IdfText,
             inputs.WeatherSha256,
+            inputs.StatSha256 ?? string.Empty,
             inputs.Timeout.TotalSeconds.ToString("R", CultureInfo.InvariantCulture));
         byte[] bytes = Encoding.UTF8.GetBytes(source);
 #if NET6_0_OR_GREATER
@@ -510,6 +512,8 @@ public sealed class ManagedRunEnergyPlusComponent : DragonComponent
         internal string WeatherPath { get; }
 
         internal string WeatherSha256 { get; }
+
+        internal string? StatSha256 { get; set; }
 
         internal TimeSpan Timeout { get; }
     }

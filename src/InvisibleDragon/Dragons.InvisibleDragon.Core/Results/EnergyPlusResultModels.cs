@@ -594,6 +594,76 @@ public sealed class EnergyPlusResultSource
 
 public sealed class EnergyPlusSimulationResult
 {
+    /// <summary>Read a monthly meter column in calendar order, excluding annual totals.</summary>
+    public IReadOnlyList<double> GetMonthlyValues(string reportName, string columnName)
+    {
+        // The tabular CSV can repeat the report name for explanatory sections.
+        EnergyPlusTabularTable[] matches = Tables.Where(table =>
+            string.Equals(table.ReportName, reportName, StringComparison.OrdinalIgnoreCase)
+            && table.Header.Cells.Any(cell => string.Equals(cell.Text, columnName, StringComparison.OrdinalIgnoreCase))).ToArray();
+        if (matches.Length != 1)
+        {
+            throw new InvalidDataException($"Expected one monthly report '{reportName}', found {matches.Length}.");
+        }
+
+        EnergyPlusTabularTable report = matches[0];
+        int[] columns = report.Header.Cells.Select((cell, index) => (cell, index))
+            .Where(item => string.Equals(item.cell.Text, columnName, StringComparison.OrdinalIgnoreCase))
+            .Select(item => item.index).ToArray();
+        if (columns.Length != 1)
+        {
+            throw new InvalidDataException($"Expected one '{columnName}' column in '{reportName}'.");
+        }
+
+        var values = new double[12];
+        for (int month = 0; month < values.Length; month++)
+        {
+            string label = System.Globalization.CultureInfo.InvariantCulture.DateTimeFormat.GetMonthName(month + 1);
+            EnergyPlusTabularRow[] rows = report.FindRows(label).ToArray();
+            if (rows.Length != 1 || rows[0].Cells.Count <= columns[0]
+                || rows[0][columns[0]].NumericValue is not double value
+                || double.IsNaN(value) || double.IsInfinity(value))
+            {
+                throw new InvalidDataException($"Expected one numeric {label} value for '{columnName}' in '{reportName}'.");
+            }
+
+            values[month] = value;
+        }
+
+        return Array.AsReadOnly(values);
+    }
+
+    /// <summary>Measure building-total monthly sensible demand in kWh.</summary>
+    public (IReadOnlyList<double> Heating, IReadOnlyList<double> Cooling) GetDemandMonthly(int expectedSystemCount)
+    {
+        DomainGuard.NonNegative(expectedSystemCount, nameof(expectedSystemCount));
+
+        const string report = "EPS_DEMAND_MONTHLY";
+        if (Tables.Count == 0)
+        {
+            throw new InvalidDataException("Demand simulation has no parsed monthly tables.");
+        }
+
+        if (expectedSystemCount == 0)
+        {
+            if (Tables.Any(table => table.ReportName.StartsWith(report, StringComparison.OrdinalIgnoreCase)))
+            {
+                throw new InvalidDataException("Demand report exists for a model with no conditioned zones.");
+            }
+
+            return (new double[12], new double[12]);
+        }
+
+        IReadOnlyList<double> heating = GetMonthlyValues(report, "EPS_DEMAND_HEATING [kWh]");
+        IReadOnlyList<double> cooling = GetMonthlyValues(report, "EPS_DEMAND_COOLING [kWh]");
+        if (heating.Concat(cooling).Any(value => value < 0d))
+        {
+            throw new InvalidDataException("Heating and cooling demand must be nonnegative.");
+        }
+
+        return (heating, cooling);
+    }
+
     public const string CurrentSchema = "dragons.invisible-dragon.energyplus-result.v1";
 
     [JsonConstructor]

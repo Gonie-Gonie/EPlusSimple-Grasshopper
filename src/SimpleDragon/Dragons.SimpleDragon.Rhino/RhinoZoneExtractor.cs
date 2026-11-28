@@ -1222,7 +1222,7 @@ public static class RhinoZoneExtractor
 
     private static double Azimuth(DragonPolygon polygon)
     {
-        double degrees = Math.Atan2(polygon.Normal.X, polygon.Normal.Y) * 180d / Math.PI;
+        double degrees = Math.Atan2(-polygon.Normal.X, polygon.Normal.Y) * 180d / Math.PI;
         return (degrees % 360d + 360d) % 360d;
     }
 

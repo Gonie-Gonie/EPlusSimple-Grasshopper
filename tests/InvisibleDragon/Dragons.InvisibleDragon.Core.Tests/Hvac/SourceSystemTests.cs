@@ -110,7 +110,7 @@ public sealed class SourceSystemTests
         Assert.Equal($"{boiler.LoopName} AvailabilityManagerAssignmentList", plantLoop[19]);
         Assert.Equal("2", plantLoop[23]);
         IdfObject sizing = Assert.Single(objects, item => item.ObjectType == "Sizing:Plant");
-        Assert.Equal("80", sizing[2]);
+        Assert.Equal("60.0", sizing[2]);
         Assert.Equal("10", sizing[3]);
         Assert.Equal("NonCoincident", sizing[4]);
         Assert.Equal("1", sizing[5]);

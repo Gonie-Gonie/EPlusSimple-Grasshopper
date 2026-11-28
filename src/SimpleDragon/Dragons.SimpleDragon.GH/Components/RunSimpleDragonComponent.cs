@@ -105,6 +105,9 @@ public sealed class RunSimpleDragonComponent : SimpleDragonComponent
             "Optional destination .grr or JSON path. Leave blank to keep the GRR in memory only. Relative paths use the saved Grasshopper document; unsaved definitions use the system temp directory.",
             GH_ParamAccess.item);
         pManager[5].Optional = true;
+        pManager.AddBooleanParameter(
+            "Calculate Demand", "Demand", "Run a second ideal-loads simulation to include monthly demand in the GRR.",
+            GH_ParamAccess.item, true);
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager pManager)
@@ -192,6 +195,8 @@ public sealed class RunSimpleDragonComponent : SimpleDragonComponent
 
         GreenRetrofitModelGoo? modelGoo = null;
         DA.GetData(5, ref grrPath);
+        bool calculateDemand = true;
+        DA.GetData(6, ref calculateDemand);
         if (!DA.GetData(0, ref modelGoo)
             || !DA.GetData(3, ref force)
             || !DA.GetData(4, ref timeoutMinutes))
@@ -219,7 +224,7 @@ public sealed class RunSimpleDragonComponent : SimpleDragonComponent
         var inputs = new RunInputs(
             model,
             TimeSpan.FromMinutes(timeoutMinutes),
-            automation);
+            automation, null, calculateDemand);
         string runKey = ComputeRunKey(inputs);
         if (triggers.Start && !triggers.Cancel)
         {
@@ -237,7 +242,7 @@ public sealed class RunSimpleDragonComponent : SimpleDragonComponent
             }
 
             StartRun(
-                new RunInputs(inputs.Model, inputs.Timeout, automation, resultPath),
+                new RunInputs(inputs.Model, inputs.Timeout, automation, resultPath, calculateDemand),
                 runKey,
                 force);
         }
@@ -562,6 +567,8 @@ public sealed class RunSimpleDragonComponent : SimpleDragonComponent
                 runRoot)
             {
                 Timeout = inputs.Timeout,
+                CalculateDemand = inputs.CalculateDemand,
+                ExpectedWeather = weather.Identity ?? inputs.Automation.ExpectedWeather,
                 CleanupPolicy = EnergyPlusCleanupPolicy.DeleteOnSuccess,
             };
             var progress = new InlineProgress<SimpleDragonSimulationTransition>(
@@ -1054,6 +1061,7 @@ public sealed class RunSimpleDragonComponent : SimpleDragonComponent
             SimpleDragonSimulationExecutor.ExecutionProfileIdentity,
             weather.PackId,
             weather.ArchiveSha256,
+            inputs.CalculateDemand ? "demand:on" : "demand:off",
             inputs.Automation.CacheIdentity,
             inputs.Timeout.TotalSeconds.ToString("R", CultureInfo.InvariantCulture));
         byte[] bytes = Encoding.UTF8.GetBytes(source);
@@ -1089,7 +1097,15 @@ public sealed class RunSimpleDragonComponent : SimpleDragonComponent
             TimeSpan timeout,
             AutomationOverrides automation,
             string? resultPath)
+            : this(model, timeout, automation, resultPath, true)
         {
+        }
+
+        internal RunInputs(
+            GreenRetrofitModel model, TimeSpan timeout, AutomationOverrides automation,
+            string? resultPath, bool calculateDemand)
+        {
+            CalculateDemand = calculateDemand;
             Model = model ?? throw new ArgumentNullException(nameof(model));
             if (timeout <= TimeSpan.Zero)
             {
@@ -1104,6 +1120,8 @@ public sealed class RunSimpleDragonComponent : SimpleDragonComponent
         internal GreenRetrofitModel Model { get; }
 
         internal TimeSpan Timeout { get; }
+
+        internal bool CalculateDemand { get; }
 
         internal AutomationOverrides Automation { get; }
 
@@ -1163,7 +1181,7 @@ public sealed class RunSimpleDragonComponent : SimpleDragonComponent
             RuntimeRoot = OptionalValue(runtimeRoot);
             IddPath = OptionalValue(iddPath);
             WeatherPath = OptionalValue(weatherPath);
-            WeatherContentSha256 = ComputeValidatedWeatherSha256(
+            ExpectedWeather = ComputeValidatedWeather(
                 WeatherPath,
                 CancellationToken.None);
         }
@@ -1176,7 +1194,7 @@ public sealed class RunSimpleDragonComponent : SimpleDragonComponent
 
         internal string? WeatherPath { get; }
 
-        private string? WeatherContentSha256 { get; }
+        internal EnergyPlusWeatherIdentity? ExpectedWeather { get; }
 
         internal bool HasRuntimeOverride => RuntimeRoot is not null || IddPath is not null;
 
@@ -1187,7 +1205,7 @@ public sealed class RunSimpleDragonComponent : SimpleDragonComponent
             WeatherPath is null ? "weather:packaged" : "weather:override:" + WeatherPath,
             WeatherPath is null
                 ? "weather-content:packaged"
-                : "weather-sha256:" + (WeatherContentSha256 ?? "invalid"));
+                : "weather-sha256:" + (ExpectedWeather?.EpwSha256 ?? "invalid") + "|stat:" + (ExpectedWeather?.StatSha256 ?? "none"));
 
         internal static AutomationOverrides Capture(
             Func<string, string?>? readVariable = null)
@@ -1243,7 +1261,7 @@ public sealed class RunSimpleDragonComponent : SimpleDragonComponent
             string resolvedWeatherPath,
             CancellationToken cancellationToken)
         {
-            if (WeatherPath is null || WeatherContentSha256 is null)
+            if (WeatherPath is null || ExpectedWeather is null)
             {
                 return false;
             }
@@ -1257,14 +1275,10 @@ public sealed class RunSimpleDragonComponent : SimpleDragonComponent
                 return false;
             }
 
-            string? currentHash = ComputeValidatedWeatherSha256(fullPath, cancellationToken);
-            return string.Equals(
-                WeatherContentSha256,
-                currentHash,
-                StringComparison.OrdinalIgnoreCase);
+            return ExpectedWeather.Matches(ComputeValidatedWeather(fullPath, cancellationToken));
         }
 
-        private static string? ComputeValidatedWeatherSha256(
+        private static EnergyPlusWeatherIdentity? ComputeValidatedWeather(
             string? weatherPath,
             CancellationToken cancellationToken)
         {
@@ -1283,28 +1297,9 @@ public sealed class RunSimpleDragonComponent : SimpleDragonComponent
                     return null;
                 }
 
-                using var content = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-                using (var reader = new StreamReader(
-                    content,
-                    Encoding.UTF8,
-                    detectEncodingFromByteOrderMarks: true,
-                    bufferSize: 1024,
-                    leaveOpen: true))
-                {
-                    string? header = reader.ReadLine();
-                    if (header is null
-                        || !header.StartsWith("LOCATION,", StringComparison.OrdinalIgnoreCase))
-                    {
-                        return null;
-                    }
-                }
-
+                EnergyPlusWeatherIdentity weather = EnergyPlusWeatherIdentity.ReadVerifiedEpw(path);
                 cancellationToken.ThrowIfCancellationRequested();
-                content.Position = 0;
-                using SHA256 sha256 = SHA256.Create();
-                byte[] hash = sha256.ComputeHash(content);
-                cancellationToken.ThrowIfCancellationRequested();
-                return BitConverter.ToString(hash).Replace("-", string.Empty).ToLowerInvariant();
+                return weather;
             }
             catch (OperationCanceledException)
             {
@@ -1312,6 +1307,7 @@ public sealed class RunSimpleDragonComponent : SimpleDragonComponent
             }
             catch (Exception exception) when (
                 exception is ArgumentException
+                || exception is InvalidDataException
                 || exception is IOException
                 || exception is NotSupportedException
                 || exception is UnauthorizedAccessException)

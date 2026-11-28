@@ -40,17 +40,17 @@ $pythonEnvironmentVerifierPath = Join-Path $repositoryRoot 'tools\documentation\
 
 $globalSettings = Get-Content -LiteralPath (Join-Path $repositoryRoot 'global.json') -Raw | ConvertFrom-Json
 $requiredDotNetSdk = [string] $globalSettings.sdk.version
-$requiredDotNetRuntime = '8.0.30'
+$requiredDotNetRuntime = '8.0.34'
 $requiredPython = '3.12.7'
 $requiredDocumentationPip = '24.3.1'
 $requiredOodocs = '1.3.0'
-$requiredEnergyPlusVersion = '24.2.0'
-$requiredEnergyPlusBuild = '94a887817b'
+$requiredEnergyPlusVersion = '26.2.0'
+$requiredEnergyPlusBuild = '4bd7a1f26f'
 $minimumRhino7 = [version] '7.0'
 $minimumRhino8 = [version] '8.0'
 
-if ($requiredDotNetSdk -ne '8.0.424') {
-    throw "global.json must pin the exact supported SDK 8.0.424; found '$requiredDotNetSdk'."
+if ($requiredDotNetSdk -ne '8.0.428') {
+    throw "global.json must pin the exact supported SDK 8.0.428; found '$requiredDotNetSdk'."
 }
 
 if (-not (Test-Path -LiteralPath $runtimeManifestPath -PathType Leaf)) {
@@ -73,19 +73,19 @@ if ([string] $distributionManifest.schema -ne 'dragons-grasshopper.distributions
 }
 
 $expectedDistributions = @{
-    'energyplus-24.2.0-windows-x64' = @{
+    'energyplus-26.2.0-windows-x64' = @{
         product = 'invisible-dragon'
         kind = 'energyplus-archive'
-        fileName = 'EnergyPlus-24.2.0-94a887817b-Windows-x86_64.zip'
-        url = 'https://github.com/NREL/EnergyPlus/releases/download/v24.2.0a/EnergyPlus-24.2.0-94a887817b-Windows-x86_64.zip'
-        size = [int64] 179248139
-        sha256 = '26c7c22b731f54031626750284c8b613fb8f03c3aa56b6bc7ec65b6bf8668df1'
-        developmentPath = 'energyplus/EnergyPlus-24.2.0-94a887817b-Windows-x86_64.zip'
-        packagePath = 'runtime/energyplus/EnergyPlus-24.2.0-94a887817b-Windows-x86_64.zip'
-        licenseEntry = 'EnergyPlus-24.2.0-94a887817b-Windows-x86_64/LICENSE.txt'
+        fileName = 'EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64.zip'
+        url = 'https://github.com/NatLabRockies/EnergyPlus/releases/download/v26.2.0/EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64.zip'
+        size = [int64] 254821638
+        sha256 = '15ab698803f459444ec3e97ee52ab9f99db93a583819c7821b17dfcd7b4461e7'
+        developmentPath = 'energyplus/EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64.zip'
+        packagePath = 'runtime/energyplus/EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64.zip'
+        licenseEntry = 'EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64/LICENSE.txt'
         packageLicensePath = 'runtime/energyplus/LICENSE.txt'
-        licenseSize = [int64] 3182
-        licenseSha256 = 'b43f1553459a4bcc49d180b42123a64a54fcbb6213cd99ac6ac6aa32cb1c1a05'
+        licenseSize = [int64] 3184
+        licenseSha256 = '261aa3c3a98cb059c57ba2db27f1e06d45546b63ed1a1883e9cd3fd31caaa4f0'
     }
     'korean-tmy-v1' = @{
         product = 'simple-dragon'
@@ -137,7 +137,7 @@ foreach ($payload in $distributionPayloads) {
             [string] $payload.origin.solarDataSource -ne [string] $expected.originSolarDataSource -or
             [string] $payload.origin.solarDataProvider -ne [string] $expected.originSolarDataProvider -or
             [string] $payload.origin.reviewedAt -ne [string] $expected.originReviewedAt)) -or
-        ($id -eq 'energyplus-24.2.0-windows-x64' -and (
+        ($id -eq 'energyplus-26.2.0-windows-x64' -and (
             [string] $payload.licenseEntry -ne [string] $expected.licenseEntry -or
             [string] $payload.packageLicensePath -ne [string] $expected.packageLicensePath -or
             [int64] $payload.licenseSize -ne [int64] $expected.licenseSize -or
@@ -547,13 +547,13 @@ function Get-DotNetSdkSelection {
 
 function Install-PinnedDotNetSdk {
     $localDotNetRoot = Join-Path $toolsRoot 'dotnet'
-    $archiveName = 'dotnet-sdk-8.0.424-win-x64.zip'
+    $archiveName = "dotnet-sdk-$requiredDotNetSdk-win-x64.zip"
     $archivePath = Join-Path $bootstrapRoot $archiveName
-    $staging = Join-Path $bootstrapRoot 'dotnet-sdk-8.0.424-extracted'
-    $downloadUri = 'https://builds.dotnet.microsoft.com/dotnet/Sdk/8.0.424/dotnet-sdk-8.0.424-win-x64.zip'
+    $staging = Join-Path $bootstrapRoot "dotnet-sdk-$requiredDotNetSdk-extracted"
+    $downloadUri = "https://builds.dotnet.microsoft.com/dotnet/Sdk/$requiredDotNetSdk/$archiveName"
     # Published in Microsoft's .NET 8 release metadata:
     # https://dotnetcli.blob.core.windows.net/dotnet/release-metadata/8.0/releases.json
-    $expectedSha512 = '1787ab90635c2950672ed7c6507b000e1b212ea7d9a22fcef37061344d37c64d4c4eda12b8742601eff5b45c8736485b31c55613892f240c300190e4e88a58b0'
+    $expectedSha512 = 'cce1dc5cfb2c5b73ddd9d3658f6009deb85be3a58dbec44a6dfe3910bb32b044ad2fc6bb28c77aded70c73270a204d207fe790dcb82ffca6c7b42c1335b51c21'
 
     $downloadRequired = -not (Test-Path -LiteralPath $archivePath -PathType Leaf)
     if (-not $downloadRequired) {
@@ -1162,8 +1162,8 @@ function Get-EnergyPlusDetails {
 function Get-EnergyPlusSelection {
     $candidates = New-Object System.Collections.ArrayList
     Add-UniqueCandidate -List $candidates -Path $EnergyPlusRoot
-    Add-UniqueCandidate -List $candidates -Path (Join-Path $toolsRoot 'energyplus\24.2.0-94a887817b')
-    Add-UniqueCandidate -List $candidates -Path 'C:\EnergyPlusV24-2-0'
+    Add-UniqueCandidate -List $candidates -Path (Join-Path $toolsRoot "energyplus\$requiredEnergyPlusVersion-$requiredEnergyPlusBuild")
+    Add-UniqueCandidate -List $candidates -Path ("C:\EnergyPlusV" + $requiredEnergyPlusVersion.Replace('.', '-'))
 
     if (-not [string]::IsNullOrWhiteSpace($env:ENERGYPLUS_ROOT)) {
         Add-UniqueCandidate -List $candidates -Path $env:ENERGYPLUS_ROOT
@@ -1183,8 +1183,8 @@ function Install-PinnedEnergyPlus {
     $payload = Get-DistributionPayload -Product 'invisible-dragon'
     $prepared = Ensure-DistributionPayload -Payload $payload
     $archivePath = [string] $prepared.path
-    $staging = Join-Path $bootstrapRoot 'energyplus-24.2.0-extracted'
-    $target = Join-Path $toolsRoot 'energyplus\24.2.0-94a887817b'
+    $staging = Join-Path $bootstrapRoot "energyplus-$requiredEnergyPlusVersion-extracted"
+    $target = Join-Path $toolsRoot "energyplus\$requiredEnergyPlusVersion-$requiredEnergyPlusBuild"
 
     if ($WhatIfPreference) {
         Write-Host "What if: extract and verify EnergyPlus $requiredEnergyPlusVersion-$requiredEnergyPlusBuild into '$target'."

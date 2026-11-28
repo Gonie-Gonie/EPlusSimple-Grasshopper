@@ -42,6 +42,23 @@ public sealed class SimpleDragonWeatherPackTests
     }
 
     [Fact]
+    public void UnverifiedStatisticsCannotOverridePackagedWeather()
+    {
+        using var fixture = new WeatherArchiveFixture(("selected.epw", "LOCATION,Selected"));
+        var resolver = new SimpleDragonWeatherPackResolver(fixture.Manifest);
+        WeatherSelection selection = Selection("selected.epw");
+        var result = resolver.Resolve(selection, fixture.Options);
+        Assert.True(result.IsSuccess);
+        Assert.NotNull(result.Identity);
+        Assert.Null(result.Identity.StatSha256);
+
+        File.WriteAllText(Path.ChangeExtension(result.FilePath!, ".stat"), "unexpected wind profile");
+        var changed = resolver.Resolve(selection, fixture.Options);
+        Assert.False(changed.IsSuccess);
+        Assert.Equal("SD.WEATHER.PACK_INTEGRITY_FAILED", Assert.Single(changed.Diagnostics).Code);
+    }
+
+    [Fact]
     public void ResolveManyExtractsDistinctSelectionsFromOneVerifiedArchiveAndDeduplicatesNames()
     {
         using var fixture = new WeatherArchiveFixture(

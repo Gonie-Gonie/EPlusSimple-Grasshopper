@@ -41,6 +41,7 @@ public sealed class HvacComponentContractTests
             ["DomesticHotWaterComponent"] = (new("6f59e771-5dc0-44aa-9b7d-a84c3d0c7d74"), "HVAC"),
             ["EnergyRecoveryVentilatorComponent"] = (new("3d5f630e-66c3-43da-b73c-50d5be1792c3"), "HVAC"),
             ["PhotovoltaicPanelComponent"] = (new("237bc85d-769a-468b-a048-70e3b5c382ee"), "Systems"),
+            ["WindTurbineComponent"] = (new("1653500b-835c-42b0-98c6-e413635f3f1e"), "Systems"),
         };
 
     private static readonly string[] SourceComponentNames =
@@ -98,14 +99,32 @@ public sealed class HvacComponentContractTests
 
     private static readonly string[] EnergyModelInputNames =
     {
-        "Name", "Zones", "North Axis", "Terrain", "PV Panels",
+        "Name", "Zones", "North Axis", "Terrain", "PV Panels", "Wind Turbines",
     };
 
     private static readonly string[] EnergyModelInputTypes =
     {
         "Param_String", "DragonZoneDefinitionParam", "Param_Number", "ChoiceStringParam",
-        "DragonPhotovoltaicPanelParam",
+        "DragonPhotovoltaicPanelParam", "DragonWindTurbineParam",
     };
+
+    [Theory]
+    [InlineData("horizontal")]
+    [InlineData("vertical")]
+    public void WindAuthoringPreservesRotorTypeAndRatedWatts(string rotorType)
+    {
+        Assembly assembly = LoadPlugin();
+        GH_Component component = Component(assembly, "WindTurbineComponent");
+        var access = new TestDataAccess(new Dictionary<int, object?>
+        {
+            [0] = "Roof turbine", [1] = 600d, [2] = rotorType,
+        });
+        InvokeSolve(component, access);
+        var turbine = Assert.IsType<DragonWindTurbineGoo>(access.Outputs[0]);
+        Assert.Equal(rotorType, turbine.Value.Type);
+        Assert.Equal(600d, turbine.Value.Capacity);
+        Assert.Equal("DragonWindTurbineParam", component.Params.Output[0].GetType().Name);
+    }
 
     [Fact]
     public void HvacAuthoringCatalogIsCompleteTypedAndGuidStable()
@@ -115,7 +134,7 @@ public sealed class HvacComponentContractTests
             .Select(name => Component(assembly, name))
             .ToArray();
 
-        Assert.Equal(17, components.Length);
+        Assert.Equal(18, components.Length);
         Assert.All(components, component =>
         {
             (Guid guid, string panel) = ExpectedComponents[component.GetType().Name];
@@ -151,7 +170,7 @@ public sealed class HvacComponentContractTests
             .Concat(GeometryModelAndProfileComponentNames)
             .ToArray();
 
-        Assert.Equal(25, componentNames.Length);
+        Assert.Equal(26, componentNames.Length);
         Assert.All(componentNames, name => Assert.DoesNotContain(
             Component(assembly, name).Params.Input,
             parameter => string.Equals(parameter.Name, "ID", StringComparison.OrdinalIgnoreCase)));
@@ -656,7 +675,7 @@ public sealed class HvacComponentContractTests
         Assert.Collection(
             supplies,
             item => Assert.IsType<PackagedAirConditioner>(item),
-            item => Assert.IsType<AirHandlingUnit>(item),
+            item => Assert.IsType<DXIndoorUnit>(item),
             item => Assert.IsType<FanCoilUnit>(item),
             item => Assert.IsType<Radiator>(item),
             item => Assert.IsType<ElectricRadiator>(item),

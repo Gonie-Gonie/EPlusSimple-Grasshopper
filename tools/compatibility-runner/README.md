@@ -1,8 +1,9 @@
 # Engineering compatibility runner
 
-`dev.cmd compatibility` runs the pinned Python 0.7.0 implementation and the C# port with the
-same tracked GRM, exact EPW bytes, and hash-verified EnergyPlus 24.2.0 runtime. Each engine emits
-authoring IDF, expanded IDF, warnings, and full GRR output. The reporter performs order-independent
+`dev.cmd compatibility` runs the pinned Python 0.8.1 implementation and the C# port with the
+same tracked GRM, EPW and companion STAT file, and hash-verified EnergyPlus 26.2.0 runtime.
+Each engine emits authoring IDF, expanded IDF and warnings for both demand and use,
+along with the combined GRR. The reporter performs order-independent
 IDD-aware semantic IDF matching and tolerance-aware numeric GRR comparison, then writes
 `artifacts/reports/engineering-compatibility.json`.
 
@@ -11,7 +12,7 @@ only a template-scoped, one-to-one rename that remains consistent across object 
 reference; swapped references, merged aliases, and dangling target/reference identities fail the gate.
 
 The reporter requires the repository runtime manifest and rejects a reporter IDD or engine runtime
-whose executable, IDD, or ExpandObjects hash is not the pinned EnergyPlus 24.2.0 identity.
+whose executable, IDD, or ExpandObjects hash is not the pinned EnergyPlus 26.2.0 identity.
 
 The normal command is a gate and exits nonzero on any difference:
 

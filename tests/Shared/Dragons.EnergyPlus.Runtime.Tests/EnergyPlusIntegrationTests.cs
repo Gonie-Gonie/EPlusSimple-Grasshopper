@@ -3,10 +3,10 @@ namespace Dragons.EnergyPlus.Runtime.Tests;
 public sealed class EnergyPlusIntegrationTests
 {
     [EnergyPlusIntegrationFact]
-    public async Task RunsPinnedEnergyPlus242ExampleAndCollectsOutputs()
+    public async Task RunsPinnedEnergyPlus262ExampleAndCollectsOutputs()
     {
         var runtimeRoot = Environment.GetEnvironmentVariable("DRAGONS_ENERGYPLUS_ROOT")
-            ?? @"C:\EnergyPlusV24-2-0";
+            ?? @"C:\EnergyPlusV26-2-0";
         var resolution = await new RuntimeResolver().ResolveAsync(new EnergyPlusRuntimeResolveOptions
         {
             RuntimeRoot = runtimeRoot,
@@ -67,7 +67,7 @@ public sealed class EnergyPlusIntegrationTests
                 "1",
                 StringComparison.Ordinal))
             {
-                Skip = "Set DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1 to run against EnergyPlus 24.2.0.";
+                Skip = "Set DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1 to run against EnergyPlus 26.2.0.";
             }
         }
     }

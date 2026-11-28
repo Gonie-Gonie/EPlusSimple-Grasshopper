@@ -10,7 +10,7 @@ public sealed class ReadGreenRetrofitResultComponent : SimpleDragonComponent
         : base(
             "Read SimpleDragon GRR",
             "Read GRR",
-            "Reads a strict UTF-8 GRR 0.7 result file.",
+            "Reads a strict UTF-8 GRR result file.",
             SimpleDragonPanels.Simulation)
     {
     }
@@ -58,7 +58,7 @@ public sealed class WriteGreenRetrofitResultComponent : SimpleDragonComponent
         : base(
             "Write SimpleDragon GRR",
             "Write GRR",
-            "Writes deterministic UTF-8 GRR 0.7 JSON when the Write Button is pressed.",
+            "Writes deterministic UTF-8 GRR JSON when the Write Button is pressed.",
             SimpleDragonPanels.Simulation)
     {
     }
@@ -179,7 +179,7 @@ public sealed class GreenRetrofitResultSummaryComponent : SimpleDragonComponent
         GreenRetrofitSummary summary = gross
             ? resultGoo.Value.GrossSummaries[metric]
             : resultGoo.Value.PerAreaSummaries[metric];
-        EnergyCarrier[] carriers = (EnergyCarrier[])Enum.GetValues(typeof(EnergyCarrier));
+        IReadOnlyList<EnergyCarrier> carriers = resultGoo.Value.Carriers;
         EnergyEndUse[] endUses = (EnergyEndUse[])Enum.GetValues(typeof(EnergyEndUse));
         DA.SetData(0, resultGoo.Value.TotalArea);
         DA.SetData(1, summary.AnnualTotal);

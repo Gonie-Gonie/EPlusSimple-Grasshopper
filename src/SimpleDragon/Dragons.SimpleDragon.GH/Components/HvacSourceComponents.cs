@@ -21,7 +21,7 @@ public abstract class SimpleDragonHeatPumpSourceComponent : SimpleDragonHvacComp
     protected override void RegisterInputParams(GH_InputParamManager pManager)
     {
         pManager.AddTextParameter("Name", "N", "Source-system name.", GH_ParamAccess.item, DefaultName);
-        AddFuelParameter(pManager, "Energy carrier used by the heat pump.", FuelType.Electricity);
+        AddFuelParameter(pManager, "Energy carrier used by the heat pump.", FuelType.Electricity, SourceType);
         pManager.AddNumberParameter("Heating COP", "HCOP", "Dimensionless heating coefficient of performance (> 0).", GH_ParamAccess.item, 3d);
         pManager.AddNumberParameter("Cooling COP", "CCOP", "Dimensionless cooling coefficient of performance (> 0).", GH_ParamAccess.item, 3d);
         pManager.AddNumberParameter("Heating Capacity", "HCap", "Optional nominal heating capacity in W; leave disconnected for autosize/unset.", GH_ParamAccess.item);
@@ -95,7 +95,7 @@ public sealed class SimpleDragonGeothermalHeatPumpComponent : SimpleDragonHeatPu
         : base(
             "SimpleDragon Geothermal Heat Pump",
             "SD Geothermal",
-            "Creates a geothermal-identity SimpleDragon heat-pump source. Capacities are watts; disconnected capacities remain autosized/unset.")
+            "Creates the legacy geothermal heat-pump source. Use Heat Pump for EPlusSimple 0.8.1 GRM exchange.")
     {
     }
 
@@ -191,7 +191,7 @@ public sealed class SimpleDragonAbsorptionChillerComponent : SimpleDragonHvacCom
     protected override void RegisterInputParams(GH_InputParamManager pManager)
     {
         pManager.AddTextParameter("Name", "N", "Absorption-chiller name.", GH_ParamAccess.item, "Absorption Chiller");
-        AddFuelParameter(pManager, "Generator-boiler fuel.", FuelType.NaturalGas);
+        AddFuelParameter(pManager, "Generator-boiler fuel.", FuelType.NaturalGas, SourceSystemType.Boiler);
         pManager.AddNumberParameter("Thermal COP", "COP", "Dimensionless thermal cooling COP (> 0).", GH_ParamAccess.item, 0.9d);
         pManager.AddNumberParameter("Cooling Capacity", "Cap", "Optional nominal cooling capacity in W; leave disconnected for autosize/unset.", GH_ParamAccess.item);
         pManager.AddNumberParameter("Boiler Efficiency", "Eff", "Generator-boiler thermal efficiency fraction in (0, 1].", GH_ParamAccess.item, 0.85d);
@@ -244,7 +244,7 @@ public sealed class SimpleDragonBoilerComponent : SimpleDragonHvacComponent
         : base(
             "SimpleDragon Boiler",
             "SD Boiler",
-            "Creates a hot-water boiler source. Heating capacity is watts; disconnected capacity remains autosized/unset.")
+            "Creates a hot-water or steam boiler source. Heating capacity is watts; disconnected capacity remains autosized/unset.")
     {
     }
 
@@ -253,10 +253,12 @@ public sealed class SimpleDragonBoilerComponent : SimpleDragonHvacComponent
     protected override void RegisterInputParams(GH_InputParamManager pManager)
     {
         pManager.AddTextParameter("Name", "N", "Boiler name.", GH_ParamAccess.item, "Boiler");
-        AddFuelParameter(pManager, "Boiler fuel.", FuelType.NaturalGas);
+        AddFuelParameter(pManager, "Boiler fuel.", FuelType.NaturalGas, SourceSystemType.Boiler);
         pManager.AddNumberParameter("Efficiency", "Eff", "Nominal thermal efficiency fraction in (0, 1].", GH_ParamAccess.item, 0.85d);
         pManager.AddNumberParameter("Heating Capacity", "Cap", "Optional nominal heating capacity in W; leave disconnected for autosize/unset.", GH_ParamAccess.item);
         pManager.AddBooleanParameter("Hot Water Supply", "DHW", "Whether the boiler also serves domestic hot water metadata.", GH_ParamAccess.item, false);
+        ChoiceInputs.AddEnum(pManager, "Boiler Type", "Type", "Distribution fluid.", SourceSystemType.Boiler,
+            SourceSystemType.Boiler, SourceSystemType.SteamBoiler);
         pManager[3].Optional = true;
     }
 
@@ -272,6 +274,7 @@ public sealed class SimpleDragonBoilerComponent : SimpleDragonHvacComponent
         string fuel = nameof(FuelType.NaturalGas);
         double efficiency = 0.85d;
         bool hotWater = false;
+        string type = nameof(SourceSystemType.Boiler);
         if (!DA.GetData(0, ref name)
             || !DA.GetData(1, ref fuel)
             || !DA.GetData(2, ref efficiency)
@@ -280,6 +283,7 @@ public sealed class SimpleDragonBoilerComponent : SimpleDragonHvacComponent
             return;
         }
 
+        DA.GetData(5, ref type);
         double? capacity = OptionalNumber(DA, 3);
         Author(
             DA,
@@ -290,7 +294,7 @@ public sealed class SimpleDragonBoilerComponent : SimpleDragonHvacComponent
             {
                 var source = new SourceSystem(
                     name,
-                    SourceSystemType.Boiler,
+                    ChoiceInputs.ParseEnum(type, "Boiler Type", SourceSystemType.Boiler, SourceSystemType.SteamBoiler),
                     EnumValue<FuelType>(fuel, "Fuel"),
                     heatingCapacity: capacity,
                     efficiency: efficiency,
@@ -304,9 +308,9 @@ public sealed class SimpleDragonDistrictHeatingComponent : SimpleDragonHvacCompo
 {
     public SimpleDragonDistrictHeatingComponent()
         : base(
-            "SimpleDragon District Heating",
-            "SD District Heat",
-            "Creates an explicit district-heating source rather than a local fuel-fired boiler. Capacity is watts.")
+            "SimpleDragon District Energy",
+            "SD District",
+            "Creates a district heating or cooling source with optional capacity in watts.")
     {
     }
 
@@ -315,14 +319,16 @@ public sealed class SimpleDragonDistrictHeatingComponent : SimpleDragonHvacCompo
     protected override void RegisterInputParams(GH_InputParamManager pManager)
     {
         pManager.AddTextParameter("Name", "N", "District-heating service name.", GH_ParamAccess.item, "District Heating");
-        pManager.AddNumberParameter("Heating Capacity", "Cap", "Optional nominal heating capacity in W; leave disconnected for autosize/unset.", GH_ParamAccess.item);
+        pManager.AddNumberParameter("Capacity", "Cap", "Optional catalog capacity in W. EnergyPlus sizes the district service from the connected loads.", GH_ParamAccess.item);
         pManager.AddBooleanParameter("Hot Water Supply", "DHW", "Whether the service also supplies domestic hot water metadata.", GH_ParamAccess.item, false);
+        ChoiceInputs.AddEnum(pManager, "Service", "Type", "Purchased thermal energy.", SourceSystemType.DistrictHeating,
+            SourceSystemType.DistrictHeating, SourceSystemType.DistrictCooling);
         pManager[1].Optional = true;
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager pManager)
     {
-        pManager.AddParameter(new SimpleDragonSourceSystemParam(), "Source", "S", "Authored district-heating source.", GH_ParamAccess.item);
+        pManager.AddParameter(new SimpleDragonSourceSystemParam(), "Source", "S", "Authored district energy source.", GH_ParamAccess.item);
         pManager.AddParameter(new SimpleDragonDiagnosticParam(), "Diagnostics", "D", "Authoring diagnostics.", GH_ParamAccess.list);
     }
 
@@ -335,6 +341,8 @@ public sealed class SimpleDragonDistrictHeatingComponent : SimpleDragonHvacCompo
             return;
         }
 
+        string service = nameof(SourceSystemType.DistrictHeating);
+        DA.GetData(3, ref service);
         double? capacity = OptionalNumber(DA, 1);
         Author(
             DA,
@@ -343,11 +351,13 @@ public sealed class SimpleDragonDistrictHeatingComponent : SimpleDragonHvacCompo
             "Use a non-empty name and a positive optional capacity.",
             () =>
             {
+                SourceSystemType type = ChoiceInputs.ParseEnum(service, "Service", SourceSystemType.DistrictHeating, SourceSystemType.DistrictCooling);
                 var source = new SourceSystem(
                     name,
-                    SourceSystemType.DistrictHeating,
-                    heatingCapacity: capacity,
-                    hotWaterSupply: hotWater);
+                    type,
+                    heatingCapacity: type == SourceSystemType.DistrictHeating ? capacity : null,
+                    coolingCapacity: type == SourceSystemType.DistrictCooling ? capacity : null,
+                    hotWaterSupply: type == SourceSystemType.DistrictHeating ? hotWater : null);
                 DA.SetData(0, new SimpleDragonSourceSystemGoo(source));
             });
     }

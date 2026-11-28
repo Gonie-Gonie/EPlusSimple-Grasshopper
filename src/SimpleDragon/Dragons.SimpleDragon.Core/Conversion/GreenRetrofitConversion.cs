@@ -149,7 +149,18 @@ public sealed class GreenRetrofitConversionResult
         IddSchema? schema = null,
         EnergyModelIdfOptions? options = null)
     {
-        options ??= new EnergyModelIdfOptions
+        return RequireEnergyModel().ToIdfDocument(schema, options ?? CreateIdfOptions());
+    }
+
+    public IdfDocument ToIdfDocument(IddSchema schema, bool calculateDemand)
+    {
+        var options = CreateIdfOptions();
+        options.CalculateDemand = calculateDemand;
+        return RequireEnergyModel().ToIdfDocument(schema, options);
+    }
+
+    private static EnergyModelIdfOptions CreateIdfOptions() =>
+        new()
         {
             UseLegacyRectangularFenestration = true,
             UseLegacySimpleDragonScheduleMetadata = true,
@@ -158,12 +169,10 @@ public sealed class GreenRetrofitConversionResult
             UseLegacySimpleDragonHvacTopology = true,
             UseLegacySimpleDragonVentilation = true,
         };
-        return RequireEnergyModel().ToIdfDocument(schema, options);
-    }
 }
 
 /// <summary>
-/// Converts the pinned GRM 0.7 aggregate into the Rhino-independent InvisibleDragon model.
+/// Converts the pinned GRM aggregate into the Rhino-independent InvisibleDragon model.
 /// </summary>
 public static class GreenRetrofitConverter
 {
@@ -211,6 +220,8 @@ public static class GreenRetrofitConverter
         private readonly Dictionary<string, DragonNoMassConstruction> _doorConstructions = new(StringComparer.Ordinal);
         private readonly Dictionary<string, DragonProfile> _profiles = new(StringComparer.Ordinal);
         private readonly Dictionary<string, DragonHvacSource> _sources = new(StringComparer.Ordinal);
+        private readonly Dictionary<string, double> _coolRoofAbsorptance = new(StringComparer.Ordinal);
+        private readonly HashSet<string> _emittedOpeningIds = new(StringComparer.Ordinal);
         private readonly List<GreenRetrofitSurfaceConversion> _surfaceConversions = new();
 
         public Converter(GreenRetrofitModel model, GreenRetrofitConversionOptions options)
@@ -241,9 +252,11 @@ public static class GreenRetrofitConverter
                     .ToArray();
                 IReadOnlyList<DragonZoneHvacAssignment> hvac = ConvertHvacAssignments();
                 IReadOnlyList<DragonZoneVentilationAssignment> ventilation = ConvertVentilationAssignments();
-                IReadOnlyList<DragonPhotovoltaicPanel> photovoltaic = _model.PhotovoltaicSystems
-                    .Select(ConvertPhotovoltaic)
-                    .ToArray();
+                var panelResources = _model.PhotovoltaicSystems.ToDictionary(panel => panel.Id.Value);
+                var photovoltaic = _model.PhotovoltaicAssignments.GroupBy(id => id)
+                    .Select(group => ConvertPhotovoltaic(panelResources[group.Key], group.Count())).ToArray();
+                var windResources = _model.WindTurbines.ToDictionary(system => system.Id.Value);
+                var turbines = _model.WindTurbineAssignments.Select((id, index) => windResources[id].ToDragon(index)).ToArray();
                 var energyModel = new EnergyModel(
                     _model.Name,
                     zones,
@@ -251,7 +264,8 @@ public static class GreenRetrofitConverter
                     ventilation,
                     photovoltaic,
                     _model.NorthAxis,
-                    ConvertTerrain(weather?.Terrain));
+                    ConvertTerrain(weather?.Terrain),
+                    windTurbines: turbines);
 
                 if (_options.IncludeModelValidationDiagnostics)
                 {
@@ -353,6 +367,21 @@ public static class GreenRetrofitConverter
                 .ThenBy(item => item.Key.SecondZoneId, StringComparer.Ordinal))
             {
                 NormalizeAdjacencyGroup(group.Key, group.ToArray(), weather, surfacesByZone);
+            }
+            if (!_model.LegacyGrm)
+            {
+                // _dragonize_surface retains each zone's original surface list,
+                // then appends reciprocal copies in source traversal order.
+                var positions = _model.Zones.SelectMany(zone => zone.Surfaces)
+                    .Select((surface, index) => new { Id = surface.Id.Value, Index = index })
+                    .ToDictionary(item => item.Id, item => item.Index, StringComparer.Ordinal);
+                foreach (List<DragonSurface> surfaces in surfacesByZone.Values)
+                {
+                    int Position(DragonSurface surface) => positions.TryGetValue(surface.Id.Value, out int index)
+                        ? index
+                        : positions.Count + positions[surface.Id.Value.Substring(ClonePrefix.Length)];
+                    surfaces.Sort((left, right) => Position(left).CompareTo(Position(right)));
+                }
             }
         }
 
@@ -630,7 +659,11 @@ public static class GreenRetrofitConverter
             switch (surface.ConstructionReferenceKind)
             {
                 case SurfaceConstructionReferenceKind.Defined:
-                    return ApplyCoolRoof(ConvertConstruction(surface.Construction!), surface);
+                    if (surface.Construction!.VintageLayerPosition is null)
+                    {
+                        return ApplyCoolRoof(ConvertConstruction(surface.Construction), surface);
+                    }
+                    return ResolveUnknownConstruction(zone, surface, weather);
                 case SurfaceConstructionReferenceKind.Open:
                     return new DragonAirBoundary("DefaultAirBoundary");
                 case SurfaceConstructionReferenceKind.Unresolved:
@@ -641,6 +674,7 @@ public static class GreenRetrofitConverter
                         "Define the referenced construction before conversion.",
                         surface.Id);
                     return null;
+                case SurfaceConstructionReferenceKind.CurrentRegulation:
                 case SurfaceConstructionReferenceKind.Unknown:
                     return ResolveUnknownConstruction(zone, surface, weather);
                 default:
@@ -667,7 +701,7 @@ public static class GreenRetrofitConverter
                 && (surface.BoundaryCondition == SurfaceBoundaryCondition.Zone
                     || surface.BoundaryCondition == SurfaceBoundaryCondition.AdjacentSpace))
             {
-                return DefaultInnerWall();
+                return WithVintageLayers(DefaultInnerWall(), surface);
             }
 
             if (weather is null)
@@ -683,11 +717,12 @@ public static class GreenRetrofitConverter
             bool radiant = zone.SupplySystems.Any(system =>
                 system.Type == SupplySystemType.RadiantFloor
                 || system.Type == SupplySystemType.ElectricRadiantFloor);
+            bool current = surface.ConstructionReferenceKind == SurfaceConstructionReferenceKind.CurrentRegulation;
             LookupResult<SurfaceConstruction> lookup = _options.Database.SurfaceConstructions.FindRegulated(
-                _model.Vintage,
+                current ? DateTime.Today : _model.Vintage,
                 surface.Type,
                 surface.BoundaryCondition,
-                weather.ClimateRegion,
+                current ? weather.CurrentClimateRegion : weather.ClimateRegion,
                 radiant,
                 _model.IsMultifamilyHousing);
             if (!lookup.Found)
@@ -705,7 +740,18 @@ public static class GreenRetrofitConverter
                 return null;
             }
 
-            return ApplyCoolRoof(ConvertConstruction(lookup.Require()), surface);
+            return ApplyCoolRoof(WithVintageLayers(ConvertConstruction(lookup.Require()), surface), surface);
+        }
+
+        private DragonConstruction WithVintageLayers(DragonConstruction basis, Surface surface)
+        {
+            if (surface.Construction?.VintageLayerPosition is not string position)
+            {
+                return basis;
+            }
+            DragonConstruction original = ConvertConstruction(surface.Construction);
+            var layers = position == "inside" ? original.Layers.Concat(basis.Layers) : basis.Layers.Concat(original.Layers);
+            return new DragonConstruction(original.Name + ":with_regulation:for:" + surface.Id.Value, layers);
         }
 
         private DragonConstruction DefaultInnerWall()
@@ -768,7 +814,7 @@ public static class GreenRetrofitConverter
             return new DragonLayer(layerName, converted, thickness);
         }
 
-        private static DragonSurfaceConstruction ApplyCoolRoof(
+        private DragonSurfaceConstruction ApplyCoolRoof(
             DragonSurfaceConstruction construction,
             Surface surface)
         {
@@ -779,8 +825,17 @@ public static class GreenRetrofitConverter
 
             DragonLayer outside = opaque.Layers[0];
             double absorptance = 1d - surface.CoolRoofReflectance.Value;
+            string suffix = string.Empty;
+            if (_coolRoofAbsorptance.TryGetValue(outside.Material.Name, out double previous) && previous != absorptance)
+            {
+                suffix = "_for_" + surface.Id.Value;
+            }
+            else
+            {
+                _coolRoofAbsorptance[outside.Material.Name] = absorptance;
+            }
             var material = new DragonMaterial(
-                "$FOR_COOLROOF$:" + outside.Material.Name,
+                "$FOR_COOLROOF$:" + outside.Material.Name + suffix,
                 outside.Material.ConductivityWattsPerMetreKelvin,
                 outside.Material.DensityKilogramsPerCubicMetre,
                 outside.Material.SpecificHeatJoulesPerKilogramKelvin,
@@ -789,11 +844,11 @@ public static class GreenRetrofitConverter
                 outside.Material.VisibleAbsorptance,
                 outside.Material.Roughness);
             var layer = new DragonLayer(
-                "$FOR_COOLROOF$:" + outside.Name,
+                "$FOR_COOLROOF$:" + outside.Name + suffix,
                 material,
                 outside.ThicknessMetres);
             return new DragonConstruction(
-                "$FOR_COOLROOF$:" + opaque.Name,
+                "$FOR_COOLROOF$:" + opaque.Name + "_for_" + surface.Id.Value,
                 new[] { layer }.Concat(opaque.Layers.Skip(1)));
         }
 
@@ -861,13 +916,18 @@ public static class GreenRetrofitConverter
                     continue;
                 }
 
+                // IDF.append in upstream keeps the first object with a given type and name.
+                if (!_model.LegacyGrm && !_emittedOpeningIds.Add(opening.Id.Value))
+                {
+                    continue;
+                }
                 if (opening.Type == FenestrationType.Door)
                 {
                     openings.Add(new DragonDoor(
                         opening.Id,
                         opening.Id.Value,
                         ConvertDoorConstruction(opening.Construction),
-                        polygons[index]));
+                        polygons[index], declaredArea: opening.Area));
                 }
                 else
                 {
@@ -876,7 +936,7 @@ public static class GreenRetrofitConverter
                         opening.Id.Value,
                         ConvertGlazing(opening.Construction),
                         polygons[index],
-                        ConvertShading(opening.Blind)));
+                        ConvertShading(opening.Blind), declaredArea: opening.Area));
                 }
             }
 
@@ -957,7 +1017,7 @@ public static class GreenRetrofitConverter
                         counterpartOpening.Id,
                         counterpartOpening.Id.Value,
                         ConvertDoorConstruction(counterpartOpening.Construction),
-                        polygon));
+                        polygon, declaredArea: counterpartOpening.Area));
                 }
                 else
                 {
@@ -966,7 +1026,7 @@ public static class GreenRetrofitConverter
                         counterpartOpening.Id.Value,
                         ConvertGlazing(counterpartOpening.Construction),
                         polygon,
-                        ConvertShading(counterpartOpening.Blind)));
+                        ConvertShading(counterpartOpening.Blind), declaredArea: counterpartOpening.Area));
                 }
             }
 
@@ -996,12 +1056,12 @@ public static class GreenRetrofitConverter
                         id.Value,
                         window.Glazing,
                         window.Polygon.Reverse(),
-                        window.Shading),
+                        window.Shading, declaredArea: window.DeclaredArea),
                     DragonDoor door => new DragonDoor(
                         id,
                         id.Value,
                         door.Construction,
-                        door.Polygon.Reverse()),
+                        door.Polygon.Reverse(), declaredArea: door.DeclaredArea),
                     _ => throw new ArgumentException("Unsupported opening type.", nameof(openings)),
                 };
             }).ToArray();
@@ -1025,7 +1085,7 @@ public static class GreenRetrofitConverter
                 throw new InvalidOperationException("A zone profile could not be resolved.");
             }
 
-            double outdoorAir = profile.Ventilation * zone.Area
+            double outdoorAir = profile.Ventilation * zone.GetArea(_model)
                 / UnitConversions.CubicMetresPerSecondToPerHour;
             return new DragonZone(
                 zone.Id,
@@ -1133,8 +1193,7 @@ public static class GreenRetrofitConverter
             DaySchedule active = WindowDay(name + ":active", startHour, endHour, activeValue, type);
             DaySchedule off = DaySchedule.Constant(name + ":off", 0d, type);
             RuleSet weekly = WeeklyRuleSet(name + ":weekly", profile, active, off, type);
-            RuleSet vacation = VacationRuleSet(name + ":vacation", weekly, off, type);
-            return ApplyVacations(new DragonSchedule(name, Enumerable.Repeat(weekly, DragonSchedule.FixedLength), type), profile, vacation);
+            return ApplyVacations(new DragonSchedule(name, Enumerable.Repeat(weekly, DragonSchedule.FixedLength), type), profile, weekly, off);
         }
 
         private static DragonSchedule LightingSchedule(string name, UsageProfile profile)
@@ -1148,15 +1207,11 @@ public static class GreenRetrofitConverter
             DaySchedule active = LightingDay(name + ":active", profile);
             DaySchedule off = DaySchedule.Constant(name + ":off", 0d, DragonScheduleType.Fraction);
             RuleSet weekly = WeeklyRuleSet(name + ":weekly", profile, active, off, DragonScheduleType.Fraction);
-            RuleSet vacation = VacationRuleSet(
-                name + ":vacation",
-                weekly,
-                off,
-                DragonScheduleType.Fraction);
             return ApplyVacations(
                 new DragonSchedule(name, Enumerable.Repeat(weekly, DragonSchedule.FixedLength), DragonScheduleType.Fraction),
                 profile,
-                vacation);
+                weekly,
+                off);
         }
 
         private static RuleSet VacationRuleSet(
@@ -1191,7 +1246,8 @@ public static class GreenRetrofitConverter
         private static DragonSchedule ApplyVacations(
             DragonSchedule schedule,
             UsageProfile profile,
-            RuleSet vacation)
+            RuleSet weekly,
+            DaySchedule off)
         {
             DragonSchedule result = schedule;
             foreach (VacationPeriod period in profile.Vacations)
@@ -1205,6 +1261,8 @@ public static class GreenRetrofitConverter
                     continue;
                 }
 
+                // Each GRM vacation window has its own RuleSet identity in Schedule:Compact.
+                RuleSet vacation = VacationRuleSet(schedule.Name + ":vacation", weekly, off, schedule.Type);
                 result = result.Apply(vacation, start, end, schedule.Name);
             }
 
@@ -1425,7 +1483,7 @@ public static class GreenRetrofitConverter
                 case SupplySystemType.AirHandlingUnit:
                     if (ConvertSource(supply.SourceSystem) is DragonHeatPump heatPump)
                     {
-                        return new Dragons.InvisibleDragon.Hvac.AirHandlingUnit(
+                        return new Dragons.InvisibleDragon.Hvac.DXIndoorUnit(
                             supply.Id,
                             supply.Id.Value,
                             heatPump);
@@ -1508,13 +1566,19 @@ public static class GreenRetrofitConverter
                         source.Efficiency ?? 0.85d,
                         source.HeatingCapacity);
                     break;
+                case SourceSystemType.SteamBoiler:
+                    converted = new Dragons.InvisibleDragon.Hvac.SteamBoiler(
+                        source.Id, source.Id.Value, ConvertFuel(source.FuelType),
+                        source.Efficiency ?? 0.85d, source.HeatingCapacity);
+                    break;
+                case SourceSystemType.DistrictCooling:
+                    converted = new Dragons.InvisibleDragon.Hvac.DistrictCooling(
+                        source.Id, source.Id.Value);
+                    break;
                 case SourceSystemType.DistrictHeating:
                     // Do not route district heat through ConvertFuel: it is an external
                     // thermal service, represented explicitly rather than as a local boiler fuel.
-                    converted = new DragonDistrictHeating(
-                        source.Id,
-                        source.Id.Value,
-                        source.HeatingCapacity);
+                    converted = new DragonDistrictHeating(source.Id, source.Id.Value);
                     break;
                 case SourceSystemType.Chiller:
                     converted = new DragonChiller(
@@ -1615,15 +1679,18 @@ public static class GreenRetrofitConverter
                     continue;
                 }
 
-                double totalFlow = resolved.Sum(item => item.VentilationSystem!.AirflowRate * item.Count);
+                var specified = resolved.Where(item => item.VentilationSystem!.DeclaredAirflowRate.HasValue).ToArray();
+                int count = specified.Sum(item => item.Count);
+                double fallback = count == 0 ? 1d
+                    : specified.Sum(item => item.VentilationSystem!.AirflowRate * item.Count) / count;
+                double Flow(VentilationAssignment item) => (item.VentilationSystem!.DeclaredAirflowRate ?? fallback) * item.Count;
+                double totalFlow = resolved.Sum(Flow);
                 double heating = resolved.Sum(item =>
                     item.VentilationSystem!.HeatingEfficiency
-                    * item.VentilationSystem.AirflowRate
-                    * item.Count) / totalFlow;
+                    * Flow(item)) / totalFlow;
                 double cooling = resolved.Sum(item =>
                     item.VentilationSystem!.CoolingEfficiency
-                    * item.VentilationSystem.AirflowRate
-                    * item.Count) / totalFlow;
+                    * Flow(item)) / totalFlow;
                 var ventilator = new EnergyRecoveryVentilator(
                     new EntityId("ERV_for_" + zone.Id.Value),
                     "ERV_for_" + zone.Id.Value,
@@ -1636,14 +1703,14 @@ public static class GreenRetrofitConverter
             return assignments.AsReadOnly();
         }
 
-        private static DragonPhotovoltaicPanel ConvertPhotovoltaic(PhotovoltaicSystem panel)
+        private static DragonPhotovoltaicPanel ConvertPhotovoltaic(PhotovoltaicSystem panel, int count)
         {
             return new DragonPhotovoltaicPanel(
                 panel.Id,
                 panel.Id.Value,
-                panel.Area,
+                panel.Area * count,
                 panel.Tilt,
-                panel.Azimuth,
+                (360d - panel.Azimuth) % 360d,
                 panel.Efficiency);
         }
 
@@ -1655,7 +1722,7 @@ public static class GreenRetrofitConverter
                 FuelType.NaturalGas => DragonFuel.NaturalGas,
                 FuelType.LiquefiedPetroleumGas => DragonFuel.Propane,
                 FuelType.Oil => DragonFuel.Diesel,
-                FuelType.DistrictHeating => DragonFuel.OtherFuel1,
+                FuelType.Biomass => DragonFuel.Coal,
                 null => throw new ArgumentException("A source fuel is required.", nameof(fuel)),
                 _ => throw new ArgumentOutOfRangeException(nameof(fuel)),
             };
@@ -1705,14 +1772,14 @@ public static class GreenRetrofitConverter
             double radians = surface.Azimuth.HasValue
                 ? surface.Azimuth.Value * Math.PI / 180d
                 : PythonReferenceAzimuthRadians(surface.Id.Value);
-            double x = Math.Cos(radians - (1.5d * Math.PI)) * width / 2d;
-            double y = Math.Sin(radians - (1.5d * Math.PI)) * width / 2d;
+            double x = Math.Cos(radians) * width / 2d;
+            double y = Math.Sin(radians) * width / 2d;
             return new DragonPlanarPolygon(new[]
             {
-                new DragonVertex(x, -y, zoneHeight),
-                new DragonVertex(x, -y, 0d),
-                new DragonVertex(-x, y, 0d),
-                new DragonVertex(-x, y, zoneHeight),
+                new DragonVertex(x, y, zoneHeight),
+                new DragonVertex(x, y, 0d),
+                new DragonVertex(-x, -y, 0d),
+                new DragonVertex(-x, -y, zoneHeight),
             });
         }
 
@@ -1769,9 +1836,21 @@ public static class GreenRetrofitConverter
         private static double PythonReferenceAzimuthRadians(string id)
         {
             bool isClone = id.StartsWith(ClonePrefix, StringComparison.Ordinal);
-            string hashInput = isClone ? id.Replace(ClonePrefix, string.Empty) : id;
-            long hash = PythonSeedZeroStringHash.Compute(hashInput);
-            double radians = Math.Log10(Math.Abs((double)hash));
+            string hashInput = isClone ? id.Substring(ClonePrefix.Length) : id;
+            byte[] encodedId = System.Text.Encoding.UTF8.GetBytes(hashInput);
+#if NET6_0_OR_GREATER
+            byte[] hash = System.Security.Cryptography.SHA256.HashData(encodedId);
+#else
+            using var sha256 = System.Security.Cryptography.SHA256.Create();
+            byte[] hash = sha256.ComputeHash(encodedId);
+#endif
+            long prefix = 0;
+            for (int i = 0; i < 6; i++)
+            {
+                prefix = (prefix << 8) | hash[i];
+            }
+
+            double radians = prefix / 281474976710656d * 2d * Math.PI;
             return isClone
                 ? (radians + Math.PI) % (2d * Math.PI)
                 : radians % (2d * Math.PI);

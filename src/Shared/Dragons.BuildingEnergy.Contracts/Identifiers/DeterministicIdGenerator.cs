@@ -170,21 +170,10 @@ public sealed class DeterministicIdGenerator
 
     internal static string ValidatePrefix(string prefix, string parameterName)
     {
-        string validated = ContractGuard.RequiredText(prefix, parameterName);
+        string validated = EntityId.Validate(prefix, parameterName);
         if (validated[validated.Length - 1] == '-')
         {
             throw new ArgumentException("The identifier prefix must not end with '-'.", parameterName);
-        }
-
-        for (int index = 0; index < validated.Length; index++)
-        {
-            char character = validated[index];
-            if (char.IsWhiteSpace(character) || char.IsControl(character))
-            {
-                throw new ArgumentException(
-                    "The identifier prefix must not contain whitespace or control characters.",
-                    parameterName);
-            }
         }
 
         return validated;

@@ -77,6 +77,16 @@ public abstract class SupplySystem : HvacSystem
     {
         return $"{GetType().Name}_named_{Name}_for_{zone.Name}";
     }
+
+    public string DemandBranchNameFor(Zone zone)
+    {
+        if (Source is null)
+        {
+            throw new InvalidOperationException("A plant demand branch requires a source.");
+        }
+
+        return $"{Source.LoopName} Demand Main_{ObjectNameFor(zone)}_for_{zone.Name}";
+    }
 }
 
 public sealed record ZoneEquipmentDescriptor

@@ -25,7 +25,7 @@ public enum EnergyEndUse
 }
 
 /// <summary>
-/// An immutable January-to-December sequence used by GRR 0.7.
+/// An immutable January-to-December sequence used by GRR.
 /// </summary>
 public sealed class MonthlySeries : IReadOnlyList<double>, IEquatable<MonthlySeries>
 {
@@ -106,7 +106,7 @@ public sealed class MonthlySeries : IReadOnlyList<double>, IEquatable<MonthlySer
 }
 
 /// <summary>
-/// Complete five-carrier by seven-end-use monthly matrix.
+/// Monthly energy consumption by carrier and end use.
 /// </summary>
 public sealed class EnergyUseBreakdown
 {
@@ -127,7 +127,12 @@ public sealed class EnergyUseBreakdown
             var carrierCopy = new Dictionary<EnergyCarrier, MonthlySeries>();
             foreach (EnergyCarrier carrier in GrrVocabulary.Carriers)
             {
-                if (!carriers.TryGetValue(carrier, out MonthlySeries? monthly) || monthly is null)
+                if (!carriers.TryGetValue(carrier, out MonthlySeries? monthly) && GrrVocabulary.IsNewCarrier(carrier))
+                {
+                    monthly = MonthlySeries.Zero;
+                }
+
+                if (monthly is null)
                 {
                     throw new ArgumentException(
                         "Missing GRR carrier " + carrier + " for " + endUse + ".",
@@ -181,7 +186,14 @@ public sealed class GreenRetrofitSummary
         double annualTotal,
         bool gross)
     {
-        CarrierTotals = CopyComplete(carrierTotals, GrrVocabulary.Carriers, nameof(carrierTotals));
+        DomainSupport.NotNull(carrierTotals, nameof(carrierTotals));
+        var allCarriers = carrierTotals.ToDictionary(pair => pair.Key, pair => pair.Value);
+        foreach (EnergyCarrier carrier in GrrVocabulary.Carriers.Where(GrrVocabulary.IsNewCarrier))
+        {
+            allCarriers[carrier] = carrierTotals.TryGetValue(carrier, out double value) ? value : 0d;
+        }
+
+        CarrierTotals = CopyComplete(allCarriers, GrrVocabulary.Carriers, nameof(carrierTotals));
         EndUseTotals = CopyComplete(endUseTotals, GrrVocabulary.EndUses, nameof(endUseTotals));
         MonthlyTotal = DomainSupport.NotNull(monthlyTotal, nameof(monthlyTotal));
         if (double.IsNaN(annualTotal) || double.IsInfinity(annualTotal))
@@ -231,7 +243,7 @@ public sealed class GreenRetrofitSummary
 }
 
 /// <summary>
-/// Immutable GRR 0.7 result tree, including deterministic derived metrics and summaries.
+/// Immutable GRR result tree, including deterministic derived metrics and summaries.
 /// </summary>
 public sealed class GreenRetrofitResult
 {
@@ -241,13 +253,24 @@ public sealed class GreenRetrofitResult
         double totalArea,
         IReadOnlyDictionary<GreenRetrofitMetric, EnergyUseBreakdown> metrics,
         IReadOnlyDictionary<GreenRetrofitMetric, GreenRetrofitSummary> perAreaSummaries,
-        IReadOnlyDictionary<GreenRetrofitMetric, GreenRetrofitSummary> grossSummaries)
+        IReadOnlyDictionary<GreenRetrofitMetric, GreenRetrofitSummary> grossSummaries,
+        bool legacy = false,
+        GreenRetrofitDemand? demand = null)
     {
         TotalArea = DomainSupport.FinitePositive(totalArea, nameof(totalArea));
+        Legacy = legacy;
+        Demand = demand;
         Metrics = CopyMetrics(metrics, nameof(metrics));
         PerAreaSummaries = CopySummaries(perAreaSummaries, gross: false, nameof(perAreaSummaries));
         GrossSummaries = CopySummaries(grossSummaries, gross: true, nameof(grossSummaries));
     }
+
+    internal bool Legacy { get; }
+
+    public IReadOnlyList<EnergyCarrier> Carriers =>
+        Array.AsReadOnly(Legacy ? GrrVocabulary.LegacyCarriers : GrrVocabulary.Carriers);
+
+    public GreenRetrofitDemand? Demand { get; }
 
     public double TotalArea { get; }
 
@@ -266,13 +289,17 @@ public sealed class GreenRetrofitResult
     public IReadOnlyDictionary<GreenRetrofitMetric, GreenRetrofitSummary> GrossSummaries { get; }
 
     public static GreenRetrofitResult FromSiteUses(double totalArea, EnergyUseBreakdown siteUses)
+        => FromSiteUses(totalArea, siteUses, legacy: false);
+
+    internal static GreenRetrofitResult FromSiteUses(
+        double totalArea, EnergyUseBreakdown siteUses, bool legacy, GreenRetrofitDemand? demand = null)
     {
         DomainSupport.FinitePositive(totalArea, nameof(totalArea));
         DomainSupport.NotNull(siteUses, nameof(siteUses));
         var metrics = new Dictionary<GreenRetrofitMetric, EnergyUseBreakdown>
         {
             [GreenRetrofitMetric.SiteUses] = siteUses,
-            [GreenRetrofitMetric.SourceUses] = siteUses.Scale(PinnedPython07SiteToSource),
+            [GreenRetrofitMetric.SourceUses] = siteUses.Scale(legacy ? PinnedPython07SiteToSource : EnergyConversionFactors.SiteToSource),
             [GreenRetrofitMetric.Carbon] = siteUses.Scale(EnergyConversionFactors.SiteToCarbon),
             [GreenRetrofitMetric.Cost] = siteUses.Scale(EnergyConversionFactors.SiteToCost),
         };
@@ -282,7 +309,7 @@ public sealed class GreenRetrofitResult
         Dictionary<GreenRetrofitMetric, GreenRetrofitSummary> gross = GrrVocabulary.Metrics.ToDictionary(
             metric => metric,
             metric => Summarize(metrics[metric], totalArea, gross: true));
-        return new GreenRetrofitResult(totalArea, metrics, perArea, gross);
+        return new GreenRetrofitResult(totalArea, metrics, perArea, gross, legacy, demand);
     }
 
     private static double PinnedPython07SiteToSource(EnergyCarrier carrier)
@@ -297,7 +324,7 @@ public sealed class GreenRetrofitResult
             EnergyCarrier.NaturalGas => 1.1d,
             EnergyCarrier.LiquefiedPetroleumGas => 0.728d,
             EnergyCarrier.Oil => 1d,
-            EnergyCarrier.DistrictHeating => 1d,
+            EnergyCarrier.DistrictHeating or EnergyCarrier.Biomass or EnergyCarrier.DistrictCooling => 1d,
             _ => throw new ArgumentOutOfRangeException(nameof(carrier), carrier, "Unknown energy carrier."),
         };
     }
@@ -458,8 +485,14 @@ internal static class GrrVocabulary
         EnergyCarrier.NaturalGas,
         EnergyCarrier.LiquefiedPetroleumGas,
         EnergyCarrier.Oil,
+        EnergyCarrier.Biomass,
         EnergyCarrier.DistrictHeating,
+        EnergyCarrier.DistrictCooling,
     };
+
+    internal static readonly EnergyCarrier[] LegacyCarriers = Carriers.Where(carrier => !IsNewCarrier(carrier)).ToArray();
+
+    internal static bool IsNewCarrier(EnergyCarrier carrier) => carrier is EnergyCarrier.Biomass or EnergyCarrier.DistrictCooling;
 
     internal static readonly EnergyEndUse[] EndUses =
     {
@@ -497,6 +530,8 @@ internal static class GrrVocabulary
         EnergyCarrier.LiquefiedPetroleumGas => "lpg",
         EnergyCarrier.Oil => "oil",
         EnergyCarrier.DistrictHeating => "district_heating",
+        EnergyCarrier.Biomass => "biomass",
+        EnergyCarrier.DistrictCooling => "district_cooling",
         _ => throw new ArgumentOutOfRangeException(nameof(carrier)),
     };
 
@@ -507,6 +542,8 @@ internal static class GrrVocabulary
         EnergyCarrier.LiquefiedPetroleumGas => "LPG",
         EnergyCarrier.Oil => "OIL",
         EnergyCarrier.DistrictHeating => "DISTRICTHEATING",
+        EnergyCarrier.Biomass => "BIOMASS",
+        EnergyCarrier.DistrictCooling => "DISTRICTCOOLING",
         _ => throw new ArgumentOutOfRangeException(nameof(carrier)),
     };
 

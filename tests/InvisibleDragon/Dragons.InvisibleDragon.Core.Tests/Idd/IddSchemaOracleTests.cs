@@ -7,11 +7,11 @@ namespace Dragons.InvisibleDragon.Tests.Idd;
 public sealed class IddSchemaOracleTests
 {
     private const string OracleSchema = "dragons.energyplus-idd-schema.v1";
-    private const string EnergyPlusVersion = "24.2.0";
-    private const string EnergyPlusBuild = "94a887817b";
-    private const string EnergyPlusIddSha256 = "3b56fd8afb02a557f1c2cfb963cbc6f53963738bc6aa169f996d7a5175b324a2";
-    private const string EnergyPlusEpJsonSchemaSha256 = "aefb16d63495d170468ecab3c935f1aeb68eb07c6551403dd11cbba61cb136fa";
-    private const long EnergyPlusEpJsonSchemaBytes = 10469751;
+    private const string EnergyPlusVersion = "26.2.0";
+    private const string EnergyPlusBuild = "4bd7a1f26f";
+    private const string EnergyPlusIddSha256 = "c307d88afba83fba3603c04899b0ec063f7472879d80d5cfa75020202707d55f";
+    private const string EnergyPlusEpJsonSchemaSha256 = "28ba2e4267d79e69331c9988ec52f0211a86077629f0336c46b1cc9103e63c44";
+    private const long EnergyPlusEpJsonSchemaBytes = 10796133;
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -20,7 +20,7 @@ public sealed class IddSchemaOracleTests
 
     [EnergyPlusIddIntegrationFact]
     [Trait("Category", "Integration")]
-    public void EnergyPlus242FullSchemaMatchesRawIddRegressionOracleWhenRuntimeReady()
+    public void EnergyPlus262FullSchemaMatchesRawIddRegressionOracleWhenRuntimeReady()
     {
         string repository = FindRepositoryRoot();
         IddOracle expected = ReadOracle(FindOraclePath(repository));
@@ -29,11 +29,11 @@ public sealed class IddSchemaOracleTests
         Assert.Equal(EnergyPlusVersion, expected.EnergyplusVersion);
         Assert.Equal(EnergyPlusBuild, expected.EnergyplusBuild);
         Assert.Equal(EnergyPlusIddSha256, expected.SourceSha256);
-        Assert.Equal(848, expected.ObjectCount);
-        Assert.Equal(13702, expected.FieldCount);
+        Assert.Equal(880, expected.ObjectCount);
+        Assert.Equal(13960, expected.FieldCount);
 
         using (JsonDocument lockDocument = JsonDocument.Parse(
-            File.ReadAllText(Path.Combine(repository, "upstream", "upstream.lock.json"))))
+            File.ReadAllText(Path.Combine(repository, "upstream", "main.lock.json"))))
         {
             Assert.Equal(
                 lockDocument.RootElement.GetProperty("commit").GetString(),
@@ -42,7 +42,7 @@ public sealed class IddSchemaOracleTests
 
         string iddPath = FindEnergyPlusIdd()
             ?? throw new FileNotFoundException(
-                "DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1, but no installed EnergyPlus 24.2 Energy+.idd was found.");
+                "DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1, but no installed EnergyPlus 26.2 Energy+.idd was found.");
 
         var source = new FileInfo(iddPath);
         IddSchema actual = IddParser.ParseFile(iddPath);
@@ -74,15 +74,15 @@ public sealed class IddSchemaOracleTests
         OfficialEpJsonSchema official = Assert.IsType<OfficialEpJsonSchema>(expected.OfficialEpjsonSchema);
 
         Assert.Equal("https://json-schema.org/draft-07/schema#", official.SchemaDraft);
-        Assert.Equal("24.2", official.EnergyplusVersion);
+        Assert.Equal("26.2", official.EnergyplusVersion);
         Assert.Equal(EnergyPlusBuild, official.PairedEnergyplusBuild);
         Assert.Equal(EnergyPlusEpJsonSchemaSha256, official.SourceSha256);
         Assert.Equal(EnergyPlusEpJsonSchemaBytes, official.SourceBytes);
-        Assert.Equal(848, official.ObjectCount);
-        Assert.Equal(13469, official.FieldDefinitionCount);
-        Assert.Equal(13469, official.ValidatedFieldOccurrenceCount);
-        Assert.Equal(120, official.ExtensibleObjectCount);
-        Assert.Equal(256, official.ExtensiblePrototypeFieldCount);
+        Assert.Equal(880, official.ObjectCount);
+        Assert.Equal(13727, official.FieldDefinitionCount);
+        Assert.Equal(13727, official.ValidatedFieldOccurrenceCount);
+        Assert.Equal(122, official.ExtensibleObjectCount);
+        Assert.Equal(264, official.ExtensiblePrototypeFieldCount);
         Assert.Equal(6, official.UnrepresentedFieldTopologyObjectCount);
         Assert.Equal(18, official.OfficialEnumSupersetFieldCount);
         Assert.True(official.UnrepresentedNodeTypeCount > 0);
@@ -244,7 +244,7 @@ public sealed class IddSchemaOracleTests
             Environment.GetEnvironmentVariable("DRAGONS_ENERGYPLUS_HOME"),
             Environment.GetEnvironmentVariable("ENERGYPLUS_HOME"),
             Environment.GetEnvironmentVariable("ENERGYPLUS_ROOT"),
-            @"C:\EnergyPlusV24-2-0",
+            @"C:\EnergyPlusV26-2-0",
         };
         foreach (string? root in roots)
         {
@@ -269,8 +269,8 @@ public sealed class IddSchemaOracleTests
             repository,
             "fixtures",
             "reference",
-            "python-0.7.0",
-            "idd-24.2.0.schema.json.gz");
+            "python-0.8.1",
+            "idd-26.2.0.schema.json.gz");
     }
 
     private static string FindRepositoryRoot()
@@ -445,7 +445,7 @@ public sealed class IddSchemaOracleTests
                 "1",
                 StringComparison.Ordinal))
             {
-                Skip = "Set DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1 to compare the installed EnergyPlus 24.2 IDD.";
+                Skip = "Set DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1 to compare the installed EnergyPlus 26.2 IDD.";
             }
         }
     }

@@ -114,7 +114,7 @@ public sealed class IdfDocumentTests
         IdfDocument reparsed = IdfParser.Parse(written, schema);
 
         Assert.True(original.Count > 20);
-        Assert.Equal("24.2", original.EnergyPlusVersion);
+        Assert.Equal("26.2", original.EnergyPlusVersion);
         Assert.True(IdfSemanticComparer.AreEquivalent(original, reparsed));
     }
 }

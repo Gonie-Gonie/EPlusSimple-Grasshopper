@@ -12,12 +12,12 @@ public sealed class GreenRetrofitHvacEnergyPlusIntegrationTests
     [InlineData(SourceSystemType.AbsorptionChiller, SupplySystemType.FanCoilUnit)]
     [InlineData(SourceSystemType.Boiler, SupplySystemType.FanCoilUnit)]
     [InlineData(SourceSystemType.DistrictHeating, SupplySystemType.Radiator)]
-    public async Task ConvertedHydronicPairRunsInEnergyPlus242(
+    public async Task ConvertedHydronicPairRunsInEnergyPlus262(
         SourceSystemType sourceType,
         SupplySystemType supplyType)
     {
         string runtimeRoot = Environment.GetEnvironmentVariable("DRAGONS_ENERGYPLUS_ROOT")
-            ?? @"C:\EnergyPlusV24-2-0";
+            ?? @"C:\EnergyPlusV26-2-0";
         EnergyPlusRuntimeResolution resolution = await new RuntimeResolver().ResolveAsync(
             new EnergyPlusRuntimeResolveOptions
             {
@@ -196,7 +196,7 @@ public sealed class GreenRetrofitHvacEnergyPlusIntegrationTests
                 "1",
                 StringComparison.Ordinal))
             {
-                Skip = "Set DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1 to run converted HVAC cases in EnergyPlus 24.2.";
+                Skip = "Set DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1 to run converted HVAC cases in EnergyPlus 26.2.";
             }
         }
     }

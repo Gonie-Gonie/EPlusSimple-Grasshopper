@@ -13,7 +13,7 @@ concurrency:
 jobs:
   release-candidate:
     name: Verify complete Rhino 7+ local candidate
-    runs-on: [self-hosted, Windows, X64, rhino7, rhino8, energyplus-24-2, dragons-release]
+    runs-on: [self-hosted, Windows, X64, rhino7, rhino8, energyplus-26-2, dragons-release]
     timeout-minutes: 180
 
     steps:
@@ -338,6 +338,7 @@ jobs:
             artifacts/release/portable-host-gate/*.json
             artifacts/reports/*.json
             artifacts/documentation/*.pdf
+            temp/e/**/*.log
             temp/logs/**/*.log
             temp/reference/logs/**/*.log
             temp/compatibility/logs/**/*.log

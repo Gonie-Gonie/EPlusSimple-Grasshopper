@@ -26,6 +26,13 @@ _TEST_NAME = re.compile(r"^[A-Za-z_][A-Za-z0-9_.]*$")
 _PORT_STATUSES = frozenset({"planned", "implemented", "equivalent", "enhanced", "excluded"})
 
 
+def current_manifest_path(repository_root: Path, name: str) -> Path:
+    root = repository_root / "upstream"
+    if name == "upstream.lock.json":
+        return root / "main.lock.json"
+    return root / "main" / name
+
+
 @dataclass(frozen=True)
 class ModulePin:
     key: str

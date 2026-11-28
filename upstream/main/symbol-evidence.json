@@ -1,0 +1,15 @@
+{
+  "content_sha256": "sha256:1f04f9a837927aca14aeaa657235cf2b644670547b453065c9f5ba0c5f2c9bda",
+  "entries": [],
+  "inventory_sha256": "sha256:89c3f093a1636ac2f0393d1336c3eea22a3d9ed268a6eb6d229dc5d5b61772ea",
+  "schema": "dragons.upstream-symbol-evidence.v1",
+  "summary": {
+    "entry_count": 0,
+    "passed_receipt_count": 0,
+    "receipt_count": 0,
+    "skipped_receipt_count": 0,
+    "structural_only_receipt_count": 0,
+    "zero_load_active_claim_count": 0
+  },
+  "upstream_commit": "03183298e7faac30a79c1345e3bbfd1aac295382"
+}

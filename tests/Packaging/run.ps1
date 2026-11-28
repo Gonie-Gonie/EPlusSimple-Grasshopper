@@ -118,4 +118,4 @@ Invoke-LoggedNativeCommand `
     -LogPath $verifyLog `
     -FailureMessage 'Package layout/shared-assembly compatibility tests failed'
 
-Write-Host 'Package tests passed: layout, product-exclusive embedded archives, exact SHA/size pins, ZIP safety, KoreanTMY 80/78 coverage, EnergyPlus license identity, no expanded EP/EPW or Python, shared identity, and versions.'
+Write-Host 'Package tests passed: layout, product-exclusive embedded archives, exact SHA/size pins, ZIP safety, KoreanTMY 80/75 coverage, EnergyPlus license identity, no expanded EP/EPW or Python, shared identity, and versions.'

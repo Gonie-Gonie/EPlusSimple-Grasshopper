@@ -11,15 +11,15 @@ public sealed class RuntimeBootstrapperTests
             "Dragons",
             "BuildingEnergyRuntime",
             "EnergyPlus",
-            "24.2.0-94a887817b");
+            "26.2.0-4bd7a1f26f");
 
         Assert.Equal(
-            "https://github.com/NREL/EnergyPlus/releases/download/v24.2.0a/"
+            "https://github.com/NatLabRockies/EnergyPlus/releases/download/v26.2.0/"
                 + EnergyPlusRuntimeDistribution.SupportedArchiveFileName,
             distribution.ArchiveUri.AbsoluteUri);
-        Assert.Equal(179248139, distribution.Manifest.EnergyPlusArchiveSize);
+        Assert.Equal(254821638, distribution.Manifest.EnergyPlusArchiveSize);
         Assert.Equal(
-            "26c7c22b731f54031626750284c8b613fb8f03c3aa56b6bc7ec65b6bf8668df1",
+            "15ab698803f459444ec3e97ee52ab9f99db93a583819c7821b17dfcd7b4461e7",
             distribution.Manifest.EnergyPlusArchiveSha256);
         Assert.Equal(expectedTarget, EnergyPlusRuntimePaths.DefaultRuntimeRoot);
     }
@@ -49,7 +49,7 @@ public sealed class RuntimeBootstrapperTests
         using var directory = new TestDirectory();
         var fixture = TestRuntimeArchiveFactory.Create(directory);
         var downloader = DelegateRuntimeArchiveDownloader.Copying(fixture.ArchivePath);
-        var target = System.IO.Path.Combine(directory.Path, "cache", "24.2.0-test");
+        var target = System.IO.Path.Combine(directory.Path, "cache", "26.2.0-test");
         var progress = new CollectingProgress<EnergyPlusRuntimeBootstrapProgress>();
         var bootstrapper = new EnergyPlusRuntimeBootstrapper(fixture.Distribution, downloader);
 

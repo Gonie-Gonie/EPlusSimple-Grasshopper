@@ -23,11 +23,11 @@ jobs:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: Restore pinned EnergyPlus runtime cache
+      - name: Restore pinned EnergyPlus and weather archives
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .tools/energyplus/24.2.0-94a887817b
-          key: energyplus-windows-24.2.0-94a887817b-26c7c22b731f54031626750284c8b613fb8f03c3aa56b6bc7ec65b6bf8668df1
+          path: .tools/distributions
+          key: windows-x64-distributions-${{ hashFiles('resources/runtime/distributions.json') }}
 
       - name: Bootstrap pinned local environment
         shell: powershell
@@ -80,11 +80,11 @@ jobs:
         shell: cmd
         run: tests\CompatibilityRunner\run-tests.cmd
 
-      - name: Restore pinned EnergyPlus runtime cache
+      - name: Restore pinned EnergyPlus and weather archives
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: .tools/energyplus/24.2.0-94a887817b
-          key: energyplus-windows-24.2.0-94a887817b-26c7c22b731f54031626750284c8b613fb8f03c3aa56b6bc7ec65b6bf8668df1
+          path: .tools/distributions
+          key: windows-x64-distributions-${{ hashFiles('resources/runtime/distributions.json') }}
 
       - name: Bootstrap local configuration
         shell: powershell
@@ -133,11 +133,11 @@ jobs:
             'ashrae-140-modified',
             'two-zone-one-sided-adjacency-shared-hp',
             'screw-chiller-closed-two-speed-fcu',
-            'packaged-erv-pv-openings',
-            'packaged-erv-pv-openings--tampa',
-            'packaged-erv-pv-openings--golden',
-            'packaged-erv-pv-openings--san-francisco',
-            'geothermal-heat-pump-ahu',
+            'dx-erv-pv-openings',
+            'dx-erv-pv-openings--tampa',
+            'dx-erv-pv-openings--golden',
+            'dx-erv-pv-openings--san-francisco',
+            'kitchen-sink',
             'boiler-heating-fuel-shared-matrix',
             'absorption-default-explicit-electric-radiant',
             'district-shared-fcu-radiator-radiant-dhw'

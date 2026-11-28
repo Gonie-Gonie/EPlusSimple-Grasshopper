@@ -110,7 +110,7 @@ public sealed class SupplySystem
         SupplySystemType.ElectricRadiantFloor => true,
         SupplySystemType.AirHandlingUnit => IsSource(SourceSystemType.HeatPump, SourceSystemType.GeothermalHeatPump),
         SupplySystemType.FanCoilUnit => IsSource(SourceSystemType.Boiler, SourceSystemType.DistrictHeating),
-        SupplySystemType.Radiator => IsSource(SourceSystemType.Boiler, SourceSystemType.DistrictHeating),
+        SupplySystemType.Radiator => SourceSystem?.Type is SourceSystemType.Boiler or SourceSystemType.SteamBoiler or SourceSystemType.DistrictHeating,
         SupplySystemType.RadiantFloor => IsSource(SourceSystemType.Boiler, SourceSystemType.DistrictHeating),
         _ => false,
     };
@@ -119,7 +119,7 @@ public sealed class SupplySystem
     {
         SupplySystemType.PackagedAirConditioner => true,
         SupplySystemType.AirHandlingUnit => IsSource(SourceSystemType.HeatPump, SourceSystemType.GeothermalHeatPump),
-        SupplySystemType.FanCoilUnit => IsSource(SourceSystemType.Chiller, SourceSystemType.AbsorptionChiller),
+        SupplySystemType.FanCoilUnit => SourceSystem?.Type is SourceSystemType.Chiller or SourceSystemType.AbsorptionChiller or SourceSystemType.DistrictCooling,
         _ => false,
     };
 
@@ -142,9 +142,11 @@ public sealed class SupplySystem
                 || sourceType == SourceSystemType.GeothermalHeatPump,
             SupplySystemType.FanCoilUnit => sourceType == SourceSystemType.Boiler
                 || sourceType == SourceSystemType.DistrictHeating
+                || sourceType == SourceSystemType.DistrictCooling
                 || sourceType == SourceSystemType.Chiller
                 || sourceType == SourceSystemType.AbsorptionChiller,
             SupplySystemType.Radiator => sourceType == SourceSystemType.Boiler
+                || sourceType == SourceSystemType.SteamBoiler
                 || sourceType == SourceSystemType.DistrictHeating,
             SupplySystemType.RadiantFloor => sourceType == SourceSystemType.Boiler
                 || sourceType == SourceSystemType.DistrictHeating,

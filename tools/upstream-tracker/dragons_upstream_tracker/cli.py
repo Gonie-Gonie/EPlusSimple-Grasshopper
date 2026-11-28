@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from datetime import date
 import json
 from pathlib import Path
 import sys
@@ -23,7 +24,7 @@ from .compatibility import (
     render_public_inventory,
     write_compatibility_report,
 )
-from .config import TrackerConfiguration, load_configuration
+from .config import TrackerConfiguration, current_manifest_path, load_configuration
 from .errors import ConfigurationError, SourceError, TrackerError
 from .evidence import (
     load_evidence_results,
@@ -31,6 +32,7 @@ from .evidence import (
     render_symbol_evidence,
 )
 from .reporting import write_reports
+from .refresh import prepare_main
 from .scope_policy import build_safe_scope_plan
 from .symbols import build_snapshot
 from .trusted_collector import collect_trusted_evidence
@@ -54,6 +56,15 @@ def main(arguments: Sequence[str] | None = None) -> int:
             return _compare(configuration, options, repository_root)
         if options.command == "inventory":
             return _inventory(configuration, options, repository_root)
+        if options.command == "prepare-main":
+            previous = _compatibility_configuration(options, repository_root, configuration)
+            output = _require_temp_output(options.output_dir, repository_root, file_path=False)
+            try:
+                prepare_main(previous, options.source_root.resolve(), options.commit, options.checked_at, output)
+            except (OSError, ValueError, SyntaxError) as exception:
+                raise SourceError(f"Could not prepare the upstream candidate: {exception}") from exception
+            print(output)
+            return 0
         if options.command == "matrix-template":
             return _matrix_template(configuration, options, repository_root)
         if options.command == "rebase-inventory":
@@ -132,6 +143,12 @@ def _create_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command", required=True)
 
     commands.add_parser("validate", help="Validate all manifests and cross-references.")
+
+    refresh = commands.add_parser("prepare-main", help="Stage the next pin, data and registries under temp/.")
+    refresh.add_argument("--source-root", type=Path, required=True, help="Byte-exact clone at the candidate commit.")
+    refresh.add_argument("--commit", required=True, help="Full SHA of the fetched upstream branch.")
+    refresh.add_argument("--checked-at", type=date.fromisoformat, default=date.today(), metavar="YYYY-MM-DD")
+    refresh.add_argument("--output-dir", type=Path, required=True, help="New candidate directory beneath temp/.")
 
     hash_parser = commands.add_parser("hash", help="Generate Python AST symbol hashes.")
     hash_parser.add_argument("--source-root", type=Path, required=True)
@@ -285,11 +302,11 @@ def _create_parser() -> argparse.ArgumentParser:
 
 
 def _configuration(options: argparse.Namespace, repository_root: Path) -> TrackerConfiguration:
-    lock = _manifest_path(options.lock, repository_root / "upstream" / "upstream.lock.json")
-    port_map = _manifest_path(options.port_map, repository_root / "upstream" / "port-map.yml")
+    lock = _manifest_path(options.lock, current_manifest_path(repository_root, "upstream.lock.json"))
+    port_map = _manifest_path(options.port_map, current_manifest_path(repository_root, "port-map.yml"))
     exceptions = _manifest_path(
         options.compatibility_exceptions,
-        repository_root / "upstream" / "compatibility-exceptions.yml",
+        current_manifest_path(repository_root, "compatibility-exceptions.yml"),
     )
     return load_configuration(lock, port_map, exceptions)
 
@@ -301,23 +318,23 @@ def _compatibility_configuration(
 ) -> CompatibilityConfiguration:
     scope = _manifest_path(
         options.compatibility_scope,
-        repository_root / "upstream" / "compatibility-scope.json",
+        current_manifest_path(repository_root, "compatibility-scope.json"),
     )
     inventory = _manifest_path(
         options.public_symbol_inventory,
-        repository_root / "upstream" / "public-symbol-inventory.json",
+        current_manifest_path(repository_root, "public-symbol-inventory.json"),
     )
     matrix = _manifest_path(
         options.compatibility_matrix,
-        repository_root / "upstream" / "compatibility-matrix.json",
+        current_manifest_path(repository_root, "compatibility-matrix.json"),
     )
     evidence = _manifest_path(
         options.symbol_evidence,
-        repository_root / "upstream" / "symbol-evidence.json",
+        current_manifest_path(repository_root, "symbol-evidence.json"),
     )
     decisions = _manifest_path(
         options.scope_decisions,
-        repository_root / "upstream" / "scope-decisions.json",
+        current_manifest_path(repository_root, "scope-decisions.json"),
     )
     return load_compatibility_configuration(
         tracker,
@@ -383,7 +400,7 @@ def _inventory(
 ) -> int:
     scope_path = _manifest_path(
         options.compatibility_scope,
-        repository_root / "upstream" / "compatibility-scope.json",
+        current_manifest_path(repository_root, "compatibility-scope.json"),
     )
     scope = load_compatibility_scope(scope_path, configuration)
     identity = inspect_source_identity(
@@ -444,7 +461,7 @@ def _compatibility_report(
         )
         for path in evidence_paths
     )
-    if collect_evidence:
+    if collect_evidence and compatibility.required_assertion_ids:
         evidence_results = (
             collect_trusted_evidence(
                 repository_root,
@@ -489,11 +506,11 @@ def _matrix_template(
 ) -> int:
     scope_path = _manifest_path(
         options.compatibility_scope,
-        repository_root / "upstream" / "compatibility-scope.json",
+        current_manifest_path(repository_root, "compatibility-scope.json"),
     )
     inventory_path = _manifest_path(
         options.public_symbol_inventory,
-        repository_root / "upstream" / "public-symbol-inventory.json",
+        current_manifest_path(repository_root, "public-symbol-inventory.json"),
     )
     scope = load_compatibility_scope(scope_path, configuration)
     inventory = load_public_inventory(inventory_path, scope)
@@ -607,8 +624,8 @@ def _apply_safe_scope(
             raise SourceError(
                 "Canonical safe-scope writes require clean, exact HEAD compatibility manifests"
             )
-        canonical_decisions = repository_root / "upstream" / "scope-decisions.json"
-        canonical_matrix = repository_root / "upstream" / "compatibility-matrix.json"
+        canonical_decisions = current_manifest_path(repository_root, "scope-decisions.json")
+        canonical_matrix = current_manifest_path(repository_root, "compatibility-matrix.json")
         _write_text(canonical_decisions, rendered_decisions, "canonical scope decisions")
         _write_text(canonical_matrix, rendered_matrix, "canonical compatibility matrix")
         canonical_written = True

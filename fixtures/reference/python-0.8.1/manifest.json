@@ -1,0 +1,71 @@
+{
+  "schema": "dragons.python-reference.manifest.v1",
+  "upstream_commit": "03183298e7faac30a79c1345e3bbfd1aac295382",
+  "files": [
+    {
+      "path": "ashrae-140-modified-demand.idf",
+      "bytes": 51290,
+      "sha256": "3c58b2891f02896077a14ca9e9adc3ff3225cb61f097aeccdc8c17d2b09355a2"
+    },
+    {
+      "path": "ashrae-140-modified-demand.idf-summary.json",
+      "bytes": 1220,
+      "sha256": "4c8e4f5021ac99dec083730f3376cd6db3fd31025aadf2d5fe9e99e687aedebb"
+    },
+    {
+      "path": "ashrae-140-modified.idf",
+      "bytes": 102606,
+      "sha256": "28e7cd06a992502bfc0be210fe734f0106a750efbafd0565b1153b8144d168ab"
+    },
+    {
+      "path": "ashrae-140-modified.idf-summary.json",
+      "bytes": 2457,
+      "sha256": "39c06cf1fdc6eedb1eeeda27177d34892b12203e63f222b00b06f4180ee0b5fc"
+    },
+    {
+      "path": "ashrae-140-modified.model.json",
+      "bytes": 4580,
+      "sha256": "09c80859506a705dabef56f3c08dd601b5bfe10bb3df9d776706af45ef6df0d2"
+    },
+    {
+      "path": "database-query-oracle.json",
+      "bytes": 2889407,
+      "sha256": "56dcc186efad7013d0a0bdf061b3b44ba91a3c39a5ad57c9da28b09d2f4134ea"
+    },
+    {
+      "path": "fenestration-construction-database.json",
+      "bytes": 54144,
+      "sha256": "a69b766d40f622440e87f605db5c0799e4319336783ee55741886168a39f4321"
+    },
+    {
+      "path": "idd-26.2.0.schema.json.gz",
+      "bytes": 602616,
+      "sha256": "1c750fcf63d8777d629e4ce34f1c956afcb5a5623fcf1a369a875ce2029b6cd1"
+    },
+    {
+      "path": "material-database.json",
+      "bytes": 656,
+      "sha256": "5cde67c45a63c2a42d326b1d50bc971e52e712d78e977a88b388fe51f49e9048"
+    },
+    {
+      "path": "metadata.json",
+      "bytes": 509,
+      "sha256": "418c76fa06af87802088778113a92bfc82aeb6299fb90c5a62880eb074b65d6d"
+    },
+    {
+      "path": "profile-database.json",
+      "bytes": 13720,
+      "sha256": "5fefa7f100cd65a29e8a28c1cd5aef78fbc38df099e67d17dd0cfdaf019feb84"
+    },
+    {
+      "path": "surface-construction-database.json",
+      "bytes": 683043,
+      "sha256": "4edbc387e05be73e79213163a6e936150a0821abae7a652ce59641a8ade006e2"
+    },
+    {
+      "path": "usage-profile-schedule-oracle.json",
+      "bytes": 356534,
+      "sha256": "82cbcb705845b23c8dc392c37be987e295c6a2a19e5cb89903da0035fd9c07f4"
+    }
+  ]
+}

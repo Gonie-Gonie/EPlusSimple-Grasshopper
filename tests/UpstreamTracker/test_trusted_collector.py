@@ -352,9 +352,10 @@ catch (InvalidOperationException)
 
     def test_windows_fresh_long_name_project_reference_graph_is_evaluated_and_isolated(self) -> None:
         dotnet = REPOSITORY_ROOT / ".tools" / "dotnet" / "dotnet.exe"
-        sdk_root = REPOSITORY_ROOT / ".tools" / "dotnet" / "sdk" / "8.0.424"
+        sdk_version = json.loads((REPOSITORY_ROOT / "global.json").read_text("utf-8"))["sdk"]["version"]
+        sdk_root = REPOSITORY_ROOT / ".tools" / "dotnet" / "sdk" / sdk_version
         if not dotnet.is_file() or not sdk_root.is_dir():
-            self.skipTest("repository-pinned .NET SDK 8.0.424 is unavailable")
+            self.skipTest(f"repository-pinned .NET SDK {sdk_version} is unavailable")
         migration_marker = REPOSITORY_ROOT / "NuGet" / "Migrations" / "1"
         marker_before = (
             None
@@ -711,7 +712,7 @@ catch (InvalidOperationException)
             "evidence_execution.authoritative",
             "$requiredAssertionCount -le 0",
             "$requiredAssertionCount -ne $collectedAssertionCount",
-            "$classificationTotal -ne 1242",
+            "$classificationTotal -ne $expectedSymbols",
             "$classificationCounts.needs_reverification -ne 0",
             "Assert-JsonEmptyArray -Value $item.Value",
             "Read-JsonBytesOnce -Path $upstreamGatePath",
@@ -1275,7 +1276,7 @@ if (-not $rejected) {{ exit 14 }}
     def test_isolated_manifest_content_hashes_are_cross_bound_to_request(self) -> None:
         with TemporaryWorkspace() as workspace:
             source = workspace.path / "source"
-            upstream = source / "upstream"
+            upstream = source / "upstream" / "main"
             upstream.mkdir(parents=True)
             inventory_content = {
                 "files": [],

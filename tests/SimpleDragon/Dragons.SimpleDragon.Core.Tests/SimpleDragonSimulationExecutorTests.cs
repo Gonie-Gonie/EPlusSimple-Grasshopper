@@ -48,7 +48,7 @@ public sealed class SimpleDragonSimulationExecutorTests
         Assert.False(options.UseLegacySimpleDragonHvacTopology);
         Assert.True(options.UseLegacySimpleDragonVentilation);
         Assert.Equal(
-            "energyplus-24.2-simpledragon-execution-v1",
+            "energyplus-26.2-simpledragon-execution-v1",
             SimpleDragonSimulationExecutor.ExecutionProfileIdentity);
     }
 
@@ -64,7 +64,8 @@ public sealed class SimpleDragonSimulationExecutorTests
         {
             calls.Add(request);
             Assert.True(File.Exists(request.InputIdfPath));
-            Assert.NotEmpty(File.ReadAllText(request.InputIdfPath));
+            string input = File.ReadAllText(request.InputIdfPath);
+            Assert.Equal(calls.Count == 1, input.Contains("EPS_DEMAND_MONTHLY", StringComparison.Ordinal));
             progress?.Report(new EnergyPlusRunTransition(
                 EnergyPlusRunState.RunningEnergyPlus,
                 DateTimeOffset.UtcNow,
@@ -93,7 +94,7 @@ public sealed class SimpleDragonSimulationExecutorTests
             },
             progress);
         SimpleDragonSimulationResult second = await executor.ExecuteAsync(
-            new SimpleDragonSimulationRequest(model, runtime, weatherPath, directory.Path),
+            new SimpleDragonSimulationRequest(model, runtime, weatherPath, directory.Path) { CalculateDemand = false },
             progress);
 
         Assert.True(first.IsSuccess, Describe(first));
@@ -101,7 +102,12 @@ public sealed class SimpleDragonSimulationExecutorTests
         Assert.True(second.IsSuccess, Describe(second));
         Assert.Equal(runtime.IddPath, loadedIddPath);
         Assert.Equal(1, loadCount);
-        Assert.Equal(2, calls.Count);
+        Assert.Equal(3, calls.Count);
+        Assert.NotNull(first.Result!.Demand);
+        Assert.Null(second.Result!.Demand);
+        Assert.Equal(25d, first.Result.Demand!.Gross.EndUseTotals[EnergyEndUse.Heating] / 12d);
+        string serialized = GrrWriter.Serialize(first.Result);
+        Assert.Equal(serialized, GrrWriter.Serialize(GrrReader.Read(serialized).RequireResult()));
         Assert.Equal(weatherPath, calls[0].WeatherFilePath);
         Assert.Equal(TimeSpan.FromMinutes(7), calls[0].Timeout);
         Assert.Equal(123456, calls[0].MaximumCapturedArtifactBytes);
@@ -379,7 +385,12 @@ public sealed class SimpleDragonSimulationExecutorTests
             model,
             weatherPath,
             new Dictionary<string, string>(),
-            null!,
+            new BatchDeterministicInput(
+                "case", GrmWriter.Serialize(model), "{}", "test-executor", "{}", "{}",
+                PackageInfo.Version, InvisibleDragon.PackageInfo.Version,
+                PackageInfo.Compatibility.UpstreamRepository, PackageInfo.Compatibility.UpstreamCommit,
+                PackageInfo.Compatibility.UpstreamVersion, Batch.TestBatchExecutor.Runtime("batch-test"),
+                EnergyPlusWeatherIdentity.Read(weatherPath).EpwSha256),
             workRootPath);
 
     private static EnergyPlusRuntimeLayout Runtime(string root)
@@ -452,6 +463,9 @@ public sealed class SimpleDragonSimulationExecutorTests
             new EnergyPlusTabularRow(header),
             rows,
             isMonthly: true);
+        var demandTable = new EnergyPlusTabularTable("eplustbl.csv", "EPS_DEMAND_MONTHLY", "Meter", null,
+            new EnergyPlusTabularRow(new[] { Text("Month"), Text("EPS_DEMAND_HEATING [kWh]"), Text("EPS_DEMAND_COOLING [kWh]") }),
+            Months.Select(month => new EnergyPlusTabularRow(new[] { Text(month), Number(25), Number(12) })).ToArray(), true);
         return new EnergyPlusSimulationResult(
             EnergyPlusSimulationResult.CurrentSchema,
             new EnergyPlusResultMetadata(
@@ -472,7 +486,7 @@ public sealed class SimpleDragonSimulationExecutorTests
                 new EnergyPlusDiagnosticSummary(0, 0, 0, true, 1d)),
             new EnergyPlusAuditLog(null, null),
             new EnergyPlusBoundaryData(null, null),
-            new[] { table },
+            new[] { table, demandTable },
             Array.Empty<EnergyPlusResultSource>());
     }
 

@@ -64,8 +64,8 @@ function Reset-GeneratedArtifacts {
     }
 
     Assert-NoReparsePoints -Path $safeArtifactsRoot -AnchorPath $repositoryRoot
-    $generatedItems = @(Get-ChildItem -LiteralPath $safeArtifactsRoot -Force |
-        Where-Object { -not $_.Name.Equals('README.md', [System.StringComparison]::OrdinalIgnoreCase) })
+    $generatedItems = @(Get-ChildItem -LiteralPath $safeArtifactsRoot -Directory -Force |
+        Where-Object { $_.Name -in @('invisible-dragon', 'simple-dragon') })
 
     foreach ($item in $generatedItems) {
         $safeItem = Assert-RepositoryChildPath `
@@ -314,6 +314,7 @@ if ($PSCmdlet.ShouldProcess($solution, "Build $Configuration")) {
 $testStatus = 'skipped'
 $executedTestProjects = @()
 $skippedTestProjects = @()
+$historicalReceiptCount = 0
 
 if ($SkipTests) {
     Write-Host 'Tests skipped by -SkipTests.'
@@ -330,6 +331,12 @@ else {
         Write-Warning 'No test projects exist yet. The test stage had nothing to execute.'
     }
     else {
+        # These exact receipt methods check source and oracle hashes sealed on
+        # the 0.7 port. Other tests in the same classes still run on current code.
+        $registryPath = Join-Path $repositoryRoot 'upstream\symbol-evidence.json'
+        $historicalRegistry = Get-Content -LiteralPath $registryPath -Encoding UTF8 -Raw | ConvertFrom-Json
+        $receiptTests = @($historicalRegistry.entries | ForEach-Object { $_.receipts } |
+            Sort-Object test_symbol -Unique)
         foreach ($testProject in $testProjects) {
             # Managed xUnit projects carry the RhinoCommon/Grasshopper NuGet
             # runtime assets they need and must also run on clean CI workers.
@@ -338,10 +345,20 @@ else {
             $projectResults = Join-Path $testResultsRoot $testProject.BaseName
             Ensure-Directory -Path $projectResults
             $safeLogName = ($testProject.BaseName -replace '[^A-Za-z0-9_.-]', '_') + '.log'
+            $relativeTestDirectory = $testProject.DirectoryName.Substring($repositoryRoot.Length + 1).Replace('\', '/') + '/'
+            $excluded = @($receiptTests | Where-Object {
+                $_.test_path.StartsWith($relativeTestDirectory, [StringComparison]::Ordinal)
+            } | ForEach-Object { 'FullyQualifiedName!=' + $_.test_symbol })
+            $filter = @()
+            if ($excluded.Count -gt 0) {
+                $historicalReceiptCount += $excluded.Count
+                $filter = @('--filter', ($excluded -join '&'))
+                Write-Host "Testing $($testProject.BaseName) with $($excluded.Count) historical receipt methods isolated in the 0.7 snapshot."
+            }
             if ($PSCmdlet.ShouldProcess($testProject.FullName, "Test $Configuration")) {
                 Invoke-LoggedNativeCommand `
                     -FilePath $dotnetExecutable `
-                    -ArgumentList @(
+                    -ArgumentList (@(
                         'test', $testProject.FullName,
                         '--configuration', $Configuration,
                         '--no-restore',
@@ -349,7 +366,7 @@ else {
                         '--results-directory', $projectResults,
                         '--logger', ("trx;LogFileName=$($testProject.BaseName).trx"),
                         '--nologo'
-                    ) `
+                    ) + $filter) `
                     -LogPath (Join-Path $logsRoot ('test-' + $safeLogName)) `
                     -FailureMessage "Tests failed for $($testProject.BaseName)"
             }
@@ -549,9 +566,10 @@ else {
 
 $artifactChecksums = @()
 if (-not $SkipArtifactStaging -and -not $WhatIfPreference -and (Test-Path -LiteralPath $artifactsRoot -PathType Container)) {
-    foreach ($file in @(Get-ChildItem -LiteralPath $artifactsRoot -File -Recurse |
-        Where-Object { $_.FullName -notmatch '\\reports\\' -and $_.Name -ne 'README.md' } |
-        Sort-Object FullName)) {
+    $stagedFiles = @($stagedPlugins | ForEach-Object {
+        Get-ChildItem -LiteralPath $_.destination -File -Recurse
+    } | Sort-Object FullName)
+    foreach ($file in $stagedFiles) {
         $relativePath = $file.FullName.Substring($artifactsRoot.Length).TrimStart('\', '/') -replace '\\', '/'
         $artifactChecksums += [pscustomobject] [ordered] @{
             path = $relativePath
@@ -575,6 +593,7 @@ $buildManifest = [ordered] @{
     }
     tests = [ordered] @{
         status = $testStatus
+        historicalReceiptMethodsExcluded = $historicalReceiptCount
         executedProjects = @($executedTestProjects)
         skippedProjects = @($skippedTestProjects)
         resultsDirectory = $testResultsRoot

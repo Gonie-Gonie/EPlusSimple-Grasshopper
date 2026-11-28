@@ -398,9 +398,9 @@ class _PrivateService:
         with TemporaryWorkspace() as workspace:
             initial_tracker, scope = self._tracker_and_scope(workspace)
             manifest_names = (
-                "upstream.lock.json",
-                "port-map.yml",
-                "compatibility-exceptions.yml",
+                "main.lock.json",
+                "main/port-map.yml",
+                "main/compatibility-exceptions.yml",
             )
             for source_path, name in zip(initial_tracker.manifest_paths, manifest_names):
                 workspace.write(
@@ -421,27 +421,27 @@ class _PrivateService:
             canonical_decisions = empty_scope_decisions(inventory)
             self._write_json(
                 workspace,
-                "upstream/compatibility-scope.json",
+                "upstream/main/compatibility-scope.json",
                 scope.to_data(),
             )
             self._write_json(
                 workspace,
-                "upstream/public-symbol-inventory.json",
+                "upstream/main/public-symbol-inventory.json",
                 inventory.to_data(),
             )
             self._write_json(
                 workspace,
-                "upstream/compatibility-matrix.json",
+                "upstream/main/compatibility-matrix.json",
                 canonical_matrix.to_data(),
             )
             self._write_json(
                 workspace,
-                "upstream/symbol-evidence.json",
+                "upstream/main/symbol-evidence.json",
                 evidence.to_data(),
             )
             self._write_json(
                 workspace,
-                "upstream/scope-decisions.json",
+                "upstream/main/scope-decisions.json",
                 canonical_decisions.to_data(),
             )
             workspace.write(
@@ -451,15 +451,15 @@ class _PrivateService:
             self._commit_repository(workspace.path)
 
             tracker = load_configuration(
-                workspace.path / "upstream/upstream.lock.json",
-                workspace.path / "upstream/port-map.yml",
-                workspace.path / "upstream/compatibility-exceptions.yml",
+                workspace.path / "upstream/main.lock.json",
+                workspace.path / "upstream/main/port-map.yml",
+                workspace.path / "upstream/main/compatibility-exceptions.yml",
             )
             canonical = load_compatibility_configuration(
                 tracker,
-                workspace.path / "upstream/compatibility-scope.json",
-                workspace.path / "upstream/public-symbol-inventory.json",
-                workspace.path / "upstream/compatibility-matrix.json",
+                workspace.path / "upstream/main/compatibility-scope.json",
+                workspace.path / "upstream/main/public-symbol-inventory.json",
+                workspace.path / "upstream/main/compatibility-matrix.json",
                 repository_root=workspace.path,
             )
             self.assertTrue(canonical.exact_registry_coverage)
@@ -491,7 +491,7 @@ class _PrivateService:
                         item.symbol,
                         "out_of_scope",
                         "Forged direct-API decision.",
-                        (f"upstream/scope-decisions.json#forged-scope-{index}",),
+                        (f"upstream/main/scope-decisions.json#forged-scope-{index}",),
                         None,
                     )
                     for index, item in enumerate(inventory.symbols)
@@ -500,14 +500,14 @@ class _PrivateService:
             receipt = _RepositoryManifestReceipt(
                 workspace.path.resolve(),
                 (
-                    "upstream/upstream.lock.json",
-                    "upstream/port-map.yml",
-                    "upstream/compatibility-exceptions.yml",
-                    "upstream/compatibility-scope.json",
-                    "upstream/public-symbol-inventory.json",
-                    "upstream/compatibility-matrix.json",
-                    "upstream/symbol-evidence.json",
-                    "upstream/scope-decisions.json",
+                    "upstream/main.lock.json",
+                    "upstream/main/port-map.yml",
+                    "upstream/main/compatibility-exceptions.yml",
+                    "upstream/main/compatibility-scope.json",
+                    "upstream/main/public-symbol-inventory.json",
+                    "upstream/main/compatibility-matrix.json",
+                    "upstream/main/symbol-evidence.json",
+                    "upstream/main/scope-decisions.json",
                 ),
                 _tracker_content_sha256(tracker),
                 scope.content_sha256,

@@ -185,5 +185,5 @@ public static class EnergyPlusDefaults
 {
     public const int DefaultYear = 2026;
 
-    public static EnergyPlusVersion DefaultVersion { get; } = new(24, 2, 0);
+    public static EnergyPlusVersion DefaultVersion { get; } = new(26, 2, 0);
 }

@@ -589,11 +589,14 @@ public sealed class CreateSimpleDragonModelComponent : SimpleDragonComponent
             "Optional model-level photovoltaic panels.",
             GH_ParamAccess.list);
         pManager[6].Optional = true;
+        int windTurbines = pManager.AddParameter(
+            new SimpleDragonWindTurbineParam(), "Wind Turbines", "Wind", "Model-level wind turbine assignments.", GH_ParamAccess.list);
+        pManager[windTurbines].Optional = true;
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager pManager)
     {
-        pManager.AddParameter(new GreenRetrofitModelParam(), "GRM", "GRM", "Complete GRM 0.7 model.", GH_ParamAccess.item);
+        pManager.AddParameter(new GreenRetrofitModelParam(), "GRM", "GRM", "Complete GRM model.", GH_ParamAccess.item);
         pManager.AddParameter(new SimpleDragonZoneParam(), "Zones", "Z", "Resolved immutable thermal zones.", GH_ParamAccess.list);
         pManager.AddParameter(
             new SimpleDragonSurfaceParam(),
@@ -601,7 +604,7 @@ public sealed class CreateSimpleDragonModelComponent : SimpleDragonComponent
             "S",
             "Resolved area-based surfaces, one branch per Zone.",
             GH_ParamAccess.tree);
-        pManager.AddTextParameter("JSON", "J", "Deterministic GRM 0.7 JSON.", GH_ParamAccess.item);
+        pManager.AddTextParameter("JSON", "J", "Deterministic GRM JSON.", GH_ParamAccess.item);
         pManager.AddParameter(new SimpleDragonDiagnosticParam(), "Diagnostics", "D", "Geometry, weather, and model diagnostics.", GH_ParamAccess.list);
     }
 
@@ -625,6 +628,8 @@ public sealed class CreateSimpleDragonModelComponent : SimpleDragonComponent
         }
 
         DA.GetDataList(6, photovoltaicGoos);
+        var windGoos = new List<SimpleDragonWindTurbineGoo>();
+        DA.GetDataList(7, windGoos);
         var diagnostics = new List<Diagnostic>();
         var disposableGeometry = new List<IDisposable>();
         try
@@ -750,10 +755,10 @@ public sealed class CreateSimpleDragonModelComponent : SimpleDragonComponent
                 zones.SelectMany(zone => zone.VentilationAssignments)
                     .Select(item => item.VentilationSystem)
                     .OfType<VentilationSystem>());
-            PhotovoltaicSystem[] photovoltaicSystems = DistinctById(
-                photovoltaicGoos.Select((goo, index) => goo?.Value
-                    ?? throw new ArgumentException(
-                        "Photovoltaic Panels[" + index + "] contains no value.")));
+            PhotovoltaicSystem[] photovoltaicAssignments = photovoltaicGoos.Select((goo, index) => goo?.Value
+                ?? throw new ArgumentException($"Photovoltaic Panels[{index}] contains no value.")).ToArray();
+            WindTurbineSystem[] windAssignments = windGoos.Select((goo, index) => goo?.Value
+                ?? throw new ArgumentException($"Wind Turbines[{index}] contains no value.")).ToArray();
             BuildingFloor[] floors = zones
                 .GroupBy(zone => zone.FloorNumber)
                 .OrderBy(group => group.Key)
@@ -776,8 +781,11 @@ public sealed class CreateSimpleDragonModelComponent : SimpleDragonComponent
                 sourceSystems,
                 supplySystems,
                 ventilationSystems,
-                photovoltaicSystems,
-                weather.Value);
+                DistinctById(photovoltaicAssignments),
+                weather.Value,
+                photovoltaicAssignments: photovoltaicAssignments.Select(panel => panel.Id.Value),
+                windTurbines: DistinctById(windAssignments),
+                windTurbineAssignments: windAssignments.Select(turbine => turbine.Id.Value));
             diagnostics.Add(new Diagnostic(
                 "SD.GH.AZIMUTH_USES_WORLD_NORTH",
                 DiagnosticSeverity.Info,
@@ -863,6 +871,7 @@ public sealed class CreateSimpleDragonModelComponent : SimpleDragonComponent
             SupplySystem item => item.Id.Value,
             VentilationSystem item => item.Id.Value,
             PhotovoltaicSystem item => item.Id.Value,
+            WindTurbineSystem item => item.Id.Value,
             _ => throw new ArgumentException("Unsupported catalog type '" + typeof(T).FullName + "'."),
         };
     }

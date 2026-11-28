@@ -36,6 +36,7 @@ def parse_arguments() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--repository-root", type=Path, required=True)
     parser.add_argument("--upstream-root", type=Path, required=True)
+    parser.add_argument("--lock", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     return parser.parse_args()
 
@@ -66,6 +67,28 @@ def sha256_file(path: Path) -> str:
         for chunk in iter(lambda: stream.read(1024 * 1024), b""):
             digest.update(chunk)
     return digest.hexdigest()
+
+
+def verify_ported_data(repository: Path, upstream: Path, lock: dict[str, Any]) -> None:
+    manifest = json.loads((repository / "upstream/data-hashes.json").read_text(encoding="utf-8"))
+    if manifest["upstream_commit"] != lock["commit"]:
+        raise ValueError("Packaged data and source pin refer to different commits")
+    data_root = repository / "data/simple-dragon"
+    sources = {
+        "src/epsimple/_data/" + csv.relative_to(data_root).as_posix(): csv
+        for csv in data_root.rglob("*.csv")
+    }
+    fixture_root = repository / "fixtures/simple-dragon" / lock["modules"]["epsimple"]["version"]
+    sources.update({
+        source: fixture_root / Path(source).relative_to("examples")
+        for source in lock["fixtures"].values()
+    })
+    if sources.keys() != manifest["files"].keys():
+        raise ValueError("Packaged CSV and fixture paths differ from the data manifest")
+    for source, copied in sources.items():
+        expected = manifest["files"][source]
+        if sha256_file(upstream / source) != expected or sha256_file(copied) != expected:
+            raise ValueError(f"Upstream or packaged bytes differ for {source}")
 
 
 def canonical_key(value: Any) -> str:
@@ -111,7 +134,12 @@ def generate_database_query_oracle(
 
     surface_queries: list[dict[str, Any]] = []
     for vintage in regulation_dates:
-        for climate in climates:
+        # A regulation date only applies to the climate zones defined for that date.
+        vintage_climates = sorted({
+            key[4] for key in surface_construction_type._DB
+            if key[0] == vintage.strftime("%Y%m%d")
+        })
+        for climate in vintage_climates:
             for is_multifamily_housing in housing_values:
                 for surface_type in surface_type_values:
                     for boundary_condition in boundary_condition_values:
@@ -176,7 +204,7 @@ def generate_database_query_oracle(
         )
 
     climate_effective_dates = sorted(
-        datetime.strptime(str(value), "%Y%m%d") for value in climate_table.columns
+        datetime.strptime(str(value), "%Y%m%d") for value in climate_table.columns if str(value).isdigit()
     )
     earliest_climate_date = climate_effective_dates[0]
     boundary_vintages = sorted(
@@ -191,7 +219,7 @@ def generate_database_query_oracle(
     for metadata in weather_metadata:
         administrative_area = metadata["administrative_area"]
         for vintage in boundary_vintages:
-            terrain, climate, weather_location, weather_filepath = address_to_weather(
+            terrain, climate, current_climate, weather_location, weather_filepath = address_to_weather(
                 administrative_area,
                 vintage,
             )
@@ -205,6 +233,7 @@ def generate_database_query_oracle(
                     "climate_effective_date": effective_date.strftime("%Y-%m-%d"),
                     "terrain": terrain,
                     "climate_region": climate,
+                    "current_climate_region": current_climate,
                     "weather_location": weather_location,
                     "epw_file_name": weather_filepath.name,
                 }
@@ -335,13 +364,40 @@ def summarize_model(model: Any, fixture_sha256: str) -> dict[str, Any]:
         "is_multifamily_housing": model.is_multifamlily_housing,
         "north_axis": model.north_axis,
         "terrain": model.terrain,
-        "climate": model.climate,
+        "vintage_climate": model.vintage_climate,
+        "current_climate": model.current_climate,
         "weather": model.weather,
         "area": model.area,
         "zones": zones,
         "source_systems": [summarize_system(item) for item in model.source_system],
         "photovoltaic_systems": [summarize_system(item) for item in model.pv],
     }
+
+
+def write_model_idf(output: Path, name: str, idf: Any) -> None:
+    canonical_idf, normalized_address_count = canonicalize_runtime_addresses(str(idf))
+    if not canonical_idf.endswith("\n"):
+        canonical_idf += "\n"
+    idf_path = output / f"{name}.idf"
+    write_text(idf_path, canonical_idf)
+
+    object_counts = {
+        name: len(values) for name, values in idf.items() if len(values) > 0
+    }
+    write_json(
+        output / f"{name}.idf-summary.json",
+        {
+            "schema": f"{SCHEMA_PREFIX}.idf-summary.v1",
+            "energyplus_version": str(idf.version),
+            "total_object_count": len(idf),
+            "populated_object_type_count": len(object_counts),
+            "object_counts": object_counts,
+            "canonical_idf_sha256": sha256_file(idf_path),
+            "canonical_idf_bytes": idf_path.stat().st_size,
+            "normalized_runtime_address_count": normalized_address_count,
+            "normalization": "first-occurrence mapping of 0x[0-9a-fA-F]{7,16} to 0xAUTO####",
+        },
+    )
 
 
 def git_commit(root: Path) -> str:
@@ -368,11 +424,12 @@ def generate() -> None:
     if os.environ.get("PYTHONHASHSEED") != "0":
         raise SystemExit("PYTHONHASHSEED=0 is required for deterministic upstream iteration.")
 
-    lock_path = repository_root / "upstream" / "upstream.lock.json"
+    lock_path = args.lock
     lock = json.loads(lock_path.read_text(encoding="utf-8"))
     actual_commit = git_commit(upstream_root)
     if actual_commit.lower() != str(lock["commit"]).lower():
         raise SystemExit(f"Upstream commit mismatch: expected {lock['commit']}, found {actual_commit}.")
+    verify_ported_data(repository_root, upstream_root, lock)
 
     # Imports deliberately occur only after the stdlib launcher inserts the
     # isolated dependency and upstream source roots.
@@ -465,7 +522,7 @@ def generate() -> None:
         ),
     )
 
-    fixture_path = repository_root / "fixtures" / "simple-dragon" / "grm" / "ASHRAE 140 modified.grm"
+    fixture_path = upstream_root / lock["fixtures"]["ashrae_140_modified_grm"]
     fixture_hash = sha256_file(fixture_path)
     model = GreenRetrofitModel.from_grjson(str(fixture_path))
     write_json(
@@ -473,30 +530,8 @@ def generate() -> None:
         summarize_model(model, fixture_hash),
     )
 
-    idf = model.to_idf()
-    canonical_idf, normalized_address_count = canonicalize_runtime_addresses(str(idf))
-    if not canonical_idf.endswith("\n"):
-        canonical_idf += "\n"
-    idf_path = output / "ashrae-140-modified.idf"
-    write_text(idf_path, canonical_idf)
-
-    object_counts = {
-        name: len(values) for name, values in idf.items() if len(values) > 0
-    }
-    write_json(
-        output / "ashrae-140-modified.idf-summary.json",
-        {
-            "schema": f"{SCHEMA_PREFIX}.idf-summary.v1",
-            "energyplus_version": str(idf.version),
-            "total_object_count": len(idf),
-            "populated_object_type_count": len(object_counts),
-            "object_counts": object_counts,
-            "canonical_idf_sha256": sha256_file(idf_path),
-            "canonical_idf_bytes": idf_path.stat().st_size,
-            "normalized_runtime_address_count": normalized_address_count,
-            "normalization": "first-occurrence mapping of 0x[0-9a-fA-F]{7,16} to 0xAUTO####",
-        },
-    )
+    write_model_idf(output, "ashrae-140-modified", model.to_idf("use"))
+    write_model_idf(output, "ashrae-140-modified-demand", model.to_idf("demand"))
 
     files = []
     for path in sorted(output.glob("*"), key=lambda candidate: candidate.name):

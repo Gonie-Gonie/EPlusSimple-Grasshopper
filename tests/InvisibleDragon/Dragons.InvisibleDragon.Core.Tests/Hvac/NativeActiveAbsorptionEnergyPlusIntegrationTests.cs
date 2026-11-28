@@ -37,10 +37,10 @@ public sealed class NativeActiveAbsorptionEnergyPlusIntegrationTests
     };
 
     [EnergyPlusRunnableModelTests.EnergyPlusGeneratedModelFact]
-    public async Task NativeFanCoilAbsorptionChillerProducesCoolingAndGeneratorEnergyInEnergyPlus242()
+    public async Task NativeFanCoilAbsorptionChillerProducesCoolingAndGeneratorEnergyInEnergyPlus262()
     {
         string runtimeRoot = Environment.GetEnvironmentVariable("DRAGONS_ENERGYPLUS_ROOT")
-            ?? @"C:\EnergyPlusV24-2-0";
+            ?? @"C:\EnergyPlusV26-2-0";
         EnergyPlusRuntimeResolution resolution = await new RuntimeResolver().ResolveAsync(
             new EnergyPlusRuntimeResolveOptions
             {
@@ -106,8 +106,8 @@ public sealed class NativeActiveAbsorptionEnergyPlusIntegrationTests
 
             EnergyPlusSimulationResult parsed = EnergyPlusResultParser.Parse(result);
             Assert.True(parsed.ErrorLog.Summary.CompletedSuccessfully);
-            Assert.Equal("24.2.0", parsed.ErrorLog.EnergyPlusVersion);
-            Assert.Equal("94a887817b", parsed.ErrorLog.EnergyPlusBuild);
+            Assert.Equal("26.2.0", parsed.ErrorLog.EnergyPlusVersion);
+            Assert.Equal("4bd7a1f26f", parsed.ErrorLog.EnergyPlusBuild);
 
             string errorLog = Assert.IsType<string>(result.Outputs.Error?.TextContent);
             Assert.DoesNotContain("Plant temperatures are getting far too hot", errorLog, StringComparison.OrdinalIgnoreCase);

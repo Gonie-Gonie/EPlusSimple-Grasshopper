@@ -17,7 +17,7 @@ public sealed class CompileInvisibleDragonComponent : DragonComponent
         : base(
             "Compile InvisibleDragon",
             "ID to IDF",
-            "Compiles an InvisibleDragon model for EnergyPlus 24.2. The managed IDD and embedded execution mapping are resolved internally; no path input is required.",
+            "Compiles an InvisibleDragon model for EnergyPlus 26.2. The managed IDD and embedded execution mapping are resolved internally; no path input is required.",
             DragonPanels.Model)
     {
     }
@@ -40,7 +40,7 @@ public sealed class CompileInvisibleDragonComponent : DragonComponent
             new DragonIdfParam(),
             "IDF",
             "IDF",
-            "EnergyPlus 24.2 execution document.",
+            "EnergyPlus 26.2 execution document.",
             GH_ParamAccess.item);
         pManager.AddTextParameter(
             "Text",
@@ -83,11 +83,11 @@ public sealed class CompileInvisibleDragonComponent : DragonComponent
             IdfDocument document;
             if (managedSchema is null)
             {
-                document = EnergyPlus242ExecutionIdfBuilder.Create(model, options);
+                document = EnergyPlus262ExecutionIdfBuilder.Create(model, options);
                 diagnostics.Add(new Diagnostic(
                     "INVISIBLEDRAGON.GH.MANAGED_IDD_DEFERRED",
                     DiagnosticSeverity.Info,
-                    "The embedded EnergyPlus 24.2 execution mapping was used; the full managed IDD will be available when the bundled runtime is prepared.",
+                    "The embedded EnergyPlus 26.2 execution mapping was used; the full managed IDD will be available when the bundled runtime is prepared.",
                     suggestedAction: "For standalone execution, connect this typed IDF and the Weather output from ID Weather to Run InvisibleDragon."));
             }
             else

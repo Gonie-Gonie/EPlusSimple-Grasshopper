@@ -11,7 +11,13 @@ public sealed record Layer
     {
         Name = DomainGuard.RequiredText(name, nameof(name));
         Material = material ?? throw new ArgumentNullException(nameof(material));
-        ThicknessMetres = DomainGuard.Positive(thicknessMetres, nameof(thicknessMetres));
+        if (DomainGuard.Finite(thicknessMetres, nameof(thicknessMetres)) <= 0.003d)
+        {
+            throw new ArgumentOutOfRangeException(nameof(thicknessMetres), thicknessMetres,
+                "An opaque material layer must be thicker than 3 mm.");
+        }
+
+        ThicknessMetres = thicknessMetres;
     }
 
     public string Name { get; }

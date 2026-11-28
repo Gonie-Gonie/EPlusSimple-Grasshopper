@@ -137,7 +137,7 @@ public sealed class PhotovoltaicPanel : HvacSystem
         {
             context.CreateRaw("Shading:Site", shade, AzimuthDegrees, TiltDegrees, 0, 0, 10, side, side),
             context.CreateRaw("PhotovoltaicPerformance:Simple", performance, ActiveCellAreaFraction, "Fixed", Efficiency),
-            context.CreateRaw("Generator:Photovoltaic", panel, shade, "PhotovoltaicPerformance:Simple", performance),
+            context.CreateRaw("Generator:Photovoltaic", panel, shade, "PhotovoltaicPerformance:Simple", performance, "Decoupled", 1, 1),
             context.CreateRaw("ElectricLoadCenter:Generators", generators, panel, "Generator:Photovoltaic", 1000000),
             context.CreateRaw("ElectricLoadCenter:Inverter:Simple", inverter, "ALLON", null, 0, 1),
             context.CreateRaw("ElectricLoadCenter:Distribution", $"Distribution4PVpanel:{Name}", generators, "Baseload", 1000000, null, null, "DirectCurrentWithInverter", inverter),

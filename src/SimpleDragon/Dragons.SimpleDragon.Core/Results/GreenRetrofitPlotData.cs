@@ -98,7 +98,7 @@ public sealed class GreenRetrofitMonthlyData
         EnergyUseBreakdown breakdown = result.Metrics[metric];
         IEnumerable<GreenRetrofitMonthlySeries> series = grouping switch
         {
-            GreenRetrofitSeriesGrouping.Fuel => GrrVocabulary.Carriers.Select(carrier =>
+            GreenRetrofitSeriesGrouping.Fuel => result.Carriers.Select(carrier =>
                 new GreenRetrofitMonthlySeries(
                     GrrVocabulary.CarrierConstantName(carrier),
                     Enumerable.Range(0, MonthlySeries.MonthCount).Select(month =>

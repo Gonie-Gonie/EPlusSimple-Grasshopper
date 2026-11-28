@@ -22,6 +22,9 @@ public enum Terrain
 
 public sealed class EnergyModelIdfOptions
 {
+    /// <summary>Use ideal loads to measure sensible heating and cooling demand.</summary>
+    public bool CalculateDemand { get; set; }
+
     public bool ThrowOnValidationErrors { get; set; } = true;
 
     public bool AddIdealLoadsForUnassignedZones { get; set; } = true;
@@ -96,7 +99,8 @@ public sealed class EnergyModel
         IEnumerable<PhotovoltaicPanel>? photovoltaicPanels = null,
         double northAxisDegrees = 0,
         Terrain terrain = Terrain.Suburbs,
-        OutputTableSettings? outputTables = null)
+        OutputTableSettings? outputTables = null,
+        IEnumerable<WindTurbine>? windTurbines = null)
     {
         Name = DomainGuard.RequiredText(name, nameof(name));
         Zone[] zoneCopy = DomainGuard.CopyRequired(zones, nameof(zones));
@@ -120,6 +124,7 @@ public sealed class EnergyModel
         HvacAssignments = new ReadOnlyCollection<ZoneHvacAssignment>(hvacCopy);
         VentilationAssignments = new ReadOnlyCollection<ZoneVentilationAssignment>(ventilationCopy);
         PhotovoltaicPanels = new ReadOnlyCollection<PhotovoltaicPanel>(photovoltaicCopy);
+        WindTurbines = Array.AsReadOnly(DomainGuard.CopyRequired(windTurbines ?? Array.Empty<WindTurbine>(), nameof(windTurbines)));
         OutputTables = outputTables ?? OutputTableSettings.Default;
     }
 
@@ -136,6 +141,8 @@ public sealed class EnergyModel
     public IReadOnlyList<ZoneVentilationAssignment> VentilationAssignments { get; }
 
     public IReadOnlyList<PhotovoltaicPanel> PhotovoltaicPanels { get; }
+
+    public IReadOnlyList<WindTurbine> WindTurbines { get; }
 
     public OutputTableSettings OutputTables { get; }
 
@@ -237,6 +244,7 @@ public sealed class EnergyModel
         AddDuplicateDiagnostics(Zones, zone => zone.Id, zone => zone.Name, "ZONE", diagnostics);
         AddDuplicateDiagnostics(Surfaces, surface => surface.Id, surface => surface.Name, "SURFACE", diagnostics);
         AddDuplicateDiagnostics(Surfaces.SelectMany(surface => surface.Openings), opening => opening.Id, opening => opening.Name, "OPENING", diagnostics);
+        AddDuplicateDiagnostics(WindTurbines, turbine => turbine.Id, turbine => turbine.Name, "Wind", diagnostics);
         AddDuplicateDiagnostics(PhotovoltaicPanels, panel => panel.Id, panel => panel.Name, "PV", diagnostics);
 
         Dictionary<EntityId, Zone> zonesById = Zones
@@ -352,6 +360,7 @@ public sealed class EnergyModel
             .Concat(sourceSystems)
             .Concat(VentilationAssignments.Select(assignment => (HvacSystem)assignment.Ventilator))
             .Concat(PhotovoltaicPanels)
+            .Concat(WindTurbines)
             .ToArray();
         foreach (IGrouping<EntityId, HvacSystem> duplicate in systems
             .GroupBy(system => system.Id)

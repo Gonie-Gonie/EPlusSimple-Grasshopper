@@ -153,6 +153,13 @@ public sealed class SimpleDragonZoneErvParam
     public override Guid ComponentGuid => new("14f1683e-4b0a-4754-aac5-6b85331c2126");
 }
 
+public sealed class SimpleDragonWindTurbineParam : SimpleDragonParam<Types.SimpleDragonWindTurbineGoo>
+{
+    public SimpleDragonWindTurbineParam()
+        : base("SimpleDragon Wind Turbine", "Wind", "A wind turbine with rated electrical capacity and rotor type.") { }
+    public override Guid ComponentGuid => new("4d201512-9bdd-4bc6-83d5-5b771ab56007");
+}
+
 public sealed class SimpleDragonPhotovoltaicPanelParam
     : SimpleDragonParam<Types.SimpleDragonPhotovoltaicPanelGoo>
 {
@@ -163,7 +170,7 @@ public sealed class SimpleDragonPhotovoltaicPanelParam
 
 public sealed class GreenRetrofitModelParam : SimpleDragonParam<Types.GreenRetrofitModelGoo>
 {
-    public GreenRetrofitModelParam() : base("SimpleDragon GRM", "GRM", "A complete GRM 0.7 SimpleDragon model.") { }
+    public GreenRetrofitModelParam() : base("SimpleDragon GRM", "GRM", "A complete SimpleDragon GRM.") { }
     public override Guid ComponentGuid => new("e0546c97-2fba-4c51-9613-340dfb1fc416");
 }
 

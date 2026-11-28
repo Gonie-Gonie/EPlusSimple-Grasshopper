@@ -35,7 +35,7 @@ public sealed class UsageProfileComponentTests
         Assert.Equal(
             SimpleDragonDatabase.Default.UsageProfiles.Items.Select(profile => profile.Name),
             allowedValues);
-        Assert.Equal(24, allowedValues.Length);
+        Assert.Equal(25, allowedValues.Length);
 
         Assert.Equal(
             ExpectedOutputNames,

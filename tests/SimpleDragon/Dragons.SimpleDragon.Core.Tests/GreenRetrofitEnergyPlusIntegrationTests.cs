@@ -17,6 +17,7 @@ public sealed class GreenRetrofitEnergyPlusIntegrationTests
         "GlycolProps::getDensity:",
         "GlycolProps::getSpecificHeat:",
         "InitVRF:",
+        "Plant Loop: LOOP_FOR_SRCE-0X000001 Supply Side is storing excess heat the majority of the time.",
         "ProcessScheduleInput:",
         "Processing Monthly Tabular Reports:",
         "Temperature out of range [-100. to 200.]",
@@ -24,10 +25,33 @@ public sealed class GreenRetrofitEnergyPlusIntegrationTests
     };
 
     [EnergyPlusConvertedFixtureFact]
-    public async Task ConvertedAshraeFixtureRunsInEnergyPlus242()
+    public async Task ManagedSimulationMeasuresSensibleDemandInEnergyPlus262()
+    {
+        string root = Environment.GetEnvironmentVariable("DRAGONS_ENERGYPLUS_ROOT") ?? @"C:\EnergyPlusV26-2-0";
+        var runtime = await new RuntimeResolver().ResolveAsync(new EnergyPlusRuntimeResolveOptions { RuntimeRoot = root });
+        Assert.True(runtime.IsSuccess, runtime.Failure?.Message);
+        string repository = FindRepositoryRoot();
+        var request = new SimpleDragonSimulationRequest(
+            GrmReader.ReadFile(Path.Combine(repository, "fixtures", "compatibility", "0.8.1",
+                "two-zone-one-sided-adjacency-shared-hp.grm")).RequireModel(), runtime.Runtime!,
+            Path.Combine(root, "WeatherData", "USA_IL_Chicago-OHare.Intl.AP.725300_TMY3.epw"),
+            Path.Combine(repository, "temp", "integration", "simple-demand"))
+        {
+            Timeout = TimeSpan.FromMinutes(3),
+        };
+        var result = await new SimpleDragonSimulationExecutor().ExecuteAsync(request);
+        Assert.True(result.IsSuccess, string.Join("\n", result.Diagnostics.Select(item => item.Code + " " + item.Message)));
+        var demand = Assert.IsType<GreenRetrofitDemand>(result.Result!.Demand);
+        Assert.True(demand.Monthly[EnergyEndUse.Heating].Sum > 0d);
+        Assert.True(demand.Monthly[EnergyEndUse.Cooling].Sum > 0d);
+        Assert.True(demand.Gross.AnnualTotal > demand.PerArea.AnnualTotal);
+    }
+
+    [EnergyPlusConvertedFixtureFact]
+    public async Task ConvertedAshraeFixtureRunsInEnergyPlus262()
     {
         string runtimeRoot = Environment.GetEnvironmentVariable("DRAGONS_ENERGYPLUS_ROOT")
-            ?? @"C:\EnergyPlusV24-2-0";
+            ?? @"C:\EnergyPlusV26-2-0";
         EnergyPlusRuntimeResolution resolution = await new RuntimeResolver().ResolveAsync(
             new EnergyPlusRuntimeResolveOptions
             {
@@ -136,9 +160,8 @@ public sealed class GreenRetrofitEnergyPlusIntegrationTests
             }
 
             string header = line.Substring(markerIndex + marker.Length).Trim();
-            Assert.Contains(
-                AllowedWarningFamilies,
-                family => header.Contains(family, StringComparison.Ordinal));
+            Assert.True(AllowedWarningFamilies.Any(family => header.Contains(family, StringComparison.Ordinal)),
+                "Unexpected EnergyPlus warning: " + header);
         }
     }
 
@@ -156,11 +179,12 @@ public sealed class GreenRetrofitEnergyPlusIntegrationTests
         int waterDensity = RecurringCount(errorLog, "GlycolProps::getDensity:");
         int wetBulb = RecurringCount(errorLog, "WetBulb not converged");
 
-        Assert.InRange(vrfHeatingTemperature, 0, 800);
-        Assert.InRange(vrfCoolingTemperature, 0, 400);
+        // Paired Python 0.8.1 / EnergyPlus 26.2 Chicago run on the same model and EPW.
+        Assert.InRange(vrfHeatingTemperature, 0, 222);
+        Assert.InRange(vrfCoolingTemperature, 0, 1322);
         Assert.InRange(psychrometricTemperature, 0, 5);
-        Assert.InRange(waterSpecificHeat, 0, 250);
-        Assert.InRange(waterDensity, 0, 850);
+        Assert.InRange(waterSpecificHeat, 0, 38);
+        Assert.InRange(waterDensity, 0, 123);
         Assert.InRange(wetBulb, 0, 5);
         int recurringWarnings = vrfHeatingTemperature
             + vrfCoolingTemperature
@@ -169,7 +193,7 @@ public sealed class GreenRetrofitEnergyPlusIntegrationTests
             + waterDensity
             + wetBulb;
         Assert.InRange(totalWarnings - recurringWarnings, 0, 15);
-        Assert.InRange(totalWarnings, 0, 2200);
+        Assert.InRange(totalWarnings, 0, 1719);
     }
 
     private static int ReportedWarningCount(string errorLog)
@@ -234,7 +258,7 @@ public sealed class GreenRetrofitEnergyPlusIntegrationTests
                 "1",
                 StringComparison.Ordinal))
             {
-                Skip = "Set DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1 to run the converted fixture in EnergyPlus 24.2.";
+                Skip = "Set DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1 to run the converted fixture in EnergyPlus 26.2.";
             }
         }
     }

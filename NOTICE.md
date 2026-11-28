@@ -3,7 +3,7 @@
 Dragons-Grasshopper, including the InvisibleDragon and SimpleDragon products,
 is a C# port that tracks the historical upstream project
 [`snu-bslab/EPlusSimple`](https://github.com/snu-bslab/EPlusSimple) at the
-commit recorded in `upstream/upstream.lock.json`. The upstream repository name,
+commit recorded in `upstream/main.lock.json`. The upstream repository name,
 module names, and source paths are retained only where exact provenance or
 compatibility mapping requires them.
 
@@ -16,7 +16,7 @@ offered under the repository MIT license.
 
 EnergyPlus is a separate product of the U.S. Department of Energy and its
 contributors. Source control does not store its binaries. Development setup
-downloads the exact official EnergyPlus 24.2.0 Windows archive pinned by URL,
+downloads the exact official EnergyPlus 26.2.0 Windows archive pinned by URL,
 byte length, and SHA-256 in `resources/runtime/distributions.json`;
 InvisibleDragon packages embed that archive unchanged under
 `runtime/energyplus/`. EnergyPlus retains its own license and notices;
@@ -31,7 +31,7 @@ Korean TMY EPW files are not expanded or stored in source control. Development
 setup downloads the exact `KoreanTMY-v1.zip` pinned by URL, byte length, and
 SHA-256 in `resources/runtime/distributions.json`; SimpleDragon packages embed
 that archive unchanged under `runtime/weather/`. The archive contains 80 root
-EPWs and covers all 78 unique EPW names referenced by the tracked address
+EPWs and covers all 75 unique EPW names referenced by the tracked address
 metadata. Their headers identify the files as TMYx data sourced from
 [Climate.OneBuilding](https://climate.onebuilding.org/). The archive source,
 TMYx dataset citation, address coverage, byte length, and SHA-256 identity are

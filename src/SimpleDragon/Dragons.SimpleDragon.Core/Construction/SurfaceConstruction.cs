@@ -43,7 +43,8 @@ public sealed class SurfaceConstruction
     public SurfaceConstruction(
         string name,
         IEnumerable<SurfaceConstructionLayer> layers,
-        EntityId? id = null)
+        EntityId? id = null,
+        string? vintageLayerPosition = null)
     {
         Name = DomainSupport.RequiredText(name, nameof(name));
         DomainSupport.NotNull(layers, nameof(layers));
@@ -59,10 +60,15 @@ public sealed class SurfaceConstruction
             throw new ArgumentException("A material layer cannot be null.", nameof(layers));
         }
 
+        if (vintageLayerPosition is not (null or "inside" or "outside"))
+        {
+            throw new ArgumentException("Expected inside, outside, or null.", nameof(vintageLayerPosition));
+        }
+        VintageLayerPosition = vintageLayerPosition;
         Layers = Array.AsReadOnly(materialLayers);
         Id = id ?? DeterministicDomainId.Create(
             "CTSF",
-            new object?[] { Name }
+            (vintageLayerPosition is null ? new object?[] { Name } : new object?[] { Name, vintageLayerPosition })
                 .Concat(materialLayers.SelectMany(layer => new object?[] { layer.Material.Id.Value, layer.Thickness }))
                 .ToArray());
     }
@@ -72,6 +78,8 @@ public sealed class SurfaceConstruction
     public string Name { get; }
 
     public IReadOnlyList<SurfaceConstructionLayer> Layers { get; }
+
+    public string? VintageLayerPosition { get; }
 
     public double InternalUValue => 1d / Layers.Sum(layer => layer.Thickness / layer.Material.Conductivity);
 
@@ -94,7 +102,8 @@ public sealed class SurfaceConstruction
         return new SurfaceConstruction(
             Name + "_reversed",
             Layers.Reverse(),
-            DeterministicDomainId.Create("CTSF-REVERSED", Id.Value));
+            new EntityId(SpecialTag.Flip + Id.Value),
+            VintageLayerPosition switch { "inside" => "outside", "outside" => "inside", _ => null });
     }
 
     public static SurfaceConstruction CreateSimple(
@@ -138,13 +147,16 @@ public sealed class SurfaceConstruction
                 * ((1d / uValue) - (1d / interiorConvection) - (1d / exteriorConvection));
         }
 
-        var layers = new List<SurfaceConstructionLayer>(2);
+        var layers = new List<SurfaceConstructionLayer>(3)
+        {
+            new SurfaceConstructionLayer(concrete, concreteThickness / 2d),
+        };
         if (insulationThickness > 0d)
         {
             layers.Add(new SurfaceConstructionLayer(insulation, insulationThickness));
         }
 
-        layers.Add(new SurfaceConstructionLayer(concrete, concreteThickness));
+        layers.Add(new SurfaceConstructionLayer(concrete, concreteThickness / 2d));
         return new SurfaceConstruction(name, layers, id);
     }
 }

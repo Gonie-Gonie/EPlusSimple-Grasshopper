@@ -50,7 +50,7 @@ public sealed class GreenRetrofitConversionTests
         Assert.True(model.Validate().IsValid, Describe(model.Validate().Diagnostics));
 
         IdfDocument idf = result.ToIdfDocument();
-        Assert.Equal("24.2", idf.EnergyPlusVersion);
+        Assert.Equal("26.2", idf.EnergyPlusVersion);
         Assert.Single(idf["Building"]);
         Assert.Single(idf["Zone"]);
         Assert.Equal(6, idf["BuildingSurface:Detailed"].Count);
@@ -307,14 +307,14 @@ public sealed class GreenRetrofitConversionTests
             result.RequireEnergyModel().Surfaces,
             surface => surface.Id == new Dragons.BuildingEnergy.Contracts.EntityId("SURF-0x000005"));
         DragonConstruction construction = Assert.IsType<DragonConstruction>(roof.Construction);
-        Assert.Equal("$FOR_COOLROOF$:CTSF-0x000002", construction.Name);
+        Assert.Equal("$FOR_COOLROOF$:CTSF-0x000002_for_SURF-0x000005", construction.Name);
         Assert.Equal("$FOR_COOLROOF$:MTRL-0x000005_19.0mm", construction.Layers[0].Name);
         Assert.Equal("$FOR_COOLROOF$:MTRL-0x000005", construction.Layers[0].Material.Name);
 
         IdfDocument idf = result.ToIdfDocument();
         Assert.Contains(
             idf["Construction"],
-            item => item.Name == "$FOR_COOLROOF$:CTSF-0x000002:for:SURF-0x000005");
+            item => item.Name == "$FOR_COOLROOF$:CTSF-0x000002_for_SURF-0x000005:for:SURF-0x000005");
         Assert.Contains(
             idf["Material"],
             item => item.Name == "$FOR_COOLROOF$:MTRL-0x000005_19.0mm");
@@ -347,7 +347,7 @@ public sealed class GreenRetrofitConversionTests
         Assert.Equal(5, geometryRules.Fields.Count);
         Assert.Equal("UpperLeftCorner", geometryRules[0]);
         Assert.Equal("Counterclockwise", geometryRules[1]);
-        Assert.Equal("World", geometryRules[2]);
+        Assert.Equal("Relative", geometryRules[2]);
         Assert.Equal("Relative", geometryRules[3]);
         Assert.Equal("Relative", geometryRules[4]);
         Assert.Equal(string.Empty, Assert.Single(idf["Schedule:Compact"], item => item.Name == "ALLON")[1]);
@@ -394,7 +394,7 @@ public sealed class GreenRetrofitConversionTests
         Assert.Equal("99.9", plantLoop[5]);
         Assert.Equal("SequentialLoad", plantLoop[18]);
         IdfObject plantSizing = Assert.Single(idf["Sizing:Plant"]);
-        Assert.Equal("80", plantSizing[2]);
+        Assert.Equal("60.0", plantSizing[2]);
         Assert.Equal("10", plantSizing[3]);
         string[] expectedMaterialNames =
         {
@@ -406,6 +406,8 @@ public sealed class GreenRetrofitConversionTests
             "MTRL-0x000003_25.0mm",
             "MTRL-0x000004_1003.0000000000001mm",
             "MTRL-0x000005_19.0mm",
+            "lower mortar layer for RadiantFloor_named_SUPL-0x000001_for_ZONE-0x000000",
+            "upper mortar layer for RadiantFloor_named_SUPL-0x000001_for_ZONE-0x000000",
         };
         Assert.Equal(
             expectedMaterialNames,
@@ -421,7 +423,7 @@ public sealed class GreenRetrofitConversionTests
         Assert.Equal(glazing.Name, glazingConstruction[1]);
         Assert.Contains(
             idf["Branch"],
-            branch => branch.Name == "Loop_for_SRCE-0x000001 Demand Main_RadiantFloor_for_ZONE-0x000000");
+            branch => branch.Name == "Loop_for_SRCE-0x000001 Demand Main_RadiantFloor_named_SUPL-0x000001_for_ZONE-0x000000_for_ZONE-0x000000");
         Assert.Equal(string.Empty, Assert.Single(idf["ZoneHVAC:EquipmentConnections"])[5]);
         IdfObject zoneSizing = Assert.Single(idf["Sizing:Zone"]);
         Assert.Equal("10", zoneSizing[3]);
@@ -440,7 +442,7 @@ public sealed class GreenRetrofitConversionTests
     public void LegacyPeopleActivityReferenceIsACompatibilityWarningWithoutMaskingOtherReferences()
     {
         const string idd = """
-            !IDD_Version 24.2.0
+            !IDD_Version 26.2.0
             \group Schedules
             ScheduleTypeLimits,
               A1; \field Name

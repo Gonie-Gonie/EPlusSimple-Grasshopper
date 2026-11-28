@@ -5,13 +5,13 @@ using Dragons.InvisibleDragon.Model;
 namespace Dragons.InvisibleDragon.Grasshopper.Types;
 
 /// <summary>
-/// Builds execution documents with the EnergyPlus 24.2 field positions that
+/// Builds execution documents with the EnergyPlus 26.2 field positions that
 /// differ from the preserved Python-oracle layout.
 /// </summary>
-public static class EnergyPlus242ExecutionIdfBuilder
+public static class EnergyPlus262ExecutionIdfBuilder
 {
     private const string EnergyPlusIddSha256 =
-        "3b56fd8afb02a557f1c2cfb963cbc6f53963738bc6aa169f996d7a5175b324a2";
+        "c307d88afba83fba3603c04899b0ec063f7472879d80d5cfa75020202707d55f";
 
     /// <summary>
     /// Gets the embedded, path-free positioning schema used when the full
@@ -20,7 +20,7 @@ public static class EnergyPlus242ExecutionIdfBuilder
     public static IddSchema PositioningSchema { get; } = CreateSchema();
 
     /// <summary>
-    /// Creates a detached IDF document using the embedded EnergyPlus 24.2
+    /// Creates a detached IDF document using the embedded EnergyPlus 26.2
     /// execution positions.
     /// </summary>
     public static IdfDocument Create(EnergyModel model, EnergyModelIdfOptions options)
@@ -47,8 +47,8 @@ public static class EnergyPlus242ExecutionIdfBuilder
     private static IddSchema CreateSchema()
     {
         return new IddSchema(
-            "24.2.0",
-            "94a887817b",
+            "26.2.0",
+            "4bd7a1f26f",
             EnergyPlusIddSha256,
             new[]
             {
@@ -116,7 +116,7 @@ public static class EnergyPlus242ExecutionIdfBuilder
                     Field(11, "Heating Control Temperature Schedule Name")),
                 Definition(
                     "Sizing:Zone",
-                    37,
+                    39,
                     Field(22, "Design Specification Zone Air Distribution Object Name"),
                     Field(36, "Type of Space Sum to Use")),
             });
@@ -141,7 +141,7 @@ public static class EnergyPlus242ExecutionIdfBuilder
                 dataType: IddDataType.Alpha);
         }
 
-        return new IddObjectDefinition(name, "EnergyPlus 24.2 execution", fields);
+        return new IddObjectDefinition(name, "EnergyPlus 26.2 execution", fields);
     }
 
     private static ExecutionField Field(int position, string name, string? defaultValue = null) =>

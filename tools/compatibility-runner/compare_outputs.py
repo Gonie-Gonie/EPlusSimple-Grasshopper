@@ -1445,6 +1445,11 @@ def check_input_identity(
             csharp_metadata["runtime"]["expandobjects_sha256"],
         ),
     }
+    if pinned_runtime and "weather_stat_sha256" in pinned_runtime:
+        pairs["weather_stat_sha256"] = (
+            python_metadata["inputs"]["weather"].get("stat_sha256", "<missing>"),
+            csharp_metadata["inputs"]["weather"].get("stat_sha256", "<missing>"),
+        )
     csharp_roundtrip = python_metadata.get("inputs", {}).get("csharp_roundtrip")
     if csharp_roundtrip is not None:
         roundtrip_output = next(
@@ -1492,6 +1497,8 @@ def compare_case(
         pinned_identity["grm_sha256"] = str(case["input_grm_sha256"])
     if case.get("weather_sha256") is not None:
         pinned_identity["weather_sha256"] = str(case["weather_sha256"])
+    if case.get("weather_stat_sha256") is not None:
+        pinned_identity["weather_stat_sha256"] = str(case["weather_stat_sha256"])
     checks["input_identity"] = check_input_identity(
         load_json(python_case / "metadata.json"),
         load_json(csharp_case / "metadata.json"),
@@ -1511,6 +1518,12 @@ def compare_case(
         float(tolerance["idf_relative"]),
         idd_schema,
     )
+    if manifest.get("compare_demand"):
+        for key, name in (("demand_authoring_idf", "demand.idf"), ("demand_expanded_idf", "demand-expanded.idf")):
+            checks[key] = compare_idf(
+                python_case / name, csharp_case / name,
+                float(tolerance["idf_absolute"]), float(tolerance["idf_relative"]), idd_schema,
+            )
     if "grm_cross_read" in case["stages"]:
         checks["grm_cross_read"] = compare_idf(
             python_case / "authoring.idf",
@@ -1550,6 +1563,11 @@ def compare_case(
             int(tolerance["warning_count_delta"]),
             case.get("diagnostic_exceptions"),
         )
+        if manifest.get("compare_demand"):
+            checks["demand_warnings"] = compare_warnings(
+                python_case / "demand-warnings.json", csharp_case / "demand-warnings.json",
+                int(tolerance["warning_count_delta"]),
+            )
     elif "warnings" in case["stages"]:
         skipped_stages.append("warnings")
     if "energyplus" in case["stages"] and skip_energyplus:

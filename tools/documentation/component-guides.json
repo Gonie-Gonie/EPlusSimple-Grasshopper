@@ -142,7 +142,7 @@
     "Dragons.InvisibleDragon.Grasshopper.Components.AirHandlingUnitComponent": {
       "role": "Authoring",
       "purpose": "Turns an air-source or geothermal Heat Pump into a heating-and-cooling zone supply terminal.",
-      "workflow": "Use the common path Heat Pump or Geothermal Heat Pump → Air Handling Unit → Thermal Zone HVAC. Adjust fan efficiency, pressure rise, and motor efficiency only when project data is available.",
+      "workflow": "Use the common path Heat Pump or Geothermal Heat Pump → DX Indoor Unit → Thermal Zone HVAC. Adjust fan efficiency, pressure rise, and motor efficiency only when project data is available.",
       "caveats": [
         "Boilers, chillers, and district sources belong to other terminal types.",
         "The connected Heat Pump owns the heating/cooling COP and capacity behavior."
@@ -242,7 +242,7 @@
     "Dragons.InvisibleDragon.Grasshopper.Components.HeatPumpComponent": {
       "role": "Authoring",
       "purpose": "Creates a reversible air-source heat-pump Source for packaged or air-handling terminals.",
-      "workflow": "Use Heat Pump → Air Handling Unit → Zone for heating and cooling, or Heat Pump → Packaged Air Conditioner → Zone for the exposed cooling-only terminal path.",
+      "workflow": "Use Heat Pump → DX Indoor Unit → Zone for heating and cooling, or Heat Pump → Packaged Air Conditioner → Zone for the exposed cooling-only terminal path.",
       "caveats": [
         "Heating and Cooling Capacity 0 mean autosize; negative capacities are invalid.",
         "Source does not connect directly to Thermal Zone."
@@ -254,7 +254,7 @@
       "workflow": "Connect Heat Pump or Geothermal Heat Pump to Heat Pump, then connect Supply directly to Thermal Zone HVAC.",
       "caveats": [
         "The terminal exposes no separate heating mode in this abstraction.",
-        "Internal fan values use domain defaults; use Air Handling Unit when those fan inputs must be controlled."
+        "Internal fan values use domain defaults; use DX Indoor Unit when those fan inputs must be controlled."
       ]
     },
     "Dragons.InvisibleDragon.Grasshopper.Components.RadiantFloorComponent": {
@@ -277,11 +277,11 @@
     },
     "Dragons.InvisibleDragon.Grasshopper.Components.CompileInvisibleDragonComponent": {
       "role": "Utility",
-      "purpose": "Compiles a typed InvisibleDragon Energy Model into the EnergyPlus 24.2 IDF used by the low-level runner.",
+      "purpose": "Compiles a typed InvisibleDragon Energy Model into the EnergyPlus 26.2 IDF used by the low-level runner.",
       "workflow": "Connect Energy Model to Model, review Valid and Diagnostics, inspect Text in a Panel if needed, and pass IDF to Run InvisibleDragon. No EnergyPlus or IDD path is required.",
       "caveats": [
         "A typed IDF may coexist with Valid=False, so gate execution on validity and diagnostics.",
-        "Managed IDD validation is used when available; otherwise the embedded 24.2 execution mapping reports deferred validation information."
+        "Managed IDD validation is used when available; otherwise the embedded 26.2 execution mapping reports deferred validation information."
       ]
     },
     "Dragons.InvisibleDragon.Grasshopper.Components.EnergyModelComponent": {
@@ -331,6 +331,14 @@
       "caveats": [
         "Use the actual EnergyPlus output directory, not merely its parent work folder.",
         "Missing individual files are tolerated, so a wrong but existing directory can produce a mostly empty result rather than a path error."
+      ]
+    },
+    "Dragons.InvisibleDragon.Grasshopper.Components.WindTurbineComponent": {
+      "role": "Authoring",
+      "purpose": "Defines a wind turbine by rated electrical capacity and horizontal or vertical rotor axis.",
+      "workflow": "Connect Wind Turbine to the model's Wind Turbines list.",
+      "caveats": [
+        "Capacity is rated electrical power in watts. Wind generation uses the simulation weather file."
       ]
     },
     "Dragons.InvisibleDragon.Grasshopper.Components.PhotovoltaicPanelComponent": {
@@ -453,7 +461,7 @@
     },
     "Dragons.SimpleDragon.Grasshopper.Components.CreateSimpleDragonModelComponent": {
       "role": "Authoring",
-      "purpose": "Resolves all Zone definitions together, infers geometry adjacency, derives every nested catalog, selects climate metadata, and creates the complete GRM 0.7 model.",
+      "purpose": "Resolves all Zone definitions together, infers geometry adjacency, derives every nested catalog, selects climate metadata, and creates the complete GRM model.",
       "workflow": "Connect all completed Zone branches and optional model-level PV panels, set Address and Vintage, inspect Diagnostics, then wire GRM directly to Run SimpleDragon and Model Summary. Geometry provenance stays inside the typed GRM and follows it automatically into Run and CSV Export.",
       "caveats": [
         "Address must equal or begin with a packaged Korean administrative-area name; Vintage must use yyyy-MM-dd and be covered by the climate database.",
@@ -473,7 +481,7 @@
     },
     "Dragons.SimpleDragon.Grasshopper.Components.ReadGreenRetrofitModelComponent": {
       "role": "Simulation",
-      "purpose": "Loads an existing strict GRM 0.7 document into the same typed model used by the visual authoring workflow.",
+      "purpose": "Loads an existing GRM document into the same typed model used by the visual authoring workflow.",
       "workflow": "Find Read GRM in the Simulation group, connect a .grm or JSON path, check Success and Diagnostics, and send GRM directly to Run SimpleDragon, Batch Case, or Write GRM. Use Canonical JSON when reviewing deterministic differences.",
       "caveats": [
         "Relative paths use the saved Grasshopper document folder; an unsaved definition falls back to the process working directory for reads.",
@@ -482,7 +490,7 @@
     },
     "Dragons.SimpleDragon.Grasshopper.Components.WriteGreenRetrofitModelComponent": {
       "role": "Simulation",
-      "purpose": "Serializes a typed model as deterministic UTF-8 GRM 0.7 JSON for exchange, review, or versioned study records.",
+      "purpose": "Serializes a typed model as deterministic UTF-8 GRM JSON for exchange, review, or versioned study records.",
       "workflow": "Connect GRM and a destination, inspect JSON and Full Path while the Write Button is unpressed, then press the Button once when the user-owned artifact should be created.",
       "caveats": [
         "Relative output paths use the saved .gh folder; unsaved definitions use the Windows temp directory.",
@@ -492,7 +500,7 @@
     "Dragons.SimpleDragon.Grasshopper.Components.SimpleDragonHeatPumpComponent": {
       "role": "Authoring",
       "purpose": "Creates a reversible air-source heat-pump plant Source for the simplified AHU supply path.",
-      "workflow": "Set heating and cooling COP, leave capacities disconnected for unset/autosize behavior when appropriate, then use Heat Pump → Air Handling Unit → Zone HVAC.",
+      "workflow": "Set heating and cooling COP, leave capacities disconnected for unset/autosize behavior when appropriate, then use Heat Pump → DX Indoor Unit → Zone HVAC.",
       "caveats": [
         "COP and any connected capacities must be positive; a connected zero is not the same as leaving a capacity empty.",
         "Source does not connect directly to a Zone, and the current public AHU compatibility accepts Heat Pump or Geothermal Heat Pump only."
@@ -501,7 +509,7 @@
     "Dragons.SimpleDragon.Grasshopper.Components.SimpleDragonGeothermalHeatPumpComponent": {
       "role": "Authoring",
       "purpose": "Creates a reversible geothermal-labeled Source while retaining the same compact COP and capacity authoring surface as the air-source heat pump.",
-      "workflow": "Set heating/cooling COP and optional capacities, then use Geothermal Heat Pump → Air Handling Unit → Zone HVAC.",
+      "workflow": "Set heating/cooling COP and optional capacities, then use Geothermal Heat Pump → DX Indoor Unit → Zone HVAC.",
       "caveats": [
         "This release preserves geothermal identity but does not separately author boreholes, ground loops, or heat-exchanger geometry.",
         "Disconnected capacities remain unset/autosized; connected values must be positive."
@@ -615,6 +623,14 @@
         "Connect this output to Zone ERVs, not HVAC, and use Count instead of duplicating an identical deterministic ERV value."
       ]
     },
+    "Dragons.SimpleDragon.Grasshopper.Components.SimpleDragonWindTurbineComponent": {
+      "role": "Authoring",
+      "purpose": "Defines a wind turbine by rated electrical capacity and horizontal or vertical rotor axis.",
+      "workflow": "Connect Wind Turbine to the model's Wind Turbines list. Repeat the same turbine in the list for multiple identical installations.",
+      "caveats": [
+        "Capacity is rated electrical power in watts. Wind generation uses the simulation weather file."
+      ]
+    },
     "Dragons.SimpleDragon.Grasshopper.Components.SimpleDragonPhotovoltaicPanelComponent": {
       "role": "Authoring",
       "purpose": "Defines a simplified fixed photovoltaic array from active area, efficiency, azimuth, and tilt.",
@@ -637,7 +653,7 @@
     },
     "Dragons.SimpleDragon.Grasshopper.Components.ReadGreenRetrofitResultComponent": {
       "role": "Simulation",
-      "purpose": "Loads a strict GRR 0.7 artifact into the same typed result consumed by every SimpleDragon analysis component.",
+      "purpose": "Loads a GRR artifact into the same typed result consumed by every SimpleDragon analysis component.",
       "workflow": "Find Read GRR in the Simulation group, connect a GRR path, check Success and Diagnostics, then fan GRR out to Analysis-group Summary, Data Tree, and Plots or to Write GRR and CSV Export without rerunning EnergyPlus.",
       "caveats": [
         "Relative paths use the saved Grasshopper document folder; unsaved read paths fall back to the process working directory.",
@@ -646,7 +662,7 @@
     },
     "Dragons.SimpleDragon.Grasshopper.Components.WriteGreenRetrofitResultComponent": {
       "role": "Simulation",
-      "purpose": "Serializes a typed GRR as deterministic UTF-8 GRR 0.7 JSON for reproducible exchange or archival.",
+      "purpose": "Serializes a typed GRR as deterministic UTF-8 GRR JSON for reproducible exchange or archival.",
       "workflow": "Connect GRR and a destination, inspect JSON and Full Path while the Write Button is unpressed, then press the Button once when the result artifact should be persisted.",
       "caveats": [
         "Relative output paths use the saved .gh folder; unsaved definitions use the Windows temp directory.",

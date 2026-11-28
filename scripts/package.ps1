@@ -251,7 +251,7 @@ function Copy-PackageRootFiles {
     Copy-Item -LiteralPath $noticePath -Destination (Join-Path $Destination 'NOTICE.md') -Force
 
     $embeddedDescription = if ([string] $Product.id -eq 'invisible-dragon') {
-        'It includes the exact, hash-verified official EnergyPlus 24.2.0 Windows archive under `runtime/energyplus/`, plus `runtime/energyplus/LICENSE.txt` copied byte-for-byte from that archive. The runtime bootstrap extracts and validates the archive when needed.'
+        'It includes the exact, hash-verified official EnergyPlus 26.2.0 Windows archive under `runtime/energyplus/`, plus `runtime/energyplus/LICENSE.txt` copied byte-for-byte from that archive. The runtime bootstrap extracts and validates the archive when needed.'
     }
     else {
         'It includes the exact, hash-verified KoreanTMY v1 weather archive under `runtime/weather/`. SimpleDragon resolves the tracked address metadata against that embedded archive.'
@@ -654,18 +654,18 @@ if ([string] $distributionManifest.schema -ne 'dragons-grasshopper.distributions
 }
 $reviewedDistributions = @{
     'invisible-dragon' = @{
-        id = 'energyplus-24.2.0-windows-x64'
+        id = 'energyplus-26.2.0-windows-x64'
         kind = 'energyplus-archive'
-        fileName = 'EnergyPlus-24.2.0-94a887817b-Windows-x86_64.zip'
-        url = 'https://github.com/NREL/EnergyPlus/releases/download/v24.2.0a/EnergyPlus-24.2.0-94a887817b-Windows-x86_64.zip'
-        size = [int64] 179248139
-        sha256 = '26c7c22b731f54031626750284c8b613fb8f03c3aa56b6bc7ec65b6bf8668df1'
-        developmentPath = 'energyplus/EnergyPlus-24.2.0-94a887817b-Windows-x86_64.zip'
-        packagePath = 'runtime/energyplus/EnergyPlus-24.2.0-94a887817b-Windows-x86_64.zip'
-        licenseEntry = 'EnergyPlus-24.2.0-94a887817b-Windows-x86_64/LICENSE.txt'
+        fileName = 'EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64.zip'
+        url = 'https://github.com/NatLabRockies/EnergyPlus/releases/download/v26.2.0/EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64.zip'
+        size = [int64] 254821638
+        sha256 = '15ab698803f459444ec3e97ee52ab9f99db93a583819c7821b17dfcd7b4461e7'
+        developmentPath = 'energyplus/EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64.zip'
+        packagePath = 'runtime/energyplus/EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64.zip'
+        licenseEntry = 'EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64/LICENSE.txt'
         packageLicensePath = 'runtime/energyplus/LICENSE.txt'
-        licenseSize = [int64] 3182
-        licenseSha256 = 'b43f1553459a4bcc49d180b42123a64a54fcbb6213cd99ac6ac6aa32cb1c1a05'
+        licenseSize = [int64] 3184
+        licenseSha256 = '261aa3c3a98cb059c57ba2db27f1e06d45546b63ed1a1883e9cd3fd31caaa4f0'
     }
     'simple-dragon' = @{
         id = 'korean-tmy-v1'

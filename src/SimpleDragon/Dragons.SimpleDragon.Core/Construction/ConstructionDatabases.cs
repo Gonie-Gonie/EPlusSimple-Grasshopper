@@ -24,7 +24,7 @@ public sealed class MaterialDatabase
                 row.Number("conductivity"),
                 row.Number("density"),
                 row.Number("heat_capacity"),
-                DeterministicDomainId.Create("MTRL-DB", name));
+                new EntityId(SpecialTag.Database + name));
             if (byName.ContainsKey(name))
             {
                 throw row.Error("Duplicate material name '" + name + "'.");
@@ -98,7 +98,7 @@ public sealed class SurfaceConstructionDatabase
                 uValue,
                 insulation,
                 concrete,
-                id: DeterministicDomainId.Create("CTSF-DB", key.ToString()));
+                id: new EntityId(SpecialTag.Database + key.ToString()));
             if (byKey.ContainsKey(key))
             {
                 throw row.Error("Duplicate surface regulation key '" + key + "'.");
@@ -142,6 +142,21 @@ public sealed class SurfaceConstructionDatabase
         bool isRadiantFloor = false,
         bool isMultifamilyHousing = false)
     {
+        LookupResult<SurfaceRegulationKey> result = GetRegulationKey(
+            vintage, surfaceType, boundaryCondition, climateRegion, isRadiantFloor, isMultifamilyHousing);
+        return result.Value is null
+            ? new LookupResult<SurfaceConstruction>(null, result.Diagnostics)
+            : Find(result.Value);
+    }
+
+    public LookupResult<SurfaceRegulationKey> GetRegulationKey(
+        DateTime vintage,
+        SurfaceType surfaceType,
+        SurfaceBoundaryCondition boundaryCondition,
+        string? climateRegion,
+        bool isRadiantFloor = false,
+        bool isMultifamilyHousing = false)
+    {
         if (!Enum.IsDefined(typeof(SurfaceType), surfaceType))
         {
             throw new ArgumentOutOfRangeException(nameof(surfaceType), surfaceType, "Unknown surface type.");
@@ -168,7 +183,7 @@ public sealed class SurfaceConstructionDatabase
 
         if (regulationDate == DateTime.MinValue)
         {
-            return LookupResults.Failure<SurfaceConstruction>(new Diagnostic(
+            return LookupResults.Failure<SurfaceRegulationKey>(new Diagnostic(
                 "SD.DB.SURFACE_VINTAGE_NOT_COVERED",
                 DiagnosticSeverity.Error,
                 "No surface regulation is available on or before "
@@ -179,7 +194,7 @@ public sealed class SurfaceConstructionDatabase
         string climate = climateRegion?.Trim() ?? string.Empty;
         if (climate.Length == 0)
         {
-            return LookupResults.Failure<SurfaceConstruction>(new Diagnostic(
+            return LookupResults.Failure<SurfaceRegulationKey>(new Diagnostic(
                 "SD.DB.CLIMATE_REGION_REQUIRED",
                 DiagnosticSeverity.Error,
                 "A Korean climate region is required for a surface regulation lookup.",
@@ -188,7 +203,7 @@ public sealed class SurfaceConstructionDatabase
 
         string part = ResolvePart(surfaceType, boundaryCondition, isRadiantFloor);
         string use = isMultifamilyHousing ? "공동주택" : "공동주택 외";
-        return Find(new SurfaceRegulationKey(regulationDate, part, "외기 직접", use, climate));
+        return LookupResults.Success(new SurfaceRegulationKey(regulationDate, part, "외기 직접", use, climate));
     }
 
     private static string ResolvePart(
@@ -260,7 +275,7 @@ public sealed class FenestrationConstructionDatabase
                 key.ToString(),
                 row.Number("열관류율"),
                 row.Number("SHGC"),
-                DeterministicDomainId.Create("CTFN-DB", key.ToString()));
+                new EntityId(SpecialTag.Database + key.ToString()));
             if (byKey.ContainsKey(key))
             {
                 throw row.Error("Duplicate fenestration key '" + key + "'.");

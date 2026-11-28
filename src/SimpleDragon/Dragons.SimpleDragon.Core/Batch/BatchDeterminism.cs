@@ -129,6 +129,8 @@ public sealed class BatchDeterministicInput
 
     public string? WeatherFileSha256 { get; }
 
+    public string? WeatherStatSha256 { get; init; }
+
     public string CacheKey => BatchDeterminism.Sha256Text(ToCanonicalJson());
 
     public string ToCanonicalJson()
@@ -144,6 +146,11 @@ public sealed class BatchDeterministicInput
         {
             writer.WriteStartObject();
             writer.WriteString("schema", "dragons.simple-dragon.batch-input.v1");
+            if (WeatherStatSha256 is not null)
+            {
+                writer.WriteString("weather_stat_sha256", WeatherStatSha256);
+            }
+
             writer.WriteString("case_id", CaseId);
             writer.WriteString("canonical_model", CanonicalModel);
             writer.WriteString("canonical_case_options", CanonicalCaseOptions);

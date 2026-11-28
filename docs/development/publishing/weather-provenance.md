@@ -28,7 +28,7 @@ verification fail closed if the archive identity or provenance changes.
 
 ## Coverage and runtime behavior
 
-The archive contains 80 root EPW files and covers all 78 unique EPW names
+The archive contains 80 root EPW files and covers all 75 unique EPW names
 referenced by the tracked SimpleDragon address metadata. Setup stores the
 validated archive below the repository-local tool state; packages embed the
 archive unchanged and never include expanded EPW files. At runtime,

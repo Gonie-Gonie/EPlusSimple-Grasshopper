@@ -6,7 +6,7 @@ namespace Dragons.SimpleDragon;
 /// A stable SimpleDragon automatic-identifier prefix.
 /// </summary>
 /// <remarks>
-/// The instances and their order mirror the public EPlusSimple 0.7.0
+/// The instances and their order mirror the public EPlusSimple
 /// <c>AUTOID_PREFIX</c> values. The type is immutable and intentionally exposes
 /// only the defined singleton instances.
 /// </remarks>
@@ -32,6 +32,8 @@ public sealed class AutoIdPrefix : IEquatable<AutoIdPrefix>, IFormattable
 
     public static AutoIdPrefix PvPanel { get; } = new("PV_PANEL", "PVPN");
 
+    public static AutoIdPrefix WindTurbine { get; } = new("WIND_TURBINE", "WDTB");
+
     public static AutoIdPrefix Surface { get; } = new("SURFACE", "SURF");
 
     public static AutoIdPrefix Fenestration { get; } = new("FENESTRATION", "FNST");
@@ -56,6 +58,7 @@ public sealed class AutoIdPrefix : IEquatable<AutoIdPrefix>, IFormattable
             SupplySystem,
             HeatExchanger,
             PvPanel,
+            WindTurbine,
             Surface,
             Fenestration,
             Zone,
@@ -156,7 +159,7 @@ public sealed class AutoIdPrefix : IEquatable<AutoIdPrefix>, IFormattable
 /// A stable SimpleDragon tag prepended to a specially derived identifier.
 /// </summary>
 /// <remarks>
-/// The instances and their order mirror the public EPlusSimple 0.7.0
+/// The instances and their order mirror the public EPlusSimple
 /// <c>SpecialTag</c> values. The type is immutable and intentionally exposes
 /// only the defined singleton instances.
 /// </remarks>
@@ -167,6 +170,8 @@ public sealed class SpecialTag : IEquatable<SpecialTag>, IFormattable
         Name = name;
         Value = value;
     }
+
+    public static SpecialTag Reserved { get; } = new("RESERVED", "@");
 
     public static SpecialTag Special { get; } = new("SPECIAL", "SPECIAL");
 
@@ -181,6 +186,7 @@ public sealed class SpecialTag : IEquatable<SpecialTag>, IFormattable
     private static readonly IReadOnlyList<SpecialTag> OrderedValues = Array.AsReadOnly(
         new[]
         {
+            Reserved,
             Special,
             Database,
             Clone,

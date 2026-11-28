@@ -8,7 +8,7 @@ using Dragons.SimpleDragon.Internal;
 namespace Dragons.SimpleDragon;
 
 /// <summary>
-/// Diagnostic GRM 0.7 JSON reader with reference resolution against packaged profiles and weather metadata.
+/// Diagnostic GRM JSON reader with reference resolution against packaged profiles and weather metadata.
 /// </summary>
 public static class GrmReader
 {
@@ -51,6 +51,14 @@ public static class GrmReader
         private readonly List<Diagnostic> _diagnostics = new();
         private readonly HashSet<string> _surfaceIds = new(StringComparer.Ordinal);
         private readonly HashSet<string> _fenestrationIds = new(StringComparer.Ordinal);
+
+        private bool _current;
+        private string CatalogPath => _current ? "$.resources" : "$";
+        private string SystemsPath => _current ? "$.resources" : "$.building";
+        private string VentilationPath => _current ? "$.resources.ventilation_systems.energy_recovery_ventilator" : "$.building.ventilation_systems";
+        private string PhotovoltaicPath => _current ? "$.resources.renewable_energy_systems.photovoltaic_panel" : "$.building.photovoltaic_systems";
+        private readonly Dictionary<string, UsageProfile> _customProfiles = new(StringComparer.Ordinal);
+        private readonly HashSet<string> _hotWaterIds = new(StringComparer.Ordinal);
 
         public Parser(SimpleDragonDatabase database)
         {
@@ -103,48 +111,109 @@ public static class GrmReader
         {
             RequireKind(root, JsonValueKind.Object, "$", "object");
             JsonElement building = RequiredObject(root, "building", "$");
-            IReadOnlyList<Material> materials = ParseMaterials(RequiredArray(root, "materials", "$"));
-            var materialById = ToDictionary(materials, item => item.Id.Value, "material", "$.materials");
+            _current = root.TryGetProperty("resources", out JsonElement resources);
+            if (_current)
+            {
+                RequireKind(resources, JsonValueKind.Object, "$.resources", "object");
+                foreach (JsonElement id in RequiredArray(building, "hotwater_source_system_ids", "$.building").EnumerateArray())
+                {
+                    _hotWaterIds.Add(StringValue(id, "$.building.hotwater_source_system_ids"));
+                }
+                foreach (JsonElement item in RequiredArray(resources, "profiles", "$.resources").EnumerateArray())
+                {
+                    UsageProfile profile = ParseProfile(item);
+                    _customProfiles.Add(profile.Id.Value, profile);
+                }
+            }
+
+            JsonElement catalog = _current ? resources : root;
+            JsonElement systems = _current ? resources : building;
+            IReadOnlyList<Material> materials = ParseMaterials(RequiredArray(catalog, "materials", CatalogPath));
+            var materialById = ToDictionary(materials, item => item.Id.Value, "material", CatalogPath + ".materials");
             IReadOnlyList<SurfaceConstruction> surfaces = ParseSurfaceConstructions(
-                RequiredArray(root, "surface_constructions", "$"),
+                RequiredArray(catalog, "surface_constructions", CatalogPath),
                 materialById);
             var surfaceById = ToDictionary(
                 surfaces,
                 item => item.Id.Value,
                 "surface construction",
-                "$.surface_constructions");
+                CatalogPath + ".surface_constructions");
             IReadOnlyList<FenestrationConstruction> fenestrations = ParseFenestrationConstructions(
-                RequiredArray(root, "fenestration_constructions", "$"));
+                RequiredArray(catalog, "fenestration_constructions", CatalogPath));
             var fenestrationById = ToDictionary(
                 fenestrations,
                 item => item.Id.Value,
                 "fenestration construction",
-                "$.fenestration_constructions");
+                CatalogPath + ".fenestration_constructions");
 
             IReadOnlyList<SourceSystem> sources = ParseSourceSystems(
-                RequiredProperty(building, "source_systems", "$.building"));
+                RequiredProperty(systems, "source_systems", SystemsPath));
             var sourceById = ToDictionary(
                 sources,
                 item => item.Id.Value,
                 "source system",
-                "$.building.source_systems");
+                SystemsPath + ".source_systems");
             IReadOnlyList<SupplySystem> supplies = ParseSupplySystems(
-                RequiredProperty(building, "supply_systems", "$.building"),
+                RequiredProperty(systems, "supply_systems", SystemsPath),
                 sourceById);
             var supplyById = ToDictionary(
                 supplies,
                 item => item.Id.Value,
                 "supply system",
-                "$.building.supply_systems");
+                SystemsPath + ".supply_systems");
             IReadOnlyList<VentilationSystem> ventilationSystems = ParseVentilationSystems(
-                RequiredArray(building, "ventilation_systems", "$.building"));
+                _current
+                    ? RequiredArray(RequiredObject(resources, "ventilation_systems", CatalogPath),
+                        "energy_recovery_ventilator", "$.resources.ventilation_systems")
+                    : RequiredArray(building, "ventilation_systems", "$.building"));
             var ventilationById = ToDictionary(
                 ventilationSystems,
                 item => item.Id.Value,
                 "ventilation system",
-                "$.building.ventilation_systems");
-            IReadOnlyList<PhotovoltaicSystem> photovoltaicSystems = ParsePhotovoltaicSystems(
-                RequiredArray(building, "photovoltaic_systems", "$.building"));
+                VentilationPath);
+            JsonElement renewables = _current ? RequiredObject(resources, "renewable_energy_systems", CatalogPath) : building;
+            string panelKey = _current ? "photovoltaic_panel" : "photovoltaic_systems";
+            IReadOnlyList<PhotovoltaicSystem> photovoltaicSystems = (!_current || renewables.TryGetProperty(panelKey, out _))
+                ? ParsePhotovoltaicSystems(RequiredArray(renewables, panelKey, _current ? "$.resources.renewable_energy_systems" : SystemsPath))
+                : Array.Empty<PhotovoltaicSystem>();
+            var windTurbines = new List<WindTurbineSystem>();
+            if (_current && renewables.TryGetProperty("wind_turbine", out _))
+            {
+                const string path = "$.resources.renewable_energy_systems.wind_turbine";
+                foreach (JsonElement item in RequiredArray(renewables, "wind_turbine", "$.resources.renewable_energy_systems").EnumerateArray())
+                {
+                    windTurbines.Add(new WindTurbineSystem(RequiredString(item, "name", path),
+                        RequiredNumber(item, "capacity", path), RequiredString(item, "type", path), RequiredId(item, path)));
+                }
+            }
+            List<string>? panelAssignments = null;
+            var windAssignments = new List<string>();
+            if (_current)
+            {
+                panelAssignments = new List<string>();
+                var panelIds = new HashSet<string>(photovoltaicSystems.Select(panel => panel.Id.Value), StringComparer.Ordinal);
+                foreach (JsonElement item in RequiredArray(building, "renewable_energy_system_assignments", "$.building").EnumerateArray())
+                {
+                    const string path = "$.building.renewable_energy_system_assignments";
+                    string id = RequiredString(item, "id", path);
+                    int count = RequiredInteger(item, "count", path);
+                    bool isWind = windTurbines.Any(system => system.Id.Value == id);
+                    if ((!isWind && !panelIds.Contains(id)) || count < 0)
+                    {
+                        Stop("SD.GRM.RENEWABLE_ASSIGNMENT_INVALID", path, "Unknown renewable resource or invalid count for '" + id + "'.");
+                    }
+                    (isWind ? windAssignments : panelAssignments).AddRange(Enumerable.Repeat(id, count));
+                }
+                foreach (string id in _hotWaterIds)
+                {
+                    if (!sourceById.TryGetValue(id, out SourceSystem? server) ||
+                        !(server.Type == SourceSystemType.Boiler || server.Type == SourceSystemType.DistrictHeating))
+                    {
+                        Stop("SD.GRM.HOTWATER_SOURCE_INVALID", "$.building.hotwater_source_system_ids",
+                            "Hot-water source '" + id + "' must reference a boiler or district heating resource.");
+                    }
+                }
+            }
             IReadOnlyList<BuildingFloor> floors = ParseFloors(
                 RequiredArray(building, "floors", "$.building"),
                 surfaceById,
@@ -155,7 +224,7 @@ public static class GrmReader
             ValidateAdjacentZones(floors);
             string address = RequiredString(building, "address", "$.building");
             DateTime vintage = ParseVintage(RequiredArray(building, "vintage", "$.building"));
-            LookupResult<WeatherSelection> weatherLookup = _database.Weather.FindByAddress(address, vintage);
+            LookupResult<WeatherSelection> weatherLookup = _database.Weather.FindByAddress(address, vintage, requireExactRegion: _current);
             foreach (Diagnostic diagnostic in weatherLookup.Diagnostics)
             {
                 _diagnostics.Add(diagnostic);
@@ -175,7 +244,42 @@ public static class GrmReader
                 supplies,
                 ventilationSystems,
                 photovoltaicSystems,
-                weatherLookup.Value);
+                weatherLookup.Value,
+                legacyGrm: !_current,
+                customProfiles: _customProfiles.Values,
+                photovoltaicAssignments: panelAssignments,
+                windTurbines: windTurbines,
+                windTurbineAssignments: windAssignments);
+        }
+
+        private UsageProfile ParseProfile(JsonElement item)
+        {
+            const string path = "$.resources.profiles";
+            RequireKind(item, JsonValueKind.Object, path, "object");
+            JsonElement schedule = RequiredObject(item, "weekly_schedule", path);
+            var days = new Dictionary<UsageDay, bool>();
+            foreach (UsageDay day in Enum.GetValues(typeof(UsageDay)))
+            {
+                string key = day.ToString().ToLowerInvariant();
+                JsonElement entry = RequiredProperty(schedule, key, path + ".weekly_schedule");
+                days[day] = entry.ValueKind == JsonValueKind.Number
+                    ? IntegerValue(entry, path + ".weekly_schedule." + key) != 0
+                    : RequiredBoolean(schedule, key, path + ".weekly_schedule");
+            }
+            var vacations = new List<VacationPeriod>();
+            foreach (JsonElement vacation in RequiredArray(item, "vacations", path).EnumerateArray())
+            {
+                vacations.Add(new VacationPeriod(
+                    new MonthDay(RequiredInteger(vacation, "start_month", path), RequiredInteger(vacation, "start_day", path)),
+                    new MonthDay(RequiredInteger(vacation, "end_month", path), RequiredInteger(vacation, "end_day", path))));
+            }
+            return new UsageProfile(RequiredString(item, "name", path),
+                RequiredInteger(item, "occupant_start", path), RequiredInteger(item, "occupant_end", path),
+                RequiredInteger(item, "hvac_start", path), RequiredInteger(item, "hvac_end", path),
+                RequiredNumber(item, "ventilation_airflow", path), RequiredNumber(item, "domestic_hotwater_load", path),
+                RequiredNumber(item, "lighting_hours", path), RequiredNumber(item, "occupancy_load", path),
+                RequiredNumber(item, "equipment_load", path), RequiredNumber(item, "heating_setpoint", path),
+                RequiredNumber(item, "cooling_setpoint", path), days, vacations, UsageProfileSource.Custom, RequiredId(item, path));
         }
 
         private ReadOnlyCollection<Material> ParseMaterials(JsonElement array)
@@ -184,7 +288,7 @@ public static class GrmReader
             int index = 0;
             foreach (JsonElement item in array.EnumerateArray())
             {
-                string path = "$.materials[" + index.ToString(CultureInfo.InvariantCulture) + "]";
+                string path = CatalogPath + ".materials[" + index.ToString(CultureInfo.InvariantCulture) + "]";
                 RequireKind(item, JsonValueKind.Object, path, "object");
                 items.Add(new Material(
                     RequiredString(item, "name", path),
@@ -206,7 +310,7 @@ public static class GrmReader
             int index = 0;
             foreach (JsonElement item in array.EnumerateArray())
             {
-                string path = "$.surface_constructions[" + index.ToString(CultureInfo.InvariantCulture) + "]";
+                string path = CatalogPath + ".surface_constructions[" + index.ToString(CultureInfo.InvariantCulture) + "]";
                 RequireKind(item, JsonValueKind.Object, path, "object");
                 JsonElement layerArray = RequiredArray(item, "layers", path);
                 var layers = new List<SurfaceConstructionLayer>(layerArray.GetArrayLength());
@@ -234,7 +338,8 @@ public static class GrmReader
                 items.Add(new SurfaceConstruction(
                     RequiredString(item, "name", path),
                     layers,
-                    RequiredId(item, path)));
+                    RequiredId(item, path),
+                    NullableString(item, "vintage_layer_position", path)));
                 index++;
             }
 
@@ -247,7 +352,7 @@ public static class GrmReader
             int index = 0;
             foreach (JsonElement item in array.EnumerateArray())
             {
-                string path = "$.fenestration_constructions[" + index.ToString(CultureInfo.InvariantCulture) + "]";
+                string path = CatalogPath + ".fenestration_constructions[" + index.ToString(CultureInfo.InvariantCulture) + "]";
                 RequireKind(item, JsonValueKind.Object, path, "object");
                 bool transparent = RequiredBoolean(item, "is_transparent", path);
                 double? solarGain = OptionalNumber(item, "g", path);
@@ -278,13 +383,13 @@ public static class GrmReader
             {
                 AddWarning(
                     "SD.GRM.LEGACY_FLAT_SYSTEM_ARRAY",
-                    "$.building.source_systems",
+                    SystemsPath + ".source_systems",
                     "A flat source-system array was accepted; GRM 0.7 uses an object grouped by type.",
                     "Rewrite the model to canonical grouped GRM form.");
                 int index = 0;
                 foreach (JsonElement item in element.EnumerateArray())
                 {
-                    string path = "$.building.source_systems[" + index.ToString(CultureInfo.InvariantCulture) + "]";
+                    string path = SystemsPath + ".source_systems[" + index.ToString(CultureInfo.InvariantCulture) + "]";
                     SourceSystemType type = ParseSourceType(RequiredString(item, "type", path), path + ".type");
                     systems.Add(ParseSourceSystem(item, type, path));
                     index++;
@@ -293,12 +398,16 @@ public static class GrmReader
                 return systems.AsReadOnly();
             }
 
-            RequireKind(element, JsonValueKind.Object, "$.building.source_systems", "object");
+            RequireKind(element, JsonValueKind.Object, SystemsPath + ".source_systems", "object");
             foreach (JsonProperty group in element.EnumerateObject())
             {
-                string groupPath = "$.building.source_systems." + group.Name;
-                SourceSystemType type = ParseSourceType(group.Name, groupPath);
+                string groupPath = SystemsPath + ".source_systems." + group.Name;
                 RequireKind(group.Value, JsonValueKind.Array, groupPath, "array");
+                if (group.Value.GetArrayLength() == 0)
+                {
+                    continue;
+                }
+                SourceSystemType type = ParseSourceType(group.Name, groupPath);
                 int index = 0;
                 foreach (JsonElement item in group.Value.EnumerateArray())
                 {
@@ -387,13 +496,17 @@ public static class GrmReader
                     coolingCop ??= 0.9d;
                     boilerEfficiency ??= 0.85d;
                     break;
+                case SourceSystemType.SteamBoiler:
+                    fuel ??= ParseFuel(RequiredString(item, "fuel_type", path), path + ".fuel_type");
+                    efficiency ??= 0.85d;
+                    break;
                 case SourceSystemType.Boiler:
                     fuel ??= ParseFuel(RequiredString(item, "fuel_type", path), path + ".fuel_type");
                     efficiency ??= 0.85d;
-                    hotWater ??= RequiredBoolean(item, "hotwater_supply", path);
+                    hotWater = _current ? _hotWaterIds.Contains(RequiredId(item, path).Value) : RequiredBoolean(item, "hotwater_supply", path);
                     break;
                 case SourceSystemType.DistrictHeating:
-                    hotWater ??= RequiredBoolean(item, "hotwater_supply", path);
+                    hotWater = _current ? _hotWaterIds.Contains(RequiredId(item, path).Value) : RequiredBoolean(item, "hotwater_supply", path);
                     break;
             }
 
@@ -425,13 +538,13 @@ public static class GrmReader
             {
                 AddWarning(
                     "SD.GRM.LEGACY_FLAT_SYSTEM_ARRAY",
-                    "$.building.supply_systems",
+                    SystemsPath + ".supply_systems",
                     "A flat supply-system array was accepted; GRM 0.7 uses an object grouped by type.",
                     "Rewrite the model to canonical grouped GRM form.");
                 int index = 0;
                 foreach (JsonElement item in element.EnumerateArray())
                 {
-                    string path = "$.building.supply_systems[" + index.ToString(CultureInfo.InvariantCulture) + "]";
+                    string path = SystemsPath + ".supply_systems[" + index.ToString(CultureInfo.InvariantCulture) + "]";
                     SupplySystemType type = ParseSupplyType(RequiredString(item, "type", path), path + ".type");
                     systems.Add(ParseSupplySystem(item, type, path, sources));
                     index++;
@@ -440,10 +553,10 @@ public static class GrmReader
                 return systems.AsReadOnly();
             }
 
-            RequireKind(element, JsonValueKind.Object, "$.building.supply_systems", "object");
+            RequireKind(element, JsonValueKind.Object, SystemsPath + ".supply_systems", "object");
             foreach (JsonProperty group in element.EnumerateObject())
             {
-                string groupPath = "$.building.supply_systems." + group.Name;
+                string groupPath = SystemsPath + ".supply_systems." + group.Name;
                 SupplySystemType type = ParseSupplyType(group.Name, groupPath);
                 RequireKind(group.Value, JsonValueKind.Array, groupPath, "array");
                 int index = 0;
@@ -502,11 +615,11 @@ public static class GrmReader
             int index = 0;
             foreach (JsonElement item in array.EnumerateArray())
             {
-                string path = "$.building.ventilation_systems[" + index.ToString(CultureInfo.InvariantCulture) + "]";
+                string path = VentilationPath + "[" + index.ToString(CultureInfo.InvariantCulture) + "]";
                 RequireKind(item, JsonValueKind.Object, path, "object");
                 systems.Add(new VentilationSystem(
                     RequiredString(item, "name", path),
-                    RequiredNumber(item, "airflow_rate", path),
+                    _current ? OptionalNumber(item, "airflow_rate", path) : RequiredNumber(item, "airflow_rate", path),
                     OptionalNumber(item, "efficiency_heating", path) ?? 0.7d,
                     OptionalNumber(item, "efficiency_cooling", path) ?? 0.45d,
                     RequiredId(item, path)));
@@ -522,7 +635,7 @@ public static class GrmReader
             int index = 0;
             foreach (JsonElement item in array.EnumerateArray())
             {
-                string path = "$.building.photovoltaic_systems[" + index.ToString(CultureInfo.InvariantCulture) + "]";
+                string path = PhotovoltaicPath + "[" + index.ToString(CultureInfo.InvariantCulture) + "]";
                 RequireKind(item, JsonValueKind.Object, path, "object");
                 systems.Add(new PhotovoltaicSystem(
                     RequiredString(item, "name", path),
@@ -584,15 +697,31 @@ public static class GrmReader
             IReadOnlyDictionary<string, VentilationSystem> ventilationSystems)
         {
             RequireKind(item, JsonValueKind.Object, path, "object");
-            string profileName = RequiredString(item, "profile", path);
-            LookupResult<UsageProfile> profileLookup = _database.UsageProfiles.Find(profileName);
-            foreach (Diagnostic diagnostic in profileLookup.Diagnostics)
+            string profileId = RequiredString(item, _current ? "profile_id" : "profile", path);
+            string profileName = _current && profileId[0] == '@'
+                ? profileId.Substring(1) : profileId;
+            UsageProfile? profile;
+            if (_current && profileId[0] != '@')
             {
-                _diagnostics.Add(new Diagnostic(
-                    "SD.GRM.PROFILE_REFERENCE_NOT_FOUND",
-                    diagnostic.Severity,
-                    path + ".profile: " + diagnostic.Message,
-                    suggestedAction: diagnostic.SuggestedAction));
+                if (!_customProfiles.TryGetValue(profileId, out profile))
+                {
+                    AddReferenceError("SD.GRM.PROFILE_REFERENCE_NOT_FOUND", path + ".profile_id",
+                        "Custom profile '" + profileId + "' is not defined.");
+                }
+                profileName = profile?.Name ?? profileId;
+            }
+            else
+            {
+                LookupResult<UsageProfile> profileLookup = _database.UsageProfiles.Find(profileName);
+                profile = profileLookup.Value;
+                foreach (Diagnostic diagnostic in profileLookup.Diagnostics)
+                {
+                    _diagnostics.Add(new Diagnostic(
+                        "SD.GRM.PROFILE_REFERENCE_NOT_FOUND",
+                        diagnostic.Severity,
+                        path + ": " + diagnostic.Message,
+                        suggestedAction: diagnostic.SuggestedAction));
+                }
             }
 
             var supplyAssignments = new List<SupplySystemAssignment>();
@@ -616,7 +745,7 @@ public static class GrmReader
             }
 
             var ventilationAssignments = new List<VentilationAssignment>();
-            JsonElement ventilationArray = RequiredArray(item, "ventilation_systems", path);
+            JsonElement ventilationArray = RequiredArray(item, _current ? "ventilation_system_assignments" : "ventilation_systems", path);
             int ventilationIndex = 0;
             foreach (JsonElement assignment in ventilationArray.EnumerateArray())
             {
@@ -659,7 +788,7 @@ public static class GrmReader
                 RequiredNumber(item, "height", path),
                 zoneSurfaces,
                 profileName,
-                profileLookup.Value,
+                profile,
                 OptionalNumber(item, "light_density", path),
                 supplyAssignments,
                 ventilationAssignments,
@@ -687,8 +816,15 @@ public static class GrmReader
                 RequiredString(item, "boundary_condition", path),
                 path + ".boundary_condition");
             string? constructionId = NullableString(item, "construction_id", path, requiredProperty: true);
+            constructionId = constructionId switch
+            {
+                "@open" => "open",
+                "@vintage_regulation" => null,
+                _ => constructionId,
+            };
             SurfaceConstruction? construction = null;
             if (constructionId is not null
+                && constructionId != "@current_regulation"
                 && !StringComparer.Ordinal.Equals(constructionId, "open")
                 && !surfaceConstructions.TryGetValue(constructionId, out construction))
             {
@@ -744,7 +880,14 @@ public static class GrmReader
         {
             RequireKind(item, JsonValueKind.Object, path, "object");
             EntityId id = RequiredId(item, path);
-            if (!_fenestrationIds.Add(id.Value))
+            bool repeated = !_fenestrationIds.Add(id.Value);
+            if (repeated && _current)
+            {
+                AddWarning("SD.GRM.REPEATED_OPENING_NAME", path + ".id",
+                    "The upstream IDF exporter uses the first opening named '" + id.Value + "'.",
+                    "Use unique opening IDs to emit every opening to EnergyPlus.");
+            }
+            else if (repeated)
             {
                 AddReferenceError(
                     "SD.GRM.DUPLICATE_FENESTRATION_ID",
@@ -1010,7 +1153,7 @@ public static class GrmReader
                     "SD.GRM.REQUIRED_PROPERTY_MISSING",
                     path + "." + name,
                     "Required property '" + name + "' is missing.",
-                    "Add the property using the GRM 0.7 schema.");
+                    "Add the property using the GRM schema.");
             }
 
             return value;

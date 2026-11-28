@@ -5,6 +5,7 @@ from pathlib import Path
 import os
 import shutil
 import stat
+import subprocess
 import sys
 import uuid
 
@@ -13,6 +14,11 @@ REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 TOOL_ROOT = REPOSITORY_ROOT / "tools" / "upstream-tracker"
 if str(TOOL_ROOT) not in sys.path:
     sys.path.insert(0, str(TOOL_ROOT))
+
+
+def historical_port_root() -> Path:
+    script = REPOSITORY_ROOT / "tools/python-reference/historical_port.py"
+    return Path(subprocess.check_output([sys.executable, "-I", "-S", "-B", script, REPOSITORY_ROOT], text=True).strip())
 
 
 class TemporaryWorkspace:

@@ -314,12 +314,12 @@ def _collect_unsealed_evidence(
     git_hash = _sha256_file(git)
     snapshot = _exact_repository_snapshot(root, git, git_hash)
     _require_canonical_manifest(
-        root / "upstream" / "public-symbol-inventory.json",
+        root / "upstream" / "main" / "public-symbol-inventory.json",
         inventory.to_data(),
         "public symbol inventory",
     )
     _require_canonical_manifest(
-        root / "upstream" / "symbol-evidence.json",
+        root / "upstream" / "main" / "symbol-evidence.json",
         symbol_evidence.to_data(),
         "symbol evidence registry",
     )
@@ -364,9 +364,9 @@ def _collect_unsealed_evidence(
     input_paths.update(
         {
             "global.json",
-            "upstream/public-symbol-inventory.json",
-            "upstream/symbol-evidence.json",
-            "upstream/compatibility-matrix.json",
+            "upstream/main/public-symbol-inventory.json",
+            "upstream/main/symbol-evidence.json",
+            "upstream/main/compatibility-matrix.json",
             _COLLECTOR_PATH,
         }
     )
@@ -3297,17 +3297,17 @@ def _load_canonical_evidence_manifests(
     try:
         inventory = _mapping(
             _json_loads(
-                (root / "upstream" / "public-symbol-inventory.json").read_bytes()
+                (root / "upstream" / "main" / "public-symbol-inventory.json").read_bytes()
             ),
             "canonical public symbol inventory",
         )
         evidence = _mapping(
-            _json_loads((root / "upstream" / "symbol-evidence.json").read_bytes()),
+            _json_loads((root / "upstream" / "main" / "symbol-evidence.json").read_bytes()),
             "canonical symbol evidence registry",
         )
         matrix = _mapping(
             _json_loads(
-                (root / "upstream" / "compatibility-matrix.json").read_bytes()
+                (root / "upstream" / "main" / "compatibility-matrix.json").read_bytes()
             ),
             "canonical compatibility matrix",
         )
@@ -3452,19 +3452,19 @@ def _verify_canonical_evidence_binding(
     try:
         inventory = _mapping(
             _json_loads(
-                (source_root / "upstream" / "public-symbol-inventory.json").read_bytes()
+                (source_root / "upstream" / "main" / "public-symbol-inventory.json").read_bytes()
             ),
             "canonical public symbol inventory",
         )
         evidence = _mapping(
             _json_loads(
-                (source_root / "upstream" / "symbol-evidence.json").read_bytes()
+                (source_root / "upstream" / "main" / "symbol-evidence.json").read_bytes()
             ),
             "canonical symbol evidence registry",
         )
         matrix = _mapping(
             _json_loads(
-                (source_root / "upstream" / "compatibility-matrix.json").read_bytes()
+                (source_root / "upstream" / "main" / "compatibility-matrix.json").read_bytes()
             ),
             "canonical compatibility matrix",
         )

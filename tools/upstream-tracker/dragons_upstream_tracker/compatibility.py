@@ -11,7 +11,7 @@ from typing import Any, Mapping, Sequence
 
 from .atomic_io import write_text_atomically
 from .classifier import inspect_source_identity
-from .config import CompatibilityException, TrackerConfiguration, load_configuration
+from .config import CompatibilityException, TrackerConfiguration, current_manifest_path, load_configuration
 from .evidence import (
     EvidenceExecution,
     EvidenceResults,
@@ -299,6 +299,7 @@ class CompatibilityConfiguration:
                 self.matrix,
                 self.symbol_evidence,
                 self.scope_decisions,
+                "upstream/main" if self.tracker.manifest_paths and self.tracker.manifest_paths[0].name == "main.lock.json" else "upstream",
             )
 
     @property
@@ -319,7 +320,8 @@ class CompatibilityConfiguration:
             return False
         receipt = self._repository_manifest_receipt
         expected_paths = tuple(
-            f"upstream/{name}" for name in CANONICAL_MANIFEST_NAMES
+            current_manifest_path(receipt.repository_root, name).relative_to(receipt.repository_root).as_posix()
+            for name in CANONICAL_MANIFEST_NAMES
         )
         if (
             receipt.relative_paths != expected_paths
@@ -720,7 +722,6 @@ def load_compatibility_configuration(
         inventory,
         repository_root=validation_root,
     )
-    _validate_exact_registry_alignment(matrix, evidence, decisions)
     evidence_path = symbol_evidence_path or inventory_path.with_name("symbol-evidence.json")
     decisions_path = scope_decisions_path or inventory_path.with_name("scope-decisions.json")
     manifest_paths = (
@@ -732,7 +733,7 @@ def load_compatibility_configuration(
         decisions_path.resolve(),
     )
     canonical_paths = tuple(
-        validation_root / "upstream" / name for name in CANONICAL_MANIFEST_NAMES
+        current_manifest_path(validation_root, name) for name in CANONICAL_MANIFEST_NAMES
     )
     receipt: _RepositoryManifestReceipt | None = None
     if tuple(path.resolve() for path in manifest_paths) == tuple(
@@ -1072,6 +1073,7 @@ def _validate_exact_registry_alignment(
     matrix: CompatibilityMatrix,
     evidence: SymbolEvidenceRegistry,
     decisions: ScopeDecisionRegistry,
+    registry_directory: str = "upstream",
 ) -> None:
     """Bind complete matrix claims to one exact, hash-validated registry entry."""
 
@@ -1099,12 +1101,12 @@ def _validate_exact_registry_alignment(
             # mutates or completes the honest matrix classification.
             continue
         expected_references = [
-            f"upstream/symbol-evidence.json#{receipt.identifier}"
+            f"{registry_directory}/symbol-evidence.json#{receipt.identifier}"
             for receipt in registered.receipts
         ]
         if matrix_entry.classification == "exception":
             expected_references.append(
-                "upstream/compatibility-exceptions.yml#"
+                f"{registry_directory}/compatibility-exceptions.yml#"
                 f"{matrix_entry.exception_id}"
             )
         expected_references_tuple = tuple(sorted(expected_references))
@@ -1148,7 +1150,7 @@ def _validate_exact_registry_alignment(
     for key in sorted(out_of_scope_keys):
         matrix_entry = matrix_by_key[key]
         decision = decisions_by_key[key]
-        expected_reference = f"upstream/scope-decisions.json#{decision.identifier}"
+        expected_reference = f"{registry_directory}/scope-decisions.json#{decision.identifier}"
         if matrix_entry.evidence != (expected_reference,):
             raise ConfigurationError(
                 f"out-of-scope matrix entry '{key[0]}::{key[1]}' must reference its "

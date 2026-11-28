@@ -196,3 +196,39 @@ public sealed class PhotovoltaicPanelComponent : DragonComponent
         DA.SetData(0, new DragonPhotovoltaicPanelGoo(panel));
     }
 }
+
+public sealed class WindTurbineComponent : DragonComponent
+{
+    public WindTurbineComponent()
+        : base("Wind Turbine", "Wind", "Creates a wind turbine from its rated electrical capacity and rotor axis.", "Systems")
+    {
+    }
+
+    public override Guid ComponentGuid => new("1653500b-835c-42b0-98c6-e413635f3f1e");
+
+    protected override void RegisterInputParams(GH_InputParamManager pManager)
+    {
+        pManager.AddTextParameter("Name", "N", "Wind turbine name.", GH_ParamAccess.item, "Wind Turbine");
+        pManager.AddNumberParameter("Rated Capacity", "W", "Rated electrical power in watts.", GH_ParamAccess.item, 1000d);
+        ChoiceInputs.Add(pManager, "Rotor Type", "Type", "Axis of the turbine rotor.", "horizontal", "horizontal", "vertical");
+    }
+
+    protected override void RegisterOutputParams(GH_OutputParamManager pManager)
+    {
+        pManager.AddParameter(new DragonWindTurbineParam(), "Wind Turbine", "Wind", "Authored wind turbine.", GH_ParamAccess.item);
+    }
+
+    protected override void Solve(IGH_DataAccess DA)
+    {
+        string name = "Wind Turbine";
+        double capacity = 1000d;
+        string type = "horizontal";
+        if (!DA.GetData(0, ref name) || !DA.GetData(1, ref capacity) || !DA.GetData(2, ref type))
+        {
+            return;
+        }
+
+        var turbine = new WindTurbine(StableIds.Create("wind-turbine", name), name, capacity, type);
+        DA.SetData(0, new DragonWindTurbineGoo(turbine));
+    }
+}

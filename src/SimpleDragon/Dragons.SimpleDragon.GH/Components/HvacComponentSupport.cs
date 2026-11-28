@@ -14,14 +14,16 @@ public abstract class SimpleDragonHvacComponent : SimpleDragonComponent
     protected static int AddFuelParameter(
         GH_InputParamManager manager,
         string description,
-        FuelType defaultValue)
+        FuelType defaultValue,
+        SourceSystemType sourceType)
     {
         return ChoiceInputs.AddEnum(
             manager,
             "Fuel",
             "Fuel",
             description,
-            defaultValue);
+            defaultValue,
+            ((FuelType[])Enum.GetValues(typeof(FuelType))).Where(fuel => SourceSystem.SupportsFuel(sourceType, fuel)).ToArray());
     }
 
     protected static int AddEnumParameter<TEnum>(
@@ -73,10 +75,12 @@ public abstract class SimpleDragonHvacComponent : SimpleDragonComponent
             {
                 SourceSystemType.Boiler,
                 SourceSystemType.DistrictHeating,
+                SourceSystemType.DistrictCooling,
                 SourceSystemType.Chiller,
                 SourceSystemType.AbsorptionChiller,
             },
-            SupplySystemType.Radiator or SupplySystemType.RadiantFloor => new[]
+            SupplySystemType.Radiator => new[] { SourceSystemType.Boiler, SourceSystemType.SteamBoiler, SourceSystemType.DistrictHeating },
+            SupplySystemType.RadiantFloor => new[]
             {
                 SourceSystemType.Boiler,
                 SourceSystemType.DistrictHeating,

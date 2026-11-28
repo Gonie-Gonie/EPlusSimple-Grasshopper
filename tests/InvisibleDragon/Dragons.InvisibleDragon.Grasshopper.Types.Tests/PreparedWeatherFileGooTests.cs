@@ -79,6 +79,37 @@ public sealed class PreparedWeatherFileGooTests
     }
 
     [Fact]
+    public void VerifiedWeatherAndSnapshotsTrackStatAppearanceMutationAndRemoval()
+    {
+        string path = CreateArtifact("LOCATION,Seoul");
+        string stat = Path.ChangeExtension(path, ".stat");
+        try
+        {
+            PreparedWeatherFile Prepare() => PreparedWeatherFile.FromVerifiedArtifact(path, Provider, WeatherIdentity);
+            PreparedWeatherFile original = Prepare();
+            File.WriteAllText(stat, "wind profile A");
+            Assert.False(original.VerifyArtifact());
+            PreparedWeatherFile prepared = Prepare();
+            Assert.Equal(ExpectedSha256(stat), prepared.StatSha256);
+            Assert.True(prepared.VerifyArtifact());
+            var goo = new PreparedWeatherFileGoo(prepared);
+            Assert.True(Assert.IsType<PreparedWeatherFileGoo>(goo.Duplicate()).Value.VerifyArtifact());
+            AssertLogicalMetadata(prepared, ArchiveRoundTrip(goo, new PreparedWeatherFileGoo()).Goo.Value);
+
+            File.WriteAllText(stat, "wind profile B");
+            Assert.False(prepared.VerifyArtifact());
+            File.Delete(stat);
+            Assert.False(prepared.VerifyArtifact());
+            Assert.True(original.VerifyArtifact());
+        }
+        finally
+        {
+            File.Delete(stat);
+            DeleteArtifact(path);
+        }
+    }
+
+    [Fact]
     public void FactoryRejectsArtifactWithoutLocationHeader()
     {
         string artifactPath = CreateArtifact("NOT-AN-EPW\nDATA,invalid");
@@ -231,6 +262,7 @@ public sealed class PreparedWeatherFileGooTests
         Assert.Equal(expected.Provider, actual.Provider);
         Assert.Equal(expected.WeatherIdentity, actual.WeatherIdentity);
         Assert.Equal(expected.Sha256, actual.Sha256);
+        Assert.Equal(expected.StatSha256, actual.StatSha256);
     }
 
     private static (PreparedWeatherFileGoo Goo, byte[] Archive) ArchiveRoundTrip(

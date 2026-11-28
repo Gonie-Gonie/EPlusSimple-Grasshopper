@@ -31,7 +31,7 @@ Usage:
 Commands:
   setup       Prepare SDK/Python/Rhino detection and verified embedded archives
   build       Build both Dragon products and run the test gates
-  reference   Generate or verify the historical Python compatibility oracle
+  reference   Generate or verify the pinned main reference (-Historical for 0.7)
   package     Create portable ZIP and Yak packages
   install     Replace local Rhino 7/8 Dragon packages with the current build
   examples    Generate or validate tracked Grasshopper and Rhino examples

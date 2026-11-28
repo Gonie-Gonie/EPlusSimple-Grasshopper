@@ -74,11 +74,11 @@ public sealed class EnergyModelAssemblyOracleParityTests
     private const string AssertionId = "dragon-model-energy-model-to-idf-de10251f";
     private const string EvidenceTestCase =
         "Dragons.InvisibleDragon.Tests.Model.EnergyModelAssemblyOracleParityTests.ValidatedFreshEnergyModelIdfAssemblyMatchesBoundedParentOrchestration";
-    private const string EnergyPlusVersion = "24.2.0";
-    private const string EnergyPlusBuild = "94a887817b";
+    private const string EnergyPlusVersion = "26.2.0";
+    private const string EnergyPlusBuild = "4bd7a1f26f";
     private const string EnergyPlusIddSha256 =
-        "3b56fd8afb02a557f1c2cfb963cbc6f53963738bc6aa169f996d7a5175b324a2";
-    private const long EnergyPlusIddBytes = 4_556_412;
+        "c307d88afba83fba3603c04899b0ec063f7472879d80d5cfa75020202707d55f";
+    private const long EnergyPlusIddBytes = 4_678_552;
 
     private static readonly CaseBinding[] ExpectedSemanticCases =
     {
@@ -1829,7 +1829,15 @@ public sealed class EnergyModelAssemblyOracleParityTests
                     actual = definition.DefaultValue;
                 }
 
-                AssertEffectiveToken(tokens[fieldIndex], actual);
+                if (native[objectIndex].ObjectType == "GlobalGeometryRules" && fieldIndex == 2)
+                {
+                    // Main uses relative surface coordinates. The other four fields still match 0.7.
+                    Assert.Equal("Relative", actual);
+                }
+                else
+                {
+                    AssertEffectiveToken(tokens[fieldIndex], actual);
+                }
             }
         }
     }
@@ -2246,7 +2254,7 @@ public sealed class EnergyModelAssemblyOracleParityTests
     {
         string path = FindEnergyPlusIdd()
             ?? throw new FileNotFoundException(
-                "DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1, but no installed EnergyPlus 24.2 Energy+.idd was found.");
+                "DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1, but no installed EnergyPlus 26.2 Energy+.idd was found.");
         var source = new FileInfo(path);
         Assert.Equal(EnergyPlusIddBytes, source.Length);
 
@@ -2254,7 +2262,7 @@ public sealed class EnergyModelAssemblyOracleParityTests
         Assert.Equal(EnergyPlusVersion, schema.Version);
         Assert.Equal(EnergyPlusBuild, schema.Build);
         Assert.Equal(EnergyPlusIddSha256, schema.SourceSha256);
-        Assert.Equal(848, schema.Objects.Count);
+        Assert.Equal(880, schema.Objects.Count);
         return schema;
     }
 
@@ -2266,7 +2274,7 @@ public sealed class EnergyModelAssemblyOracleParityTests
             Environment.GetEnvironmentVariable("DRAGONS_ENERGYPLUS_HOME"),
             Environment.GetEnvironmentVariable("ENERGYPLUS_HOME"),
             Environment.GetEnvironmentVariable("ENERGYPLUS_ROOT"),
-            @"C:\EnergyPlusV24-2-0",
+            @"C:\EnergyPlusV26-2-0",
         };
         foreach (string? root in roots)
         {

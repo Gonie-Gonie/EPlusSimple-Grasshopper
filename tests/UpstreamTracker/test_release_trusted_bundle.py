@@ -322,8 +322,8 @@ class ReleaseTrustedEvidenceBundleTests(unittest.TestCase):
                 "zero_load_active_claim_count": 0,
             },
         }
-        repository_evidence_path = repository / "upstream" / "symbol-evidence.json"
-        source_evidence_path = session / "s" / "upstream" / "symbol-evidence.json"
+        repository_evidence_path = repository / "upstream" / "main" / "symbol-evidence.json"
+        source_evidence_path = session / "s" / "upstream" / "main" / "symbol-evidence.json"
         self._write_json(repository_evidence_path, symbol_evidence)
         source_evidence_path.parent.mkdir(parents=True, exist_ok=True)
         source_evidence_path.write_bytes(repository_evidence_path.read_bytes())
@@ -332,7 +332,7 @@ class ReleaseTrustedEvidenceBundleTests(unittest.TestCase):
         )
         source_files = [
             {
-                "path": "upstream/symbol-evidence.json",
+                "path": "upstream/main/symbol-evidence.json",
                 "sha256": source_evidence_file_sha256,
             }
         ]

@@ -18,6 +18,8 @@ public interface IOpening
 
     OpeningType Type { get; }
 
+    double Area { get; }
+
     PlanarPolygon Polygon { get; }
 
     GeometryProvenance? Provenance { get; }
@@ -34,7 +36,8 @@ public sealed record Window : IOpening
         Glazing glazing,
         PlanarPolygon polygon,
         IShadingDevice? shading = null,
-        GeometryProvenance? provenance = null)
+        GeometryProvenance? provenance = null,
+        double? declaredArea = null)
     {
         Id = id ?? throw new ArgumentNullException(nameof(id));
         Name = DomainGuard.RequiredText(name, nameof(name));
@@ -42,6 +45,7 @@ public sealed record Window : IOpening
         Polygon = polygon ?? throw new ArgumentNullException(nameof(polygon));
         Shading = shading;
         Provenance = provenance;
+        DeclaredArea = declaredArea.HasValue ? DomainGuard.Positive(declaredArea.Value, nameof(declaredArea)) : null;
     }
 
     public EntityId Id { get; }
@@ -58,7 +62,10 @@ public sealed record Window : IOpening
 
     public GeometryProvenance? Provenance { get; }
 
-    public double Area => Polygon.Area;
+    /// <summary>Opening area supplied by an area-based model, before polygon reconstruction.</summary>
+    public double? DeclaredArea { get; }
+
+    public double Area => DeclaredArea ?? Polygon.Area;
 }
 
 /// <summary>
@@ -71,13 +78,15 @@ public sealed record Door : IOpening
         string name,
         ISurfaceConstruction construction,
         PlanarPolygon polygon,
-        GeometryProvenance? provenance = null)
+        GeometryProvenance? provenance = null,
+        double? declaredArea = null)
     {
         Id = id ?? throw new ArgumentNullException(nameof(id));
         Name = DomainGuard.RequiredText(name, nameof(name));
         Construction = construction ?? throw new ArgumentNullException(nameof(construction));
         Polygon = polygon ?? throw new ArgumentNullException(nameof(polygon));
         Provenance = provenance;
+        DeclaredArea = declaredArea.HasValue ? DomainGuard.Positive(declaredArea.Value, nameof(declaredArea)) : null;
     }
 
     public EntityId Id { get; }
@@ -92,5 +101,8 @@ public sealed record Door : IOpening
 
     public GeometryProvenance? Provenance { get; }
 
-    public double Area => Polygon.Area;
+    /// <summary>Opening area supplied by an area-based model, before polygon reconstruction.</summary>
+    public double? DeclaredArea { get; }
+
+    public double Area => DeclaredArea ?? Polygon.Area;
 }

@@ -47,7 +47,7 @@ public sealed class GreenRetrofitResultBuildOptions
 }
 
 /// <summary>
-/// Transforms InvisibleDragon monthly EnergyPlus tables into the upstream GRR 0.7 result model.
+/// Transforms InvisibleDragon monthly EnergyPlus tables into the upstream GRR result model.
 /// </summary>
 public static class GreenRetrofitResultBuilder
 {
@@ -84,6 +84,13 @@ public static class GreenRetrofitResultBuilder
         GreenRetrofitModel model,
         EnergyPlusSimulationResult simulation,
         GreenRetrofitResultBuildOptions? options = null)
+        => Build(model, simulation, null, options);
+
+    public static GreenRetrofitResultBuildResult Build(
+        GreenRetrofitModel model,
+        EnergyPlusSimulationResult simulation,
+        EnergyPlusSimulationResult? demandSimulation,
+        GreenRetrofitResultBuildOptions? options)
     {
         DomainSupport.NotNull(model, nameof(model));
         DomainSupport.NotNull(simulation, nameof(simulation));
@@ -107,9 +114,9 @@ public static class GreenRetrofitResultBuilder
             return BuildResult(null, diagnostics);
         }
 
-        if (simulation.ErrorLog.Summary.FatalCount > 0
-            || (simulation.ErrorLog.Summary.SevereCount > 0
-                && !options.AllowSevereDiagnostics))
+        bool hasSevere = simulation.ErrorLog.Summary.SevereCount > 0 || demandSimulation?.ErrorLog.Summary.SevereCount > 0;
+        if (simulation.ErrorLog.Summary.FatalCount > 0 || demandSimulation?.ErrorLog.Summary.FatalCount > 0
+            || (hasSevere && !options.AllowSevereDiagnostics))
         {
             diagnostics.Add(Error(
                 "SD.GRR.ENERGYPLUS_FAILED",
@@ -118,7 +125,7 @@ public static class GreenRetrofitResultBuilder
             return BuildResult(null, diagnostics);
         }
 
-        if (simulation.ErrorLog.Summary.SevereCount > 0)
+        if (hasSevere)
         {
             diagnostics.Add(Warning(
                 "SD.GRR.ENERGYPLUS_SEVERE_ALLOWED",
@@ -129,6 +136,13 @@ public static class GreenRetrofitResultBuilder
         var values = CreateMutableMatrix();
         foreach (EnergyCarrier carrier in GrrVocabulary.Carriers)
         {
+            if ((model.LegacyGrm && GrrVocabulary.IsNewCarrier(carrier))
+                || carrier == EnergyCarrier.DistrictCooling
+                || (!model.LegacyGrm && carrier == EnergyCarrier.DistrictHeating))
+            {
+                continue;
+            }
+
             EnergyPlusTabularTable? table = FindTable(simulation.Tables, ReportName(carrier));
             if (table is null)
             {
@@ -148,11 +162,58 @@ public static class GreenRetrofitResultBuilder
 
         ApplyDomesticHotWater(model, values);
         ApplyPhotovoltaic(simulation.Tables, model.Area, values, diagnostics);
+        GreenRetrofitDemand? demand = null;
+        try
+        {
+            if (!model.LegacyGrm)
+            {
+                ApplyDistrictEnergy(model, simulation, values);
+            }
+
+            if (demandSimulation is not null)
+            {
+                var (heating, cooling) = demandSimulation.GetDemandMonthly(model.ConditionedZones.Count);
+                EnergyPlusTabularTable? electricity = FindTable(simulation.Tables, ReportName(EnergyCarrier.Electricity));
+                var totals = new Dictionary<EnergyEndUse, MonthlySeries>
+                {
+                    [EnergyEndUse.Heating] = new(heating),
+                    [EnergyEndUse.Cooling] = new(cooling),
+                    [EnergyEndUse.HotWater] = new(DomesticHotWaterDemand(model)),
+                    [EnergyEndUse.Lighting] = electricity is null ? MonthlySeries.Zero
+                        : new MonthlySeries(ExtractMonthly(electricity, EndUsePrefixes[EnergyEndUse.Lighting], diagnostics)),
+                };
+                demand = GreenRetrofitDemand.FromBuildingTotals(totals, model.Area);
+            }
+        }
+        catch (InvalidDataException exception)
+        {
+            diagnostics.Add(Error("SD.GRR.MONTHLY_REPORT_INVALID", exception.Message,
+                "Inspect the EnergyPlus monthly meter output."));
+            return BuildResult(null, diagnostics);
+        }
+
         EnergyUseBreakdown siteUses = EnergyUseBreakdown.Create(
             (endUse, carrier) => values[endUse][carrier]);
         return BuildResult(
-            GreenRetrofitResult.FromSiteUses(model.Area, siteUses),
+            GreenRetrofitResult.FromSiteUses(model.Area, siteUses, model.LegacyGrm && demand is null, demand),
             diagnostics);
+    }
+
+    private static void ApplyDistrictEnergy(GreenRetrofitModel model, EnergyPlusSimulationResult simulation,
+        Dictionary<EnergyEndUse, Dictionary<EnergyCarrier, double[]>> values)
+    {
+        foreach (var (source, use, carrier, column) in new[]
+        {
+            (SourceSystemType.DistrictHeating, EnergyEndUse.Heating, EnergyCarrier.DistrictHeating, "DISTRICTHEATINGWATER:PLANT [kWh]"),
+            (SourceSystemType.DistrictCooling, EnergyEndUse.Cooling, EnergyCarrier.DistrictCooling, "DISTRICTCOOLING:PLANT [kWh]"),
+        })
+        {
+            if (model.SourceSystems.Any(system => system.Type == source))
+            {
+                values[use][carrier] = simulation.GetMonthlyValues("EPS_DISTRICT_MONTHLY", column)
+                    .Select(value => GreenRetrofitResult.Round(value / model.Area)).ToArray();
+            }
+        }
     }
 
     private static Dictionary<EnergyEndUse, Dictionary<EnergyCarrier, double[]>> CreateMutableMatrix()
@@ -177,12 +238,13 @@ public static class GreenRetrofitResultBuilder
         SourceSystem[] servers = model.SourceSystems
             .Where(source => source.HotWaterSupply == true
                 && (source.Type == SourceSystemType.Boiler
+                    || source.Type == SourceSystemType.SteamBoiler
                     || source.Type == SourceSystemType.DistrictHeating))
             .GroupBy(source => source.Id)
             .Select(group => group.First())
             .ToArray();
 
-        if (servers.Length == 0)
+        if (servers.Length == 0 && model.LegacyGrm)
         {
             AddHotWater(
                 values,
@@ -243,7 +305,7 @@ public static class GreenRetrofitResultBuilder
                     && OperatesOn(zone.Profile, date)
                     && !IsVacation(zone.Profile, date))
                 {
-                    demand[date.Month - 1] += zone.Profile.DomesticHotWater * zone.Area * 1e-3d;
+                    demand[date.Month - 1] += zone.Profile.DomesticHotWater * zone.GetArea(model) * 1e-3d;
                 }
             }
 
@@ -455,6 +517,7 @@ public static class GreenRetrofitResultBuilder
             EnergyCarrier.NaturalGas => "EndUseEnergyConsumptionNaturalGasMonthly",
             EnergyCarrier.LiquefiedPetroleumGas => "EndUseEnergyConsumptionPropaneMonthly",
             EnergyCarrier.Oil => "EndUseEnergyConsumptionDieselMonthly",
+            EnergyCarrier.Biomass => "EndUseEnergyConsumptionCoalMonthly",
             EnergyCarrier.DistrictHeating => "EndUseEnergyConsumptionOtherFuelsMonthly",
             _ => throw new ArgumentOutOfRangeException(nameof(carrier)),
         };
@@ -468,6 +531,7 @@ public static class GreenRetrofitResultBuilder
             FuelType.NaturalGas => EnergyCarrier.NaturalGas,
             FuelType.LiquefiedPetroleumGas => EnergyCarrier.LiquefiedPetroleumGas,
             FuelType.Oil => EnergyCarrier.Oil,
+            FuelType.Biomass => EnergyCarrier.Biomass,
             FuelType.DistrictHeating => EnergyCarrier.DistrictHeating,
             null => throw new InvalidOperationException("A hot-water boiler has no fuel type."),
             _ => throw new ArgumentOutOfRangeException(nameof(fuel)),

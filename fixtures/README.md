@@ -1,9 +1,10 @@
 # Compatibility fixtures
 
-Fixtures are immutable compatibility inputs or expected outputs copied from the
-tracked upstream commit. Generated test runs, semantic diffs, logs, and candidate
-outputs must go under `temp`, never beside these files.
+`simple-dragon/0.8.1` contains byte-exact copies of the ASHRAE 140 modified and
+Kitchen-Sink GRM/GRR example files at `upstream/main.lock.json`. The current
+GRM uses the 0.8.1 resources and assignments schema. `upstream/data-hashes.json`
+pins each copied file.
 
-The initial pair is the historical upstream `ASHRAE 140 modified` GRM/GRR
-baseline used for SimpleDragon compatibility checks. Fixture hashes are
-recorded in `upstream/data-hashes.json`.
+`simple-dragon/grm` and `simple-dragon/grr` hold the older ASHRAE pair used by
+backward-compatibility tests. `reference/` contains both generations of Python
+outputs. Regeneration writes to `temp/reference` before comparing reviewed files.

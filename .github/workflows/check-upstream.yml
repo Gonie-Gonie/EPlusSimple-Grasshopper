@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0  # Historical evidence tests read their pinned port commit.
 
       - name: Select Python 3.12
         uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
@@ -37,16 +39,31 @@ jobs:
         run: .\dev.cmd upstream validate
 
       - name: Materialize pinned and current source trees
+        id: sources
         shell: powershell
         run: |
           $ErrorActionPreference = 'Stop'
-          $lock = Get-Content -LiteralPath 'upstream/upstream.lock.json' -Raw | ConvertFrom-Json
+          $lock = Get-Content -LiteralPath 'upstream/main.lock.json' -Raw | ConvertFrom-Json
           $work = 'temp/upstream-tracker/workflow'
           New-Item -ItemType Directory -Path $work -Force | Out-Null
-          git clone --filter=blob:none --no-checkout $lock.repository "$work/baseline"
+          git clone --config core.autocrlf=false --filter=blob:none --no-checkout $lock.repository "$work/baseline"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -C "$work/baseline" fetch --no-tags origin $lock.commit
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           git -C "$work/baseline" checkout --detach $lock.commit
-          git clone --filter=blob:none --no-checkout $lock.repository "$work/current"
-          git -C "$work/current" checkout --detach "origin/$($lock.branch)"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git clone --config core.autocrlf=false --filter=blob:none --no-checkout $lock.repository "$work/current"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $ref = "refs/heads/$($lock.branch)"
+          git -C "$work/current" fetch --no-tags origin $ref
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -C "$work/current" checkout --detach FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          git -C "$work/current" fetch --no-tags origin $lock.commit
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          $report = New-Item -ItemType Directory -Path 'temp/upstream-tracker/report' -Force
+          git -C "$work/current" -c core.quotepath=false diff --name-status "--output=$($report.FullName)/upstream-files.txt" $lock.commit HEAD
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Generate deterministic drift report
         shell: powershell
@@ -58,6 +75,15 @@ jobs:
             --require-verified-pin `
             --fail-on-drift `
             --fail-on-unmapped
+
+      - name: Flag upstream setup, runtime, and launcher changes
+        if: ${{ !cancelled() && steps.sources.outcome == 'success' }}
+        shell: powershell
+        run: |
+          $lock = Get-Content 'upstream/main.lock.json' -Raw | ConvertFrom-Json
+          git -C 'temp/upstream-tracker/workflow/current' diff --quiet $lock.commit HEAD -- scripts tools run.cmd citation.cff
+          if ($LASTEXITCODE -eq 1) { throw 'Upstream setup, runtime, launcher, or package metadata changed. Review upstream-files.txt in the drift report.' }
+          exit $LASTEXITCODE
 
       - name: Upload upstream drift report
         if: always()

@@ -6,7 +6,7 @@ namespace Dragons.EnergyPlus.Runtime;
 public sealed record EnergyPlusRuntimeDistribution
 {
     public const string SupportedArchiveFileName =
-        "EnergyPlus-24.2.0-94a887817b-Windows-x86_64.zip";
+        "EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64.zip";
 
     public EnergyPlusRuntimeDistribution(
         Uri archiveUri,
@@ -33,7 +33,7 @@ public sealed record EnergyPlusRuntimeDistribution
 
     public static EnergyPlusRuntimeDistribution Supported { get; } = new(
         new Uri(
-            "https://github.com/NREL/EnergyPlus/releases/download/v24.2.0a/"
+            "https://github.com/NatLabRockies/EnergyPlus/releases/download/v26.2.0/"
             + SupportedArchiveFileName,
             UriKind.Absolute),
         EnergyPlusRuntimeManifest.Supported);

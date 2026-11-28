@@ -326,6 +326,15 @@ public sealed class ConstructionTests
     }
 
     [Fact]
+    public void LayerRequiresMoreThanThreeMillimetres()
+    {
+        var material = TestDomainFactory.Concrete();
+        Assert.Throws<ArgumentOutOfRangeException>(() => new Layer("Minimum", material, 0.003));
+        double next = Math.BitIncrement(0.003);
+        Assert.Equal(next, new Layer("Valid", material, next).ThicknessMetres);
+    }
+
+    [Fact]
     public void ConstructionUValueMatchesPinnedLayerConductanceOperationOrder()
     {
         var material = new Material("Witness", 0.03, 1, 100);
@@ -333,12 +342,12 @@ public sealed class ConstructionTests
             "Operation-order witness",
             new[]
             {
-                new Layer("Thin", material, 0.001),
-                new Layer("Thick", material, 0.01),
+                new Layer("Thin", material, 0.004),
+                new Layer("Thick", material, 0.04),
             });
 
-        const long expectedUpstreamBits = 0x4005D1745D1745D2;
-        const long directResistanceBits = 0x4005D1745D1745D1;
+        const long expectedUpstreamBits = 0x3FE5D1745D1745D2;
+        const long directResistanceBits = 0x3FE5D1745D1745D1;
 
         Assert.Equal(expectedUpstreamBits, BitConverter.DoubleToInt64Bits(construction.UValue));
         Assert.Equal(

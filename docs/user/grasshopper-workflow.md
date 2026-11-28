@@ -96,9 +96,13 @@ GRM directly to `Run SimpleDragon`; connect Grasshopper Buttons to Run and
 Cancel, and use Force Rerun and Timeout as options. Optionally connect a
 user-owned `.grr` or JSON destination to `GRR Path`; leave it blank to return
 the GRR without writing a file. The component internally converts the GRM, generates the
-EnergyPlus 24.2 IDF, verifies the matching packaged EPW, resolves the supported
+EnergyPlus 26.2 IDF, verifies the matching packaged EPW, resolves the supported
 runtime, executes EnergyPlus, and constructs the GRR. Its public outputs are
-only GRR, State, Success, and Diagnostics.
+only GRR, State, Success, and Diagnostics. The **Calculate Demand** input defaults to true.
+It runs an ideal-loads simulation for the monthly heating and cooling demand
+and a separate simulation with the assigned equipment for energy use. Turn it
+off for an energy-use-only run. The 0.8.1 result includes biomass and district
+cooling alongside electricity, natural gas, LPG, oil and district heating.
 
 Let the definition solve once with the Run and Cancel Buttons at their resting
 False value, then press the required Button to request one action. An identical
@@ -141,7 +145,7 @@ a relationship-ID input.
 
 Connect `ID Model -> Compile InvisibleDragon -> Run InvisibleDragon`.
 The compiler has only a typed Model input and resolves the managed EnergyPlus
-24.2 IDD or its embedded execution mapping internally. This visible low-level
+26.2 IDD or its embedded execution mapping internally. This visible low-level
 compile path is useful when the author deliberately works in InvisibleDragon;
 SimpleDragon does not expose it as an intermediate stage.
 
@@ -236,6 +240,14 @@ The geometry is also available as `30-two-zone-office.3dm` and `31-three-zone-st
 Open the tracked definitions from the [examples directory](../../examples/README.md).
 Each action Button is saved unpressed, so opening an example does not start a
 simulation or write a file.
+
+## GRM exchange with EPlusSimple 0.8.1
+
+For a direct-expansion terminal, wire Heat Pump into DX Indoor Unit. Existing
+Grasshopper definitions keep their component IDs. The retained Geothermal Heat
+Pump and Packaged Air Conditioner components use legacy system groups that the
+0.8.1 Python reader cannot import. Grasshopper can still simulate those models.
+A GRM loaded in 0.7 format keeps its original layout when saved.
 
 ## Saving and reopening
 

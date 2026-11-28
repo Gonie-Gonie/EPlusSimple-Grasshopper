@@ -42,7 +42,7 @@ public sealed class FanCoilUnit : SupplySystem
 
     public override bool CanHeat => Source is Boiler or DistrictHeating;
 
-    public override bool CanCool => Source is Chiller or AbsorptionChiller;
+    public override bool CanCool => Source is Chiller or AbsorptionChiller or DistrictCooling;
 
     internal override SupplyIdfFragment Generate(
         IdfGenerationContext context,
@@ -186,9 +186,7 @@ public sealed class FanCoilUnit : SupplySystem
                 IdfGenerationContext.Field(23, "Heating Convergence Tolerance", 0.001)),
         };
 
-        string demandBranchName = context.Options.UseLegacySimpleDragonHvacTopology
-            ? $"{Source!.LoopName} Demand Main_{nameof(FanCoilUnit)}_for_{zone.Name}"
-            : $"{Source!.LoopName} Demand {name}";
+        string demandBranchName = DemandBranchNameFor(zone);
         var heatingConnection = new PlantDemandConnection(
             demandBranchName,
             HeatingCoilObjectType,
@@ -240,9 +238,9 @@ public sealed class FanCoilUnit : SupplySystem
 
         if (CanHeat)
         {
-            var auxiliary = new AuxiliaryDistrictCooling(
+            var auxiliary = new DistrictCooling(
                 new EntityId($"{Id.Value}-AUX-COOLING"),
-                $"{equipmentName} Auxiliary Cooling");
+                $"{equipmentName} Auxiliary Cooling", nominalCapacityWatts: 0.1, setpointTemperatureCelsius: 6, capacityFractionSchedule: "ALLOFF");
             PlantDemandConnection branch = WithSourceLoop(auxiliary, equipmentName, coolingConnection);
             objects.AddRange(auxiliary.ToIdfObjects(context, new[] { branch }));
             return;
@@ -313,53 +311,16 @@ public sealed class FanCoilUnit : SupplySystem
 
         if (source is not Boiler
             && source is not DistrictHeating
+            && source is not DistrictCooling
             && source is not Chiller
             && source is not AbsorptionChiller)
         {
             throw new ArgumentException(
-                "A fan-coil unit requires a Boiler, DistrictHeating, Chiller, or AbsorptionChiller source.",
+                "A fan-coil unit requires a Boiler, DistrictHeating, DistrictCooling, Chiller, or AbsorptionChiller source.",
                 nameof(source));
         }
 
         return source;
-    }
-
-    private sealed class AuxiliaryDistrictCooling : SourceSystem
-    {
-        internal AuxiliaryDistrictCooling(EntityId id, string name)
-            : base(id, name)
-        {
-        }
-
-        public override string IdfObjectType => "DistrictCooling";
-
-        public override string IdfObjectName => $"DistrictCooling_named_{Name}";
-
-        public override IReadOnlyList<IdfObject> ToIdfObjects(
-            IdfGenerationContext context,
-            IReadOnlyList<PlantDemandConnection>? demandConnections = null,
-            IReadOnlyList<string>? terminalUnitNames = null)
-        {
-            DomainGuard.NotNull(context, nameof(context));
-            string inlet = $"{IdfObjectName} Water InletNode";
-            string outlet = $"{IdfObjectName} Water OutletNode";
-            IdfObject component = context.Create(
-                IdfObjectType,
-                IdfGenerationContext.Field(0, "Name", IdfObjectName),
-                IdfGenerationContext.Field(1, "Chilled Water Inlet Node Name", inlet),
-                IdfGenerationContext.Field(2, "Chilled Water Outlet Node Name", outlet),
-                IdfGenerationContext.Field(3, "Nominal Capacity", 0.1),
-                IdfGenerationContext.Field(4, "Capacity Fraction Schedule Name", "ALLOFF"));
-            return CoolingPlantLoopAssembler.CreateCoolingLoop(
-                context,
-                this,
-                component,
-                inlet,
-                outlet,
-                0.9,
-                6,
-                demandConnections ?? Array.Empty<PlantDemandConnection>());
-        }
     }
 
     private sealed class LegacyDisabledBoiler : SourceSystem
@@ -414,7 +375,7 @@ public sealed class FanCoilUnit : SupplySystem
 /// </summary>
 public sealed class Radiator : SupplySystem
 {
-    private const string ObjectType = "ZoneHVAC:Baseboard:RadiantConvective:Water";
+    private string ObjectType => "ZoneHVAC:Baseboard:RadiantConvective:" + (Source is SteamBoiler ? "Steam" : "Water");
 
     public Radiator(
         EntityId id,
@@ -451,12 +412,14 @@ public sealed class Radiator : SupplySystem
 
         string name = ObjectNameFor(zone);
         string designName = $"DesignOf_{name}";
-        string inlet = $"{name} Water InletNode";
-        string outlet = $"{name} Water OutletNode";
+        var steam = Source as SteamBoiler;
+        string fluid = steam is null ? "Water" : "Steam";
+        string inlet = $"{name} {fluid} InletNode";
+        string outlet = $"{name} {fluid} OutletNode";
         bool omitLegacyZeroRadiantDistribution =
-            context.Options.UseLegacySimpleDragonHvacTopology && RadiantFraction == 0d;
+            steam is null && context.Options.UseLegacySimpleDragonHvacTopology && RadiantFraction == 0d;
         IdfObject design = context.Create(
-            "ZoneHVAC:Baseboard:RadiantConvective:Water:Design",
+            ObjectType + ":Design",
             IdfGenerationContext.Field(0, "Name", designName),
             IdfGenerationContext.Field(1, "Heating Design Capacity Method", "HeatingDesignCapacity"),
             IdfGenerationContext.Field(2, "Heating Design Capacity Per Floor Area", null),
@@ -467,18 +430,21 @@ public sealed class Radiator : SupplySystem
                 6,
                 "Fraction of Radiant Energy Incident on People",
                 omitLegacyZeroRadiantDistribution ? null : (object)0));
-        IdfObject radiator = context.Create(
-            ObjectType,
-            IdfGenerationContext.Field(0, "Name", name),
-            IdfGenerationContext.Field(1, "Design Object", designName),
-            IdfGenerationContext.Field(2, "Availability Schedule Name", availabilityScheduleName),
-            IdfGenerationContext.Field(3, "Inlet Node Name", inlet),
-            IdfGenerationContext.Field(4, "Outlet Node Name", outlet),
-            IdfGenerationContext.Field(5, "Rated Average Water Temperature", 87.78),
-            IdfGenerationContext.Field(6, "Rated Water Mass Flow Rate", 0.063),
-            IdfGenerationContext.Field(7, "Heating Design Capacity", HeatingCapacityWatts ?? (object)"autosize"),
-            IdfGenerationContext.Field(8, "Maximum Water Flow Rate", "autosize"));
-        if (!omitLegacyZeroRadiantDistribution)
+        IdfObject radiator = steam is not null
+            ? context.CreateRaw(ObjectType, name, designName, availabilityScheduleName, inlet, outlet,
+                HeatingCapacityWatts ?? (object)"autosize", steam.DegreeOfSubcooling, "autosize")
+            : context.Create(
+                ObjectType,
+                IdfGenerationContext.Field(0, "Name", name),
+                IdfGenerationContext.Field(1, "Design Object", designName),
+                IdfGenerationContext.Field(2, "Availability Schedule Name", availabilityScheduleName),
+                IdfGenerationContext.Field(3, "Inlet Node Name", inlet),
+                IdfGenerationContext.Field(4, "Outlet Node Name", outlet),
+                IdfGenerationContext.Field(5, "Rated Average Water Temperature", 87.78),
+                IdfGenerationContext.Field(6, "Rated Water Mass Flow Rate", 0.063),
+                IdfGenerationContext.Field(7, "Heating Design Capacity", HeatingCapacityWatts ?? (object)"autosize"),
+                IdfGenerationContext.Field(8, "Maximum Water Flow Rate", "autosize"));
+        if (!omitLegacyZeroRadiantDistribution && (steam is null || RadiantFraction > 0d))
         {
             double totalSurfaceArea = zone.Surfaces.Sum(surface => surface.GrossArea);
             foreach (Surface surface in zone.Surfaces)
@@ -488,9 +454,7 @@ public sealed class Radiator : SupplySystem
             }
         }
 
-        string demandBranchName = context.Options.UseLegacySimpleDragonHvacTopology
-            ? $"{Source!.LoopName} Demand Main_{nameof(Radiator)}_for_{zone.Name}"
-            : $"{Source!.LoopName} Demand {name}";
+        string demandBranchName = DemandBranchNameFor(zone);
 
         return new SupplyIdfFragment(
             new[] { design, radiator },
@@ -507,10 +471,10 @@ public sealed class Radiator : SupplySystem
     {
         source = DomainGuard.NotNull(source, nameof(source));
 
-        if (source is not Boiler && source is not DistrictHeating)
+        if (source is not Boiler && source is not SteamBoiler && source is not DistrictHeating)
         {
             throw new ArgumentException(
-                "A hydronic radiator requires a Boiler or DistrictHeating source.",
+                "A radiator requires a Boiler, SteamBoiler, or DistrictHeating source.",
                 nameof(source));
         }
 

@@ -11,6 +11,10 @@ param(
 
     [string] $UpstreamPath,
 
+    [switch] $Historical,
+
+    [string] $HistoricalEnergyPlusRoot,
+
     [switch] $RefreshDependencies,
 
     [switch] $UpdateBaseline
@@ -23,123 +27,16 @@ Set-StrictMode -Version 2.0
 
 $repositoryRoot = Get-RepositoryRoot -ScriptDirectory $PSScriptRoot
 $settingsPath = Join-Path $repositoryRoot '.tools\state\local.settings.json'
-$lockPath = Join-Path $repositoryRoot 'upstream\upstream.lock.json'
+$lockName = if ($Historical) { 'upstream.lock.json' } else { 'main.lock.json' }
+$lockPath = Join-Path (Join-Path $repositoryRoot 'upstream') $lockName
+$upstreamLock = Get-Content -LiteralPath $lockPath -Encoding UTF8 -Raw | ConvertFrom-Json
+$referenceVersion = [string] $upstreamLock.modules.epsimple.version
 $requirementsPath = Join-Path $repositoryRoot 'tools\python-reference\requirements.lock.txt'
 $bootstrapPath = Join-Path $repositoryRoot 'tools\python-reference\bootstrap_reference.py'
 $dependencyVerifierPath = Join-Path $repositoryRoot 'tools\python-reference\verify_dependencies.py'
-$referenceTestRunnerPath = Join-Path $repositoryRoot 'tools\python-reference\run_reference_tests.py'
 $generatorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_reference.py'
 $profileGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_usage_profile_schedule_oracle.py'
-$usageProfileCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_usage_profile_core_oracle.py'
-$utilsCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_utils_core_oracle.py'
-$commonCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_common_core_oracle.py'
-$constantsMetadataGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_constants_metadata_oracle.py'
-$constantsEngineeringGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_constants_engineering_oracle.py'
-$epsimpleConstantsNumericGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_epsimple_constants_numeric_oracle.py'
-$epsimpleConstructionCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_epsimple_construction_core_oracle.py'
-$epsimpleHvacEnumsBaseGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_epsimple_hvac_enums_base_oracle.py'
-$epsimpleHvacOtherSystemsGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_epsimple_hvac_other_systems_oracle.py'
-$epsimpleHvacThermalSourceGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_epsimple_hvac_thermal_source_oracle.py'
-$epsimpleHvacSupplySystemGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_epsimple_hvac_supply_system_oracle.py'
-$epsimpleIdentifierConventionsGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_epsimple_identifier_conventions_oracle.py'
-$epsimpleModelCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_epsimple_model_core_oracle.py'
-$epsimpleModelResultGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_epsimple_model_result_oracle.py'
-$epsimpleShapeCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_epsimple_shape_core_oracle.py'
-$dragonConstructionAirBoundaryCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_construction_air_boundary_core_oracle.py'
-$dragonConstructionCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_construction_core_oracle.py'
-$dragonConstructionToIdfObjectGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_construction_to_idf_object_oracle.py'
-$dragonHvacAppendersControllersGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_hvac_appenders_controllers_oracle.py'
-$dragonHvacMiscSystemsCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_hvac_misc_systems_core_oracle.py'
-$dragonHvacPhotovoltaicToIdfObjectGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_hvac_photovoltaic_to_idf_object_oracle.py'
-$dragonHvacSourceSystemToIdfObjectGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_hvac_source_system_to_idf_object_oracle.py'
-$dragonHvacSourceTowerCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_hvac_source_tower_core_oracle.py'
-$dragonHvacSupplyCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_hvac_supply_core_oracle.py'
-$dragonHvacSupplyGroupCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_hvac_supply_group_core_oracle.py'
-$dragonHvacSupplyGroupToIdfObjectGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_hvac_supply_group_to_idf_object_oracle.py'
-$dragonShapeGeometryCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_shape_geometry_core_oracle.py'
-$dragonShapeOpeningAdjacencyCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_shape_opening_adjacency_core_oracle.py'
-$dragonShapeShadingMaterialToIdfObjectGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_shape_shading_material_to_idf_object_oracle.py'
-$dragonShapeSurfaceToIdfObjectGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_shape_surface_to_idf_object_oracle.py'
-$dragonShapeZoneCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_shape_zone_core_oracle.py'
-$dragonShapeZoneToIdfObjectGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_shape_zone_to_idf_object_oracle.py'
-$dragonModelAddSupplySystemGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_model_add_supply_system_oracle.py'
-$dragonModelAssemblyGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_model_assembly_oracle.py'
-$dragonModelClassGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_model_class_oracle.py'
-$dragonModelConditioningGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_model_conditioning_oracle.py'
-$dragonModelConstructionDefaultsGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_model_construction_defaults_oracle.py'
-$dragonModelProjectionsGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_model_projections_oracle.py'
-$dragonModelTerrainGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_dragon_model_terrain_oracle.py'
-$imugiIddDefinitionsCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_imugi_idd_definitions_core_oracle.py'
-$imugiIddSchemaStaticCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_imugi_idd_schema_static_core_oracle.py'
-$imugiIdfObjectCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_imugi_idf_object_core_oracle.py'
-$imugiIdfObjectListCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_imugi_idf_object_list_core_oracle.py'
-$launcherResultParserGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_launcher_result_parser_oracle.py'
-$launcherRuntimeGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_launcher_runtime_oracle.py'
 $iddGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_idd_schema_oracle.py'
-$constructionEqualityGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_construction_equality_hash_oracle.py'
-$scheduleTypeGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_schedule_type_oracle.py'
-$dayScheduleCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_day_schedule_core_oracle.py'
-$dayScheduleMetricsGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_day_schedule_metrics_oracle.py'
-$dayScheduleOperationsGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_day_schedule_operations_oracle.py'
-$ruleSetCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_rule_set_core_oracle.py'
-$ruleSetOperationsGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_rule_set_operations_oracle.py'
-$scheduleCoreGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_schedule_core_oracle.py'
-$scheduleOperationsGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_schedule_operations_oracle.py'
-$profileResidualGeneratorPath = Join-Path $repositoryRoot 'tools\python-reference\generate_profile_residual_oracle.py'
-$constructionEqualityTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_construction_equality_hash_oracle.py'
-$scheduleTypeTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_schedule_type_oracle.py'
-$dayScheduleCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_day_schedule_core_oracle.py'
-$dayScheduleMetricsTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_day_schedule_metrics_oracle.py'
-$dayScheduleOperationsTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_day_schedule_operations_oracle.py'
-$ruleSetCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_rule_set_core_oracle.py'
-$ruleSetOperationsTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_rule_set_operations_oracle.py'
-$scheduleCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_schedule_core_oracle.py'
-$scheduleOperationsTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_schedule_operations_oracle.py'
-$profileResidualTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_profile_residual_oracle.py'
-$usageProfileCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_usage_profile_core_oracle.py'
-$utilsCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_utils_core_oracle.py'
-$commonCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_common_core_oracle.py'
-$constantsMetadataTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_constants_metadata_oracle.py'
-$constantsEngineeringTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_constants_engineering_oracle.py'
-$epsimpleConstantsNumericTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_epsimple_constants_numeric_oracle.py'
-$epsimpleConstructionCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_epsimple_construction_core_oracle.py'
-$epsimpleHvacEnumsBaseTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_epsimple_hvac_enums_base_oracle.py'
-$epsimpleHvacOtherSystemsTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_epsimple_hvac_other_systems_oracle.py'
-$epsimpleHvacThermalSourceTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_epsimple_hvac_thermal_source_oracle.py'
-$epsimpleHvacSupplySystemTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_epsimple_hvac_supply_system_oracle.py'
-$epsimpleIdentifierConventionsTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_epsimple_identifier_conventions_oracle.py'
-$epsimpleModelCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_epsimple_model_core_oracle.py'
-$epsimpleModelResultTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_epsimple_model_result_oracle.py'
-$epsimpleShapeCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_epsimple_shape_core_oracle.py'
-$dragonConstructionAirBoundaryCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_construction_air_boundary_core_oracle.py'
-$dragonConstructionCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_construction_core_oracle.py'
-$dragonConstructionToIdfObjectTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_construction_to_idf_object_oracle.py'
-$dragonHvacAppendersControllersTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_hvac_appenders_controllers_oracle.py'
-$dragonHvacMiscSystemsCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_hvac_misc_systems_core_oracle.py'
-$dragonHvacPhotovoltaicToIdfObjectTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_hvac_photovoltaic_to_idf_object_oracle.py'
-$dragonHvacSourceSystemToIdfObjectTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_hvac_source_system_to_idf_object_oracle.py'
-$dragonHvacSourceTowerCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_hvac_source_tower_core_oracle.py'
-$dragonHvacSupplyCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_hvac_supply_core_oracle.py'
-$dragonHvacSupplyGroupCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_hvac_supply_group_core_oracle.py'
-$dragonHvacSupplyGroupToIdfObjectTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_hvac_supply_group_to_idf_object_oracle.py'
-$dragonShapeGeometryCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_shape_geometry_core_oracle.py'
-$dragonShapeOpeningAdjacencyCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_shape_opening_adjacency_core_oracle.py'
-$dragonShapeShadingMaterialToIdfObjectTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_shape_shading_material_to_idf_object_oracle.py'
-$dragonShapeSurfaceToIdfObjectTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_shape_surface_to_idf_object_oracle.py'
-$dragonShapeZoneCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_shape_zone_core_oracle.py'
-$dragonShapeZoneToIdfObjectTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_shape_zone_to_idf_object_oracle.py'
-$dragonModelAddSupplySystemTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_model_add_supply_system_oracle.py'
-$dragonModelAssemblyTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_model_assembly_oracle.py'
-$dragonModelClassTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_model_class_oracle.py'
-$dragonModelConditioningTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_model_conditioning_oracle.py'
-$dragonModelConstructionDefaultsTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_model_construction_defaults_oracle.py'
-$dragonModelProjectionsTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_model_projections_oracle.py'
-$dragonModelTerrainTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_dragon_model_terrain_oracle.py'
-$imugiIddDefinitionsCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_imugi_idd_definitions_core_oracle.py'
-$imugiIddSchemaStaticCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_imugi_idd_schema_static_core_oracle.py'
-$imugiIdfObjectCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_imugi_idf_object_core_oracle.py'
-$imugiIdfObjectListCoreTestPath = Join-Path $repositoryRoot 'tests\PythonReference\test_imugi_idf_object_list_core_oracle.py'
-$publicSymbolInventoryPath = Join-Path $repositoryRoot 'upstream\public-symbol-inventory.json'
 $tempRoot = Join-Path $repositoryRoot 'temp'
 $referenceTempRoot = Join-Path $tempRoot 'reference'
 $logsRoot = Join-Path $referenceTempRoot 'logs'
@@ -157,10 +54,11 @@ $requiredEnergyPlusIddSha256 = '3b56fd8afb02a557f1c2cfb963cbc6f53963738bc6aa169f
 $requiredEnergyPlusEpJsonSchemaSha256 = 'aefb16d63495d170468ecab3c935f1aeb68eb07c6551403dd11cbba61cb136fa'
 
 if ([string]::IsNullOrWhiteSpace($OutputDirectory)) {
-    $OutputDirectory = Join-Path $referenceTempRoot 'python-output'
+    $outputName = if ($Historical) { 'python-output' } else { 'main-output' }
+    $OutputDirectory = Join-Path $referenceTempRoot $outputName
 }
 if ([string]::IsNullOrWhiteSpace($BaselineDirectory)) {
-    $BaselineDirectory = Join-Path $repositoryRoot 'fixtures\reference\python-0.7.0'
+    $BaselineDirectory = Join-Path $repositoryRoot "fixtures\reference\python-$referenceVersion"
 }
 
 $outputRoot = Assert-RepositoryChildPath `
@@ -213,117 +111,9 @@ foreach ($requiredFile in @(
     $requirementsPath,
     $bootstrapPath,
     $dependencyVerifierPath,
-    $referenceTestRunnerPath,
     $generatorPath,
     $profileGeneratorPath,
-    $usageProfileCoreGeneratorPath,
-    $utilsCoreGeneratorPath,
-    $commonCoreGeneratorPath,
-    $constantsMetadataGeneratorPath,
-    $constantsEngineeringGeneratorPath,
-    $epsimpleConstantsNumericGeneratorPath,
-    $epsimpleConstructionCoreGeneratorPath,
-    $epsimpleHvacEnumsBaseGeneratorPath,
-    $epsimpleHvacOtherSystemsGeneratorPath,
-    $epsimpleHvacThermalSourceGeneratorPath,
-    $epsimpleHvacSupplySystemGeneratorPath,
-    $epsimpleIdentifierConventionsGeneratorPath,
-    $epsimpleModelCoreGeneratorPath,
-    $epsimpleModelResultGeneratorPath,
-    $epsimpleShapeCoreGeneratorPath,
-    $dragonConstructionAirBoundaryCoreGeneratorPath,
-    $dragonConstructionCoreGeneratorPath,
-    $dragonConstructionToIdfObjectGeneratorPath,
-    $dragonHvacAppendersControllersGeneratorPath,
-    $dragonHvacMiscSystemsCoreGeneratorPath,
-    $dragonHvacPhotovoltaicToIdfObjectGeneratorPath,
-    $dragonHvacSourceSystemToIdfObjectGeneratorPath,
-    $dragonHvacSourceTowerCoreGeneratorPath,
-    $dragonHvacSupplyCoreGeneratorPath,
-    $dragonHvacSupplyGroupCoreGeneratorPath,
-    $dragonHvacSupplyGroupToIdfObjectGeneratorPath,
-    $dragonShapeGeometryCoreGeneratorPath,
-    $dragonShapeOpeningAdjacencyCoreGeneratorPath,
-    $dragonShapeShadingMaterialToIdfObjectGeneratorPath,
-    $dragonShapeSurfaceToIdfObjectGeneratorPath,
-    $dragonShapeZoneCoreGeneratorPath,
-    $dragonShapeZoneToIdfObjectGeneratorPath,
-    $dragonModelAddSupplySystemGeneratorPath,
-    $dragonModelAssemblyGeneratorPath,
-    $dragonModelClassGeneratorPath,
-    $dragonModelConditioningGeneratorPath,
-    $dragonModelConstructionDefaultsGeneratorPath,
-    $dragonModelProjectionsGeneratorPath,
-    $dragonModelTerrainGeneratorPath,
-    $imugiIddDefinitionsCoreGeneratorPath,
-    $imugiIddSchemaStaticCoreGeneratorPath,
-    $imugiIdfObjectCoreGeneratorPath,
-    $imugiIdfObjectListCoreGeneratorPath,
-    $iddGeneratorPath,
-    $constructionEqualityGeneratorPath,
-    $scheduleTypeGeneratorPath,
-    $dayScheduleCoreGeneratorPath,
-    $dayScheduleMetricsGeneratorPath,
-    $dayScheduleOperationsGeneratorPath,
-    $ruleSetCoreGeneratorPath,
-    $ruleSetOperationsGeneratorPath,
-    $scheduleCoreGeneratorPath,
-    $scheduleOperationsGeneratorPath,
-    $profileResidualGeneratorPath,
-    $constructionEqualityTestPath,
-    $scheduleTypeTestPath,
-    $dayScheduleCoreTestPath,
-    $dayScheduleMetricsTestPath,
-    $dayScheduleOperationsTestPath,
-    $ruleSetCoreTestPath,
-    $ruleSetOperationsTestPath,
-    $scheduleCoreTestPath,
-    $scheduleOperationsTestPath,
-    $profileResidualTestPath,
-    $usageProfileCoreTestPath,
-    $utilsCoreTestPath,
-    $commonCoreTestPath,
-    $constantsMetadataTestPath,
-    $constantsEngineeringTestPath,
-    $epsimpleConstantsNumericTestPath,
-    $epsimpleConstructionCoreTestPath,
-    $epsimpleHvacEnumsBaseTestPath,
-    $epsimpleHvacOtherSystemsTestPath,
-    $epsimpleHvacThermalSourceTestPath,
-    $epsimpleHvacSupplySystemTestPath,
-    $epsimpleIdentifierConventionsTestPath,
-    $epsimpleModelCoreTestPath,
-    $epsimpleModelResultTestPath,
-    $epsimpleShapeCoreTestPath,
-    $dragonConstructionAirBoundaryCoreTestPath,
-    $dragonConstructionCoreTestPath,
-    $dragonConstructionToIdfObjectTestPath,
-    $dragonHvacAppendersControllersTestPath,
-    $dragonHvacMiscSystemsCoreTestPath,
-    $dragonHvacPhotovoltaicToIdfObjectTestPath,
-    $dragonHvacSourceSystemToIdfObjectTestPath,
-    $dragonHvacSourceTowerCoreTestPath,
-    $dragonHvacSupplyCoreTestPath,
-    $dragonHvacSupplyGroupCoreTestPath,
-    $dragonHvacSupplyGroupToIdfObjectTestPath,
-    $dragonShapeGeometryCoreTestPath,
-    $dragonShapeOpeningAdjacencyCoreTestPath,
-    $dragonShapeShadingMaterialToIdfObjectTestPath,
-    $dragonShapeSurfaceToIdfObjectTestPath,
-    $dragonShapeZoneCoreTestPath,
-    $dragonShapeZoneToIdfObjectTestPath,
-    $dragonModelAddSupplySystemTestPath,
-    $dragonModelAssemblyTestPath,
-    $dragonModelClassTestPath,
-    $dragonModelConditioningTestPath,
-    $dragonModelConstructionDefaultsTestPath,
-    $dragonModelProjectionsTestPath,
-    $dragonModelTerrainTestPath,
-    $imugiIddDefinitionsCoreTestPath,
-    $imugiIddSchemaStaticCoreTestPath,
-    $imugiIdfObjectCoreTestPath,
-    $imugiIdfObjectListCoreTestPath,
-    $publicSymbolInventoryPath
+    $iddGeneratorPath
 )) {
     if (-not (Test-Path -LiteralPath $requiredFile -PathType Leaf)) {
         throw "Required reference-oracle input is missing: '$requiredFile'. Run 'dev.cmd setup' if local.settings.json is absent."
@@ -351,38 +141,47 @@ if ($LASTEXITCODE -ne 0 -or $pythonIdentity.Count -eq 0 -or [string] $pythonIden
     throw "Python $requiredPythonVersion is required for the reference oracle; configured interpreter reported '$reported'."
 }
 
-$energyPlusSettings = $settings.PSObject.Properties['energyPlus']
-if ($null -eq $energyPlusSettings -or [string] $energyPlusSettings.Value.status -ne 'ready') {
-    throw "The EnergyPlus IDD oracle is not configured. Run 'dev.cmd setup -InstallEnergyPlus'."
+if ($Historical) {
+    if ([string]::IsNullOrWhiteSpace($HistoricalEnergyPlusRoot)) {
+        $HistoricalEnergyPlusRoot = "$env:SystemDrive\EnergyPlusV24-2-0"
+    }
+    $energyPlusIddPath = Join-Path $HistoricalEnergyPlusRoot 'Energy+.idd'
+    $energyPlusEpJsonSchemaPath = Join-Path $HistoricalEnergyPlusRoot 'Energy+.schema.epJSON'
+    foreach ($file in @($energyPlusIddPath, $energyPlusEpJsonSchemaPath)) {
+        if (-not (Test-Path -LiteralPath $file -PathType Leaf)) {
+            throw "Historical EnergyPlus 24.2 reference input missing at '$file'. Set -HistoricalEnergyPlusRoot to the 24.2 installation."
+        }
+    }
+    $actualEnergyPlusIddSha256 = Get-Sha256 -Path $energyPlusIddPath
+    if ($actualEnergyPlusIddSha256 -ne $requiredEnergyPlusIddSha256) {
+        throw "EnergyPlus IDD hash mismatch. Expected '$requiredEnergyPlusIddSha256', found '$actualEnergyPlusIddSha256'."
+    }
+    $actualEnergyPlusEpJsonSchemaSha256 = Get-Sha256 -Path $energyPlusEpJsonSchemaPath
+    if ($actualEnergyPlusEpJsonSchemaSha256 -ne $requiredEnergyPlusEpJsonSchemaSha256) {
+        throw "Official EnergyPlus epJSON schema hash mismatch. Expected '$requiredEnergyPlusEpJsonSchemaSha256', found '$actualEnergyPlusEpJsonSchemaSha256'."
+    }
+
 }
 
-$energyPlusIddPath = [string] $energyPlusSettings.Value.idd
-if (-not (Test-Path -LiteralPath $energyPlusIddPath -PathType Leaf)) {
-    throw "The setup-selected EnergyPlus IDD no longer exists: '$energyPlusIddPath'. Re-run 'dev.cmd setup'."
-}
-$energyPlusEpJsonSchemaPath = [string] $energyPlusSettings.Value.epJsonSchema
-if (-not (Test-Path -LiteralPath $energyPlusEpJsonSchemaPath -PathType Leaf)) {
-    throw "The setup-selected official EnergyPlus epJSON schema no longer exists: '$energyPlusEpJsonSchemaPath'. Re-run 'dev.cmd setup'."
-}
-if ([string] $energyPlusSettings.Value.version -ne $requiredEnergyPlusVersion -or
-    [string] $energyPlusSettings.Value.build -ne $requiredEnergyPlusBuild) {
-    throw "EnergyPlus $requiredEnergyPlusVersion build $requiredEnergyPlusBuild is required for the IDD oracle."
-}
-$actualEnergyPlusIddSha256 = Get-Sha256 -Path $energyPlusIddPath
-if ($actualEnergyPlusIddSha256 -ne $requiredEnergyPlusIddSha256) {
-    throw "EnergyPlus IDD hash mismatch. Expected '$requiredEnergyPlusIddSha256', found '$actualEnergyPlusIddSha256'."
-}
-$actualEnergyPlusEpJsonSchemaSha256 = Get-Sha256 -Path $energyPlusEpJsonSchemaPath
-if ($actualEnergyPlusEpJsonSchemaSha256 -ne $requiredEnergyPlusEpJsonSchemaSha256) {
-    throw "Official EnergyPlus epJSON schema hash mismatch. Expected '$requiredEnergyPlusEpJsonSchemaSha256', found '$actualEnergyPlusEpJsonSchemaSha256'."
+if (-not $Historical) {
+    $runtimeManifest = Get-Content (Join-Path $repositoryRoot 'resources\runtime\manifest.template.json') -Encoding UTF8 -Raw | ConvertFrom-Json
+    if ($settings.energyPlus.status -ne 'ready' -or $settings.energyPlus.version -ne $runtimeManifest.energyplus_version) {
+        throw "Set up EnergyPlus $($runtimeManifest.energyplus_version) using 'dev.cmd setup -InstallEnergyPlus -RequireEnergyPlus'."
+    }
+    $requiredEnergyPlusVersion = $runtimeManifest.energyplus_version
+    $requiredEnergyPlusBuild = $runtimeManifest.energyplus_build
+    $requiredEnergyPlusIddSha256 = $runtimeManifest.energyplus_idd_sha256
+    $requiredEnergyPlusEpJsonSchemaSha256 = $runtimeManifest.energyplus_epjson_schema_sha256
+    $energyPlusIddPath = $settings.energyPlus.idd
+    $energyPlusEpJsonSchemaPath = $settings.energyPlus.epJsonSchema
 }
 
-$upstreamLock = Get-Content -LiteralPath $lockPath -Raw | ConvertFrom-Json
 $upstreamRepository = [string] $upstreamLock.repository
 $upstreamCommit = [string] $upstreamLock.commit
 $manageUpstream = [string]::IsNullOrWhiteSpace($UpstreamPath)
 if ($manageUpstream) {
-    $UpstreamPath = Join-Path $referenceTempRoot 'upstream\eplussimple'
+    $checkoutName = if ($Historical) { 'eplussimple' } else { 'main' }
+    $UpstreamPath = Join-Path (Join-Path $referenceTempRoot 'upstream') $checkoutName
     $UpstreamPath = Assert-RepositoryChildPath `
         -RepositoryRoot $repositoryRoot `
         -Path $UpstreamPath `
@@ -826,1172 +625,112 @@ function Update-ReferenceBaseline {
 
 Ensure-Directory -Path $referenceTempRoot
 Ensure-Directory -Path $logsRoot
-Initialize-UpstreamCheckout
-Install-ReferenceDependencies
-Reset-OutputDirectory
-
 if ($WhatIfPreference) {
-    Write-Host "What if: run the pinned Python profile schedule/core, utils core, common core, constants metadata/engineering, epsimple numeric constants, construction core, HVAC enum/base, other-systems, thermal-source, and supply-system, identifier conventions, model core/result, and shape core, dragon construction AirBoundary core, construction core, and to-IDF-object, dragon HVAC appenders/controllers, misc-systems core, photovoltaic/source-system/source-tower-core/supply-core/SupplyGroup core/to-IDF-object, dragon shape geometry/opening-adjacency core and shading-material/surface/Zone to-IDF-object, dragon shape Zone core, dragon model add-supply-system/assembly/conditioning/construction-defaults/projections/Terrain, launcher result-parser/runtime, Imugi IDD definitions/schema-static and IDF object/object-list core, IDD, construction equality/hash, ScheduleType, DaySchedule core/metrics/operations, RuleSet core/operations, Schedule core/operations, profile residual, and reference generators into '$outputRoot'."
-    exit 0
+    Write-Host "What if: generate EPlusSimple $referenceVersion reference outputs into '$outputRoot'."
+    return
 }
 
-$env:PYTHONHASHSEED = '0'
-$env:PYTHONUTF8 = '1'
-$env:PYTHONDONTWRITEBYTECODE = '1'
-$upstreamSource = Join-Path $UpstreamPath 'src'
-$constructionEqualityTestArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $referenceTestRunnerPath,
-    '--start-directory', (Split-Path -Parent $constructionEqualityTestPath),
-    '--pattern', 'test_*.py',
-    '--verbosity', '2'
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $constructionEqualityTestArguments `
-    -LogPath (Join-Path $logsRoot 'python-reference-generator-tests.log') `
-    -FailureMessage 'Python reference generator tests failed'
+if ($Historical) {
+    # Several historical generators also digest the native implementation and tests.
+    $archiveHelper = Join-Path $repositoryRoot 'tools\python-reference\historical_port.py'
+    $archive = [string] (@(Invoke-CapturedNativeCommand -FilePath $pythonExecutable -ArgumentList @(
+        '-I', '-S', '-B', '-X', 'utf8', $archiveHelper, $repositoryRoot
+    ) -FailureMessage 'Preparing the historical port failed')[-1])
+    $archive = Assert-RepositoryChildPath -RepositoryRoot $repositoryRoot -Path $archive -AllowedTopLevelNames @('temp')
+    $historicalSettingsPath = Join-Path $archive '.tools\state\local.settings.json'
+    Ensure-Directory -Path (Split-Path -Parent $historicalSettingsPath)
+    $settings.energyPlus = [pscustomobject] @{
+        status = 'ready'
+        version = $requiredEnergyPlusVersion
+        build = $requiredEnergyPlusBuild
+        root = $HistoricalEnergyPlusRoot
+        idd = $energyPlusIddPath
+        epJsonSchema = $energyPlusEpJsonSchemaPath
+    }
+    Write-Utf8JsonIfChanged -InputObject $settings -Path $historicalSettingsPath -Depth 12
+    $archiveArguments = @(
+        '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', (Join-Path $archive 'scripts\reference.ps1')
+    )
+    if (-not $manageUpstream) { $archiveArguments += @('-UpstreamPath', $UpstreamPath) }
+    if ($RefreshDependencies) { $archiveArguments += '-RefreshDependencies' }
+    Invoke-LoggedNativeCommand -FilePath (Join-Path $PSHOME 'powershell.exe') -ArgumentList $archiveArguments -LogPath (Join-Path $logsRoot 'historical-reference.log') -FailureMessage 'Regenerating the historical oracle failed'
+    Reset-OutputDirectory
+    foreach ($item in (Get-ChildItem (Join-Path $archive 'temp\reference\python-output') -File)) {
+        Copy-Item -LiteralPath $item.FullName -Destination $outputRoot
+    }
+}
+else {
+    Initialize-UpstreamCheckout
+    Install-ReferenceDependencies
+    Reset-OutputDirectory
 
-$profileOraclePath = Join-Path $outputRoot 'usage-profile-schedule-oracle.json'
-$profileGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $profileGeneratorPath,
-    '--',
-    '--output', $profileOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $profileGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-usage-profile-reference.log') `
-    -FailureMessage 'Generating the Python usage-profile reference oracle failed'
+    $env:PYTHONHASHSEED = '0'
+    $env:PYTHONUTF8 = '1'
+    $env:PYTHONDONTWRITEBYTECODE = '1'
+    $upstreamSource = Join-Path $UpstreamPath 'src'
+    $profileOraclePath = Join-Path $outputRoot 'usage-profile-schedule-oracle.json'
+    $profileGeneratorArguments = @(
+        '-S', '-P', '-B',
+        '-X', 'utf8',
+        $bootstrapPath,
+        '--dependency-root', $dependencyRoot,
+        '--upstream-source', $upstreamSource,
+        '--generator', $profileGeneratorPath,
+        '--',
+        '--output', $profileOraclePath,
+        '--custom-grm', (Join-Path $UpstreamPath $upstreamLock.fixtures.kitchen_sink_grm),
+        '--upstream-commit', $upstreamCommit
+    )
+    Invoke-LoggedNativeCommand `
+        -FilePath $pythonExecutable `
+        -ArgumentList $profileGeneratorArguments `
+        -LogPath (Join-Path $logsRoot 'python-usage-profile-reference.log') `
+        -FailureMessage 'Generating the Python usage-profile reference oracle failed'
 
-$usageProfileCoreOraclePath = Join-Path $outputRoot 'usage-profile-core-oracle.json'
-$usageProfileCoreGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $usageProfileCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $usageProfileCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $usageProfileCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-usage-profile-core-reference.log') `
-    -FailureMessage 'Generating the Python usage-profile core reference oracle failed'
+    $iddOraclePath = Join-Path $outputRoot "idd-$requiredEnergyPlusVersion.schema.json.gz"
+    $iddGeneratorArguments = @(
+        '-S', '-P', '-B',
+        '-X', 'utf8',
+        $bootstrapPath,
+        '--dependency-root', $dependencyRoot,
+        '--upstream-source', $upstreamSource,
+        '--generator', $iddGeneratorPath,
+        '--',
+        '--idd', $energyPlusIddPath,
+        '--epjson-schema', $energyPlusEpJsonSchemaPath,
+        '--output', $iddOraclePath,
+        '--upstream-commit', $upstreamCommit,
+        '--expected-sha256', $requiredEnergyPlusIddSha256,
+        '--expected-epjson-sha256', $requiredEnergyPlusEpJsonSchemaSha256,
+        '--expected-version', $requiredEnergyPlusVersion,
+        '--expected-build', $requiredEnergyPlusBuild
+    )
+    Invoke-LoggedNativeCommand `
+        -FilePath $pythonExecutable `
+        -ArgumentList $iddGeneratorArguments `
+        -LogPath (Join-Path $logsRoot 'python-idd-reference.log') `
+        -FailureMessage 'Generating the EnergyPlus IDD reference oracle failed'
 
-$utilsCoreOraclePath = Join-Path $outputRoot 'utils-core-oracle.json'
-$utilsCoreGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $utilsCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $utilsCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $utilsCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-utils-core-reference.log') `
-    -FailureMessage 'Generating the Python utils core reference oracle failed'
+    $generatorArguments = @(
+        '-S', '-P', '-B',
+        '-X', 'utf8',
+        $bootstrapPath,
+        '--dependency-root', $dependencyRoot,
+        '--upstream-source', $upstreamSource,
+        '--generator', $generatorPath,
+        '--',
+        '--repository-root', $repositoryRoot,
+        '--upstream-root', $UpstreamPath,
+        '--lock', $lockPath,
+        '--output', $outputRoot
+    )
+    Invoke-LoggedNativeCommand `
+        -FilePath $pythonExecutable `
+        -ArgumentList $generatorArguments `
+        -LogPath (Join-Path $logsRoot 'python-reference.log') `
+        -FailureMessage 'Generating the Python reference oracle failed'
 
-$commonCoreOraclePath = Join-Path $outputRoot 'common-core-oracle.json'
-$commonCoreGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $commonCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $commonCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $commonCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-common-core-reference.log') `
-    -FailureMessage 'Generating the Python common core reference oracle failed'
-
-$constantsMetadataOraclePath = Join-Path $outputRoot 'constants-metadata-oracle.json'
-$constantsMetadataGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $constantsMetadataGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $constantsMetadataOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $constantsMetadataGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-constants-metadata-reference.log') `
-    -FailureMessage 'Generating the Python constants metadata oracle failed'
-
-$constantsEngineeringOraclePath = Join-Path $outputRoot 'constants-engineering-oracle.json'
-$constantsEngineeringGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $constantsEngineeringGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $constantsEngineeringOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $constantsEngineeringGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-constants-engineering-reference.log') `
-    -FailureMessage 'Generating the Python constants engineering oracle failed'
-
-$epsimpleConstantsNumericOraclePath = Join-Path $outputRoot 'epsimple-constants-numeric-oracle.json'
-$epsimpleConstantsNumericGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $epsimpleConstantsNumericGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $epsimpleConstantsNumericOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $epsimpleConstantsNumericGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-epsimple-constants-numeric-reference.log') `
-    -FailureMessage 'Generating the Python epsimple numeric-constants oracle failed'
-
-$epsimpleConstructionCoreOraclePath = Join-Path $outputRoot 'epsimple-construction-core-oracle.json'
-$epsimpleConstructionCoreGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $epsimpleConstructionCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $epsimpleConstructionCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $epsimpleConstructionCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-epsimple-construction-core-reference.log') `
-    -FailureMessage 'Generating the Python epsimple construction-core oracle failed'
-
-$epsimpleHvacEnumsBaseOraclePath = Join-Path $outputRoot 'epsimple-hvac-enums-base-oracle.json'
-$epsimpleHvacEnumsBaseGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $epsimpleHvacEnumsBaseGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $epsimpleHvacEnumsBaseOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $epsimpleHvacEnumsBaseGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-epsimple-hvac-enums-base-reference.log') `
-    -FailureMessage 'Generating the Python epsimple HVAC enum/base oracle failed'
-
-$epsimpleHvacOtherSystemsOraclePath = Join-Path $outputRoot 'epsimple-hvac-other-systems-oracle.json'
-$epsimpleHvacOtherSystemsGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $epsimpleHvacOtherSystemsGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $epsimpleHvacOtherSystemsOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $epsimpleHvacOtherSystemsGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-epsimple-hvac-other-systems-reference.log') `
-    -FailureMessage 'Generating the Python epsimple HVAC other-systems oracle failed'
-
-$epsimpleHvacThermalSourceOraclePath = Join-Path $outputRoot 'epsimple-hvac-thermal-source-oracle.json'
-$epsimpleHvacThermalSourceGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $epsimpleHvacThermalSourceGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $epsimpleHvacThermalSourceOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $epsimpleHvacThermalSourceGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-epsimple-hvac-thermal-source-reference.log') `
-    -FailureMessage 'Generating the Python epsimple HVAC thermal-source oracle failed'
-
-$epsimpleHvacSupplySystemOraclePath = Join-Path $outputRoot 'epsimple-hvac-supply-system-oracle.json'
-$epsimpleHvacSupplySystemGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $epsimpleHvacSupplySystemGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $epsimpleHvacSupplySystemOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $epsimpleHvacSupplySystemGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-epsimple-hvac-supply-system-reference.log') `
-    -FailureMessage 'Generating the Python epsimple HVAC supply-system oracle failed'
-
-$epsimpleIdentifierConventionsOraclePath = Join-Path $outputRoot 'epsimple-identifier-conventions-oracle.json'
-$epsimpleIdentifierConventionsGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $epsimpleIdentifierConventionsGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $epsimpleIdentifierConventionsOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $epsimpleIdentifierConventionsGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-epsimple-identifier-conventions-reference.log') `
-    -FailureMessage 'Generating the Python epsimple identifier-conventions oracle failed'
-
-$epsimpleModelCoreOraclePath = Join-Path $outputRoot 'epsimple-model-core-oracle.json'
-$epsimpleModelCoreGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $epsimpleModelCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $epsimpleModelCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $epsimpleModelCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-epsimple-model-core-reference.log') `
-    -FailureMessage 'Generating the Python epsimple model-core oracle failed'
-
-$epsimpleModelResultOraclePath = Join-Path $outputRoot 'epsimple-model-result-oracle.json'
-$epsimpleModelResultGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $epsimpleModelResultGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $epsimpleModelResultOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $epsimpleModelResultGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-epsimple-model-result-reference.log') `
-    -FailureMessage 'Generating the Python epsimple model-result oracle failed'
-
-$epsimpleShapeCoreOraclePath = Join-Path $outputRoot 'epsimple-shape-core-oracle.json'
-$epsimpleShapeCoreGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $epsimpleShapeCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $epsimpleShapeCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $epsimpleShapeCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-epsimple-shape-core-reference.log') `
-    -FailureMessage 'Generating the Python epsimple shape-core oracle failed'
-
-$dragonConstructionAirBoundaryCoreOraclePath = Join-Path $outputRoot 'dragon-construction-air-boundary-core-oracle.json'
-$dragonConstructionAirBoundaryCoreGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonConstructionAirBoundaryCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonConstructionAirBoundaryCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonConstructionAirBoundaryCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-construction-air-boundary-core-reference.log') `
-    -FailureMessage 'Generating the Python dragon construction AirBoundary core oracle failed'
-
-$dragonConstructionCoreOraclePath = Join-Path $outputRoot 'dragon-construction-core-oracle.json'
-$dragonConstructionCoreGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonConstructionCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonConstructionCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonConstructionCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-construction-core-reference.log') `
-    -FailureMessage 'Generating the Python dragon construction core oracle failed'
-
-$dragonConstructionToIdfObjectOraclePath = Join-Path $outputRoot 'dragon-construction-to-idf-object-oracle.json'
-$dragonConstructionToIdfObjectGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonConstructionToIdfObjectGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonConstructionToIdfObjectOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonConstructionToIdfObjectGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-construction-to-idf-object-reference.log') `
-    -FailureMessage 'Generating the Python dragon construction-family to-IDF-object oracle failed'
-
-$dragonHvacAppendersControllersOraclePath = Join-Path $outputRoot 'dragon-hvac-appenders-controllers-oracle.json'
-$dragonHvacAppendersControllersGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonHvacAppendersControllersGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonHvacAppendersControllersOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonHvacAppendersControllersGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-hvac-appenders-controllers-reference.log') `
-    -FailureMessage 'Generating the Python dragon HVAC appenders/controllers oracle failed'
-
-$dragonHvacMiscSystemsCoreOraclePath = Join-Path $outputRoot 'dragon-hvac-misc-systems-core-oracle.json'
-$dragonHvacMiscSystemsCoreGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonHvacMiscSystemsCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonHvacMiscSystemsCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonHvacMiscSystemsCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-hvac-misc-systems-core-reference.log') `
-    -FailureMessage 'Generating the Python dragon HVAC misc-systems core oracle failed'
-
-$dragonHvacPhotovoltaicToIdfObjectOraclePath = Join-Path $outputRoot 'dragon-hvac-photovoltaic-to-idf-object-oracle.json'
-$dragonHvacPhotovoltaicToIdfObjectGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonHvacPhotovoltaicToIdfObjectGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonHvacPhotovoltaicToIdfObjectOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonHvacPhotovoltaicToIdfObjectGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-hvac-photovoltaic-to-idf-object-reference.log') `
-    -FailureMessage 'Generating the Python dragon HVAC photovoltaic to-IDF-object oracle failed'
-
-$dragonHvacSourceSystemToIdfObjectOraclePath = Join-Path $outputRoot 'dragon-hvac-source-system-to-idf-object-oracle.json'
-$dragonHvacSourceSystemToIdfObjectGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonHvacSourceSystemToIdfObjectGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonHvacSourceSystemToIdfObjectOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonHvacSourceSystemToIdfObjectGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-hvac-source-system-to-idf-object-reference.log') `
-    -FailureMessage 'Generating the Python dragon HVAC source-system to-IDF-object oracle failed'
-
-$dragonHvacSourceTowerCoreOraclePath = Join-Path $outputRoot 'dragon-hvac-source-tower-core-oracle.json'
-$dragonHvacSourceTowerCoreGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonHvacSourceTowerCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonHvacSourceTowerCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonHvacSourceTowerCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-hvac-source-tower-core-reference.log') `
-    -FailureMessage 'Generating the Python dragon HVAC source/tower core oracle failed'
-
-$dragonHvacSupplyCoreOraclePath = Join-Path $outputRoot 'dragon-hvac-supply-core-oracle.json'
-$dragonHvacSupplyCoreGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonHvacSupplyCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonHvacSupplyCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonHvacSupplyCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-hvac-supply-core-reference.log') `
-    -FailureMessage 'Generating the Python dragon HVAC supply-core oracle failed'
-
-$dragonHvacSupplyGroupCoreOraclePath = Join-Path $outputRoot 'dragon-hvac-supply-group-core-oracle.json'
-$dragonHvacSupplyGroupCoreGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonHvacSupplyGroupCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonHvacSupplyGroupCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonHvacSupplyGroupCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-hvac-supply-group-core-reference.log') `
-    -FailureMessage 'Generating the Python dragon HVAC SupplyGroup core oracle failed'
-
-$dragonHvacSupplyGroupToIdfObjectOraclePath = Join-Path $outputRoot 'dragon-hvac-supply-group-to-idf-object-oracle.json'
-$dragonHvacSupplyGroupToIdfObjectGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonHvacSupplyGroupToIdfObjectGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonHvacSupplyGroupToIdfObjectOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonHvacSupplyGroupToIdfObjectGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-hvac-supply-group-to-idf-object-reference.log') `
-    -FailureMessage 'Generating the Python dragon HVAC SupplyGroup.to_idf_object oracle failed'
-
-$dragonShapeGeometryCoreOraclePath = Join-Path $outputRoot 'dragon-shape-geometry-core-oracle.json'
-$dragonShapeGeometryCoreGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonShapeGeometryCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonShapeGeometryCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonShapeGeometryCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-shape-geometry-core-reference.log') `
-    -FailureMessage 'Generating the Python dragon shape geometry core oracle failed'
-
-$dragonShapeOpeningAdjacencyCoreOraclePath = Join-Path $outputRoot 'dragon-shape-opening-adjacency-core-oracle.json'
-$dragonShapeOpeningAdjacencyCoreGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonShapeOpeningAdjacencyCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonShapeOpeningAdjacencyCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonShapeOpeningAdjacencyCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-shape-opening-adjacency-core-reference.log') `
-    -FailureMessage 'Generating the Python dragon shape opening-adjacency core oracle failed'
-
-$dragonShapeShadingMaterialToIdfObjectOraclePath = Join-Path $outputRoot 'dragon-shape-shading-material-to-idf-object-oracle.json'
-$dragonShapeShadingMaterialToIdfObjectGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonShapeShadingMaterialToIdfObjectGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonShapeShadingMaterialToIdfObjectOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonShapeShadingMaterialToIdfObjectGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-shape-shading-material-to-idf-object-reference.log') `
-    -FailureMessage 'Generating the Python dragon shape shading-material to-IDF-object oracle failed'
-
-$dragonShapeSurfaceToIdfObjectOraclePath = Join-Path $outputRoot 'dragon-shape-surface-to-idf-object-oracle.json'
-$dragonShapeSurfaceToIdfObjectGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonShapeSurfaceToIdfObjectGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonShapeSurfaceToIdfObjectOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonShapeSurfaceToIdfObjectGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-shape-surface-to-idf-object-reference.log') `
-    -FailureMessage 'Generating the Python dragon shape Surface.to_idf_object oracle failed'
-
-$dragonShapeZoneCoreOraclePath = Join-Path $outputRoot 'dragon-shape-zone-core-oracle.json'
-$dragonShapeZoneCoreGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonShapeZoneCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonShapeZoneCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonShapeZoneCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-shape-zone-core-reference.log') `
-    -FailureMessage 'Generating the Python dragon shape Zone core oracle failed'
-
-$dragonShapeZoneToIdfObjectOraclePath = Join-Path $outputRoot 'dragon-shape-zone-to-idf-object-oracle.json'
-$dragonShapeZoneToIdfObjectGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonShapeZoneToIdfObjectGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonShapeZoneToIdfObjectOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonShapeZoneToIdfObjectGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-shape-zone-to-idf-object-reference.log') `
-    -FailureMessage 'Generating the Python dragon shape Zone.to_idf_object oracle failed'
-
-$dragonModelAddSupplySystemOraclePath = Join-Path $outputRoot 'dragon-model-add-supply-system-oracle.json'
-$dragonModelAddSupplySystemGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonModelAddSupplySystemGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonModelAddSupplySystemOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonModelAddSupplySystemGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-model-add-supply-system-reference.log') `
-    -FailureMessage 'Generating the Python dragon model add-supply-system oracle failed'
-
-$dragonModelAssemblyOraclePath = Join-Path $outputRoot 'dragon-model-assembly-oracle.json'
-$dragonModelAssemblyGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonModelAssemblyGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonModelAssemblyOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonModelAssemblyGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-model-assembly-reference.log') `
-    -FailureMessage 'Generating the Python dragon model assembly oracle failed'
-
-$dragonModelClassOraclePath = Join-Path $outputRoot 'dragon-model-class-oracle.json'
-$dragonModelClassGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonModelClassGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonModelClassOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonModelClassGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-model-class-reference.log') `
-    -FailureMessage 'Generating the Python dragon model EnergyModel class oracle failed'
-
-$dragonModelConditioningOraclePath = Join-Path $outputRoot 'dragon-model-conditioning-oracle.json'
-$dragonModelConditioningGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonModelConditioningGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonModelConditioningOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonModelConditioningGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-model-conditioning-reference.log') `
-    -FailureMessage 'Generating the Python dragon model conditioning oracle failed'
-
-$dragonModelConstructionDefaultsOraclePath = Join-Path $outputRoot 'dragon-model-construction-defaults-oracle.json'
-$dragonModelConstructionDefaultsGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonModelConstructionDefaultsGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonModelConstructionDefaultsOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonModelConstructionDefaultsGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-model-construction-defaults-reference.log') `
-    -FailureMessage 'Generating the Python dragon model construction-defaults oracle failed'
-
-$dragonModelProjectionsOraclePath = Join-Path $outputRoot 'dragon-model-projections-oracle.json'
-$dragonModelProjectionsGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonModelProjectionsGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonModelProjectionsOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonModelProjectionsGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-model-projections-reference.log') `
-    -FailureMessage 'Generating the Python dragon model projections oracle failed'
-
-$dragonModelTerrainOraclePath = Join-Path $outputRoot 'dragon-model-terrain-oracle.json'
-$dragonModelTerrainGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dragonModelTerrainGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dragonModelTerrainOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dragonModelTerrainGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-dragon-model-terrain-reference.log') `
-    -FailureMessage 'Generating the Python dragon model Terrain oracle failed'
-
-$launcherResultParserOraclePath = Join-Path $outputRoot 'launcher-result-parser-oracle.json'
-$launcherResultParserGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $launcherResultParserGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $launcherResultParserOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $launcherResultParserGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-launcher-result-parser-reference.log') `
-    -FailureMessage 'Generating the Python launcher result-parser oracle failed'
-
-$launcherRuntimeOraclePath = Join-Path $outputRoot 'launcher-runtime-oracle.json'
-$launcherRuntimeGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $launcherRuntimeGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $launcherRuntimeOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $launcherRuntimeGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-launcher-runtime-reference.log') `
-    -FailureMessage 'Generating the Python launcher runtime oracle failed'
-
-$imugiIddDefinitionsCoreOraclePath = Join-Path $outputRoot 'imugi-idd-definitions-core-oracle.json'
-$imugiIddDefinitionsCoreGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $imugiIddDefinitionsCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $imugiIddDefinitionsCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $imugiIddDefinitionsCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-imugi-idd-definitions-core-reference.log') `
-    -FailureMessage 'Generating the Python Imugi IDD definitions core oracle failed'
-
-$imugiIddSchemaStaticCoreOraclePath = Join-Path $outputRoot 'imugi-idd-schema-static-core-oracle.json'
-$imugiIddSchemaStaticCoreGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $imugiIddSchemaStaticCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $imugiIddSchemaStaticCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $imugiIddSchemaStaticCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-imugi-idd-schema-static-core-reference.log') `
-    -FailureMessage 'Generating the Python Imugi IDD schema/static core oracle failed'
-
-$imugiIdfObjectCoreOraclePath = Join-Path $outputRoot 'imugi-idf-object-core-oracle.json'
-$imugiIdfObjectCoreGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $imugiIdfObjectCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $imugiIdfObjectCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $imugiIdfObjectCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-imugi-idf-object-core-reference.log') `
-    -FailureMessage 'Generating the Python Imugi IDF/object core oracle failed'
-
-$imugiIdfObjectListCoreOraclePath = Join-Path $outputRoot 'imugi-idf-object-list-core-oracle.json'
-$imugiIdfObjectListCoreGeneratorArguments = @(
-    '-S', '-P',
-    '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $imugiIdfObjectListCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $imugiIdfObjectListCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $imugiIdfObjectListCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-imugi-idf-object-list-core-reference.log') `
-    -FailureMessage 'Generating the Python Imugi IDF object-list core oracle failed'
-
-$iddOraclePath = Join-Path $outputRoot 'idd-24.2.0.schema.json.gz'
-$iddGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $iddGeneratorPath,
-    '--',
-    '--idd', $energyPlusIddPath,
-    '--epjson-schema', $energyPlusEpJsonSchemaPath,
-    '--output', $iddOraclePath,
-    '--upstream-commit', $upstreamCommit,
-    '--expected-sha256', $requiredEnergyPlusIddSha256,
-    '--expected-epjson-sha256', $requiredEnergyPlusEpJsonSchemaSha256,
-    '--expected-version', $requiredEnergyPlusVersion,
-    '--expected-build', $requiredEnergyPlusBuild
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $iddGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-idd-reference.log') `
-    -FailureMessage 'Generating the EnergyPlus IDD reference oracle failed'
-
-$constructionEqualityOraclePath = Join-Path $outputRoot 'construction-equality-hash-oracle.json'
-$constructionEqualityGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $constructionEqualityGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $constructionEqualityOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $constructionEqualityGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-construction-equality-reference.log') `
-    -FailureMessage 'Generating the Python construction equality/hash oracle failed'
-
-$scheduleTypeOraclePath = Join-Path $outputRoot 'schedule-type-oracle.json'
-$scheduleTypeGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $scheduleTypeGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $scheduleTypeOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $scheduleTypeGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-schedule-type-reference.log') `
-    -FailureMessage 'Generating the Python ScheduleType oracle failed'
-
-$dayScheduleCoreOraclePath = Join-Path $outputRoot 'day-schedule-core-oracle.json'
-$dayScheduleCoreGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dayScheduleCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dayScheduleCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dayScheduleCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-day-schedule-core-reference.log') `
-    -FailureMessage 'Generating the Python DaySchedule core oracle failed'
-
-$dayScheduleMetricsOraclePath = Join-Path $outputRoot 'day-schedule-metrics-oracle.json'
-$dayScheduleMetricsGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dayScheduleMetricsGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dayScheduleMetricsOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dayScheduleMetricsGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-day-schedule-metrics-reference.log') `
-    -FailureMessage 'Generating the Python DaySchedule metrics oracle failed'
-
-$dayScheduleOperationsOraclePath = Join-Path $outputRoot 'day-schedule-operations-oracle.json'
-$dayScheduleOperationsGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $dayScheduleOperationsGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $dayScheduleOperationsOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $dayScheduleOperationsGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-day-schedule-operations-reference.log') `
-    -FailureMessage 'Generating the Python DaySchedule operations oracle failed'
-
-$ruleSetCoreOraclePath = Join-Path $outputRoot 'rule-set-core-oracle.json'
-$ruleSetCoreGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $ruleSetCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $ruleSetCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $ruleSetCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-rule-set-core-reference.log') `
-    -FailureMessage 'Generating the Python RuleSet core oracle failed'
-
-$ruleSetOperationsOraclePath = Join-Path $outputRoot 'rule-set-operations-oracle.json'
-$ruleSetOperationsGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $ruleSetOperationsGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $ruleSetOperationsOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $ruleSetOperationsGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-rule-set-operations-reference.log') `
-    -FailureMessage 'Generating the Python RuleSet operations oracle failed'
-
-$scheduleCoreOraclePath = Join-Path $outputRoot 'schedule-core-oracle.json'
-$scheduleCoreGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $scheduleCoreGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $scheduleCoreOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $scheduleCoreGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-schedule-core-reference.log') `
-    -FailureMessage 'Generating the Python Schedule core oracle failed'
-
-$scheduleOperationsOraclePath = Join-Path $outputRoot 'schedule-operations-oracle.json'
-$scheduleOperationsGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $scheduleOperationsGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $scheduleOperationsOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $scheduleOperationsGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-schedule-operations-reference.log') `
-    -FailureMessage 'Generating the Python Schedule operations oracle failed'
-
-$profileResidualOraclePath = Join-Path $outputRoot 'profile-residual-oracle.json'
-$profileResidualGeneratorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $profileResidualGeneratorPath,
-    '--',
-    '--inventory', $publicSymbolInventoryPath,
-    '--output', $profileResidualOraclePath,
-    '--upstream-commit', $upstreamCommit
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $profileResidualGeneratorArguments `
-    -LogPath (Join-Path $logsRoot 'python-profile-residual-reference.log') `
-    -FailureMessage 'Generating the Python profile residual oracle failed'
-
-$generatorArguments = @(
-    '-S', '-P', '-B',
-    '-X', 'utf8',
-    $bootstrapPath,
-    '--dependency-root', $dependencyRoot,
-    '--upstream-source', $upstreamSource,
-    '--generator', $generatorPath,
-    '--',
-    '--repository-root', $repositoryRoot,
-    '--upstream-root', $UpstreamPath,
-    '--output', $outputRoot
-)
-Invoke-LoggedNativeCommand `
-    -FilePath $pythonExecutable `
-    -ArgumentList $generatorArguments `
-    -LogPath (Join-Path $logsRoot 'python-reference.log') `
-    -FailureMessage 'Generating the Python reference oracle failed'
+}
 
 if ($UpdateBaseline) {
     Update-ReferenceBaseline

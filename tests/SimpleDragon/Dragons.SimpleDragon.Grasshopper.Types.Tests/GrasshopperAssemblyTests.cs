@@ -127,7 +127,7 @@ public sealed class GrasshopperAssemblyTests
             .OrderBy(name => name, StringComparer.Ordinal)
             .ToArray();
 
-        Assert.Equal(19, parameterTypes.Length);
+        Assert.Equal(20, parameterTypes.Length);
         Assert.Equal(parameterTypes.Length, resources.Length);
         var resourceHashes = new HashSet<string>(StringComparer.Ordinal);
         var runtimeHashes = new HashSet<string>(StringComparer.Ordinal);
@@ -192,7 +192,7 @@ public sealed class GrasshopperAssemblyTests
             }
         }
 
-        Assert.Equal(38, count);
+        Assert.Equal(40, count);
     }
 
     private static void AssertTransparentBorder(Bitmap bitmap)
@@ -382,6 +382,7 @@ public sealed class GrasshopperAssemblyTests
             new SimpleDragonSupplySystemParam().ComponentGuid,
             new SimpleDragonZoneErvParam().ComponentGuid,
             new SimpleDragonPhotovoltaicPanelParam().ComponentGuid,
+            new SimpleDragonWindTurbineParam().ComponentGuid,
             new GreenRetrofitModelParam().ComponentGuid,
             new SimpleDragonBatchCaseParam().ComponentGuid,
             new GreenRetrofitResultParam().ComponentGuid,
@@ -403,6 +404,7 @@ public sealed class GrasshopperAssemblyTests
             new DragonDomesticHotWaterParam().ComponentGuid,
             new DragonEnergyRecoveryVentilatorParam().ComponentGuid,
             new DragonPhotovoltaicPanelParam().ComponentGuid,
+            new DragonWindTurbineParam().ComponentGuid,
             new DragonIdfParam().ComponentGuid,
             new EnergyPlusResultParam().ComponentGuid,
             new PreparedWeatherFileParam().ComponentGuid,

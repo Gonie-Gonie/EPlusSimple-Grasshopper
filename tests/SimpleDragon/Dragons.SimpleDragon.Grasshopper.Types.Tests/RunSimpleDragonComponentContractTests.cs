@@ -35,7 +35,7 @@ public sealed class RunSimpleDragonComponentContractTests
             component.Description,
             StringComparison.OrdinalIgnoreCase);
         Assert.Equal(
-            new[] { "GRM", "Run", "Cancel", "Force Rerun", "Timeout", "GRR Path" },
+            new[] { "GRM", "Run", "Cancel", "Force Rerun", "Timeout", "GRR Path", "Calculate Demand" },
             component.Params.Input.Select(parameter => parameter.Name));
         Assert.Equal(
             new[] { "GRR", "State", "Success", "Diagnostics" },
@@ -391,7 +391,7 @@ public sealed class RunSimpleDragonComponentContractTests
             new DateTime(2020, 1, 1)).Require();
         GreenRetrofitModel firstWeatherModel = AddressOnlyModel(firstWeather);
         GreenRetrofitModel secondWeatherModel = AddressOnlyModel(secondWeather);
-        Assert.Equal(
+        Assert.NotEqual(
             GrmWriter.Serialize(firstWeatherModel, indented: false),
             GrmWriter.Serialize(secondWeatherModel, indented: false));
         object firstWeatherInputs = CreateRunInputs(inputsType, firstWeatherModel, TimeSpan.FromMinutes(30));
@@ -533,10 +533,18 @@ public sealed class RunSimpleDragonComponentContractTests
             Assert.False(resolution.Extracted);
             Assert.Empty(resolution.Diagnostics);
             Assert.Equal(
-                new[] { "GRM", "Run", "Cancel", "Force Rerun", "Timeout", "GRR Path" },
+                new[] { "GRM", "Run", "Cancel", "Force Rerun", "Timeout", "GRR Path", "Calculate Demand" },
                 Component().Params.Input.Select(parameter => parameter.Name));
 
             string firstIdentity = Property<string>(automation, "CacheIdentity");
+            string statPath = Path.ChangeExtension(weatherPath, ".stat");
+            File.WriteAllText(statPath, "wind profile");
+            var withStat = CreateAutomationOverrides(automationType, null, null, weatherPath);
+            Assert.NotEqual(firstIdentity, Property<string>(withStat, "CacheIdentity"));
+            Assert.False(Assert.IsType<SimpleDragonWeatherFileResolution>(Method(
+                    componentType, "ResolveWeather", BindingFlags.Static | BindingFlags.NonPublic)
+                .Invoke(null, new object[] { selection, automation, CancellationToken.None })).IsSuccess);
+            File.Delete(statPath);
             File.WriteAllText(weatherPath, "LOCATION,Busan,KR\nDATA,changed-in-place");
             SimpleDragonWeatherFileResolution changedInPlace =
                 Assert.IsType<SimpleDragonWeatherFileResolution>(Method(
@@ -583,6 +591,7 @@ public sealed class RunSimpleDragonComponentContractTests
         }
         finally
         {
+            File.Delete(Path.ChangeExtension(weatherPath, ".stat"));
             File.Delete(weatherPath);
         }
     }

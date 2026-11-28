@@ -4,7 +4,7 @@ from dataclasses import replace
 import re
 import unittest
 
-from support import REPOSITORY_ROOT
+from support import historical_port_root
 
 from dragons_upstream_tracker.compatibility import (
     CompatibilityMatrix,
@@ -40,19 +40,20 @@ EXPECTED_FINAL_MATRIX_SHA256 = (
 class SafeScopePolicyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
+        archived_root = historical_port_root()
         tracker = load_configuration(
-            REPOSITORY_ROOT / "upstream/upstream.lock.json",
-            REPOSITORY_ROOT / "upstream/port-map.yml",
-            REPOSITORY_ROOT / "upstream/compatibility-exceptions.yml",
+            archived_root / "upstream/upstream.lock.json",
+            archived_root / "upstream/port-map.yml",
+            archived_root / "upstream/compatibility-exceptions.yml",
         )
         cls.configuration = load_compatibility_configuration(
             tracker,
-            REPOSITORY_ROOT / "upstream/compatibility-scope.json",
-            REPOSITORY_ROOT / "upstream/public-symbol-inventory.json",
-            REPOSITORY_ROOT / "upstream/compatibility-matrix.json",
-            REPOSITORY_ROOT / "upstream/symbol-evidence.json",
-            REPOSITORY_ROOT / "upstream/scope-decisions.json",
-            REPOSITORY_ROOT,
+            archived_root / "upstream/compatibility-scope.json",
+            archived_root / "upstream/public-symbol-inventory.json",
+            archived_root / "upstream/compatibility-matrix.json",
+            archived_root / "upstream/symbol-evidence.json",
+            archived_root / "upstream/scope-decisions.json",
+            archived_root,
         )
 
     def test_baseline_integration_adds_exactly_236_reviewed_decisions(self) -> None:

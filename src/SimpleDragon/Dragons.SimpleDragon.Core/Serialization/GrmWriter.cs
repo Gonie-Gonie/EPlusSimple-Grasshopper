@@ -6,7 +6,7 @@ using Dragons.SimpleDragon.Internal;
 namespace Dragons.SimpleDragon;
 
 /// <summary>
-/// Deterministic GRM 0.7 JSON serialization.
+/// Deterministic current and legacy GRM JSON serialization.
 /// </summary>
 public static class GrmWriter
 {
@@ -39,12 +39,27 @@ public static class GrmWriter
         writer.WriteStartObject();
         writer.WritePropertyName("building");
         WriteBuilding(writer, model);
+        if (!model.LegacyGrm)
+        {
+            writer.WriteStartObject("resources");
+            writer.WriteStartArray("profiles");
+            foreach (UsageProfile profile in model.CustomProfiles)
+            {
+                WriteProfile(writer, profile);
+            }
+            writer.WriteEndArray();
+            WriteSystems(writer, model);
+        }
         writer.WritePropertyName("materials");
         WriteMaterials(writer, model.Materials);
         writer.WritePropertyName("surface_constructions");
-        WriteSurfaceConstructions(writer, model.SurfaceConstructions);
+        WriteSurfaceConstructions(writer, model.SurfaceConstructions, model.LegacyGrm);
         writer.WritePropertyName("fenestration_constructions");
         WriteFenestrationConstructions(writer, model.FenestrationConstructions);
+        if (!model.LegacyGrm)
+        {
+            writer.WriteEndObject();
+        }
         writer.WriteEndObject();
     }
 
@@ -53,7 +68,7 @@ public static class GrmWriter
         writer.WriteStartObject();
         writer.WriteString("name", model.Name);
         CanonicalDouble.Write(writer, "north_axis", model.NorthAxis);
-        writer.WriteString("address", model.Address);
+        writer.WriteString("address", model.LegacyGrm ? model.Address : model.Weather?.Metadata.AdministrativeArea ?? model.Address);
         writer.WritePropertyName("vintage");
         writer.WriteStartArray();
         writer.WriteNumberValue(model.Vintage.Year);
@@ -65,29 +80,66 @@ public static class GrmWriter
         writer.WriteStartArray();
         foreach (BuildingFloor floor in model.Floors)
         {
-            WriteFloor(writer, floor);
+            WriteFloor(writer, floor, model.LegacyGrm);
         }
 
         writer.WriteEndArray();
+        if (model.LegacyGrm)
+        {
+            WriteSystems(writer, model);
+        }
+        else
+        {
+            writer.WriteStartArray("renewable_energy_system_assignments");
+            foreach (var group in model.PhotovoltaicAssignments.Concat(model.WindTurbineAssignments).GroupBy(id => id, StringComparer.Ordinal))
+            {
+                writer.WriteStartObject();
+                writer.WriteString("id", group.Key);
+                writer.WriteNumber("count", group.Count());
+                writer.WriteEndObject();
+            }
+            writer.WriteEndArray();
+            writer.WriteStartArray("hotwater_source_system_ids");
+            foreach (SourceSystem source in model.SourceSystems.Where(item => item.HotWaterSupply == true))
+            {
+                writer.WriteStringValue(source.Id.Value);
+            }
+            writer.WriteEndArray();
+        }
+        writer.WriteEndObject();
+    }
+
+    private static void WriteSystems(Utf8JsonWriter writer, GreenRetrofitModel model)
+    {
         writer.WritePropertyName("supply_systems");
-        WriteSupplySystems(writer, model.SupplySystems);
+        WriteSupplySystems(writer, model.SupplySystems, model.LegacyGrm);
         writer.WritePropertyName("source_systems");
-        WriteSourceSystems(writer, model.SourceSystems);
+        WriteSourceSystems(writer, model.SourceSystems, model.LegacyGrm);
         writer.WritePropertyName("ventilation_systems");
+        if (!model.LegacyGrm)
+        {
+            writer.WriteStartObject();
+            writer.WritePropertyName("energy_recovery_ventilator");
+        }
         writer.WriteStartArray();
         foreach (VentilationSystem system in model.VentilationSystems)
         {
             writer.WriteStartObject();
             writer.WriteString("id", system.Id.Value);
             writer.WriteString("name", system.Name);
-            CanonicalDouble.Write(writer, "airflow_rate", system.AirflowRate);
+            WriteNullableNumber(writer, "airflow_rate", system.DeclaredAirflowRate);
             CanonicalDouble.Write(writer, "efficiency_heating", system.HeatingEfficiency);
             CanonicalDouble.Write(writer, "efficiency_cooling", system.CoolingEfficiency);
             writer.WriteEndObject();
         }
 
         writer.WriteEndArray();
-        writer.WritePropertyName("photovoltaic_systems");
+        if (!model.LegacyGrm)
+        {
+            writer.WriteEndObject();
+            writer.WriteStartObject("renewable_energy_systems");
+        }
+        writer.WritePropertyName(model.LegacyGrm ? "photovoltaic_systems" : "photovoltaic_panel");
         writer.WriteStartArray();
         foreach (PhotovoltaicSystem system in model.PhotovoltaicSystems)
         {
@@ -102,10 +154,60 @@ public static class GrmWriter
         }
 
         writer.WriteEndArray();
+        if (!model.LegacyGrm)
+        {
+            writer.WriteStartArray("wind_turbine");
+            foreach (WindTurbineSystem system in model.WindTurbines)
+            {
+                writer.WriteStartObject();
+                writer.WriteString("id", system.Id.Value);
+                writer.WriteString("name", system.Name);
+                CanonicalDouble.Write(writer, "capacity", system.Capacity);
+                writer.WriteString("type", system.Type);
+                writer.WriteEndObject();
+            }
+            writer.WriteEndArray();
+            writer.WriteEndObject();
+        }
+    }
+
+    private static void WriteProfile(Utf8JsonWriter writer, UsageProfile profile)
+    {
+        writer.WriteStartObject();
+        writer.WriteString("id", profile.Id.Value);
+        writer.WriteString("name", profile.Name);
+        writer.WriteNumber("occupant_start", profile.OccupantStart);
+        writer.WriteNumber("occupant_end", profile.OccupantEnd);
+        writer.WriteNumber("hvac_start", profile.HvacStart);
+        writer.WriteNumber("hvac_end", profile.HvacEnd);
+        CanonicalDouble.Write(writer, "ventilation_airflow", profile.Ventilation);
+        CanonicalDouble.Write(writer, "domestic_hotwater_load", profile.DomesticHotWater);
+        CanonicalDouble.Write(writer, "lighting_hours", profile.LightingHours);
+        CanonicalDouble.Write(writer, "occupancy_load", profile.Occupancy);
+        CanonicalDouble.Write(writer, "equipment_load", profile.Equipment);
+        CanonicalDouble.Write(writer, "heating_setpoint", profile.HeatingSetpoint);
+        CanonicalDouble.Write(writer, "cooling_setpoint", profile.CoolingSetpoint);
+        writer.WriteStartObject("weekly_schedule");
+        foreach (UsageDay day in Enum.GetValues(typeof(UsageDay)))
+        {
+            writer.WriteBoolean(day.ToString().ToLowerInvariant(), profile.OperatesOn(day));
+        }
+        writer.WriteEndObject();
+        writer.WriteStartArray("vacations");
+        foreach (VacationPeriod period in profile.Vacations)
+        {
+            writer.WriteStartObject();
+            writer.WriteNumber("start_month", period.Start.Month);
+            writer.WriteNumber("start_day", period.Start.Day);
+            writer.WriteNumber("end_month", period.End.Month);
+            writer.WriteNumber("end_day", period.End.Day);
+            writer.WriteEndObject();
+        }
+        writer.WriteEndArray();
         writer.WriteEndObject();
     }
 
-    private static void WriteFloor(Utf8JsonWriter writer, BuildingFloor floor)
+    private static void WriteFloor(Utf8JsonWriter writer, BuildingFloor floor, bool legacy)
     {
         writer.WriteStartObject();
         writer.WriteNumber("floor_number", floor.FloorNumber);
@@ -113,20 +215,28 @@ public static class GrmWriter
         writer.WriteStartArray();
         foreach (Zone zone in floor.Zones)
         {
-            WriteZone(writer, zone);
+            WriteZone(writer, zone, legacy);
         }
 
         writer.WriteEndArray();
         writer.WriteEndObject();
     }
 
-    private static void WriteZone(Utf8JsonWriter writer, Zone zone)
+    private static void WriteZone(Utf8JsonWriter writer, Zone zone, bool legacy)
     {
         writer.WriteStartObject();
         writer.WriteString("id", zone.Id.Value);
         writer.WriteString("name", zone.Name);
         CanonicalDouble.Write(writer, "height", zone.Height);
-        writer.WriteString("profile", zone.ProfileName);
+        if (legacy)
+        {
+            writer.WriteString("profile", zone.ProfileName);
+        }
+        else
+        {
+            writer.WriteString("profile_id", zone.Profile?.Source == UsageProfileSource.Custom
+                ? zone.Profile.Id.Value : "@" + zone.ProfileName);
+        }
         WriteNullableNumber(writer, "light_density", zone.LightDensity);
         writer.WritePropertyName("supply_system_ids");
         writer.WriteStartArray();
@@ -136,7 +246,7 @@ public static class GrmWriter
         }
 
         writer.WriteEndArray();
-        writer.WritePropertyName("ventilation_systems");
+        writer.WritePropertyName(legacy ? "ventilation_systems" : "ventilation_system_assignments");
         writer.WriteStartArray();
         foreach (VentilationAssignment assignment in zone.VentilationAssignments)
         {
@@ -151,14 +261,14 @@ public static class GrmWriter
         writer.WriteStartArray();
         foreach (Surface surface in zone.Surfaces)
         {
-            WriteSurface(writer, surface);
+            WriteSurface(writer, surface, legacy);
         }
 
         writer.WriteEndArray();
         writer.WriteEndObject();
     }
 
-    private static void WriteSurface(Utf8JsonWriter writer, Surface surface)
+    private static void WriteSurface(Utf8JsonWriter writer, Surface surface, bool legacy)
     {
         writer.WriteStartObject();
         writer.WriteString("id", surface.Id.Value);
@@ -184,7 +294,15 @@ public static class GrmWriter
             WriteNullableNumber(writer, "coolroof_reflectance", surface.CoolRoofReflectance);
         }
 
-        if (surface.ConstructionReferenceKind == SurfaceConstructionReferenceKind.Unknown)
+        if (!legacy && surface.ConstructionReferenceKind == SurfaceConstructionReferenceKind.Unknown)
+        {
+            writer.WriteString("construction_id", "@vintage_regulation");
+        }
+        else if (!legacy && surface.ConstructionReferenceKind == SurfaceConstructionReferenceKind.Open)
+        {
+            writer.WriteString("construction_id", "@open");
+        }
+        else if (surface.ConstructionReferenceKind == SurfaceConstructionReferenceKind.Unknown)
         {
             writer.WriteNull("construction_id");
         }
@@ -222,7 +340,7 @@ public static class GrmWriter
         writer.WriteEndObject();
     }
 
-    private static void WriteSupplySystems(Utf8JsonWriter writer, IReadOnlyList<SupplySystem> systems)
+    private static void WriteSupplySystems(Utf8JsonWriter writer, IReadOnlyList<SupplySystem> systems, bool legacy)
     {
         writer.WriteStartObject();
         foreach (SupplySystemType type in GrmVocabulary.SupplySystemOrder)
@@ -233,7 +351,7 @@ public static class GrmWriter
                 continue;
             }
 
-            writer.WritePropertyName(GrmVocabulary.ToGrm(type));
+            writer.WritePropertyName(!legacy && type == SupplySystemType.AirHandlingUnit ? "dx_indoor_unit" : GrmVocabulary.ToGrm(type));
             writer.WriteStartArray();
             foreach (SupplySystem system in typedSystems)
             {
@@ -269,7 +387,7 @@ public static class GrmWriter
         writer.WriteEndObject();
     }
 
-    private static void WriteSourceSystems(Utf8JsonWriter writer, IReadOnlyList<SourceSystem> systems)
+    private static void WriteSourceSystems(Utf8JsonWriter writer, IReadOnlyList<SourceSystem> systems, bool legacy)
     {
         writer.WriteStartObject();
         foreach (SourceSystemType type in GrmVocabulary.SourceSystemOrder)
@@ -284,7 +402,7 @@ public static class GrmWriter
             writer.WriteStartArray();
             foreach (SourceSystem system in typedSystems)
             {
-                WriteSourceSystem(writer, system);
+                WriteSourceSystem(writer, system, legacy);
             }
 
             writer.WriteEndArray();
@@ -293,7 +411,7 @@ public static class GrmWriter
         writer.WriteEndObject();
     }
 
-    private static void WriteSourceSystem(Utf8JsonWriter writer, SourceSystem system)
+    private static void WriteSourceSystem(Utf8JsonWriter writer, SourceSystem system, bool legacy)
     {
         writer.WriteStartObject();
         writer.WriteString("id", system.Id.Value);
@@ -315,7 +433,7 @@ public static class GrmWriter
             }
         }
 
-        if (system.HasGrmField("hotwater_supply"))
+        if (legacy && system.HasGrmField("hotwater_supply"))
         {
             if (system.HotWaterSupply.HasValue)
             {
@@ -378,7 +496,7 @@ public static class GrmWriter
 
     private static void WriteSurfaceConstructions(
         Utf8JsonWriter writer,
-        IReadOnlyList<SurfaceConstruction> constructions)
+        IReadOnlyList<SurfaceConstruction> constructions, bool legacy)
     {
         writer.WriteStartArray();
         foreach (SurfaceConstruction construction in constructions)
@@ -386,6 +504,10 @@ public static class GrmWriter
             writer.WriteStartObject();
             writer.WriteString("id", construction.Id.Value);
             writer.WriteString("name", construction.Name);
+            if (!legacy)
+            {
+                WriteNullableString(writer, "vintage_layer_position", construction.VintageLayerPosition);
+            }
             writer.WritePropertyName("layers");
             writer.WriteStartArray();
             foreach (SurfaceConstructionLayer layer in construction.Layers)

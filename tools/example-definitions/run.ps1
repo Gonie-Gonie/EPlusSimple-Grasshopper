@@ -107,7 +107,7 @@ function Resolve-EnergyPlusWorkflow {
     if ([string]::IsNullOrWhiteSpace($runtimeRoot)) {
         return @{
             Status = "unavailable"
-            Reason = "No EnergyPlus 24.2 runtime root was configured. Run 'dev.cmd setup -InstallEnergyPlus'."
+            Reason = "No EnergyPlus 26.2 runtime root was configured. Run 'dev.cmd setup -InstallEnergyPlus'."
             RuntimeRoot = ""
             WeatherPath = ""
         }

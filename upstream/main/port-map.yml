@@ -1,0 +1,308 @@
+# Domains and native entry points for reviewing drift from the active source pin.
+- upstream:
+    path: src/epsimple/constants.py
+    symbol: AUTOID_PREFIX
+  dotnet:
+    project: Dragons.SimpleDragon.Core
+    file: Constants/IdentifierConventions.cs
+    symbol: Dragons.SimpleDragon.AutoIdPrefix
+  tests:
+    - IdentifierConventionsTests
+  status: implemented
+
+- upstream:
+    path: src/epsimple/constants.py
+    symbol: SpecialTag
+  dotnet:
+    project: Dragons.SimpleDragon.Core
+    file: Constants/IdentifierConventions.cs
+    symbol: Dragons.SimpleDragon.SpecialTag
+  tests:
+    - IdentifierConventionsTests
+  status: implemented
+
+- upstream:
+    path: src/idragon/__init__.py
+    symbol: package metadata
+  dotnet:
+    project: Dragons.InvisibleDragon.Core
+    file: PackageInfo.cs
+    symbol: Dragons.InvisibleDragon.PackageInfo
+  tests:
+    - PackageInfoTests
+  status: implemented
+
+- upstream:
+    path: src/epsimple/__init__.py
+    symbol: package metadata
+  dotnet:
+    project: Dragons.SimpleDragon.Core
+    file: PackageInfo.cs
+    symbol: Dragons.SimpleDragon.PackageInfo
+  tests:
+    - PackageInfoTests
+  status: implemented
+
+- upstream:
+    path: src/idragon/imugi.py
+    symbol: IDD / IddObject / IddField
+  dotnet:
+    project: Dragons.InvisibleDragon.Core
+    file: Idd/
+    symbol: Dragons.InvisibleDragon.Idd
+  tests:
+    - IddParserTests
+  status: implemented
+
+- upstream:
+    path: src/idragon/imugi.py
+    symbol: IDF / IdfObject / IdfObjectList
+  dotnet:
+    project: Dragons.InvisibleDragon.Core
+    file: Idf/
+    symbol: Dragons.InvisibleDragon.Idf
+  tests:
+    - IdfDocumentTests
+    - IdfValidatorTests
+  status: implemented
+
+- upstream:
+    path: src/idragon/dragon/construction.py
+    symbol: construction domain
+  dotnet:
+    project: Dragons.InvisibleDragon.Core
+    file: Construction/
+    symbol: Dragons.InvisibleDragon.Construction
+  tests:
+    - ConstructionTests
+  status: implemented
+
+- upstream:
+    path: src/idragon/dragon/profile.py
+    symbol: schedule and profile domain
+  dotnet:
+    project: Dragons.InvisibleDragon.Core
+    file: Profile/
+    symbol: Dragons.InvisibleDragon.Profile
+  tests:
+    - DayScheduleTests
+    - RuleSetScheduleProfileTests
+  status: implemented
+
+- upstream:
+    path: src/idragon/dragon/shape.py
+    symbol: vertex surface opening and zone domain
+  dotnet:
+    project: Dragons.InvisibleDragon.Core
+    file: Shape/
+    symbol: Dragons.InvisibleDragon.Shape
+  tests:
+    - PlanarPolygonTests
+    - SurfaceOpeningTests
+    - SurfaceAdjacencyZoneTests
+  status: implemented
+
+- upstream:
+    path: src/epsimple/core/construction.py
+    symbol: Material / SurfaceConstruction / FenestrationConstruction databases
+  dotnet:
+    project: Dragons.SimpleDragon.Core
+    file: Construction/
+    symbol: Dragons.SimpleDragon.SurfaceConstructionDatabase
+  tests:
+    - DatabaseParityOracleTests
+    - ConstructionDatabaseTests
+  status: implemented
+
+- upstream:
+    path: src/epsimple/core/profile.py
+    symbol: Profile database
+  dotnet:
+    project: Dragons.SimpleDragon.Core
+    file: Profiles/
+    symbol: Dragons.SimpleDragon.UsageProfileDatabase
+  tests:
+    - UsageProfileScheduleParityTests
+    - ProfileDatabaseTests
+  status: implemented
+
+- upstream:
+    path: src/epsimple/core/model.py
+    symbol: address_to_weather
+  dotnet:
+    project: Dragons.SimpleDragon.Core
+    file: Weather/WeatherDatabase.cs
+    symbol: Dragons.SimpleDragon.WeatherDatabase
+  tests:
+    - WeatherDatabaseTests
+  status: implemented
+
+- upstream:
+    path: src/epsimple/core/model.py
+    symbol: GreenRetrofitModel._dragonize_surface / GreenRetrofitModel.to_dragon
+  dotnet:
+    project: Dragons.SimpleDragon.Core
+    file: Conversion/GreenRetrofitConversion.cs
+    symbol: Dragons.SimpleDragon.GreenRetrofitConverter
+  tests:
+    - GreenRetrofitConversionTests
+  status: implemented
+
+- upstream:
+    path: src/epsimple/core/model.py
+    symbol: GreenRetrofitResult / GreenRetrofitModel.run result projection
+  dotnet:
+    project: Dragons.SimpleDragon.Core
+    file: Results/
+    symbol: Dragons.SimpleDragon.GreenRetrofitResult
+  tests:
+    - GrrRoundTripTests
+    - GreenRetrofitResultBuilderTests
+  status: implemented
+
+- upstream:
+    path: src/epsimple/core/shape.py
+    symbol: Surface / Fenestration / Zone / BuildingFloor
+  dotnet:
+    project: Dragons.SimpleDragon.Core
+    file: Shape/
+    symbol: Dragons.SimpleDragon.Shape
+  tests:
+    - ShapeAndSystemsTests
+    - GrmRoundTripTests
+  status: implemented
+
+- upstream:
+    path: src/epsimple/core/hvac.py
+    symbol: source supply ventilation and photovoltaic systems
+  dotnet:
+    project: Dragons.SimpleDragon.Core
+    file: Hvac/
+    symbol: Dragons.SimpleDragon.Hvac
+  tests:
+    - ShapeAndSystemsTests
+    - GreenRetrofitConversionTests
+  status: implemented
+
+- upstream:
+    path: src/epsimple/core/model.py
+    symbol: GreenRetrofitModel GRM serialization
+  dotnet:
+    project: Dragons.SimpleDragon.Core
+    file: Serialization/
+    symbol: Dragons.SimpleDragon.GrmReader / Dragons.SimpleDragon.GrmWriter
+  tests:
+    - GrmRoundTripTests
+  status: implemented
+
+- upstream:
+    path: src/idragon/dragon/hvac.py
+    symbol: HVAC sources supplies ventilation and photovoltaic systems
+  dotnet:
+    project: Dragons.InvisibleDragon.Core
+    file: Hvac/
+    symbol: Dragons.InvisibleDragon.Hvac
+  tests:
+    - SourceSystemTests
+    - ColdSourceSystemTests
+    - ColdSourceEnergyPlusIntegrationTests
+    - GeothermalHeatPumpTests
+    - HydronicSupplySystemTests
+    - HydronicSupplyEnergyPlusIntegrationTests
+    - EnergyModelFixtureMatrixTests
+  status: implemented
+
+- upstream:
+    path: src/idragon/dragon/model.py
+    symbol: EnergyModel and EnergyPlus IDF assembly
+  dotnet:
+    project: Dragons.InvisibleDragon.Core
+    file: Model/
+    symbol: Dragons.InvisibleDragon.Model
+  tests:
+    - EnergyModelValidationTests
+    - EnergyModelFixtureMatrixTests
+    - EnergyPlusIddIntegrationTests
+    - EnergyPlusRunnableModelTests
+  status: implemented
+
+- upstream:
+    path: src/idragon/launcher.py
+    symbol: EnergyPlus result collection and interpretation
+  dotnet:
+    project: Dragons.InvisibleDragon.Core
+    file: Results/
+    symbol: Dragons.InvisibleDragon.Results
+  tests:
+    - EnergyPlusResultParserTests
+  status: implemented
+
+- upstream:
+    path: src/idragon/dragon/shape.py
+    symbol: Rhino geometry conversion provenance and face adjacency
+  dotnet:
+    project: Dragons.InvisibleDragon.Rhino
+    file: RhinoPolygonConverter.cs
+    symbol: Dragons.InvisibleDragon.Rhino.RhinoPolygonConverter
+  tests:
+    - RhinoGeometryFingerprintTests
+    - Dragons.InvisibleDragon.Rhino.Smoke
+  status: enhanced
+
+- upstream:
+    path: src/idragon/dragon/construction.py
+    symbol: Grasshopper construction authoring surface
+  dotnet:
+    project: Dragons.InvisibleDragon.GH
+    file: Components/ConstructionComponents.cs
+    symbol: Dragons.InvisibleDragon.Grasshopper.Components
+  tests:
+    - DragonGooTests
+    - GrasshopperAssemblyTests
+  status: enhanced
+
+- upstream:
+    path: src/idragon/dragon/model.py
+    symbol: Grasshopper model compile run and result workflow
+  dotnet:
+    project: Dragons.InvisibleDragon.GH
+    file: Components/
+    symbol: Dragons.InvisibleDragon.Grasshopper.Components
+  tests:
+    - DragonGooTests
+    - GrasshopperAssemblyTests
+  status: enhanced
+
+- upstream:
+    path: src/epsimple/core/construction.py
+    symbol: SurfaceConstruction.get_regulation_key
+  dotnet:
+    project: Dragons.SimpleDragon.Core
+    file: Construction/ConstructionDatabases.cs
+    symbol: Dragons.SimpleDragon.SurfaceConstructionDatabase.GetRegulationKey
+  tests:
+    - DatabaseParityOracleTests
+  status: implemented
+
+- upstream:
+    path: src/epsimple/core/construction.py
+    symbol: SurfaceConstruction.create_simply
+  dotnet:
+    project: Dragons.SimpleDragon.Core
+    file: Construction/SurfaceConstruction.cs
+    symbol: Dragons.SimpleDragon.SurfaceConstruction.CreateSimple
+  tests:
+    - ConstructionDatabaseTests
+    - DatabaseParityOracleTests
+  status: implemented
+
+- upstream:
+    path: src/epsimple/core/profile.py
+    symbol: KoreanUsageProfile.from_json
+  dotnet:
+    project: Dragons.SimpleDragon.Core
+    file: Serialization/GrmReader.cs
+    symbol: Dragons.SimpleDragon.GrmReader
+  tests:
+    - UsageProfileScheduleParityTests
+  status: implemented

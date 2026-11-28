@@ -85,7 +85,7 @@ public sealed class UsageProfileDatabase
                 operation,
                 ParseVacations(row),
                 source,
-                DeterministicDomainId.Create("PRFL-DB", name));
+                new EntityId(SpecialTag.Database + name));
 
             if (positions.TryGetValue(name, out int existingIndex))
             {

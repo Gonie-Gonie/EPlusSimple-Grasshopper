@@ -22,6 +22,18 @@ public sealed class HvacDragonGooTests
     };
 
     [Fact]
+    public void WindTurbineArchivePreservesIdentityPowerAndRotor()
+    {
+        var turbine = new WindTurbine(new EntityId("wind-1"), "Turbine", 650, "vertical");
+        var archived = ArchiveRoundTrip(new DragonWindTurbineGoo(turbine), new DragonWindTurbineGoo()).Value;
+
+        Assert.Equal(turbine.Id, archived.Id);
+        Assert.Equal(turbine.Name, archived.Name);
+        Assert.Equal(turbine.Capacity, archived.Capacity);
+        Assert.Equal(turbine.Type, archived.Type);
+    }
+
+    [Fact]
     public void EverySupportedSourceAndCoolingTowerRoundTripsLosslessly()
     {
         Boiler generator = BoilerSource();
@@ -30,6 +42,8 @@ public sealed class HvacDragonGooTests
             HeatPumpSource(),
             GeothermalSource(),
             generator,
+            new DistrictCooling(new EntityId("source-cooling"), "District cooling", 48_000, 0.81, 4, "ALLON"),
+            new SteamBoiler(new EntityId("source-steam"), "Steam", Fuel.Coal, 0.84, 13_000, 0.80, 101, 180_000, 7),
             new DistrictHeating(new EntityId("source-district"), "District", 54_321, 0.87, 57.5),
             new Chiller(
                 new EntityId("source-chiller-open-single"),
@@ -514,6 +528,23 @@ public sealed class HvacDragonGooTests
                 Assert.Equal(expectedBoiler.NominalCapacityWatts, actualBoiler.NominalCapacityWatts);
                 Assert.Equal(expectedBoiler.PumpMotorEfficiency, actualBoiler.PumpMotorEfficiency);
                 Assert.Equal(expectedBoiler.SetpointTemperatureCelsius, actualBoiler.SetpointTemperatureCelsius);
+                break;
+            case SteamBoiler steam:
+                var actualSteam = Assert.IsType<SteamBoiler>(actual);
+                Assert.Equal(steam.Fuel, actualSteam.Fuel);
+                Assert.Equal(steam.Efficiency, actualSteam.Efficiency);
+                Assert.Equal(steam.NominalCapacityWatts, actualSteam.NominalCapacityWatts);
+                Assert.Equal(steam.PumpMotorEfficiency, actualSteam.PumpMotorEfficiency);
+                Assert.Equal(steam.SetpointTemperatureCelsius, actualSteam.SetpointTemperatureCelsius);
+                Assert.Equal(steam.MaximumOperatingPressure, actualSteam.MaximumOperatingPressure);
+                Assert.Equal(steam.DegreeOfSubcooling, actualSteam.DegreeOfSubcooling);
+                break;
+            case DistrictCooling cooling:
+                var actualCooling = Assert.IsType<DistrictCooling>(actual);
+                Assert.Equal(cooling.NominalCapacityWatts, actualCooling.NominalCapacityWatts);
+                Assert.Equal(cooling.PumpMotorEfficiency, actualCooling.PumpMotorEfficiency);
+                Assert.Equal(cooling.SetpointTemperatureCelsius, actualCooling.SetpointTemperatureCelsius);
+                Assert.Equal(cooling.CapacityFractionSchedule, actualCooling.CapacityFractionSchedule);
                 break;
             case DistrictHeating expectedDistrict:
                 var actualDistrict = Assert.IsType<DistrictHeating>(actual);

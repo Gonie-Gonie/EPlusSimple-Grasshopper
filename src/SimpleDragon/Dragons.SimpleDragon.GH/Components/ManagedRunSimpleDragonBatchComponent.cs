@@ -514,7 +514,7 @@ public sealed class ManagedRunSimpleDragonBatchComponent : SimpleDragonComponent
             return ManagedWeatherPreparation.CancelledOutcome();
         }
 
-        var preparedByFileName = new Dictionary<string, string>(StringComparer.Ordinal);
+        var preparedByFileName = new Dictionary<string, SimpleDragonWeatherFileResolution>(StringComparer.Ordinal);
         for (int index = 0; index < selections.Length; index++)
         {
             WeatherSelection selection = selections[index];
@@ -530,7 +530,7 @@ public sealed class ManagedRunSimpleDragonBatchComponent : SimpleDragonComponent
                     suggestedAction: "Reinstall the SimpleDragon weather package with dev.cmd install."));
             }
 
-            preparedByFileName.Add(selection.EpwFileName, resolution.FilePath);
+            preparedByFileName.Add(selection.EpwFileName, resolution);
             diagnostics.AddRange(resolution.Diagnostics
                 .Where(item => !item.IsFailure)
                 .Select(PublicDiagnostic));
@@ -540,11 +540,12 @@ public sealed class ManagedRunSimpleDragonBatchComponent : SimpleDragonComponent
         for (int index = 0; index < cases.Count; index++)
         {
             BatchCaseDefinition item = cases[index];
+            var weather = preparedByFileName[effectiveSelections[index].EpwFileName];
             resolvedCases[index] = new BatchCaseDefinition(
                 item.Model,
                 item.CaseId,
-                preparedByFileName[effectiveSelections[index].EpwFileName],
-                item.Options);
+                weather.FilePath,
+                item.Options) { ExpectedWeather = weather.Identity };
         }
 
         return ManagedWeatherPreparation.Succeeded(resolvedCases, diagnostics);

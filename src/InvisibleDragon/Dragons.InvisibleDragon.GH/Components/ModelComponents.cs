@@ -144,6 +144,9 @@ public sealed class EnergyModelComponent : DragonComponent
             "Optional model-level photovoltaic panels.",
             GH_ParamAccess.list);
         pManager[photovoltaicPanels].Optional = true;
+        int windTurbines = pManager.AddParameter(
+            new DragonWindTurbineParam(), "Wind Turbines", "Wind", "Model-level wind turbines.", GH_ParamAccess.list);
+        pManager[windTurbines].Optional = true;
     }
 
     protected override void RegisterOutputParams(GH_OutputParamManager pManager)
@@ -169,6 +172,8 @@ public sealed class EnergyModelComponent : DragonComponent
         }
 
         DA.GetDataList(4, photovoltaicGoos);
+        var windGoos = new List<DragonWindTurbineGoo>();
+        DA.GetDataList(5, windGoos);
         Terrain terrain = ChoiceInputs.ParseEnum<Terrain>(terrainText, "Terrain");
 
         InvisibleDragonZoneDefinition[] definitions = definitionGoos.Select((goo, index) => goo?.Value
@@ -196,7 +201,9 @@ public sealed class EnergyModelComponent : DragonComponent
             ventilationAssignments,
             photovoltaicPanels,
             northAxis,
-            terrain);
+            terrain,
+            windTurbines: windGoos.Select((goo, index) => goo?.Value
+                ?? throw new ArgumentException($"Wind Turbines contains an empty value at position {index}.")));
         ValidationResult validation = model.Validate();
         Diagnostic[] diagnostics = adjacency.Diagnostics.Concat(validation.Diagnostics).ToArray();
         Report(diagnostics);

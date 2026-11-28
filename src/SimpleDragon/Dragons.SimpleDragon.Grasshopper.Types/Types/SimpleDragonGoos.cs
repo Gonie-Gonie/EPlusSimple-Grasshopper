@@ -132,6 +132,17 @@ public sealed class SimpleDragonSupplySystemGoo : SimpleDragonGoo<SupplySystem>
     protected override string DisplayText(SupplySystem value) => $"Supply {value.Name} ({value.Type})";
 }
 
+public sealed class SimpleDragonWindTurbineGoo : SimpleDragonGoo<WindTurbineSystem>
+{
+    public SimpleDragonWindTurbineGoo() { }
+    public SimpleDragonWindTurbineGoo(WindTurbineSystem value) : base(value) { }
+    public override string TypeName => "SimpleDragon Wind Turbine";
+    public override string TypeDescription => "A wind turbine with rated electrical capacity and rotor type.";
+    protected override SimpleDragonGoo<WindTurbineSystem> Create(WindTurbineSystem value) => new SimpleDragonWindTurbineGoo(value);
+    protected override SimpleDragonGoo<WindTurbineSystem> CreateEmpty() => new SimpleDragonWindTurbineGoo();
+    protected override string DisplayText(WindTurbineSystem value) => $"Wind Turbine {value.Name} ({value.Capacity:0.###} W)";
+}
+
 public sealed class SimpleDragonPhotovoltaicPanelGoo : SimpleDragonGoo<PhotovoltaicSystem>
 {
     public SimpleDragonPhotovoltaicPanelGoo() { }
@@ -157,7 +168,7 @@ public sealed class GreenRetrofitModelGoo : SimpleDragonGeometryContextGoo<Green
     { }
 
     public override string TypeName => "SimpleDragon GRM";
-    public override string TypeDescription => "A complete GRM 0.7 SimpleDragon model.";
+    public override string TypeDescription => "A complete SimpleDragon GRM.";
     protected override SimpleDragonGoo<GreenRetrofitModel> Create(GreenRetrofitModel value) =>
         new GreenRetrofitModelGoo(value, GeometryMap);
     protected override SimpleDragonGoo<GreenRetrofitModel> CreateEmpty() => new GreenRetrofitModelGoo();

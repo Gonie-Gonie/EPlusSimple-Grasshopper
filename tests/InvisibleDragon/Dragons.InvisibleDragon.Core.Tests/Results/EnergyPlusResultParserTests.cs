@@ -292,7 +292,7 @@ public sealed class EnergyPlusResultParserTests
     public async Task ActualEnergyPlusRunParsesCollectedOutputs()
     {
         string root = Environment.GetEnvironmentVariable("DRAGONS_ENERGYPLUS_ROOT")
-            ?? @"C:\EnergyPlusV24-2-0";
+            ?? @"C:\EnergyPlusV26-2-0";
         EnergyPlusRuntimeResolution resolution = await new RuntimeResolver().ResolveAsync(
             new EnergyPlusRuntimeResolveOptions
             {
@@ -318,7 +318,7 @@ public sealed class EnergyPlusResultParserTests
 
         EnergyPlusSimulationResult result = EnergyPlusResultParser.Parse(runtimeResult);
 
-        Assert.Equal("24.2.0", result.ErrorLog.EnergyPlusVersion);
+        Assert.Equal("26.2.0", result.ErrorLog.EnergyPlusVersion);
         Assert.True(result.ErrorLog.Summary.CompletedSuccessfully);
         Assert.Equal(0, result.ErrorLog.Summary.SevereCount);
         Assert.True(result.ErrorLog.Summary.ReportedElapsedSeconds > 0);
@@ -375,7 +375,7 @@ public sealed class EnergyPlusResultsIntegrationFactAttribute : FactAttribute
                 "1",
                 StringComparison.Ordinal))
         {
-            Skip = "Set DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1 to run against EnergyPlus 24.2.0.";
+            Skip = "Set DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1 to run against EnergyPlus 26.2.0.";
         }
     }
 }

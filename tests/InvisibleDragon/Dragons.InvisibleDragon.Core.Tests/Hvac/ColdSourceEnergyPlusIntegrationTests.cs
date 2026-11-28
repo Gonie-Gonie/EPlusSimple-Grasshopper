@@ -14,7 +14,7 @@ namespace Dragons.InvisibleDragon.Tests.Hvac;
 public sealed class ColdSourceEnergyPlusIntegrationTests
 {
     [EnergyPlusRunnableModelTests.EnergyPlusGeneratedModelFact]
-    public async Task StandaloneElectricChillerPlantRunsInEnergyPlus242()
+    public async Task StandaloneElectricChillerPlantRunsInEnergyPlus262()
     {
         var tower = new OpenSingleSpeedCoolingTower(
             new EntityId("RUN-COLD-TOWER"),
@@ -32,7 +32,7 @@ public sealed class ColdSourceEnergyPlusIntegrationTests
     }
 
     [EnergyPlusRunnableModelTests.EnergyPlusGeneratedModelFact]
-    public async Task StandaloneScrewChillerBicubicPlantRunsInEnergyPlus242()
+    public async Task StandaloneScrewChillerBicubicPlantRunsInEnergyPlus262()
     {
         var tower = new OpenSingleSpeedCoolingTower(
             new EntityId("RUN-SCREW-TOWER"),
@@ -50,7 +50,7 @@ public sealed class ColdSourceEnergyPlusIntegrationTests
     }
 
     [EnergyPlusRunnableModelTests.EnergyPlusGeneratedModelFact]
-    public async Task AbsorptionChillerGeneratorPlantRunsInEnergyPlus242()
+    public async Task AbsorptionChillerGeneratorPlantRunsInEnergyPlus262()
     {
         var boiler = new Boiler(
             new EntityId("RUN-ABS-BOILER"),
@@ -77,7 +77,7 @@ public sealed class ColdSourceEnergyPlusIntegrationTests
     private static async Task RunSourceAsync(SourceSystem source, string caseName)
     {
         string runtimeRoot = Environment.GetEnvironmentVariable("DRAGONS_ENERGYPLUS_ROOT")
-            ?? @"C:\EnergyPlusV24-2-0";
+            ?? @"C:\EnergyPlusV26-2-0";
         EnergyPlusRuntimeResolution resolution = await new RuntimeResolver().ResolveAsync(
             new EnergyPlusRuntimeResolveOptions
             {

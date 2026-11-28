@@ -12,10 +12,10 @@ namespace Dragons.InvisibleDragon.Tests.Model;
 public sealed class EnergyPlusRunnableModelTests
 {
     [EnergyPlusGeneratedModelFact]
-    public async Task GeneratedSingleZoneIdealLoadsModelRunsInEnergyPlus242()
+    public async Task GeneratedSingleZoneIdealLoadsModelRunsInEnergyPlus262()
     {
         string runtimeRoot = Environment.GetEnvironmentVariable("DRAGONS_ENERGYPLUS_ROOT")
-            ?? @"C:\EnergyPlusV24-2-0";
+            ?? @"C:\EnergyPlusV26-2-0";
         EnergyPlusRuntimeResolution resolution = await new RuntimeResolver().ResolveAsync(
             new EnergyPlusRuntimeResolveOptions
             {
@@ -139,7 +139,7 @@ public sealed class EnergyPlusRunnableModelTests
                 "1",
                 StringComparison.Ordinal))
             {
-                Skip = "Set DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1 to run the generated model in EnergyPlus 24.2.";
+                Skip = "Set DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1 to run the generated model in EnergyPlus 26.2.";
             }
         }
     }

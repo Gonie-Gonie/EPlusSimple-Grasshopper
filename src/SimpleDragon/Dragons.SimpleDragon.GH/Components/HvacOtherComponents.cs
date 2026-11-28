@@ -82,7 +82,7 @@ public sealed class SimpleDragonPhotovoltaicPanelComponent : SimpleDragonHvacCom
         : base(
             "SimpleDragon Photovoltaic Panel",
             "SD PV",
-            "Creates a SimpleDragon photovoltaic panel. Area is m²; azimuth is clockwise from north; tilt is degrees above horizontal.")
+            "Creates a SimpleDragon photovoltaic panel. Area is m²; azimuth is counterclockwise from north; tilt is degrees above horizontal.")
     {
     }
 
@@ -93,7 +93,7 @@ public sealed class SimpleDragonPhotovoltaicPanelComponent : SimpleDragonHvacCom
         pManager.AddTextParameter("Name", "N", "Photovoltaic-panel name.", GH_ParamAccess.item, "Photovoltaic Panel");
         pManager.AddNumberParameter("Area", "A", "Active panel area in m² (> 0).", GH_ParamAccess.item, 10d);
         pManager.AddNumberParameter("Efficiency", "Eff", "Conversion efficiency fraction in (0, 1].", GH_ParamAccess.item, 0.2d);
-        pManager.AddNumberParameter("Azimuth", "Az", "Clockwise azimuth from north in degrees [0, 360).", GH_ParamAccess.item, 180d);
+        pManager.AddNumberParameter("Azimuth", "Az", "Counterclockwise azimuth from north in degrees [0, 360).", GH_ParamAccess.item, 180d);
         pManager.AddNumberParameter("Tilt", "Tilt", "Tilt above horizontal in degrees [0, 90].", GH_ParamAccess.item, 30d);
     }
 
@@ -134,5 +134,42 @@ public sealed class SimpleDragonPhotovoltaicPanelComponent : SimpleDragonHvacCom
                     tilt);
                 DA.SetData(0, new SimpleDragonPhotovoltaicPanelGoo(panel));
             });
+    }
+}
+
+public sealed class SimpleDragonWindTurbineComponent : SimpleDragonHvacComponent
+{
+    public SimpleDragonWindTurbineComponent()
+        : base("SimpleDragon Wind Turbine", "SD Wind", "Creates a wind turbine from its rated electrical capacity and rotor axis.")
+    {
+    }
+
+    public override Guid ComponentGuid => new("e347f752-7ecf-408d-823b-9c874ce693b3");
+
+    protected override void RegisterInputParams(GH_InputParamManager pManager)
+    {
+        pManager.AddTextParameter("Name", "N", "Wind turbine name.", GH_ParamAccess.item, "Wind Turbine");
+        pManager.AddNumberParameter("Rated Capacity", "W", "Rated electrical power in watts.", GH_ParamAccess.item, 1000d);
+        ChoiceInputs.Add(pManager, "Rotor Type", "Type", "Axis of the turbine rotor.", "horizontal", "horizontal", "vertical");
+    }
+
+    protected override void RegisterOutputParams(GH_OutputParamManager pManager)
+    {
+        pManager.AddParameter(new SimpleDragonWindTurbineParam(), "Wind Turbine", "Wind", "Authored wind turbine.", GH_ParamAccess.item);
+        pManager.AddParameter(new SimpleDragonDiagnosticParam(), "Diagnostics", "D", "Authoring diagnostics.", GH_ParamAccess.list);
+    }
+
+    protected override void Solve(IGH_DataAccess DA)
+    {
+        string name = "Wind Turbine";
+        double capacity = 1000d;
+        string type = "horizontal";
+        if (!DA.GetData(0, ref name) || !DA.GetData(1, ref capacity) || !DA.GetData(2, ref type))
+        {
+            return;
+        }
+
+        Author(DA, 1, "SD.GH.HVAC.WIND_INVALID", "Supply a positive capacity and a horizontal or vertical rotor axis.",
+            () => DA.SetData(0, new SimpleDragonWindTurbineGoo(new WindTurbineSystem(name, capacity, type))));
     }
 }

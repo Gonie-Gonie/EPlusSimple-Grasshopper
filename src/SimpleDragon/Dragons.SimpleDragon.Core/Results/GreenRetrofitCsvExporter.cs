@@ -462,7 +462,7 @@ public static class GreenRetrofitCsvExporter
         GreenRetrofitSummary summary = gross
             ? result.GrossSummaries[metric]
             : result.PerAreaSummaries[metric];
-        foreach (EnergyCarrier carrier in GrrVocabulary.Carriers)
+        foreach (EnergyCarrier carrier in result.Carriers)
         {
             csv.Write(
                 caseId,

@@ -64,10 +64,11 @@ public sealed class WeatherMetadata
 /// </summary>
 public sealed class WeatherSelection
 {
-    internal WeatherSelection(WeatherMetadata metadata, string climateRegion, DateTime climateEffectiveDate)
+    internal WeatherSelection(WeatherMetadata metadata, string climateRegion, DateTime climateEffectiveDate, string? currentClimateRegion = null)
     {
         Metadata = metadata;
         ClimateRegion = climateRegion;
+        CurrentClimateRegion = currentClimateRegion ?? climateRegion;
         ClimateEffectiveDate = climateEffectiveDate.Date;
     }
 
@@ -76,6 +77,8 @@ public sealed class WeatherSelection
     public string Terrain => Metadata.Terrain;
 
     public string ClimateRegion { get; }
+
+    public string CurrentClimateRegion { get; }
 
     public DateTime ClimateEffectiveDate { get; }
 
@@ -126,7 +129,9 @@ public sealed class WeatherDatabase
         }
 
         var climates = new Dictionary<string, IReadOnlyDictionary<DateTime, string>>(StringComparer.Ordinal);
-        string[] dateColumns = climateDocument.Headers.Skip(1).ToArray();
+        string[] dateColumns = climateDocument.Headers
+            .Where(column => column != "행정구역명" && column != "법정동코드" && column != "검토메모")
+            .ToArray();
         foreach (CsvRow row in climateDocument.Rows)
         {
             string area = row.Required("행정구역명");
@@ -166,7 +171,10 @@ public sealed class WeatherDatabase
 
     public IReadOnlyList<WeatherMetadata> Items { get; }
 
-    public LookupResult<WeatherSelection> FindByAddress(string? address, DateTime vintage)
+    public LookupResult<WeatherSelection> FindByAddress(string? address, DateTime vintage) =>
+        FindByAddress(address, vintage, requireExactRegion: false);
+
+    internal LookupResult<WeatherSelection> FindByAddress(string? address, DateTime vintage, bool requireExactRegion)
     {
         string normalizedAddress = NormalizeAddress(address);
         if (normalizedAddress.Length == 0)
@@ -182,7 +190,7 @@ public sealed class WeatherDatabase
         foreach (string candidate in _addressesByDescendingLength)
         {
             if (StringComparer.Ordinal.Equals(normalizedAddress, candidate)
-                || normalizedAddress.StartsWith(candidate + " ", StringComparison.Ordinal))
+                || !requireExactRegion && normalizedAddress.StartsWith(candidate + " ", StringComparison.Ordinal))
             {
                 administrativeArea = candidate;
                 break;
@@ -233,8 +241,9 @@ public sealed class WeatherDatabase
                 suggestedAction: "Use a vintage on or after the earliest packaged climate regulation."));
         }
 
+        string currentClimate = climateByDate.Last(entry => entry.Key <= DateTime.Today).Value;
         return LookupResults.Success(
-            new WeatherSelection(metadata, climateRegion, effectiveDate));
+            new WeatherSelection(metadata, climateRegion, effectiveDate, currentClimate));
     }
 
     private static string NormalizeAddress(string? address)

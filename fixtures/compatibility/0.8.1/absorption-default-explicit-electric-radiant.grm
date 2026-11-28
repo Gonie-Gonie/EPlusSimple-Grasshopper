@@ -1,0 +1,184 @@
+{
+  "building": {
+    "name": "Dragons Absorption Default Explicit Electric Radiant",
+    "north_axis": 15.0,
+    "address": "서울특별시 관악구",
+    "vintage": [
+      2019,
+      1,
+      1
+    ],
+    "is_multifamily_housing": false,
+    "floors": [
+      {
+        "floor_number": 1,
+        "zones": [
+          {
+            "id": "ZONE-0x600000",
+            "name": "Absorption Matrix Office",
+            "height": 3.0,
+            "light_density": 10.0,
+            "supply_system_ids": [
+              "SUPL-0x600000",
+              "SUPL-0x600001",
+              "SUPL-0x600002"
+            ],
+            "surfaces": [
+              {
+                "id": "SURF-0x600000",
+                "name": "Absorption Matrix Floor",
+                "type": "floor",
+                "boundary_condition": "ground",
+                "area": 56.25,
+                "construction_id": "CTSF-0x600000",
+                "fenestrations": []
+              },
+              {
+                "id": "SURF-0x600001",
+                "name": "Absorption Matrix North Wall",
+                "type": "wall",
+                "boundary_condition": "adiabatic",
+                "area": 22.5,
+                "construction_id": "CTSF-0x600000",
+                "fenestrations": []
+              },
+              {
+                "id": "SURF-0x600002",
+                "name": "Absorption Matrix East Wall",
+                "type": "wall",
+                "boundary_condition": "adiabatic",
+                "area": 22.5,
+                "construction_id": "CTSF-0x600000",
+                "fenestrations": []
+              },
+              {
+                "id": "SURF-0x600003",
+                "name": "Absorption Matrix South Wall",
+                "type": "wall",
+                "boundary_condition": "adiabatic",
+                "area": 22.5,
+                "construction_id": "CTSF-0x600000",
+                "fenestrations": []
+              },
+              {
+                "id": "SURF-0x600004",
+                "name": "Absorption Matrix West Wall",
+                "type": "wall",
+                "boundary_condition": "adiabatic",
+                "area": 22.5,
+                "construction_id": "CTSF-0x600000",
+                "fenestrations": []
+              },
+              {
+                "id": "SURF-0x600005",
+                "name": "Absorption Matrix Roof",
+                "type": "ceiling",
+                "boundary_condition": "adiabatic",
+                "area": 56.25,
+                "construction_id": "CTSF-0x600000",
+                "fenestrations": []
+              }
+            ],
+            "profile_id": "@부속공간",
+            "ventilation_system_assignments": []
+          }
+        ]
+      }
+    ],
+    "hotwater_source_system_ids": [],
+    "renewable_energy_system_assignments": []
+  },
+  "resources": {
+    "materials": [
+      {
+        "id": "MTRL-0x600000",
+        "name": "Absorption Matrix Concrete",
+        "conductivity": 1.4,
+        "density": 2300.0,
+        "specific_heat": 880.0
+      },
+      {
+        "id": "MTRL-0x600001",
+        "name": "Absorption Matrix Insulation",
+        "conductivity": 0.04,
+        "density": 30.0,
+        "specific_heat": 1400.0
+      },
+      {
+        "id": "MTRL-0x600002",
+        "name": "Absorption Matrix Gypsum",
+        "conductivity": 0.16,
+        "density": 800.0,
+        "specific_heat": 1090.0
+      }
+    ],
+    "surface_constructions": [
+      {
+        "id": "CTSF-0x600000",
+        "name": "Absorption Matrix Opaque Construction",
+        "layers": [
+          {
+            "material_id": "MTRL-0x600000",
+            "thickness": 0.12
+          },
+          {
+            "material_id": "MTRL-0x600001",
+            "thickness": 0.08
+          },
+          {
+            "material_id": "MTRL-0x600002",
+            "thickness": 0.013
+          }
+        ],
+        "vintage_layer_position": null
+      }
+    ],
+    "fenestration_constructions": [],
+    "source_systems": {
+      "absorption_chiller": [
+        {
+          "id": "SRCE-0x600000",
+          "name": "Explicit Natural Gas Absorption Chiller",
+          "fuel_type": "natural_gas",
+          "cop_cooling": 0.82,
+          "capacity_cooling": 250.0,
+          "boiler_efficiency": 0.88
+        },
+        {
+          "id": "SRCE-0x600001",
+          "name": "Default Oil Absorption Chiller",
+          "fuel_type": "oil",
+          "capacity_cooling": 250.0
+        }
+      ]
+    },
+    "supply_systems": {
+      "fan_coil_unit": [
+        {
+          "id": "SUPL-0x600000",
+          "name": "Explicit Natural Gas Absorption Fan Coil",
+          "source_system_id": "SRCE-0x600000"
+        },
+        {
+          "id": "SUPL-0x600001",
+          "name": "Default Oil Absorption Fan Coil",
+          "source_system_id": "SRCE-0x600001"
+        }
+      ],
+      "electric_radiant_floor": [
+        {
+          "id": "SUPL-0x600002",
+          "name": "Electric Radiant Floor"
+        }
+      ]
+    },
+    "ventilation_systems": {
+      "energy_recovery_ventilator": []
+    },
+    "renewable_energy_systems": {
+      "photovoltaic_panel": [],
+      "wind_turbine": []
+    },
+    "profiles": []
+  }
+}

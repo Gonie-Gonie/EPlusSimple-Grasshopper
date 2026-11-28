@@ -2,6 +2,7 @@ using System.IO.Compression;
 using System.Security.Cryptography;
 using System.Diagnostics.CodeAnalysis;
 using Dragons.BuildingEnergy.Contracts;
+using Dragons.EnergyPlus.Runtime;
 
 namespace Dragons.SimpleDragon;
 
@@ -111,6 +112,8 @@ public sealed record SimpleDragonWeatherFileResolution(
     bool Extracted,
     IReadOnlyList<Diagnostic> Diagnostics)
 {
+    public EnergyPlusWeatherIdentity? Identity { get; init; }
+
     public bool IsSuccess => FilePath is not null && Diagnostics.All(item => !item.IsFailure);
 }
 
@@ -280,6 +283,11 @@ public sealed class SimpleDragonWeatherPackResolver
     {
         string targetPath = CombineUnder(cacheRoot, epwFileName);
         EnsureNotReparsePoint(targetPath, "weather cache target");
+        if (File.Exists(Path.ChangeExtension(targetPath, ".stat")))
+        {
+            throw new InvalidDataException("The packaged EPW cache contains a STAT file outside the verified weather archive.");
+        }
+
         ZipArchiveEntry entry = ResolveEntry(archive, epwFileName);
         byte[] entryHash = ComputeHash(entry, cancellationToken);
 
@@ -287,7 +295,7 @@ public sealed class SimpleDragonWeatherPackResolver
             && ExistingFileMatches(targetPath, entry.Length, entryHash, cancellationToken))
         {
             ValidateEpwHeader(targetPath);
-            return Succeeded(targetPath, archivePath, extracted: false);
+            return Succeeded(targetPath, archivePath, entryHash, extracted: false);
         }
 
         string partialPath = CombineUnder(
@@ -328,7 +336,7 @@ public sealed class SimpleDragonWeatherPackResolver
                 File.Move(partialPath, targetPath);
             }
 
-            return Succeeded(targetPath, archivePath, extracted: true);
+            return Succeeded(targetPath, archivePath, entryHash, extracted: true);
         }
         finally
         {
@@ -645,8 +653,12 @@ public sealed class SimpleDragonWeatherPackResolver
     private static SimpleDragonWeatherFileResolution Succeeded(
         string filePath,
         string archivePath,
+        byte[] entryHash,
         bool extracted) =>
-        new(filePath, archivePath, extracted, Array.Empty<Diagnostic>());
+        new(filePath, archivePath, extracted, Array.Empty<Diagnostic>())
+        {
+            Identity = new EnergyPlusWeatherIdentity(BitConverter.ToString(entryHash).Replace("-", string.Empty).ToLowerInvariant(), null),
+        };
 
     private static SimpleDragonWeatherFileResolution Failed(
         string code,

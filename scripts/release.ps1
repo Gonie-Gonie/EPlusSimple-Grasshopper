@@ -46,7 +46,7 @@ $releaseRoot = Join-Path $releaseScratchRoot ("staging-" + $releaseStamp)
 $hostReportRoot = Join-Path $releaseRoot 'portable-host-gate'
 $exampleEvidenceRoot = Join-Path $releaseRoot 'grasshopper-example-gate'
 $settingsPath = Join-Path $repositoryRoot '.tools\state\local.settings.json'
-$upstreamRoot = Join-Path $repositoryRoot 'temp\reference\upstream\eplussimple'
+$upstreamRoot = Join-Path $repositoryRoot 'temp\reference\upstream\main'
 $upstreamGatePath = Join-Path $repositoryRoot 'temp\upstream-tracker\compatibility-gate.json'
 $upstreamReleasePath = Join-Path $releaseRoot 'upstream-compatibility-gate.json'
 $trustedEvidenceReleaseRoot = Join-Path $releaseRoot 'trusted-evidence'
@@ -1908,7 +1908,7 @@ function Copy-TrustedEvidenceSession {
             sha256 = $sourceHash
         }
         $normalizedSourceFiles.Add($normalizedSource)
-        if ($sourcePath -ceq 'upstream/symbol-evidence.json') {
+        if ($sourcePath -ceq 'upstream/main/symbol-evidence.json') {
             $sourceManifestDescriptor = $normalizedSource
         }
         $previousSourcePath = $sourcePath
@@ -1948,7 +1948,7 @@ function Copy-TrustedEvidenceSession {
             sha256 = $inputHash
         }
         $normalizedInputs.Add($normalizedInput)
-        if ($inputPath -ceq 'upstream/symbol-evidence.json') {
+        if ($inputPath -ceq 'upstream/main/symbol-evidence.json') {
             $inputManifestDescriptor = $normalizedInput
         }
         $previousInputPath = $inputPath
@@ -1997,11 +1997,11 @@ function Copy-TrustedEvidenceSession {
 
     $repositoryEvidenceRead = Read-TrustedEvidenceJsonOnce `
         -Root $repositoryFull `
-        -RelativePath 'upstream/symbol-evidence.json' `
+        -RelativePath 'upstream/main/symbol-evidence.json' `
         -Label 'tracked repository symbol evidence'
     $sourceEvidenceRead = Read-TrustedEvidenceJsonOnce `
         -Root $expectedSourceRoot `
-        -RelativePath 'upstream/symbol-evidence.json' `
+        -RelativePath 'upstream/main/symbol-evidence.json' `
         -Label 'materialized symbol evidence'
     if ($repositoryEvidenceRead.sha256 -cne $sourceManifestDescriptor.sha256 -or
         $sourceEvidenceRead.sha256 -cne $sourceManifestDescriptor.sha256 -or
@@ -3077,7 +3077,7 @@ Invoke-RepositoryCommand `
     -Arguments @('reference', '-Mode', 'Verify') `
     -FailureMessage 'Python compatibility oracle failed'
 
-Write-Host 'Running the exact 1,242-symbol trusted upstream compatibility gate...'
+Write-Host 'Running the trusted upstream compatibility gate for the pinned main inventory...'
 Invoke-RepositoryCommand `
     -Path (Join-Path $repositoryRoot 'dev.cmd') `
     -Arguments @(
@@ -3127,8 +3127,10 @@ $requiredAssertionCount = Get-JsonInteger `
 $collectedAssertionCount = Get-JsonInteger `
     -Value $upstreamCompatibility.evidence_execution.collected_assertion_count `
     -Label 'evidence_execution.collected_assertion_count'
-if ($publicSymbolCount -ne 1242 -or $matrixEntryCount -ne 1242) {
-    throw 'Exact upstream compatibility inventory and matrix must both contain 1,242 symbols.'
+$inventory = (Read-JsonBytesOnce -Path (Join-Path $repositoryRoot 'upstream\main\public-symbol-inventory.json')).json
+$expectedSymbols = Get-JsonInteger -Value $inventory.summary.public_symbol_count -Label 'pinned inventory count'
+if ($expectedSymbols -le 0 -or $publicSymbolCount -ne $expectedSymbols -or $matrixEntryCount -ne $expectedSymbols) {
+    throw 'The compatibility report and matrix must both cover the entire pinned main inventory.'
 }
 if ($requiredAssertionCount -le 0 -or
     $requiredAssertionCount -ne $collectedAssertionCount) {
@@ -3156,8 +3158,8 @@ foreach ($count in $classificationCounts.Values) {
     }
     $classificationTotal += $count
 }
-if ($classificationTotal -ne 1242 -or $classificationCounts.needs_reverification -ne 0) {
-    throw 'Exact upstream compatibility classifications must total 1,242 with none needing reverification.'
+if ($classificationTotal -ne $expectedSymbols -or $classificationCounts.needs_reverification -ne 0) {
+    throw 'Every pinned main symbol must have a reviewed classification for release.'
 }
 
 $requiredEmptyArrays = [ordered] @{
@@ -3341,11 +3343,11 @@ $requiredEngineeringCaseIds = @(
     'ashrae-140-modified',
     'two-zone-one-sided-adjacency-shared-hp',
     'screw-chiller-closed-two-speed-fcu',
-    'packaged-erv-pv-openings',
-    'packaged-erv-pv-openings--tampa',
-    'packaged-erv-pv-openings--golden',
-    'packaged-erv-pv-openings--san-francisco',
-    'geothermal-heat-pump-ahu',
+    'dx-erv-pv-openings',
+    'dx-erv-pv-openings--tampa',
+    'dx-erv-pv-openings--golden',
+    'dx-erv-pv-openings--san-francisco',
+    'kitchen-sink',
     'boiler-heating-fuel-shared-matrix',
     'absorption-default-explicit-electric-radiant',
     'district-shared-fcu-radiator-radiant-dhw'

@@ -1,0 +1,29 @@
+{
+  "schema": "dragons.upstream-lock.v1",
+  "repository": "https://github.com/snu-bslab/EPlusSimple.git",
+  "branch": "main",
+  "commit": "03183298e7faac30a79c1345e3bbfd1aac295382",
+  "checked_at": "2026-11-28",
+  "source_license_declared_in": "citation.cff",
+  "source_license": "MIT",
+  "modules": {
+    "idragon": {
+      "version": "0.8.1",
+      "paths": [
+        "src/idragon"
+      ]
+    },
+    "epsimple": {
+      "version": "0.8.1",
+      "paths": [
+        "src/epsimple"
+      ]
+    }
+  },
+  "fixtures": {
+    "ashrae_140_modified_grm": "examples/grm/ASHRAE 140 modified.grm",
+    "ashrae_140_modified_grr": "examples/grr/ASHRAE 140 modified.grr",
+    "kitchen_sink_grm": "examples/grm/Kitchen-Sink example.grm",
+    "kitchen_sink_grr": "examples/grr/Kitchen-Sink example.grr"
+  }
+}

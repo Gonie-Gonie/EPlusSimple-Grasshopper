@@ -291,7 +291,7 @@ public sealed class DistrictHeating : SourceSystem
         string name,
         double? nominalCapacityWatts = null,
         double pumpMotorEfficiency = 0.9,
-        double setpointTemperatureCelsius = 60)
+        double setpointTemperatureCelsius = 120)
         : base(id, name)
     {
         NominalCapacityWatts = nominalCapacityWatts is null ? null : DomainGuard.Positive(nominalCapacityWatts.Value, nameof(nominalCapacityWatts));
@@ -305,6 +305,9 @@ public sealed class DistrictHeating : SourceSystem
 
     public double SetpointTemperatureCelsius { get; }
 
+    public string InletNodeName => $"{IdfObjectName} Supply Outlet Pipe OutletNode";
+    public string OutletNodeName => $"{IdfObjectName} Demand Inlet Pipe InletNode";
+
     public override string IdfObjectType => "DistrictHeating:Water";
 
     public override string IdfObjectName => $"DistrictHeating_named_{Name}";
@@ -315,30 +318,11 @@ public sealed class DistrictHeating : SourceSystem
         IReadOnlyList<string>? terminalUnitNames = null)
     {
         DomainGuard.NotNull(context, nameof(context));
-        if (context.Options.UseLegacySimpleDragonHvacTopology)
-        {
-            // Pinned EPlusSimple 0.7 maps district heat to a local Boiler:HotWater
-            // using OtherFuel1, unit efficiency, and autosized capacity. Keep the
-            // native DistrictHeating:Water representation outside compatibility mode.
-            var legacyBoiler = new Boiler(
-                Id,
-                Name,
-                Fuel.OtherFuel1,
-                nominalThermalEfficiency: 1,
-                nominalCapacityWatts: null,
-                pumpMotorEfficiency: PumpMotorEfficiency,
-                setpointTemperatureCelsius: SetpointTemperatureCelsius);
-            return legacyBoiler.ToIdfObjects(
-                context,
-                demandConnections,
-                terminalUnitNames);
-        }
-
         IdfObject component = context.Create(
             IdfObjectType,
             IdfGenerationContext.Field(0, "Name", IdfObjectName),
-            IdfGenerationContext.Field(1, "Hot Water Inlet Node Name", $"{IdfObjectName} Water InletNode"),
-            IdfGenerationContext.Field(2, "Hot Water Outlet Node Name", $"{IdfObjectName} Water OutletNode"),
+            IdfGenerationContext.Field(1, "Hot Water Inlet Node Name", InletNodeName),
+            IdfGenerationContext.Field(2, "Hot Water Outlet Node Name", OutletNodeName),
             IdfGenerationContext.Field(3, "Nominal Capacity", NominalCapacityWatts ?? (object)"autosize"));
         return PlantLoopAssembler.CreateHeatingLoop(
             context,
@@ -347,5 +331,88 @@ public sealed class DistrictHeating : SourceSystem
             PumpMotorEfficiency,
             SetpointTemperatureCelsius,
             demandConnections ?? Array.Empty<PlantDemandConnection>());
+    }
+}
+
+/// <summary>A purchased chilled-water supply on a cooling plant loop.</summary>
+public sealed class DistrictCooling : SourceSystem
+{
+    public DistrictCooling(EntityId id, string name, double? nominalCapacityWatts = null,
+        double pumpMotorEfficiency = 0.9, double setpointTemperatureCelsius = 3,
+        string? capacityFractionSchedule = null) : base(id, name)
+    {
+        NominalCapacityWatts = nominalCapacityWatts is null ? null : DomainGuard.Positive(nominalCapacityWatts.Value, nameof(nominalCapacityWatts));
+        PumpMotorEfficiency = DomainGuard.InRange(pumpMotorEfficiency, 0.000001, 1, nameof(pumpMotorEfficiency));
+        SetpointTemperatureCelsius = DomainGuard.Finite(setpointTemperatureCelsius, nameof(setpointTemperatureCelsius));
+        CapacityFractionSchedule = capacityFractionSchedule is null ? null : DomainGuard.RequiredText(capacityFractionSchedule, nameof(capacityFractionSchedule));
+    }
+
+    public double? NominalCapacityWatts { get; }
+    public double PumpMotorEfficiency { get; }
+    public double SetpointTemperatureCelsius { get; }
+    public string? CapacityFractionSchedule { get; }
+    public override string IdfObjectType => "DistrictCooling";
+    public override string IdfObjectName => $"DistrictCooling_named_{Name}";
+
+    public override IReadOnlyList<IdfObject> ToIdfObjects(IdfGenerationContext context,
+        IReadOnlyList<PlantDemandConnection>? demandConnections = null,
+        IReadOnlyList<string>? terminalUnitNames = null)
+    {
+        DomainGuard.NotNull(context, nameof(context));
+        string inlet = $"{IdfObjectName} Supply Outlet Pipe OutletNode";
+        string outlet = $"{IdfObjectName} Demand Inlet Pipe InletNode";
+        IdfObject component = context.CreateRaw(IdfObjectType, IdfObjectName, inlet, outlet,
+            NominalCapacityWatts ?? (object)"autosize");
+        if (CapacityFractionSchedule is not null)
+        {
+            component.Add(CapacityFractionSchedule);
+        }
+        return CoolingPlantLoopAssembler.CreateCoolingLoop(context, this, component, inlet, outlet,
+            PumpMotorEfficiency, SetpointTemperatureCelsius, demandConnections ?? Array.Empty<PlantDemandConnection>());
+    }
+}
+
+/// <summary>A steam boiler and its condensate-return plant loop.</summary>
+public sealed class SteamBoiler : SourceSystem
+{
+    public SteamBoiler(EntityId id, string name, Fuel fuel, double efficiency = 0.85,
+        double? nominalCapacityWatts = null, double pumpMotorEfficiency = 0.9,
+        double setpointTemperatureCelsius = 100, double maximumOperatingPressure = 160000,
+        double degreeOfSubcooling = 5) : base(id, name)
+    {
+        if (!Enum.IsDefined(typeof(Fuel), fuel))
+        {
+            throw new ArgumentOutOfRangeException(nameof(fuel));
+        }
+
+        Fuel = fuel;
+        Efficiency = DomainGuard.InRange(efficiency, 0.000001, 1, nameof(efficiency));
+        NominalCapacityWatts = nominalCapacityWatts is null ? null : DomainGuard.Positive(nominalCapacityWatts.Value, nameof(nominalCapacityWatts));
+        PumpMotorEfficiency = DomainGuard.InRange(pumpMotorEfficiency, 0.000001, 1, nameof(pumpMotorEfficiency));
+        SetpointTemperatureCelsius = DomainGuard.Positive(setpointTemperatureCelsius, nameof(setpointTemperatureCelsius));
+        MaximumOperatingPressure = DomainGuard.Positive(maximumOperatingPressure, nameof(maximumOperatingPressure));
+        DegreeOfSubcooling = DomainGuard.Positive(degreeOfSubcooling, nameof(degreeOfSubcooling));
+    }
+
+    public Fuel Fuel { get; }
+    public double Efficiency { get; }
+    public double? NominalCapacityWatts { get; }
+    public double PumpMotorEfficiency { get; }
+    public double SetpointTemperatureCelsius { get; }
+    public double MaximumOperatingPressure { get; }
+    public double DegreeOfSubcooling { get; }
+    public override string IdfObjectType => "Boiler:Steam";
+    public override string IdfObjectName => $"SteamBoiler_named_{Name}";
+
+    public override IReadOnlyList<IdfObject> ToIdfObjects(IdfGenerationContext context,
+        IReadOnlyList<PlantDemandConnection>? demandConnections = null,
+        IReadOnlyList<string>? terminalUnitNames = null)
+    {
+        DomainGuard.NotNull(context, nameof(context));
+        IdfObject boiler = context.CreateRaw(IdfObjectType, IdfObjectName, Fuel, MaximumOperatingPressure,
+            Efficiency, SetpointTemperatureCelsius, NominalCapacityWatts ?? (object)"autosize", 0.001, 1, 1,
+            1, 0, 0, $"{IdfObjectName} Steam InletNode", $"{IdfObjectName} Steam OutletNode");
+        return PlantLoopAssembler.CreateHeatingLoop(context, this, boiler, PumpMotorEfficiency,
+            SetpointTemperatureCelsius, demandConnections ?? Array.Empty<PlantDemandConnection>());
     }
 }

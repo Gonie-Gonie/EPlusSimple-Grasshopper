@@ -100,6 +100,8 @@ public sealed class IdfObject
 
     public IddObjectDefinition? Definition { get; private set; }
 
+    internal bool IgnoreDefaults { get; set; }
+
     public int Count => fields.Count;
 
     public string? Name
@@ -151,7 +153,7 @@ public sealed class IdfObject
 
     public void ApplyDefaults()
     {
-        if (Definition is null)
+        if (Definition is null || IgnoreDefaults)
         {
             return;
         }

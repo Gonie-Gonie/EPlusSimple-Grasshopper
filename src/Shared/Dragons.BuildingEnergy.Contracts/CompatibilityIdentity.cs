@@ -31,10 +31,10 @@ public sealed record CompatibilityIdentity
     /// </summary>
     public static CompatibilityIdentity Current { get; } = new(
         "snu-bslab/EPlusSimple",
-        "847b01f68f438f560a986072bcaa7768fbf67897",
-        "0.7.0",
-        "24.2.0",
-        "94a887817b");
+        "03183298e7faac30a79c1345e3bbfd1aac295382",
+        "0.8.1",
+        "26.2.0",
+        "4bd7a1f26f");
 
     /// <summary>
     /// Gets the upstream repository name.

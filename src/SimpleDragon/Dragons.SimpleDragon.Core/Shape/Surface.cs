@@ -9,6 +9,7 @@ public enum SurfaceConstructionReferenceKind
     Unknown,
     Open,
     Unresolved,
+    CurrentRegulation,
 }
 
 /// <summary>
@@ -200,6 +201,11 @@ public sealed class Surface
         if (StringComparer.Ordinal.Equals(constructionId, "open"))
         {
             return SurfaceConstructionReferenceKind.Open;
+        }
+
+        if (constructionId == "@current_regulation")
+        {
+            return SurfaceConstructionReferenceKind.CurrentRegulation;
         }
 
         return construction is null

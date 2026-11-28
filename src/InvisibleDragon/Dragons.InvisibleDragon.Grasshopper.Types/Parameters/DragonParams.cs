@@ -125,6 +125,13 @@ public sealed class DragonEnergyRecoveryVentilatorParam : DragonParam<Types.Drag
     public override Guid ComponentGuid => new("bc8c67a8-e853-4eec-a576-acdeedbe371b");
 }
 
+public sealed class DragonWindTurbineParam : DragonParam<Types.DragonWindTurbineGoo>
+{
+    public DragonWindTurbineParam()
+        : base("InvisibleDragon Wind Turbine", "Wind", "A wind turbine with rated electrical capacity and rotor type.") { }
+    public override Guid ComponentGuid => new("fc23cf64-9bfb-4ccd-a4ea-7fbb328fc8c1");
+}
+
 public sealed class DragonPhotovoltaicPanelParam : DragonParam<Types.DragonPhotovoltaicPanelGoo>
 {
     public DragonPhotovoltaicPanelParam()

@@ -658,12 +658,12 @@ public sealed class ColdSourceSystemTests
     }
 
     [Fact]
-    public void AllColdSourceFamiliesPassInstalledEnergyPlus242IddSemantics()
+    public void AllColdSourceFamiliesPassInstalledEnergyPlus262IddSemantics()
     {
         string path = Path.Combine(
             Environment.GetEnvironmentVariable("DRAGONS_ENERGYPLUS_ROOT")
                 ?? Environment.GetEnvironmentVariable("ENERGYPLUS_ROOT")
-                ?? @"C:\EnergyPlusV24-2-0",
+                ?? @"C:\EnergyPlusV26-2-0",
             "Energy+.idd");
         if (!File.Exists(path))
         {

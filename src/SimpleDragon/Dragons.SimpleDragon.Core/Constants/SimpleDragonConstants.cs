@@ -12,6 +12,7 @@ public static class UnitConversions
     public const double WattsToKilowatts = 1d / 1000d;
     public const double AirChangesAt50PaToNaturalAirChanges = 0.07d;
     public const double CubicMetresPerSecondToPerHour = 3600d;
+    public const double CubicMetresPerHourToPerSecond = 1d / 3600d;
 }
 
 /// <summary>
@@ -33,6 +34,8 @@ public enum EnergyCarrier
     LiquefiedPetroleumGas,
     Oil,
     DistrictHeating,
+    Biomass,
+    DistrictCooling,
 }
 
 /// <summary>
@@ -49,6 +52,8 @@ public static class EnergyConversionFactors
             EnergyCarrier.LiquefiedPetroleumGas => 1.1d,
             EnergyCarrier.Oil => 1.1d,
             EnergyCarrier.DistrictHeating => 0.728d,
+            EnergyCarrier.Biomass => 1.1d,
+            EnergyCarrier.DistrictCooling => 0.937d,
             _ => throw new ArgumentOutOfRangeException(nameof(carrier), carrier, "Unknown energy carrier."),
         };
     }
@@ -62,6 +67,8 @@ public static class EnergyConversionFactors
             EnergyCarrier.LiquefiedPetroleumGas => 0.2326d,
             EnergyCarrier.Oil => 0.2603d,
             EnergyCarrier.DistrictHeating => 0.1358d,
+            EnergyCarrier.Biomass => 0.0271d,
+            EnergyCarrier.DistrictCooling => 0.1054d,
             _ => throw new ArgumentOutOfRangeException(nameof(carrier), carrier, "Unknown energy carrier."),
         };
     }
@@ -75,6 +82,8 @@ public static class EnergyConversionFactors
             EnergyCarrier.LiquefiedPetroleumGas => 184.89d,
             EnergyCarrier.Oil => 141.92d,
             EnergyCarrier.DistrictHeating => 94.98d,
+            EnergyCarrier.Biomass => 212.78d,
+            EnergyCarrier.DistrictCooling => 89.58d,
             _ => throw new ArgumentOutOfRangeException(nameof(carrier), carrier, "Unknown energy carrier."),
         };
     }

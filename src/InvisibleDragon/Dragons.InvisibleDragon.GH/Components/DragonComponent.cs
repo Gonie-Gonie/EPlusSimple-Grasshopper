@@ -3,6 +3,7 @@ using System.Text;
 using Grasshopper.Kernel;
 using Dragons.BuildingEnergy.Contracts;
 using Dragons.InvisibleDragon.Idd;
+using Dragons.EnergyPlus.Runtime;
 
 namespace Dragons.InvisibleDragon.Grasshopper.Components;
 
@@ -97,10 +98,16 @@ internal static class IddSchemaProvider
             return Directory.Exists(full) ? Path.Combine(full, "Energy+.idd") : full;
         }
 
+        string cached = Path.Combine(EnergyPlusRuntimePaths.DefaultRuntimeRoot, "Energy+.idd");
+        if (File.Exists(cached))
+        {
+            return cached;
+        }
+
         foreach (string variable in new[]
         {
             "DRAGONS_ENERGYPLUS_ROOT",
-            "ENERGYPLUS_24_2_ROOT",
+            "ENERGYPLUS_26_2_ROOT",
             "ENERGYPLUS_ROOT",
         })
         {
@@ -117,7 +124,7 @@ internal static class IddSchemaProvider
 
         string conventional = Path.Combine(
             Path.GetPathRoot(Environment.SystemDirectory) ?? "C:\\",
-            "EnergyPlusV24-2-0",
+            "EnergyPlusV26-2-0",
             "Energy+.idd");
         return File.Exists(conventional) ? conventional : null;
     }
@@ -146,7 +153,14 @@ internal static class IddSchemaProvider
                 return cachedSchema;
             }
 
-            cachedSchema = IddParser.ParseFile(file.FullName);
+            IddSchema parsed = IddParser.ParseFile(file.FullName);
+            if (suppliedPath is null && !string.Equals(
+                parsed.SourceSha256, EnergyPlusRuntimeManifest.Supported.EnergyPlusIddSha256, StringComparison.OrdinalIgnoreCase))
+            {
+                return null;
+            }
+
+            cachedSchema = parsed;
             cachedPath = file.FullName;
             cachedLength = file.Length;
             cachedWriteTimeUtc = file.LastWriteTimeUtc;

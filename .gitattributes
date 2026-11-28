@@ -24,8 +24,10 @@ packaging/release/Install-Dragons.cmd text eol=lf
 # Preserve byte-for-byte upstream oracle payloads so their pinned SHA-256 values survive checkout.
 data/simple-dragon/** binary
 fixtures/simple-dragon/** binary
+# The Python IDF writer includes a trailing blank line in its reference output.
+fixtures/reference/**/*.idf whitespace=-blank-at-eof
 # Compatibility manifests pin these editable JSON model bytes; force LF on every host.
-fixtures/compatibility/models/*.grm text eol=lf
+fixtures/compatibility/**/*.grm text eol=lf
 
 *.gh binary
 *.ghx text eol=lf

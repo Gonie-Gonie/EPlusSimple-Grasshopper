@@ -23,9 +23,9 @@ $pythonEnginePath = Join-Path $repositoryRoot 'tools\compatibility-runner\python
 $reporterPath = Join-Path $repositoryRoot 'tools\compatibility-runner\compare_outputs.py'
 $csharpProject = Join-Path $repositoryRoot 'tools\compatibility-runner\Dragons.CompatibilityRunner.csproj'
 $runtimeManifestPath = Join-Path $repositoryRoot 'resources\runtime\manifest.template.json'
-$compatibilityExceptionsPath = Join-Path $repositoryRoot 'upstream\compatibility-exceptions.yml'
+$compatibilityExceptionsPath = Join-Path $repositoryRoot 'upstream\main\compatibility-exceptions.yml'
 $dependencyRoot = Join-Path $repositoryRoot '.tools\python-reference\3.12.7\site-packages'
-$upstreamRoot = Join-Path $repositoryRoot 'temp\reference\upstream\eplussimple'
+$upstreamRoot = Join-Path $repositoryRoot 'temp\reference\upstream\main'
 $logsRoot = Join-Path $repositoryRoot 'temp\compatibility\logs'
 $artifactReport = Join-Path $repositoryRoot 'artifacts\reports\engineering-compatibility.json'
 
@@ -135,11 +135,11 @@ $expectedCaseIds = @(
     'ashrae-140-modified',
     'two-zone-one-sided-adjacency-shared-hp',
     'screw-chiller-closed-two-speed-fcu',
-    'packaged-erv-pv-openings',
-    'packaged-erv-pv-openings--tampa',
-    'packaged-erv-pv-openings--golden',
-    'packaged-erv-pv-openings--san-francisco',
-    'geothermal-heat-pump-ahu',
+    'dx-erv-pv-openings',
+    'dx-erv-pv-openings--tampa',
+    'dx-erv-pv-openings--golden',
+    'dx-erv-pv-openings--san-francisco',
+    'kitchen-sink',
     'boiler-heating-fuel-shared-matrix',
     'absorption-default-explicit-electric-radiant',
     'district-shared-fcu-radiator-radiant-dhw'
@@ -174,7 +174,7 @@ if ([string] $settings.pythonOracle.status -ne 'ready') {
     throw "Python 3.12.7 is not ready. Run 'dev.cmd setup'."
 }
 if ([string] $settings.energyPlus.status -ne 'ready') {
-    throw "Pinned EnergyPlus 24.2.0 is not ready. Run 'dev.cmd setup -InstallEnergyPlus'."
+    throw "Pinned EnergyPlus 26.2.0 is not ready. Run 'dev.cmd setup -InstallEnergyPlus'."
 }
 if ([string] $settings.dotnet.status -ne 'ready') {
     throw "Pinned .NET SDK is not ready. Run 'dev.cmd setup'."

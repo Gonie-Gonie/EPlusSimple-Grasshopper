@@ -136,7 +136,7 @@ public sealed class CompositionComponentContractTests
                 || string.Equals(parameter.Name, "Floor Area", StringComparison.Ordinal));
         Assert.Equal("GreenRetrofitModelParam", run.Params.Input[0].GetType().Name);
         Assert.Equal(
-            new[] { "GRM", "Run", "Cancel", "Force Rerun", "Timeout", "GRR Path" },
+            new[] { "GRM", "Run", "Cancel", "Force Rerun", "Timeout", "GRR Path", "Calculate Demand" },
             run.Params.Input.Select(parameter => parameter.Name));
         Assert.Equal(
             new[] { "GRR", "State", "Success", "Diagnostics" },

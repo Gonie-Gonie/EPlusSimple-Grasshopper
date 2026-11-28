@@ -339,6 +339,9 @@ public sealed class OpeningAndPhotovoltaicParityTests
             $"Shading4PVpanel:{name}",
             "PhotovoltaicPerformance:Simple",
             $"Spec4PVpanel:{name}",
+            "Decoupled",
+            "1",
+            "1",
         }, generator.Fields.Select(field => field.Value));
 
         IdfObject generators = Object(objects, "ElectricLoadCenter:Generators");

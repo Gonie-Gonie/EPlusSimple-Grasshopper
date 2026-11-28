@@ -1,7 +1,6 @@
 # Generated deliverables
 
-`dev.cmd build` recreates this directory as the stable hand-off location for current
-build results. Generated contents are intentionally ignored by Git.
+Each workflow writes its deliverables to the corresponding directory below. Generated contents are intentionally ignored by Git.
 
 Expected layout once the plugin projects are available:
 
@@ -44,9 +43,9 @@ reports, `dev.cmd package` recreates the package subtree after a build, and
 `dev.cmd docs` recreates both OODocs PDFs in the documentation subtree from
 current runtime metadata and the tracked authored chapters and publishing
 worksheet. `dev.cmd release` assembles the exact four-file `github-assets`
-candidate set and keeps its internal manifest outside that directory. Because
-a new build resets generated artifacts, run package and docs after build when
-preparing a complete hand-off. Successful package runs remove their scratch
+candidate set and keeps its internal manifest outside that directory. Run
+package, docs and compatibility after changing source to refresh their
+deliverables for a complete hand-off. Successful package runs remove their scratch
 stages automatically.
 
 The generated version is deliberately fixed at `0.1.2`; its matching release

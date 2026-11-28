@@ -105,7 +105,7 @@ public sealed class EnergyPlusVersionTests
     [Fact]
     public void CentralDefaultsDriveSchedulesAndGeneratedIdf()
     {
-        Assert.Equal(new[] { 24, 2, 0 }, EnergyPlusDefaults.DefaultVersion.ToArray());
+        Assert.Equal(new[] { 26, 2, 0 }, EnergyPlusDefaults.DefaultVersion.ToArray());
         Assert.Equal(EnergyPlusDefaults.DefaultYear, Schedule.DefaultYear);
 
         IdfDocument document = new EnergyModel(
@@ -114,7 +114,7 @@ public sealed class EnergyPlusVersionTests
         IdfObject version = Assert.Single(document["Version"]);
         IdfObject runPeriod = Assert.Single(document["RunPeriod"]);
 
-        Assert.Equal("24.2", version[0]);
+        Assert.Equal("26.2", version[0]);
         Assert.Equal("2026", runPeriod[3]);
         Assert.Equal("2026", runPeriod[6]);
     }

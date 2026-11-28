@@ -14,6 +14,7 @@ public sealed class IdentifierConventionsTests
         (AutoIdPrefix.SupplySystem, "SUPPLY_SYSTEM", "SUPL"),
         (AutoIdPrefix.HeatExchanger, "HEAT_EXCHANGER", "ERVT"),
         (AutoIdPrefix.PvPanel, "PV_PANEL", "PVPN"),
+        (AutoIdPrefix.WindTurbine, "WIND_TURBINE", "WDTB"),
         (AutoIdPrefix.Surface, "SURFACE", "SURF"),
         (AutoIdPrefix.Fenestration, "FENESTRATION", "FNST"),
         (AutoIdPrefix.Zone, "ZONE", "ZONE"),
@@ -25,6 +26,7 @@ public sealed class IdentifierConventionsTests
 
     private static readonly (SpecialTag Member, string Name, string Value)[] ExpectedSpecialTags =
     {
+        (SpecialTag.Reserved, "RESERVED", "@"),
         (SpecialTag.Special, "SPECIAL", "SPECIAL"),
         (SpecialTag.Database, "DB", "FROM_DB"),
         (SpecialTag.Clone, "CLONE", "CLONE_OF"),
@@ -35,7 +37,7 @@ public sealed class IdentifierConventionsTests
     [Fact]
     public void AutoIdPrefixesPreserveExactUpstreamOrderNamesAndValues()
     {
-        Assert.Equal(14, AutoIdPrefix.Values.Count);
+        Assert.Equal(15, AutoIdPrefix.Values.Count);
         Assert.Equal(
             ExpectedAutoIdPrefixes.Select(item => item.Name),
             AutoIdPrefix.Values.Select(item => item.Name));
@@ -119,7 +121,7 @@ public sealed class IdentifierConventionsTests
     [Fact]
     public void SpecialTagsPreserveExactUpstreamOrderNamesAndValues()
     {
-        Assert.Equal(5, SpecialTag.Values.Count);
+        Assert.Equal(6, SpecialTag.Values.Count);
         Assert.Equal(
             ExpectedSpecialTags.Select(item => item.Name),
             SpecialTag.Values.Select(item => item.Name));

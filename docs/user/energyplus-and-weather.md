@@ -18,7 +18,7 @@ no file write.
 The module-owned locations are:
 
 ```text
-Runtime: %LOCALAPPDATA%\Dragons\BuildingEnergyRuntime\EnergyPlus\24.2.0-94a887817b
+Runtime: %LOCALAPPDATA%\Dragons\BuildingEnergyRuntime\EnergyPlus\26.2.0-4bd7a1f26f
 Weather: %LOCALAPPDATA%\Dragons\BuildingEnergyWeather\SimpleDragon\korean-tmy-v1
 Runs:    %TEMP%\Dragons\energyplus-runs
 ```
@@ -27,7 +27,7 @@ These locations are implementation details rather than Grasshopper inputs. They 
 
 ## Pinned runtime
 
-The supported runtime is EnergyPlus 24.2.0 build `94a887817b`. The executable, IDD, ExpandObjects executable, and official Windows archive are pinned by size and SHA-256. A directory that merely has the expected name is not trusted.
+The supported runtime is EnergyPlus 26.2.0 build `4bd7a1f26f`. The executable, IDD, ExpandObjects executable, and official Windows archive are pinned by size and SHA-256. A directory that merely has the expected name is not trusted.
 
 InvisibleDragon packages carry the unchanged pinned archive. On the first
 explicit run, the internal execution layer reuses a verified per-user cache or
@@ -40,7 +40,7 @@ opening a document never extracts a runtime or launches EnergyPlus.
 
 ## Packaged weather
 
-SimpleDragon packages carry the pinned `KoreanTMY-v1.zip`. It contains 80 root EPWs covering all 78 unique filenames referenced by the address database. Only the address-selected EPW is atomically extracted and content-hash verified.
+SimpleDragon packages carry the pinned `KoreanTMY-v1.zip`. It contains 80 root EPWs covering all 75 unique filenames referenced by the address database. Only the address-selected EPW is atomically extracted and content-hash verified.
 
 SimpleDragon selects weather for its own direct runner and rejects an artifact
 that is missing or whose SHA-256 has changed. The verified Weather handle and

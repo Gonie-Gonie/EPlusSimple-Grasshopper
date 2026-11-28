@@ -23,7 +23,7 @@ public sealed class GrmRoundTripTests
         Assert.Empty(result.Diagnostics);
         GreenRetrofitModel model = result.RequireModel();
 
-        Assert.Equal(GrmFormat.Version, "0.7.0");
+        Assert.Equal(GrmFormat.Version, "0.8.1");
         Assert.Equal("ASHRAE 140 modified", model.Name);
         Assert.Equal(new DateTime(2000, 1, 1), model.Vintage);
         Assert.False(model.IsMultifamilyHousing);
@@ -166,6 +166,8 @@ public sealed class GrmRoundTripTests
             absorption,
             fixtureBoiler,
             district,
+            new SourceSystem("steam", SourceSystemType.SteamBoiler, FuelType.Biomass),
+            new SourceSystem("district cooling", SourceSystemType.DistrictCooling),
         };
 
         SupplySystem fixtureAirHandler = Assert.Single(
@@ -258,6 +260,31 @@ public sealed class GrmRoundTripTests
         Assert.Contains(
             oversized.Diagnostics,
             diagnostic => diagnostic.Code == "SD.GRM.OPENING_AREA_EXCEEDS_SURFACE");
+    }
+
+    [Theory]
+    [InlineData("ASHRAE 140 modified.grm")]
+    [InlineData("Kitchen-Sink example.grm")]
+    public void MainFixturesPreserveResourceReferencesAndAssignments(string fileName)
+    {
+        string fixtureRoot = Directory.GetParent(Path.GetDirectoryName(GetFixturePath())!)!.FullName;
+        GreenRetrofitModel model = GrmReader.ReadFile(Path.Combine(fixtureRoot, "0.8.1", "grm", fileName)).RequireModel();
+        string written = GrmWriter.Serialize(model);
+        using JsonDocument json = JsonDocument.Parse(written);
+        Assert.Equal(model.CustomProfiles.Count, json.RootElement.GetProperty("resources").GetProperty("profiles").GetArrayLength());
+        GreenRetrofitModel roundtrip = GrmReader.Read(written).RequireModel();
+        Assert.Equal(written, GrmWriter.Serialize(roundtrip));
+        Assert.Equal(model.Area, roundtrip.Area);
+        Assert.Equal(model.PhotovoltaicAssignments, roundtrip.PhotovoltaicAssignments);
+        if (model.WindTurbines.Count > 0)
+        {
+            Assert.Single(roundtrip.CustomProfiles);
+            Assert.Equal(7, roundtrip.WindTurbineAssignments.Count);
+            var energyModel = GreenRetrofitConverter.Convert(roundtrip).RequireEnergyModel();
+            Assert.Equal(7, energyModel.WindTurbines.Count);
+            Assert.Equal(2, energyModel.PhotovoltaicPanels.Count);
+            Assert.Equal(9.6, energyModel.PhotovoltaicPanels[0].AreaSquareMetres, 10);
+        }
     }
 
     private static string ReplaceFirst(string source, string oldValue, string newValue)

@@ -85,7 +85,7 @@ public sealed class HydronicSupplySystemTests
         IdfObject heatingCoil = document["Coil:Heating:Water"][$"HeatingCoil_for_{equipmentName}"];
         Assert.Equal("ALLOFF", heatingCoil[1]);
         Assert.Equal("0", heatingCoil[3]);
-        IdfObject demand = document["Branch"][$"{chiller.LoopName} Demand {equipmentName}"];
+        IdfObject demand = document["Branch"][$"{chiller.LoopName} Demand Main_{equipmentName}_for_{zone.Name}"];
         Assert.Equal("Coil:Cooling:Water", demand[2]);
         Assert.Equal(coolingCoilName, demand[3]);
         Assert.Equal(coolingCoil[9], demand[4]);
@@ -139,7 +139,7 @@ public sealed class HydronicSupplySystemTests
         Assert.Equal("autosize", heatingCoil[3]);
 
         string mainBranchName =
-            $"{chiller.LoopName} Demand Main_{nameof(FanCoilUnit)}_for_{zone.Name}";
+            $"{chiller.LoopName} Demand Main_{equipmentName}_for_{zone.Name}";
         IdfObject coolingBranch = document["Branch"][mainBranchName];
         Assert.Equal("Coil:Cooling:Water", coolingBranch[2]);
         Assert.Equal(coolingCoilName, coolingBranch[3]);
@@ -207,7 +207,7 @@ public sealed class HydronicSupplySystemTests
         IdfObject heatingCoil = first["Coil:Heating:Water"][heatingCoilName];
         Assert.Equal($"{heatingCoilName} Water InletNode", heatingCoil[4]);
         Assert.Equal($"{heatingCoilName} Water OutletNode", heatingCoil[5]);
-        IdfObject demand = first["Branch"][$"{boiler.LoopName} Demand {equipmentName}"];
+        IdfObject demand = first["Branch"][$"{boiler.LoopName} Demand Main_{equipmentName}_for_{zone.Name}"];
         Assert.Equal("Coil:Heating:Water", demand[2]);
         Assert.Equal(heatingCoilName, demand[3]);
         Assert.Equal(heatingCoil[4], demand[4]);
@@ -245,7 +245,7 @@ public sealed class HydronicSupplySystemTests
         Assert.Equal($"{equipmentName} Water InletNode", equipment[3]);
         Assert.Equal($"{equipmentName} Water OutletNode", equipment[4]);
 
-        IdfObject demand = document["Branch"][$"{district.LoopName} Demand {equipmentName}"];
+        IdfObject demand = document["Branch"][$"{district.LoopName} Demand Main_{equipmentName}_for_{zone.Name}"];
         Assert.Equal(equipment.ObjectType, demand[2]);
         Assert.Equal(equipmentName, demand[3]);
         Assert.Equal(equipment[3], demand[4]);
@@ -278,7 +278,7 @@ public sealed class HydronicSupplySystemTests
         Assert.Equal(9, terminal.Count);
         Assert.Contains(
             document["Branch"],
-            branch => branch.Name == $"{boiler.LoopName} Demand Main_{nameof(Radiator)}_for_{zone.Name}");
+            branch => branch.Name == $"{boiler.LoopName} Demand Main_{radiator.ObjectNameFor(zone)}_for_{zone.Name}");
     }
 
     [Fact]
@@ -314,7 +314,7 @@ public sealed class HydronicSupplySystemTests
 
     [IddSchemaOracleTests.EnergyPlusIddIntegrationFact]
     [Trait("Category", "Integration")]
-    public void LegacyRadiantHydronicRadiatorPassesInstalledEnergyPlus242IddValidation()
+    public void LegacyRadiantHydronicRadiatorPassesInstalledEnergyPlus262IddValidation()
     {
         Zone zone = EnergyModelFixtureMatrixTests.CreateZone(
             "ZONE-RADIATOR-LEGACY-RADIANT-IDD",
@@ -331,7 +331,7 @@ public sealed class HydronicSupplySystemTests
             radiantFraction: 0.35);
         string iddPath = FindInstalledIdd()
             ?? throw new InvalidOperationException(
-                "DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1, but EnergyPlus 24.2 Energy+.idd was not found.");
+                "DRAGONS_RUN_ENERGYPLUS_INTEGRATION=1, but EnergyPlus 26.2 Energy+.idd was not found.");
         IddSchema schema = IddParser.ParseFile(iddPath);
         IdfDocument document = ModelWith(zone, radiator).ToIdfDocument(
             schema,
@@ -380,10 +380,10 @@ public sealed class HydronicSupplySystemTests
             });
 
         string pinnedBranchName =
-            $"{boiler.LoopName} Demand Main_{nameof(Radiator)}_for_{zone.Name}";
+            $"{boiler.LoopName} Demand Main_{first.ObjectNameFor(zone)}_for_{zone.Name}";
         const string secondEquipmentName =
             "Radiator_named_Second Legacy Radiator_for_Legacy Shared Radiator Zone";
-        string disambiguatedBranchName = $"{pinnedBranchName}_for_{secondEquipmentName}";
+        string disambiguatedBranchName = $"{boiler.LoopName} Demand Main_{secondEquipmentName}_for_{zone.Name}";
         string[] radiatorBranchNames = document["Branch"]
             .Where(branch => branch.Count > 3
                 && branch[2] == "ZoneHVAC:Baseboard:RadiantConvective:Water")
@@ -525,7 +525,7 @@ public sealed class HydronicSupplySystemTests
     }
 
     [Fact]
-    public void HydronicFamiliesPassInstalledEnergyPlus242IddValidation()
+    public void HydronicFamiliesPassInstalledEnergyPlus262IddValidation()
     {
         string? iddPath = FindInstalledIdd();
         if (iddPath is null)
@@ -624,7 +624,7 @@ public sealed class HydronicSupplySystemTests
             ?? Environment.GetEnvironmentVariable("DRAGONS_ENERGYPLUS_HOME")
             ?? Environment.GetEnvironmentVariable("ENERGYPLUS_HOME")
             ?? Environment.GetEnvironmentVariable("ENERGYPLUS_ROOT")
-            ?? @"C:\EnergyPlusV24-2-0";
+            ?? @"C:\EnergyPlusV26-2-0";
         string path = Path.Combine(root, "Energy+.idd");
         return File.Exists(path) ? path : null;
     }

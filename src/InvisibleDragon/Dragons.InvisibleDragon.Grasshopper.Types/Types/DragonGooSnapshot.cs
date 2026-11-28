@@ -44,6 +44,7 @@ internal static class DragonGooSnapshot
                 ("domestic-hot-water", ToJson(DomesticHotWaterSnapshot.From(domesticHotWater))),
             EnergyRecoveryVentilator ventilator =>
                 ("energy-recovery-ventilator", ToJson(EnergyRecoveryVentilatorSnapshot.From(ventilator))),
+            WindTurbine turbine => ("wind-turbine", ToJson(WindSnapshot.From(turbine))),
             PhotovoltaicPanel panel => ("photovoltaic-panel", ToJson(PhotovoltaicPanelSnapshot.From(panel))),
             EnergyModel model => ("energy-model", ToJson(ModelSnapshot.From(model))),
             IdfDocument idf => ("idf", IdfWriter.Write(idf, new IdfWriterOptions { IncludeSchemaFieldComments = false })),
@@ -85,6 +86,7 @@ internal static class DragonGooSnapshot
             "domestic-hot-water" => FromJson<DomesticHotWaterSnapshot>(envelope.Payload).ToDomain(),
             "energy-recovery-ventilator" =>
                 FromJson<EnergyRecoveryVentilatorSnapshot>(envelope.Payload).ToDomain(),
+            "wind-turbine" => FromJson<WindSnapshot>(envelope.Payload).ToDomain(),
             "photovoltaic-panel" => FromJson<PhotovoltaicPanelSnapshot>(envelope.Payload).ToDomain(),
             "energy-model" => FromJson<ModelSnapshot>(envelope.Payload).ToDomain(),
             "idf" => IdfParser.Parse(envelope.Payload),
@@ -129,17 +131,20 @@ internal static class DragonGooSnapshot
 
         public string Sha256 { get; set; } = string.Empty;
 
+        public string? StatSha256 { get; set; }
+
         internal static PreparedWeatherFileSnapshot From(PreparedWeatherFile value) => new()
         {
             Provider = value.Provider,
             WeatherIdentity = value.WeatherIdentity,
             Sha256 = value.Sha256,
+            StatSha256 = value.StatSha256,
         };
 
         internal PreparedWeatherFile ToDomain() => PreparedWeatherFile.FromPersistedMetadata(
             RequiredText(Provider, nameof(Provider)),
             RequiredText(WeatherIdentity, nameof(WeatherIdentity)),
-            RequiredText(Sha256, nameof(Sha256)));
+            RequiredText(Sha256, nameof(Sha256)), StatSha256);
     }
 
     private sealed class MaterialSnapshot
@@ -470,6 +475,7 @@ internal static class DragonGooSnapshot
         public string Kind { get; set; } = string.Empty;
         public string Id { get; set; } = string.Empty;
         public string Name { get; set; } = string.Empty;
+        public double? DeclaredArea { get; set; }
         public PolygonSnapshot Polygon { get; set; } = new();
         public GlazingSnapshot? Glazing { get; set; }
         public ConstructionSnapshot? Construction { get; set; }
@@ -485,6 +491,7 @@ internal static class DragonGooSnapshot
                     Kind = "window",
                     Id = window.Id.Value,
                     Name = window.Name,
+                    DeclaredArea = window.DeclaredArea,
                     Polygon = PolygonSnapshot.From(window.Polygon),
                     Glazing = GlazingSnapshot.From(window.Glazing),
                     Shading = ShadingSnapshot.FromOptional(window.Shading),
@@ -495,6 +502,7 @@ internal static class DragonGooSnapshot
                     Kind = "door",
                     Id = door.Id.Value,
                     Name = door.Name,
+                    DeclaredArea = door.DeclaredArea,
                     Polygon = PolygonSnapshot.From(door.Polygon),
                     Construction = ConstructionSnapshot.From(door.Construction),
                     Provenance = door.Provenance,
@@ -513,13 +521,13 @@ internal static class DragonGooSnapshot
                     Required(Glazing, nameof(Glazing)).ToDomain(),
                     Polygon.ToDomain(),
                     Shading?.ToDomain(),
-                    Provenance),
+                    Provenance, DeclaredArea),
                 "door" => new Door(
                     new EntityId(Id),
                     Name,
                     Required(Construction, nameof(Construction)).ToDomain(),
                     Polygon.ToDomain(),
-                    Provenance),
+                    Provenance, DeclaredArea),
                 _ => throw new InvalidDataException($"Unknown opening snapshot kind '{Kind}'."),
             };
         }
@@ -674,6 +682,9 @@ internal static class DragonGooSnapshot
         public double? ReferenceCoefficientOfPerformance { get; set; }
         public CompressorType? Compressor { get; set; }
         public double? ThermalCoefficientOfPerformance { get; set; }
+        public double? MaximumOperatingPressure { get; set; }
+        public double? DegreeOfSubcooling { get; set; }
+        public string? CapacityFractionSchedule { get; set; }
         public CoolingTowerSnapshot? CoolingTower { get; set; }
         public string? HeatSourceId { get; set; }
 
@@ -694,6 +705,29 @@ internal static class DragonGooSnapshot
                     NominalCapacityWatts = boiler.NominalCapacityWatts,
                     PumpMotorEfficiency = boiler.PumpMotorEfficiency,
                     SetpointTemperatureCelsius = boiler.SetpointTemperatureCelsius,
+                },
+                SteamBoiler steam => new SourceSystemSnapshot
+                {
+                    Kind = "steam-boiler",
+                    Id = steam.Id.Value,
+                    Name = steam.Name,
+                    Fuel = steam.Fuel,
+                    NominalThermalEfficiency = steam.Efficiency,
+                    NominalCapacityWatts = steam.NominalCapacityWatts,
+                    PumpMotorEfficiency = steam.PumpMotorEfficiency,
+                    SetpointTemperatureCelsius = steam.SetpointTemperatureCelsius,
+                    MaximumOperatingPressure = steam.MaximumOperatingPressure,
+                    DegreeOfSubcooling = steam.DegreeOfSubcooling,
+                },
+                DistrictCooling cooling => new SourceSystemSnapshot
+                {
+                    Kind = "district-cooling",
+                    Id = cooling.Id.Value,
+                    Name = cooling.Name,
+                    NominalCapacityWatts = cooling.NominalCapacityWatts,
+                    PumpMotorEfficiency = cooling.PumpMotorEfficiency,
+                    SetpointTemperatureCelsius = cooling.SetpointTemperatureCelsius,
+                    CapacityFractionSchedule = cooling.CapacityFractionSchedule,
                 },
                 DistrictHeating district => new SourceSystemSnapshot
                 {
@@ -730,7 +764,7 @@ internal static class DragonGooSnapshot
                 },
                 _ => throw new NotSupportedException(
                     $"Grasshopper persistence does not support source-system type '{value.GetType().FullName}'. " +
-                    "Supported types are HeatPump, GeothermalHeatPump, Boiler, DistrictHeating, Chiller, and AbsorptionChiller."),
+                    "Supported types are HeatPump, GeothermalHeatPump, Boiler, SteamBoiler, DistrictHeating, DistrictCooling, Chiller, and AbsorptionChiller."),
             };
         }
 
@@ -763,6 +797,18 @@ internal static class DragonGooSnapshot
                     NominalCapacityWatts,
                     RequiredValue(PumpMotorEfficiency, nameof(PumpMotorEfficiency)),
                     RequiredValue(SetpointTemperatureCelsius, nameof(SetpointTemperatureCelsius))),
+                "steam-boiler" => new SteamBoiler(
+                    id, Name, RequiredValue(Fuel, nameof(Fuel)),
+                    RequiredValue(NominalThermalEfficiency, nameof(NominalThermalEfficiency)), NominalCapacityWatts,
+                    RequiredValue(PumpMotorEfficiency, nameof(PumpMotorEfficiency)),
+                    RequiredValue(SetpointTemperatureCelsius, nameof(SetpointTemperatureCelsius)),
+                    RequiredValue(MaximumOperatingPressure, nameof(MaximumOperatingPressure)),
+                    RequiredValue(DegreeOfSubcooling, nameof(DegreeOfSubcooling))),
+                "district-cooling" => new DistrictCooling(
+                    id, Name, NominalCapacityWatts,
+                    RequiredValue(PumpMotorEfficiency, nameof(PumpMotorEfficiency)),
+                    RequiredValue(SetpointTemperatureCelsius, nameof(SetpointTemperatureCelsius)),
+                    CapacityFractionSchedule),
                 "district-heating" => new DistrictHeating(
                     id,
                     Name,
@@ -791,7 +837,7 @@ internal static class DragonGooSnapshot
                     RequiredValue(SetpointTemperatureCelsius, nameof(SetpointTemperatureCelsius))),
                 _ => throw new InvalidDataException(
                     $"Unknown source-system snapshot kind '{Kind}'. " +
-                    "Expected heat-pump, geothermal-heat-pump, boiler, district-heating, chiller, or absorption-chiller."),
+                    "Expected heat-pump, geothermal-heat-pump, boiler, steam-boiler, district-heating, district-cooling, chiller, or absorption-chiller."),
             };
         }
 
@@ -952,6 +998,7 @@ internal static class DragonGooSnapshot
                 VariableRefrigerantFlowTerminal terminal => AirSupplySnapshot(
                     "variable-refrigerant-flow-terminal",
                     terminal),
+                DXIndoorUnit indoor => AirSupplySnapshot("dx-indoor-unit", indoor),
                 PackagedAirConditioner packaged => AirSupplySnapshot("packaged-air-conditioner", packaged),
                 AirHandlingUnit airHandlingUnit when airHandlingUnit.GetType() == typeof(AirHandlingUnit) =>
                     AirSupplySnapshot("air-handling-unit", airHandlingUnit),
@@ -1000,7 +1047,7 @@ internal static class DragonGooSnapshot
                 },
                 _ => throw new NotSupportedException(
                     $"Grasshopper persistence does not support supply-system type '{value.GetType().FullName}'. " +
-                    "Supported types are AirHandlingUnit, VariableRefrigerantFlowTerminal, PackagedAirConditioner, " +
+                    "Supported types are AirHandlingUnit, DXIndoorUnit, VariableRefrigerantFlowTerminal, PackagedAirConditioner, " +
                     "FanCoilUnit, RadiantFloor, ElectricRadiantFloor, Radiator, and ElectricRadiator."),
             };
         }
@@ -1010,6 +1057,13 @@ internal static class DragonGooSnapshot
             EntityId id = new(Id);
             return Kind switch
             {
+                "dx-indoor-unit" => new DXIndoorUnit(
+                    id,
+                    Name,
+                    RequiredSource<HeatPump>(resolver),
+                    RequiredValue(FanTotalEfficiency, nameof(FanTotalEfficiency)),
+                    RequiredValue(FanPressureRisePascals, nameof(FanPressureRisePascals)),
+                    RequiredValue(MotorEfficiency, nameof(MotorEfficiency))),
                 "air-handling-unit" => new AirHandlingUnit(
                     id,
                     Name,
@@ -1413,6 +1467,24 @@ internal static class DragonGooSnapshot
             resolver.Resolve(VentilatorId));
     }
 
+    private sealed class WindSnapshot
+    {
+        public string Id { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
+        public double Capacity { get; set; }
+        public string Type { get; set; } = string.Empty;
+
+        public static WindSnapshot From(WindTurbine wind) => new()
+        {
+            Id = wind.Id.Value,
+            Name = wind.Name,
+            Capacity = wind.Capacity,
+            Type = wind.Type,
+        };
+
+        public WindTurbine ToDomain() => new(new EntityId(Id), Name, Capacity, Type);
+    }
+
     private sealed class ModelSnapshot
     {
         public string Name { get; set; } = string.Empty;
@@ -1422,6 +1494,7 @@ internal static class DragonGooSnapshot
         public List<EnergyRecoveryVentilatorSnapshot> Ventilators { get; set; } = new();
         public List<ZoneVentilationAssignmentSnapshot> VentilationAssignments { get; set; } = new();
         public List<PhotovoltaicPanelSnapshot> PhotovoltaicPanels { get; set; } = new();
+        public List<WindSnapshot> WindTurbines { get; set; } = new();
         public double NorthAxis { get; set; }
         public Terrain Terrain { get; set; }
         public List<string> SummaryReports { get; set; } = new();
@@ -1447,6 +1520,7 @@ internal static class DragonGooSnapshot
                 Ventilators = ventilatorBuilder.Build(),
                 VentilationAssignments = ventilationAssignments,
                 PhotovoltaicPanels = value.PhotovoltaicPanels.Select(PhotovoltaicPanelSnapshot.From).ToList(),
+                WindTurbines = value.WindTurbines.Select(WindSnapshot.From).ToList(),
                 NorthAxis = value.NorthAxisDegrees,
                 Terrain = value.Terrain,
                 SummaryReports = value.OutputTables.SummaryReports.ToList(),
@@ -1480,7 +1554,8 @@ internal static class DragonGooSnapshot
                     Required(item, $"{nameof(PhotovoltaicPanels)}[{index}]").ToDomain()),
                 NorthAxis,
                 Terrain,
-                new OutputTableSettings(summaryReports, IncludeElectricityBalanceMonthly));
+                new OutputTableSettings(summaryReports, IncludeElectricityBalanceMonthly),
+                WindTurbines.Select(wind => wind.ToDomain()));
         }
     }
 

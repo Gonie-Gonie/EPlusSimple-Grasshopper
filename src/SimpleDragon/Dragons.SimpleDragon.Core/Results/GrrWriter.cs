@@ -5,7 +5,7 @@ using Dragons.SimpleDragon.Internal;
 namespace Dragons.SimpleDragon;
 
 /// <summary>
-/// Writes deterministic UTF-8 GRR 0.7 JSON with stable property and array order.
+/// Writes deterministic UTF-8 GRR JSON with stable property and array order.
 /// </summary>
 public static class GrrWriter
 {
@@ -43,36 +43,57 @@ public static class GrrWriter
         writer.WriteStartObject();
         CanonicalDouble.Write(writer, "total_area", result.TotalArea);
         writer.WriteEndObject();
-        WriteConstants(writer);
+        EnergyCarrier[] carriers = result.Legacy ? GrrVocabulary.LegacyCarriers : GrrVocabulary.Carriers;
+        WriteConstants(writer, carriers);
+        if (!result.Legacy)
+        {
+            writer.WritePropertyName("demands");
+            if (result.Demand is null)
+            {
+                writer.WriteNullValue();
+            }
+            else
+            {
+                writer.WriteStartObject();
+                foreach (EnergyEndUse use in GreenRetrofitDemand.EndUses)
+                {
+                    writer.WritePropertyName(GrrVocabulary.EndUseName(use));
+                    WriteMonthly(writer, result.Demand.Monthly[use]);
+                }
+
+                writer.WriteEndObject();
+            }
+        }
+
         foreach (GreenRetrofitMetric metric in GrrVocabulary.Metrics)
         {
             writer.WritePropertyName(GrrVocabulary.MetricName(metric));
-            WriteBreakdown(writer, result.Metrics[metric]);
+            WriteBreakdown(writer, result.Metrics[metric], carriers);
         }
 
-        WriteSummarySet(writer, "summary_per_area", result.PerAreaSummaries);
-        WriteSummarySet(writer, "summary_gross", result.GrossSummaries);
+        WriteSummarySet(writer, "summary_per_area", result.PerAreaSummaries, result.Demand?.PerArea, result.Legacy, carriers);
+        WriteSummarySet(writer, "summary_gross", result.GrossSummaries, result.Demand?.Gross, result.Legacy, carriers);
         writer.WriteEndObject();
     }
 
-    private static void WriteConstants(Utf8JsonWriter writer)
+    private static void WriteConstants(Utf8JsonWriter writer, EnergyCarrier[] carriers)
     {
         writer.WritePropertyName("constants");
         writer.WriteStartObject();
-        WriteFactorGroup(writer, "site2source", EnergyConversionFactors.SiteToSource);
-        WriteFactorGroup(writer, "site2co2", EnergyConversionFactors.SiteToCarbon);
-        WriteFactorGroup(writer, "site2cost", EnergyConversionFactors.SiteToCost);
+        WriteFactorGroup(writer, "site2source", EnergyConversionFactors.SiteToSource, carriers);
+        WriteFactorGroup(writer, "site2co2", EnergyConversionFactors.SiteToCarbon, carriers);
+        WriteFactorGroup(writer, "site2cost", EnergyConversionFactors.SiteToCost, carriers);
         writer.WriteEndObject();
     }
 
     private static void WriteFactorGroup(
         Utf8JsonWriter writer,
         string name,
-        Func<EnergyCarrier, double> factor)
+        Func<EnergyCarrier, double> factor, EnergyCarrier[] carriers)
     {
         writer.WritePropertyName(name);
         writer.WriteStartObject();
-        foreach (EnergyCarrier carrier in GrrVocabulary.Carriers)
+        foreach (EnergyCarrier carrier in carriers)
         {
             CanonicalDouble.Write(writer, GrrVocabulary.CarrierConstantName(carrier), factor(carrier));
         }
@@ -80,14 +101,14 @@ public static class GrrWriter
         writer.WriteEndObject();
     }
 
-    private static void WriteBreakdown(Utf8JsonWriter writer, EnergyUseBreakdown breakdown)
+    private static void WriteBreakdown(Utf8JsonWriter writer, EnergyUseBreakdown breakdown, EnergyCarrier[] carriers)
     {
         writer.WriteStartObject();
         foreach (EnergyEndUse endUse in GrrVocabulary.EndUses)
         {
             writer.WritePropertyName(GrrVocabulary.EndUseName(endUse));
             writer.WriteStartObject();
-            foreach (EnergyCarrier carrier in GrrVocabulary.Carriers)
+            foreach (EnergyCarrier carrier in carriers)
             {
                 writer.WritePropertyName(GrrVocabulary.CarrierDataName(carrier));
                 WriteMonthly(writer, breakdown[endUse, carrier]);
@@ -102,7 +123,8 @@ public static class GrrWriter
     private static void WriteSummarySet(
         Utf8JsonWriter writer,
         string name,
-        IReadOnlyDictionary<GreenRetrofitMetric, GreenRetrofitSummary> summaries)
+        IReadOnlyDictionary<GreenRetrofitMetric, GreenRetrofitSummary> summaries,
+        GreenRetrofitDemandSummary? demand, bool legacy, EnergyCarrier[] carriers)
     {
         writer.WritePropertyName(name);
         writer.WriteStartObject();
@@ -111,7 +133,7 @@ public static class GrrWriter
             writer.WritePropertyName(GrrVocabulary.MetricName(metric));
             GreenRetrofitSummary summary = summaries[metric];
             writer.WriteStartObject();
-            foreach (EnergyCarrier carrier in GrrVocabulary.Carriers)
+            foreach (EnergyCarrier carrier in carriers)
             {
                 CanonicalDouble.Write(
                     writer,
@@ -131,6 +153,28 @@ public static class GrrWriter
             WriteMonthly(writer, summary.MonthlyTotal);
             CanonicalDouble.Write(writer, "total_annual", summary.AnnualTotal);
             writer.WriteEndObject();
+        }
+
+        if (!legacy)
+        {
+            writer.WritePropertyName("demands");
+            if (demand is null)
+            {
+                writer.WriteNullValue();
+            }
+            else
+            {
+                writer.WriteStartObject();
+                foreach (EnergyEndUse use in GreenRetrofitDemand.EndUses)
+                {
+                    CanonicalDouble.Write(writer, GrrVocabulary.EndUseName(use), demand.EndUseTotals[use]);
+                }
+
+                writer.WritePropertyName("total_monthly");
+                WriteMonthly(writer, demand.MonthlyTotal);
+                CanonicalDouble.Write(writer, "total_annual", demand.AnnualTotal);
+                writer.WriteEndObject();
+            }
         }
 
         writer.WriteEndObject();

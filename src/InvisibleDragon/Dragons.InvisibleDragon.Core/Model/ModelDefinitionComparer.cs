@@ -64,6 +64,18 @@ internal static class ModelDefinitionComparer
                 && Nullable.Equals(left.NominalCapacityWatts, right.NominalCapacityWatts)
                 && left.PumpMotorEfficiency.Equals(right.PumpMotorEfficiency)
                 && left.SetpointTemperatureCelsius.Equals(right.SetpointTemperatureCelsius),
+            (SteamBoiler left, SteamBoiler right) =>
+                left.Fuel == right.Fuel && left.Efficiency.Equals(right.Efficiency)
+                && Nullable.Equals(left.NominalCapacityWatts, right.NominalCapacityWatts)
+                && left.PumpMotorEfficiency.Equals(right.PumpMotorEfficiency)
+                && left.SetpointTemperatureCelsius.Equals(right.SetpointTemperatureCelsius)
+                && left.MaximumOperatingPressure.Equals(right.MaximumOperatingPressure)
+                && left.DegreeOfSubcooling.Equals(right.DegreeOfSubcooling),
+            (DistrictCooling left, DistrictCooling right) =>
+                Nullable.Equals(left.NominalCapacityWatts, right.NominalCapacityWatts)
+                && left.PumpMotorEfficiency.Equals(right.PumpMotorEfficiency)
+                && left.SetpointTemperatureCelsius.Equals(right.SetpointTemperatureCelsius)
+                && string.Equals(left.CapacityFractionSchedule, right.CapacityFractionSchedule, StringComparison.Ordinal),
             (DistrictHeating left, DistrictHeating right) =>
                 Nullable.Equals(left.NominalCapacityWatts, right.NominalCapacityWatts)
                 && left.PumpMotorEfficiency.Equals(right.PumpMotorEfficiency)

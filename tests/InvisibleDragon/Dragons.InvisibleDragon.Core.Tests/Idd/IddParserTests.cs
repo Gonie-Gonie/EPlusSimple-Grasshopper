@@ -163,7 +163,7 @@ public sealed class IddParserTests
 
     [Fact]
     [Trait("Category", "Integration")]
-    public void ParsesInstalledEnergyPlus242Dictionary()
+    public void ParsesInstalledEnergyPlus262Dictionary()
     {
         string? path = EnergyPlusTestFiles.Find("Energy+.idd");
         if (path is null)
@@ -173,11 +173,11 @@ public sealed class IddParserTests
 
         IddSchema schema = IddParser.ParseFile(path);
 
-        Assert.Equal("24.2.0", schema.Version);
-        Assert.Equal("94a887817b", schema.Build);
+        Assert.Equal("26.2.0", schema.Version);
+        Assert.Equal("4bd7a1f26f", schema.Build);
         Assert.True(schema.Objects.Count > 800);
         Assert.True(schema.Groups.Count > 40);
-        Assert.Equal("3b56fd8afb02a557f1c2cfb963cbc6f53963738bc6aa169f996d7a5175b324a2", schema.SourceSha256);
+        Assert.Equal("c307d88afba83fba3603c04899b0ec063f7472879d80d5cfa75020202707d55f", schema.SourceSha256);
         Assert.True(schema["Building"].IsRequired);
         Assert.True(schema["Building"].IsUnique);
         Assert.False(schema["Building"]["Loads Convergence Tolerance Value"].Minimum!.IsInclusive);
@@ -196,9 +196,10 @@ internal static class EnergyPlusTestFiles
     {
         var roots = new List<string?>
         {
+            Environment.GetEnvironmentVariable("DRAGONS_ENERGYPLUS_ROOT"),
             Environment.GetEnvironmentVariable("DRAGONS_ENERGYPLUS_HOME"),
             Environment.GetEnvironmentVariable("ENERGYPLUS_HOME"),
-            @"C:\EnergyPlusV24-2-0",
+            @"C:\EnergyPlusV26-2-0",
         };
 
         foreach (string? root in roots)

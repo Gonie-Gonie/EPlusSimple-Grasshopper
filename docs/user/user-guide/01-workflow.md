@@ -404,7 +404,7 @@ resolves coincident interzone surfaces and emits model diagnostics.
 
 Connect the valid model to `Compile InvisibleDragon`. The component returns a
 typed IDF, deterministic IDF text, a Valid flag, and diagnostics for EnergyPlus
-24.2. It has no IDD-path input; the managed schema and execution mapping are
+26.2. It has no IDD-path input; the managed schema and execution mapping are
 resolved internally.
 
 ### 4. Select and verify the EPW
@@ -585,7 +585,7 @@ Dragon runners do not write into Rhino's installation directory. Their owned
 locations are per-user:
 
 ```text
-EnergyPlus: %LOCALAPPDATA%\Dragons\BuildingEnergyRuntime\EnergyPlus\24.2.0-94a887817b
+EnergyPlus: %LOCALAPPDATA%\Dragons\BuildingEnergyRuntime\EnergyPlus\26.2.0-4bd7a1f26f
 Weather:    %LOCALAPPDATA%\Dragons\BuildingEnergyWeather\SimpleDragon\korean-tmy-v1
 Runs:       %TEMP%\Dragons\energyplus-runs
 ```

@@ -1,13 +1,14 @@
 {
   "schema": "dragons.compatibility-cases.v1",
-  "upstream_commit": "847b01f68f438f560a986072bcaa7768fbf67897",
+  "compare_demand": true,
+  "upstream_commit": "03183298e7faac30a79c1345e3bbfd1aac295382",
   "energyplus": {
-    "version": "24.2.0",
-    "build": "94a887817b"
+    "version": "26.2.0",
+    "build": "4bd7a1f26f"
   },
   "tolerances": {
-    "idf_absolute": 1e-9,
-    "idf_relative": 1e-9,
+    "idf_absolute": 1e-09,
+    "idf_relative": 1e-09,
     "grr_absolute": 0.01,
     "grr_relative": 0.001,
     "near_zero": 0.005,
@@ -16,8 +17,8 @@
   "cases": [
     {
       "id": "ashrae-140-modified",
-      "input_grm": "fixtures/simple-dragon/grm/ASHRAE 140 modified.grm",
-      "input_grm_sha256": "8e2ff63e17af29e7429b696800dbb11a5af45817cd97724481b9152b90fc76b3",
+      "input_grm": "fixtures/simple-dragon/0.8.1/grm/ASHRAE 140 modified.grm",
+      "input_grm_sha256": "c074c2267672ee1ea2f6a2fa9df17cb7d205ee373d3436f3dbc7a67fb8b760be",
       "weather": "WeatherData/USA_IL_Chicago-OHare.Intl.AP.725300_TMY3.epw",
       "weather_sha256": "c7d4efcf93ba316a1d874352e743df5cf137ba5c0e3459eb2dc4b5442d5b7f5c",
       "weather_header": "LOCATION,Chicago Ohare Intl Ap,IL,USA,TMY3,725300,41.98,-87.92,-6.0,201.0",
@@ -36,12 +37,13 @@
           "title": "InitConductionTransferFunctions: Found Material that is too thin and/or too highly conductive, material name = MTRL-0x000004_1003.0000000000001mm",
           "count": 1
         }
-      ]
+      ],
+      "weather_stat_sha256": "d1f70470688a9d3064572f5f1fe299800c5a94955dd48ed137e77ae353027d22"
     },
     {
       "id": "two-zone-one-sided-adjacency-shared-hp",
-      "input_grm": "fixtures/compatibility/models/two-zone-one-sided-adjacency-shared-hp.grm",
-      "input_grm_sha256": "ac2d50bf859f652e0bd1087029d00eaf837dc10f8725d5c07fd2fcfcd1126ebf",
+      "input_grm": "fixtures/compatibility/0.8.1/two-zone-one-sided-adjacency-shared-hp.grm",
+      "input_grm_sha256": "f9d091a6c069e0001f8de58b9bdc16fa7ce445fb01fa92166cf524a49ca05f8d",
       "weather": "WeatherData/USA_IL_Chicago-OHare.Intl.AP.725300_TMY3.epw",
       "weather_sha256": "c7d4efcf93ba316a1d874352e743df5cf137ba5c0e3459eb2dc4b5442d5b7f5c",
       "weather_header": "LOCATION,Chicago Ohare Intl Ap,IL,USA,TMY3,725300,41.98,-87.92,-6.0,201.0",
@@ -52,12 +54,13 @@
         "energyplus",
         "grr",
         "warnings"
-      ]
+      ],
+      "weather_stat_sha256": "d1f70470688a9d3064572f5f1fe299800c5a94955dd48ed137e77ae353027d22"
     },
     {
       "id": "screw-chiller-closed-two-speed-fcu",
-      "input_grm": "fixtures/compatibility/models/screw-chiller-closed-two-speed-fcu.grm",
-      "input_grm_sha256": "7dc3e2f3d0b6bfdf48381779afd9ed28ae6c79b1dd4189ac4745be688a2bb8b8",
+      "input_grm": "fixtures/compatibility/0.8.1/screw-chiller-closed-two-speed-fcu.grm",
+      "input_grm_sha256": "a03a26d134e35ec0cd9f51ea40e785e143c577d6d58943c1046f3fbfd06011de",
       "weather": "WeatherData/USA_IL_Chicago-OHare.Intl.AP.725300_TMY3.epw",
       "weather_sha256": "c7d4efcf93ba316a1d874352e743df5cf137ba5c0e3459eb2dc4b5442d5b7f5c",
       "weather_header": "LOCATION,Chicago Ohare Intl Ap,IL,USA,TMY3,725300,41.98,-87.92,-6.0,201.0",
@@ -68,12 +71,13 @@
         "energyplus",
         "grr",
         "warnings"
-      ]
+      ],
+      "weather_stat_sha256": "d1f70470688a9d3064572f5f1fe299800c5a94955dd48ed137e77ae353027d22"
     },
     {
-      "id": "packaged-erv-pv-openings",
-      "input_grm": "fixtures/compatibility/models/packaged-erv-pv-openings.grm",
-      "input_grm_sha256": "e2a5ef14825402b027dc1b9824f8cacc83502ecd1873b404a62caa72dcd0b42b",
+      "id": "dx-erv-pv-openings",
+      "input_grm": "fixtures/compatibility/0.8.1/dx-erv-pv-openings.grm",
+      "input_grm_sha256": "7b355141b9492b905166f372aad580aece14f92ea5803da21d2040f04c4f3ee9",
       "weather": "WeatherData/USA_IL_Chicago-OHare.Intl.AP.725300_TMY3.epw",
       "weather_sha256": "c7d4efcf93ba316a1d874352e743df5cf137ba5c0e3459eb2dc4b5442d5b7f5c",
       "weather_header": "LOCATION,Chicago Ohare Intl Ap,IL,USA,TMY3,725300,41.98,-87.92,-6.0,201.0",
@@ -84,12 +88,13 @@
         "energyplus",
         "grr",
         "warnings"
-      ]
+      ],
+      "weather_stat_sha256": "d1f70470688a9d3064572f5f1fe299800c5a94955dd48ed137e77ae353027d22"
     },
     {
-      "id": "packaged-erv-pv-openings--tampa",
-      "input_grm": "fixtures/compatibility/models/packaged-erv-pv-openings.grm",
-      "input_grm_sha256": "e2a5ef14825402b027dc1b9824f8cacc83502ecd1873b404a62caa72dcd0b42b",
+      "id": "dx-erv-pv-openings--tampa",
+      "input_grm": "fixtures/compatibility/0.8.1/dx-erv-pv-openings.grm",
+      "input_grm_sha256": "7b355141b9492b905166f372aad580aece14f92ea5803da21d2040f04c4f3ee9",
       "weather": "WeatherData/USA_FL_Tampa.Intl.AP.722110_TMY3.epw",
       "weather_sha256": "2f374875f35b4c61e5bf6dc15e7ae284b5c570a7921550dfccb123ffa809dcb9",
       "weather_header": "LOCATION,Tampa International Ap,FL,USA,TMY3,722110,27.97,-82.53,-5.0,6.0",
@@ -100,12 +105,13 @@
         "energyplus",
         "grr",
         "warnings"
-      ]
+      ],
+      "weather_stat_sha256": "5f5703bc8fab0020e1d7ce59af0d527e4aa8879110326c017860af90f8ca2c8a"
     },
     {
-      "id": "packaged-erv-pv-openings--golden",
-      "input_grm": "fixtures/compatibility/models/packaged-erv-pv-openings.grm",
-      "input_grm_sha256": "e2a5ef14825402b027dc1b9824f8cacc83502ecd1873b404a62caa72dcd0b42b",
+      "id": "dx-erv-pv-openings--golden",
+      "input_grm": "fixtures/compatibility/0.8.1/dx-erv-pv-openings.grm",
+      "input_grm_sha256": "7b355141b9492b905166f372aad580aece14f92ea5803da21d2040f04c4f3ee9",
       "weather": "WeatherData/USA_CO_Golden-NREL.724666_TMY3.epw",
       "weather_sha256": "c184b947cd34d41c6d6474d63d66dbb82bc0e6cae4c888edcf837348282bce7f",
       "weather_header": "LOCATION,Denver Centennial  Golden   Nr,CO,USA,TMY3,724666,39.74,-105.18,-7.0,1829.0",
@@ -116,12 +122,13 @@
         "energyplus",
         "grr",
         "warnings"
-      ]
+      ],
+      "weather_stat_sha256": "f5f0468142ef303c50bb098c3106fa869bccba3abf40417cf867198cb17703f3"
     },
     {
-      "id": "packaged-erv-pv-openings--san-francisco",
-      "input_grm": "fixtures/compatibility/models/packaged-erv-pv-openings.grm",
-      "input_grm_sha256": "e2a5ef14825402b027dc1b9824f8cacc83502ecd1873b404a62caa72dcd0b42b",
+      "id": "dx-erv-pv-openings--san-francisco",
+      "input_grm": "fixtures/compatibility/0.8.1/dx-erv-pv-openings.grm",
+      "input_grm_sha256": "7b355141b9492b905166f372aad580aece14f92ea5803da21d2040f04c4f3ee9",
       "weather": "WeatherData/USA_CA_San.Francisco.Intl.AP.724940_TMY3.epw",
       "weather_sha256": "7d4d35cd413bbac64ddb87150996a7ac3b9fcff4b21a8160925de225467e4def",
       "weather_header": "LOCATION,San Francisco Intl Ap,CA,USA,TMY3,724940,37.62,-122.40,-8.0,2.0",
@@ -132,12 +139,13 @@
         "energyplus",
         "grr",
         "warnings"
-      ]
+      ],
+      "weather_stat_sha256": "7bc5610fe0234517150165324f2833ed1acc2b750e78ad9c1adee8ba0bb12cc3"
     },
     {
-      "id": "geothermal-heat-pump-ahu",
-      "input_grm": "fixtures/compatibility/models/geothermal-heat-pump-ahu.grm",
-      "input_grm_sha256": "56e287cdca443de2cdd00c4d3c3372b63c6c9b08279d52f7dc827d70ab18a4e2",
+      "id": "kitchen-sink",
+      "input_grm": "fixtures/simple-dragon/0.8.1/grm/Kitchen-Sink example.grm",
+      "input_grm_sha256": "5d27b31550675ab9786580e30d8b4392746a7b98846d1f8f63f3aeb0da74d7b1",
       "weather": "WeatherData/USA_IL_Chicago-OHare.Intl.AP.725300_TMY3.epw",
       "weather_sha256": "c7d4efcf93ba316a1d874352e743df5cf137ba5c0e3459eb2dc4b5442d5b7f5c",
       "weather_header": "LOCATION,Chicago Ohare Intl Ap,IL,USA,TMY3,725300,41.98,-87.92,-6.0,201.0",
@@ -148,12 +156,13 @@
         "energyplus",
         "grr",
         "warnings"
-      ]
+      ],
+      "weather_stat_sha256": "d1f70470688a9d3064572f5f1fe299800c5a94955dd48ed137e77ae353027d22"
     },
     {
       "id": "boiler-heating-fuel-shared-matrix",
-      "input_grm": "fixtures/compatibility/models/boiler-heating-fuel-shared-matrix.grm",
-      "input_grm_sha256": "f7841a4033cb1f4466f95e58ea73a74354983e3ed8efb27bdaf162daf085c058",
+      "input_grm": "fixtures/compatibility/0.8.1/boiler-heating-fuel-shared-matrix.grm",
+      "input_grm_sha256": "e9011834fe855ea4da64c557c36600c64e27e7e3ad2f8612d9f3bfd9018ae70c",
       "weather": "WeatherData/USA_IL_Chicago-OHare.Intl.AP.725300_TMY3.epw",
       "weather_sha256": "c7d4efcf93ba316a1d874352e743df5cf137ba5c0e3459eb2dc4b5442d5b7f5c",
       "weather_header": "LOCATION,Chicago Ohare Intl Ap,IL,USA,TMY3,725300,41.98,-87.92,-6.0,201.0",
@@ -164,12 +173,13 @@
         "energyplus",
         "grr",
         "warnings"
-      ]
+      ],
+      "weather_stat_sha256": "d1f70470688a9d3064572f5f1fe299800c5a94955dd48ed137e77ae353027d22"
     },
     {
       "id": "absorption-default-explicit-electric-radiant",
-      "input_grm": "fixtures/compatibility/models/absorption-default-explicit-electric-radiant.grm",
-      "input_grm_sha256": "f4e5d42260b7f8702613802ca015979617352c92fd88280c6c5ba2141439075b",
+      "input_grm": "fixtures/compatibility/0.8.1/absorption-default-explicit-electric-radiant.grm",
+      "input_grm_sha256": "c680002d0ab589822b9e6d6a0fd579a1f9aa623700a84bbbfb8413518533f5bc",
       "weather": "WeatherData/USA_IL_Chicago-OHare.Intl.AP.725300_TMY3.epw",
       "weather_sha256": "c7d4efcf93ba316a1d874352e743df5cf137ba5c0e3459eb2dc4b5442d5b7f5c",
       "weather_header": "LOCATION,Chicago Ohare Intl Ap,IL,USA,TMY3,725300,41.98,-87.92,-6.0,201.0",
@@ -200,12 +210,13 @@
           "$.site_uses.heating.NATURALGAS",
           "$.site_uses.heating.OIL"
         ]
-      }
+      },
+      "weather_stat_sha256": "d1f70470688a9d3064572f5f1fe299800c5a94955dd48ed137e77ae353027d22"
     },
     {
       "id": "district-shared-fcu-radiator-radiant-dhw",
-      "input_grm": "fixtures/compatibility/models/district-shared-fcu-radiator-radiant-dhw.grm",
-      "input_grm_sha256": "5489ab05b7b9bce6808aca28bb3b0a7a062f781471481fbb0ba2c7b5c189a0ed",
+      "input_grm": "fixtures/compatibility/0.8.1/district-shared-fcu-radiator-radiant-dhw.grm",
+      "input_grm_sha256": "d4c628e933db9b9b8f28a9fc0d8df89ae6f30498527292385e900ea5615758da",
       "weather": "WeatherData/USA_IL_Chicago-OHare.Intl.AP.725300_TMY3.epw",
       "weather_sha256": "c7d4efcf93ba316a1d874352e743df5cf137ba5c0e3459eb2dc4b5442d5b7f5c",
       "weather_header": "LOCATION,Chicago Ohare Intl Ap,IL,USA,TMY3,725300,41.98,-87.92,-6.0,201.0",
@@ -216,7 +227,8 @@
         "energyplus",
         "grr",
         "warnings"
-      ]
+      ],
+      "weather_stat_sha256": "d1f70470688a9d3064572f5f1fe299800c5a94955dd48ed137e77ae353027d22"
     }
   ]
 }

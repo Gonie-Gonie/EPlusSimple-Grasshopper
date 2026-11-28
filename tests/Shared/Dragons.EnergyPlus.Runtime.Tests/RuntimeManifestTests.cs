@@ -10,13 +10,13 @@ public sealed class RuntimeManifestTests
         var manifest = EnergyPlusRuntimeManifest.Supported;
 
         Assert.Equal("dragons.energyplus-runtime.v3", manifest.RuntimeSchema);
-        Assert.Equal("24.2.0", manifest.EnergyPlusVersion);
-        Assert.Equal("94a887817b", manifest.EnergyPlusBuild);
+        Assert.Equal("26.2.0", manifest.EnergyPlusVersion);
+        Assert.Equal("4bd7a1f26f", manifest.EnergyPlusBuild);
         Assert.Empty(manifest.Validate());
         Assert.Equal(EnergyPlusRuntimeIdentity.Supported.EnergyPlusExecutableSha256, manifest.EnergyPlusExecutableSha256);
         Assert.Equal(EnergyPlusRuntimeIdentity.Supported.IddSha256, manifest.EnergyPlusIddSha256);
         Assert.Equal(
-            "aefb16d63495d170468ecab3c935f1aeb68eb07c6551403dd11cbba61cb136fa",
+            "28ba2e4267d79e69331c9988ec52f0211a86077629f0336c46b1cc9103e63c44",
             manifest.EnergyPlusEpJsonSchemaSha256);
         Assert.Equal(EnergyPlusRuntimeIdentity.Supported.ExpandObjectsSha256, manifest.ExpandObjectsSha256);
         Assert.Equal(EnergyPlusRuntimeManifest.UserSuppliedWeatherPolicy, manifest.WeatherPolicy);
@@ -35,7 +35,7 @@ public sealed class RuntimeManifestTests
             var json = EnergyPlusRuntimeManifest.Supported.ToJson();
             var path = directory.WriteFile("manifest.json", json);
 
-            Assert.Contains("179248139", json, StringComparison.Ordinal);
+            Assert.Contains("254821638", json, StringComparison.Ordinal);
             Assert.Contains("energyplus_epjson_schema_sha256", json, StringComparison.Ordinal);
             Assert.Equal(EnergyPlusRuntimeManifest.Supported, EnergyPlusRuntimeManifest.Load(path));
         }

@@ -6,7 +6,7 @@ from pathlib import Path
 import re
 import unittest
 
-from support import REPOSITORY_ROOT, TemporaryWorkspace, write_configuration
+from support import REPOSITORY_ROOT, TemporaryWorkspace, historical_port_root, write_configuration
 
 from dragons_upstream_tracker.config import load_configuration
 from dragons_upstream_tracker.compatibility import load_compatibility_configuration
@@ -15,11 +15,26 @@ from dragons_upstream_tracker.yaml_subset import parse_yaml_subset
 
 
 class ConfigurationTests(unittest.TestCase):
-    def test_repository_manifests_validate_as_one_configuration(self) -> None:
+    def test_current_manifests_bind_the_current_public_inventory(self) -> None:
+        upstream = REPOSITORY_ROOT / "upstream"
+        main = upstream / "main"
+        tracker = load_configuration(upstream / "main.lock.json", main / "port-map.yml",
+                                     main / "compatibility-exceptions.yml")
+        compatibility = load_compatibility_configuration(
+            tracker, main / "compatibility-scope.json", main / "public-symbol-inventory.json",
+            main / "compatibility-matrix.json", repository_root=REPOSITORY_ROOT,
+        )
+        self.assertEqual(tracker.lock.commit, compatibility.inventory.upstream_commit)
+        self.assertEqual(1341, len(compatibility.inventory.symbols))
+        self.assertEqual(204, len(compatibility.scope_decisions.decisions))
+        self.assertEqual(1137, len(compatibility.needs_reverification))
+
+    def test_historical_port_manifests_and_exact_source_bindings(self) -> None:
+        archived_root = historical_port_root()
         configuration = load_configuration(
-            REPOSITORY_ROOT / "upstream" / "upstream.lock.json",
-            REPOSITORY_ROOT / "upstream" / "port-map.yml",
-            REPOSITORY_ROOT / "upstream" / "compatibility-exceptions.yml",
+            archived_root / "upstream" / "upstream.lock.json",
+            archived_root / "upstream" / "port-map.yml",
+            archived_root / "upstream" / "compatibility-exceptions.yml",
         )
 
         self.assertEqual("dragons.upstream-lock.v1", configuration.lock.schema)
@@ -33,10 +48,10 @@ class ConfigurationTests(unittest.TestCase):
         self.assertEqual(582, len(configuration.exceptions))
         compatibility = load_compatibility_configuration(
             configuration,
-            REPOSITORY_ROOT / "upstream" / "compatibility-scope.json",
-            REPOSITORY_ROOT / "upstream" / "public-symbol-inventory.json",
-            REPOSITORY_ROOT / "upstream" / "compatibility-matrix.json",
-            repository_root=REPOSITORY_ROOT,
+            archived_root / "upstream" / "compatibility-scope.json",
+            archived_root / "upstream" / "public-symbol-inventory.json",
+            archived_root / "upstream" / "compatibility-matrix.json",
+            repository_root=archived_root,
         )
         self.assertEqual(24, len(compatibility.inventory.files))
         self.assertEqual(1242, len(compatibility.inventory.symbols))
@@ -81,7 +96,7 @@ class ConfigurationTests(unittest.TestCase):
         )
 
         source_tower_fixture_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "fixtures/reference/python-0.7.0/dragon-hvac-source-tower-core-oracle.json"
         )
         source_tower_fixture = json.loads(
@@ -107,7 +122,7 @@ class ConfigurationTests(unittest.TestCase):
         self.assertEqual(59, len(source_tower_evidence_entries))
 
         supply_core_fixture_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "fixtures/reference/python-0.7.0/dragon-hvac-supply-core-oracle.json"
         )
         supply_core_fixture = json.loads(
@@ -129,7 +144,7 @@ class ConfigurationTests(unittest.TestCase):
         self.assertEqual(49, len(supply_core_evidence_entries))
 
         appender_controller_fixture_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "fixtures/reference/python-0.7.0/dragon-hvac-appenders-controllers-oracle.json"
         )
         appender_controller_fixture = json.loads(
@@ -157,7 +172,7 @@ class ConfigurationTests(unittest.TestCase):
         self.assertEqual(24, len(appender_controller_evidence_entries))
 
         misc_systems_fixture_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "fixtures/reference/python-0.7.0/dragon-hvac-misc-systems-core-oracle.json"
         )
         misc_systems_fixture = json.loads(
@@ -185,7 +200,7 @@ class ConfigurationTests(unittest.TestCase):
         self.assertEqual(15, len(misc_systems_evidence_entries))
 
         imugi_idd_definitions_fixture_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "fixtures/reference/python-0.7.0/imugi-idd-definitions-core-oracle.json"
         )
         imugi_idd_definitions_fixture = json.loads(
@@ -215,7 +230,7 @@ class ConfigurationTests(unittest.TestCase):
         self.assertEqual(40, len(imugi_idd_definitions_evidence_entries))
 
         imugi_idd_schema_static_fixture_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "fixtures/reference/python-0.7.0/imugi-idd-schema-static-core-oracle.json"
         )
         imugi_idd_schema_static_fixture = json.loads(
@@ -245,7 +260,7 @@ class ConfigurationTests(unittest.TestCase):
         self.assertEqual(21, len(imugi_idd_schema_static_evidence_entries))
 
         imugi_idf_object_fixture_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "fixtures/reference/python-0.7.0/imugi-idf-object-core-oracle.json"
         )
         imugi_idf_object_fixture = json.loads(
@@ -272,7 +287,7 @@ class ConfigurationTests(unittest.TestCase):
         self.assertEqual(25, len(imugi_idf_object_evidence_entries))
 
         imugi_idf_object_list_fixture_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "fixtures/reference/python-0.7.0/imugi-idf-object-list-core-oracle.json"
         )
         imugi_idf_object_list_fixture = json.loads(
@@ -2473,7 +2488,7 @@ class ConfigurationTests(unittest.TestCase):
             self.assertEqual(evidence, entry.evidence, symbol)
 
         model_fixture_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "fixtures/reference/python-0.7.0/epsimple-model-core-oracle.json"
         )
         model_test_path = (
@@ -2566,7 +2581,7 @@ class ConfigurationTests(unittest.TestCase):
                 model_case_by_symbol[symbol] = (case["code"], case["id"])
         self.assertEqual(set(model_contract["target_symbols"]), set(model_case_by_symbol))
 
-        model_test_bytes = (REPOSITORY_ROOT / model_test_path).read_bytes()
+        model_test_bytes = (archived_root / model_test_path).read_bytes()
         self.assertEqual(
             model_test_sha256,
             "sha256:" + hashlib.sha256(model_test_bytes).hexdigest(),
@@ -2740,7 +2755,7 @@ class ConfigurationTests(unittest.TestCase):
                 expected_model_implementation(symbol)
             )
             implementation_sha256 = "sha256:" + hashlib.sha256(
-                (REPOSITORY_ROOT / implementation_path).read_bytes()
+                (archived_root / implementation_path).read_bytes()
             ).hexdigest()
             self.assertEqual(
                 implementation_path,
@@ -2888,7 +2903,7 @@ class ConfigurationTests(unittest.TestCase):
             self.assertNotIn(key, symbol_evidence.entries_by_key)
 
         result_fixture_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "fixtures/reference/python-0.7.0/epsimple-model-result-oracle.json"
         )
         result_test_path = (
@@ -2951,7 +2966,7 @@ class ConfigurationTests(unittest.TestCase):
             },
         )
 
-        result_test_bytes = (REPOSITORY_ROOT / result_test_path).read_bytes()
+        result_test_bytes = (archived_root / result_test_path).read_bytes()
         self.assertEqual(
             result_test_sha256,
             "sha256:" + hashlib.sha256(result_test_bytes).hexdigest(),
@@ -3109,7 +3124,7 @@ class ConfigurationTests(unittest.TestCase):
             )
             implementation_path, implementation_symbol = result_implementations[symbol]
             implementation_sha256 = "sha256:" + hashlib.sha256(
-                (REPOSITORY_ROOT / implementation_path).read_bytes()
+                (archived_root / implementation_path).read_bytes()
             ).hexdigest()
             self.assertEqual(
                 implementation_path,
@@ -3323,7 +3338,7 @@ class ConfigurationTests(unittest.TestCase):
         )
 
         shape_fixture_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "fixtures/reference/python-0.7.0/epsimple-shape-core-oracle.json"
         )
         shape_test_path = (
@@ -3431,7 +3446,7 @@ class ConfigurationTests(unittest.TestCase):
         }
         self.assertEqual(53, len(shape_case_by_symbol))
 
-        shape_test_bytes = (REPOSITORY_ROOT / shape_test_path).read_bytes()
+        shape_test_bytes = (archived_root / shape_test_path).read_bytes()
         self.assertEqual(
             shape_test_sha256,
             "sha256:" + hashlib.sha256(shape_test_bytes).hexdigest(),
@@ -3624,7 +3639,7 @@ class ConfigurationTests(unittest.TestCase):
                 expected_shape_implementation(symbol)
             )
             implementation_sha256 = "sha256:" + hashlib.sha256(
-                (REPOSITORY_ROOT / implementation_path).read_bytes()
+                (archived_root / implementation_path).read_bytes()
             ).hexdigest()
             self.assertEqual(
                 implementation_path,
@@ -3728,7 +3743,7 @@ class ConfigurationTests(unittest.TestCase):
             self.assertNotIn(key, symbol_evidence.entries_by_key, symbol)
 
         construction_fixture_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "fixtures/reference/python-0.7.0/epsimple-construction-core-oracle.json"
         )
         construction_test_path = (
@@ -3845,7 +3860,7 @@ class ConfigurationTests(unittest.TestCase):
         self.assertEqual(48, len(construction_case_by_symbol))
 
         construction_test_bytes = (
-            REPOSITORY_ROOT / construction_test_path
+            archived_root / construction_test_path
         ).read_bytes()
         self.assertEqual(
             construction_test_sha256,
@@ -4127,7 +4142,7 @@ class ConfigurationTests(unittest.TestCase):
                 expected_construction_implementation(symbol)
             )
             implementation_sha256 = "sha256:" + hashlib.sha256(
-                (REPOSITORY_ROOT / implementation_path).read_bytes()
+                (archived_root / implementation_path).read_bytes()
             ).hexdigest()
             self.assertEqual(
                 inventory_symbol.symbol_hash,
@@ -4236,15 +4251,15 @@ class ConfigurationTests(unittest.TestCase):
             self.assertNotIn(key, symbol_evidence.entries_by_key, symbol)
 
         hvac_fixture_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "fixtures/reference/python-0.7.0/epsimple-hvac-enums-base-oracle.json"
         )
         hvac_generator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tools/python-reference/generate_epsimple_hvac_enums_base_oracle.py"
         )
         hvac_validator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tests/PythonReference/test_epsimple_hvac_enums_base_oracle.py"
         )
         hvac_test_path = (
@@ -4271,7 +4286,7 @@ class ConfigurationTests(unittest.TestCase):
             (hvac_fixture_path, hvac_fixture_sha256),
             (hvac_generator_path, hvac_generator_sha256),
             (hvac_validator_path, hvac_validator_sha256),
-            (REPOSITORY_ROOT / hvac_test_path, hvac_test_sha256),
+            (archived_root / hvac_test_path, hvac_test_sha256),
         ):
             self.assertEqual(
                 expected_sha256,
@@ -4387,7 +4402,7 @@ class ConfigurationTests(unittest.TestCase):
                 hvac_case_by_symbol[symbol] = (case["code"], case["id"])
         self.assertEqual(set(hvac_contract["target_symbols"]), set(hvac_case_by_symbol))
 
-        hvac_test_bytes = (REPOSITORY_ROOT / hvac_test_path).read_bytes()
+        hvac_test_bytes = (archived_root / hvac_test_path).read_bytes()
         hvac_direct_receipt_hash_block = re.search(
             rb"private static readonly string\[\] ExpectedReceiptHashes\s*=\s*"
             rb"\[(?P<body>.*?)\n\s*\];",
@@ -4537,7 +4552,7 @@ class ConfigurationTests(unittest.TestCase):
                 expected_hvac_implementation(symbol)
             )
             implementation_sha256 = "sha256:" + hashlib.sha256(
-                (REPOSITORY_ROOT / implementation_path).read_bytes()
+                (archived_root / implementation_path).read_bytes()
             ).hexdigest()
             self.assertEqual(
                 implementation_path, evidence_entry.implementation_path, symbol
@@ -4768,15 +4783,15 @@ class ConfigurationTests(unittest.TestCase):
             self.assertNotIn(key, symbol_evidence.entries_by_key)
 
         thermal_fixture_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "fixtures/reference/python-0.7.0/epsimple-hvac-thermal-source-oracle.json"
         )
         thermal_generator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tools/python-reference/generate_epsimple_hvac_thermal_source_oracle.py"
         )
         thermal_validator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tests/PythonReference/test_epsimple_hvac_thermal_source_oracle.py"
         )
         thermal_test_path = (
@@ -4803,7 +4818,7 @@ class ConfigurationTests(unittest.TestCase):
             (thermal_fixture_path, thermal_fixture_sha256),
             (thermal_generator_path, thermal_generator_sha256),
             (thermal_validator_path, thermal_validator_sha256),
-            (REPOSITORY_ROOT / thermal_test_path, thermal_test_sha256),
+            (archived_root / thermal_test_path, thermal_test_sha256),
         ):
             self.assertEqual(
                 expected_sha256,
@@ -4853,7 +4868,7 @@ class ConfigurationTests(unittest.TestCase):
             set(thermal_case_by_symbol),
         )
 
-        thermal_test_bytes = (REPOSITORY_ROOT / thermal_test_path).read_bytes()
+        thermal_test_bytes = (archived_root / thermal_test_path).read_bytes()
         thermal_direct_receipt_hash_block = re.search(
             rb"private static readonly string\[\] ExpectedReceiptHashes\s*=\s*"
             rb"\[(?P<body>.*?)\n\s*\];",
@@ -4952,7 +4967,7 @@ class ConfigurationTests(unittest.TestCase):
                 expected_thermal_implementation(symbol)
             )
             implementation_sha256 = "sha256:" + hashlib.sha256(
-                (REPOSITORY_ROOT / implementation_path).read_bytes()
+                (archived_root / implementation_path).read_bytes()
             ).hexdigest()
             self.assertEqual(
                 implementation_path, evidence_entry.implementation_path, symbol
@@ -5114,14 +5129,14 @@ class ConfigurationTests(unittest.TestCase):
         )
 
         supply_fixture_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "fixtures/reference/python-0.7.0/epsimple-hvac-supply-system-oracle.json"
         )
         supply_fixture = json.loads(
             supply_fixture_path.read_text(encoding="utf-8")
         )
         other_fixture_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "fixtures/reference/python-0.7.0/epsimple-hvac-other-systems-oracle.json"
         )
         other_fixture = json.loads(
@@ -5145,11 +5160,11 @@ class ConfigurationTests(unittest.TestCase):
             },
         )
         supply_generator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tools/python-reference/generate_epsimple_hvac_supply_system_oracle.py"
         )
         supply_validator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tests/PythonReference/test_epsimple_hvac_supply_system_oracle.py"
         )
         supply_test_path = (
@@ -5176,7 +5191,7 @@ class ConfigurationTests(unittest.TestCase):
             (supply_fixture_path, supply_fixture_sha256),
             (supply_generator_path, supply_generator_sha256),
             (supply_validator_path, supply_validator_sha256),
-            (REPOSITORY_ROOT / supply_test_path, supply_test_sha256),
+            (archived_root / supply_test_path, supply_test_sha256),
         ):
             self.assertEqual(
                 expected_sha256,
@@ -5223,7 +5238,7 @@ class ConfigurationTests(unittest.TestCase):
             set(supply_case_by_symbol),
         )
 
-        supply_test_bytes = (REPOSITORY_ROOT / supply_test_path).read_bytes()
+        supply_test_bytes = (archived_root / supply_test_path).read_bytes()
         supply_direct_receipt_hash_block = re.search(
             rb"private static readonly string\[\] ExpectedReceiptHashes\s*=\s*"
             rb"\{(?P<body>.*?)\n\s*\};",
@@ -5349,7 +5364,7 @@ class ConfigurationTests(unittest.TestCase):
                 expected_supply_implementation(symbol)
             )
             implementation_sha256 = "sha256:" + hashlib.sha256(
-                (REPOSITORY_ROOT / implementation_path).read_bytes()
+                (archived_root / implementation_path).read_bytes()
             ).hexdigest()
             self.assertEqual(
                 implementation_path, evidence_entry.implementation_path, symbol
@@ -5514,11 +5529,11 @@ class ConfigurationTests(unittest.TestCase):
         )
 
         other_generator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tools/python-reference/generate_epsimple_hvac_other_systems_oracle.py"
         )
         other_validator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tests/PythonReference/test_epsimple_hvac_other_systems_oracle.py"
         )
         other_test_path = (
@@ -5545,7 +5560,7 @@ class ConfigurationTests(unittest.TestCase):
             (other_fixture_path, other_fixture_sha256),
             (other_generator_path, other_generator_sha256),
             (other_validator_path, other_validator_sha256),
-            (REPOSITORY_ROOT / other_test_path, other_test_sha256),
+            (archived_root / other_test_path, other_test_sha256),
         ):
             self.assertEqual(
                 expected_sha256,
@@ -5590,7 +5605,7 @@ class ConfigurationTests(unittest.TestCase):
             set(other_case_by_symbol),
         )
 
-        other_test_bytes = (REPOSITORY_ROOT / other_test_path).read_bytes()
+        other_test_bytes = (archived_root / other_test_path).read_bytes()
         other_direct_receipt_hash_block = re.search(
             rb"private static readonly string\[\] ExpectedReceiptHashes\s*=\s*"
             rb"\{(?P<body>.*?)\n\s*\};",
@@ -5697,7 +5712,7 @@ class ConfigurationTests(unittest.TestCase):
                 expected_other_implementation(symbol)
             )
             implementation_sha256 = "sha256:" + hashlib.sha256(
-                (REPOSITORY_ROOT / implementation_path).read_bytes()
+                (archived_root / implementation_path).read_bytes()
             ).hexdigest()
             self.assertEqual(
                 implementation_path, evidence_entry.implementation_path, symbol
@@ -5810,11 +5825,11 @@ class ConfigurationTests(unittest.TestCase):
         )
 
         source_tower_generator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tools/python-reference/generate_dragon_hvac_source_tower_core_oracle.py"
         )
         source_tower_validator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tests/PythonReference/test_dragon_hvac_source_tower_core_oracle.py"
         )
         source_tower_test_path = (
@@ -5841,7 +5856,7 @@ class ConfigurationTests(unittest.TestCase):
             (source_tower_fixture_path, source_tower_fixture_sha256),
             (source_tower_generator_path, source_tower_generator_sha256),
             (source_tower_validator_path, source_tower_validator_sha256),
-            (REPOSITORY_ROOT / source_tower_test_path, source_tower_test_sha256),
+            (archived_root / source_tower_test_path, source_tower_test_sha256),
         ):
             self.assertEqual(
                 expected_sha256,
@@ -5882,7 +5897,7 @@ class ConfigurationTests(unittest.TestCase):
         )
 
         source_tower_test_bytes = (
-            REPOSITORY_ROOT / source_tower_test_path
+            archived_root / source_tower_test_path
         ).read_bytes()
         source_tower_direct_receipt_hash_block = re.search(
             rb"private static readonly string\[\] ExpectedReceiptHashes\s*=\s*"
@@ -6019,7 +6034,7 @@ class ConfigurationTests(unittest.TestCase):
                 expected_source_tower_implementation(symbol, native_route)
             )
             implementation_sha256 = "sha256:" + hashlib.sha256(
-                (REPOSITORY_ROOT / implementation_path).read_bytes()
+                (archived_root / implementation_path).read_bytes()
             ).hexdigest()
             self.assertEqual(
                 implementation_path,
@@ -6112,11 +6127,11 @@ class ConfigurationTests(unittest.TestCase):
         )
 
         supply_core_generator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tools/python-reference/generate_dragon_hvac_supply_core_oracle.py"
         )
         supply_core_validator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tests/PythonReference/test_dragon_hvac_supply_core_oracle.py"
         )
         supply_core_test_path = (
@@ -6143,7 +6158,7 @@ class ConfigurationTests(unittest.TestCase):
             (supply_core_fixture_path, supply_core_fixture_sha256),
             (supply_core_generator_path, supply_core_generator_sha256),
             (supply_core_validator_path, supply_core_validator_sha256),
-            (REPOSITORY_ROOT / supply_core_test_path, supply_core_test_sha256),
+            (archived_root / supply_core_test_path, supply_core_test_sha256),
         ):
             self.assertEqual(
                 expected_sha256,
@@ -6207,7 +6222,7 @@ class ConfigurationTests(unittest.TestCase):
         )
 
         supply_core_test_bytes = (
-            REPOSITORY_ROOT / supply_core_test_path
+            archived_root / supply_core_test_path
         ).read_bytes()
         supply_core_direct_receipt_hash_block = re.search(
             rb"private static readonly string\[\] ExpectedReceiptHashes\s*=\s*"
@@ -6355,7 +6370,7 @@ class ConfigurationTests(unittest.TestCase):
                 expected_supply_core_implementation(symbol, native_route)
             )
             implementation_sha256 = "sha256:" + hashlib.sha256(
-                (REPOSITORY_ROOT / implementation_path).read_bytes()
+                (archived_root / implementation_path).read_bytes()
             ).hexdigest()
             self.assertEqual(
                 implementation_path,
@@ -6448,12 +6463,12 @@ class ConfigurationTests(unittest.TestCase):
         )
 
         appender_controller_generator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tools/python-reference/"
             "generate_dragon_hvac_appenders_controllers_oracle.py"
         )
         appender_controller_validator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tests/PythonReference/test_dragon_hvac_appenders_controllers_oracle.py"
         )
         appender_controller_test_path = (
@@ -6482,7 +6497,7 @@ class ConfigurationTests(unittest.TestCase):
             (appender_controller_generator_path, appender_controller_generator_sha256),
             (appender_controller_validator_path, appender_controller_validator_sha256),
             (
-                REPOSITORY_ROOT / appender_controller_test_path,
+                archived_root / appender_controller_test_path,
                 appender_controller_test_sha256,
             ),
         ):
@@ -6557,7 +6572,7 @@ class ConfigurationTests(unittest.TestCase):
         )
 
         appender_controller_test_bytes = (
-            REPOSITORY_ROOT / appender_controller_test_path
+            archived_root / appender_controller_test_path
         ).read_bytes()
         appender_controller_direct_receipt_hash_block = re.search(
             rb"private static readonly string\[\] ExpectedReceiptHashes\s*=\s*"
@@ -6603,7 +6618,7 @@ class ConfigurationTests(unittest.TestCase):
         )
         appender_controller_implementation_sha256 = (
             "sha256:" + hashlib.sha256(
-                (REPOSITORY_ROOT / appender_controller_implementation_path).read_bytes()
+                (archived_root / appender_controller_implementation_path).read_bytes()
             ).hexdigest()
         )
         self.assertEqual(
@@ -6751,11 +6766,11 @@ class ConfigurationTests(unittest.TestCase):
         )
 
         misc_systems_generator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tools/python-reference/generate_dragon_hvac_misc_systems_core_oracle.py"
         )
         misc_systems_validator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tests/PythonReference/test_dragon_hvac_misc_systems_core_oracle.py"
         )
         misc_systems_test_path = (
@@ -6782,7 +6797,7 @@ class ConfigurationTests(unittest.TestCase):
             (misc_systems_fixture_path, misc_systems_fixture_sha256),
             (misc_systems_generator_path, misc_systems_generator_sha256),
             (misc_systems_validator_path, misc_systems_validator_sha256),
-            (REPOSITORY_ROOT / misc_systems_test_path, misc_systems_test_sha256),
+            (archived_root / misc_systems_test_path, misc_systems_test_sha256),
         ):
             self.assertEqual(
                 expected_sha256,
@@ -6871,7 +6886,7 @@ class ConfigurationTests(unittest.TestCase):
         )
 
         misc_systems_test_bytes = (
-            REPOSITORY_ROOT / misc_systems_test_path
+            archived_root / misc_systems_test_path
         ).read_bytes()
         misc_systems_direct_receipt_hash_block = re.search(
             rb"private static readonly string\[\] ExpectedReceiptHashes\s*=\s*"
@@ -7002,7 +7017,7 @@ class ConfigurationTests(unittest.TestCase):
                 expected_misc_systems_implementation(symbol, native_route)
             )
             implementation_sha256 = "sha256:" + hashlib.sha256(
-                (REPOSITORY_ROOT / implementation_path).read_bytes()
+                (archived_root / implementation_path).read_bytes()
             ).hexdigest()
             self.assertEqual(
                 implementation_path,
@@ -7109,11 +7124,11 @@ class ConfigurationTests(unittest.TestCase):
         )
 
         imugi_idd_definitions_generator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tools/python-reference/generate_imugi_idd_definitions_core_oracle.py"
         )
         imugi_idd_definitions_validator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tests/PythonReference/test_imugi_idd_definitions_core_oracle.py"
         )
         imugi_idd_definitions_test_path = (
@@ -7151,7 +7166,7 @@ class ConfigurationTests(unittest.TestCase):
                 imugi_idd_definitions_validator_sha256,
             ),
             (
-                REPOSITORY_ROOT / imugi_idd_definitions_test_path,
+                archived_root / imugi_idd_definitions_test_path,
                 imugi_idd_definitions_test_sha256,
             ),
         ):
@@ -7291,7 +7306,7 @@ class ConfigurationTests(unittest.TestCase):
                 support_receipt["sha256"],
                 "sha256:"
                 + hashlib.sha256(
-                    (REPOSITORY_ROOT / support_receipt["path"]).read_bytes()
+                    (archived_root / support_receipt["path"]).read_bytes()
                 ).hexdigest(),
                 support_receipt["path"],
             )
@@ -7319,7 +7334,7 @@ class ConfigurationTests(unittest.TestCase):
             self.assertEqual(
                 expected_receipt["sha256"],
                 "sha256:"
-                + hashlib.sha256((REPOSITORY_ROOT / native_path).read_bytes()).hexdigest(),
+                + hashlib.sha256((archived_root / native_path).read_bytes()).hexdigest(),
                 native_path,
             )
 
@@ -7337,7 +7352,7 @@ class ConfigurationTests(unittest.TestCase):
         )
 
         imugi_idd_definitions_test_bytes = (
-            REPOSITORY_ROOT / imugi_idd_definitions_test_path
+            archived_root / imugi_idd_definitions_test_path
         ).read_bytes()
         imugi_idd_definitions_direct_receipt_hash_block = re.search(
             rb"private static readonly string\[\] ExpectedReceiptHashes\s*=\s*"
@@ -7465,7 +7480,7 @@ class ConfigurationTests(unittest.TestCase):
                 expected_imugi_idd_definitions_implementation(symbol, native_route)
             )
             implementation_sha256 = "sha256:" + hashlib.sha256(
-                (REPOSITORY_ROOT / implementation_path).read_bytes()
+                (archived_root / implementation_path).read_bytes()
             ).hexdigest()
             self.assertEqual(
                 implementation_path,
@@ -7586,11 +7601,11 @@ class ConfigurationTests(unittest.TestCase):
         )
 
         imugi_idd_schema_static_generator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tools/python-reference/generate_imugi_idd_schema_static_core_oracle.py"
         )
         imugi_idd_schema_static_validator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tests/PythonReference/test_imugi_idd_schema_static_core_oracle.py"
         )
         imugi_idd_schema_static_test_path = (
@@ -7628,7 +7643,7 @@ class ConfigurationTests(unittest.TestCase):
                 imugi_idd_schema_static_validator_sha256,
             ),
             (
-                REPOSITORY_ROOT / imugi_idd_schema_static_test_path,
+                archived_root / imugi_idd_schema_static_test_path,
                 imugi_idd_schema_static_test_sha256,
             ),
         ):
@@ -7810,7 +7825,7 @@ class ConfigurationTests(unittest.TestCase):
                 support_receipt["sha256"],
                 "sha256:"
                 + hashlib.sha256(
-                    (REPOSITORY_ROOT / support_receipt["path"]).read_bytes()
+                    (archived_root / support_receipt["path"]).read_bytes()
                 ).hexdigest(),
                 support_receipt["path"],
             )
@@ -7844,7 +7859,7 @@ class ConfigurationTests(unittest.TestCase):
             self.assertEqual(
                 expected_receipt["sha256"],
                 "sha256:"
-                + hashlib.sha256((REPOSITORY_ROOT / native_path).read_bytes()).hexdigest(),
+                + hashlib.sha256((archived_root / native_path).read_bytes()).hexdigest(),
                 native_path,
             )
 
@@ -7862,7 +7877,7 @@ class ConfigurationTests(unittest.TestCase):
         )
 
         imugi_idd_schema_static_test_bytes = (
-            REPOSITORY_ROOT / imugi_idd_schema_static_test_path
+            archived_root / imugi_idd_schema_static_test_path
         ).read_bytes()
         imugi_idd_schema_static_direct_receipt_hash_block = re.search(
             rb"private static readonly string\[\] ExpectedReceiptHashes\s*=\s*"
@@ -8024,7 +8039,7 @@ class ConfigurationTests(unittest.TestCase):
                 expected_imugi_idd_schema_static_implementation(symbol, native_route)
             )
             implementation_sha256 = "sha256:" + hashlib.sha256(
-                (REPOSITORY_ROOT / implementation_path).read_bytes()
+                (archived_root / implementation_path).read_bytes()
             ).hexdigest()
             self.assertEqual(
                 implementation_path,
@@ -8144,11 +8159,11 @@ class ConfigurationTests(unittest.TestCase):
         )
 
         imugi_idf_object_generator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tools/python-reference/generate_imugi_idf_object_core_oracle.py"
         )
         imugi_idf_object_validator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tests/PythonReference/test_imugi_idf_object_core_oracle.py"
         )
         imugi_idf_object_test_path = (
@@ -8189,7 +8204,7 @@ class ConfigurationTests(unittest.TestCase):
                 imugi_idf_object_validator_sha256,
             ),
             (
-                REPOSITORY_ROOT / imugi_idf_object_test_path,
+                archived_root / imugi_idf_object_test_path,
                 37916,
                 imugi_idf_object_test_sha256,
             ),
@@ -8289,7 +8304,7 @@ class ConfigurationTests(unittest.TestCase):
             ]
         )
         for source_receipt in imugi_idf_object_native_review["sources"]:
-            source_content = (REPOSITORY_ROOT / source_receipt["path"]).read_bytes()
+            source_content = (archived_root / source_receipt["path"]).read_bytes()
             self.assertEqual(source_receipt["bytes"], len(source_content))
             self.assertEqual(
                 source_receipt["sha256"],
@@ -8308,7 +8323,7 @@ class ConfigurationTests(unittest.TestCase):
         )
 
         imugi_idf_object_test_bytes = (
-            REPOSITORY_ROOT / imugi_idf_object_test_path
+            archived_root / imugi_idf_object_test_path
         ).read_bytes()
         imugi_idf_object_direct_receipt_hash_block = re.search(
             rb"private static readonly string\[\] ExpectedReceiptHashes\s*=\s*"
@@ -8378,7 +8393,7 @@ class ConfigurationTests(unittest.TestCase):
             imugi_idf_object_contract["native_routes"]["IDF.append"],
         )
         idf_model_text = (
-            REPOSITORY_ROOT
+            archived_root
             / "src/InvisibleDragon/Dragons.InvisibleDragon.Core/Idf/IdfModel.cs"
         ).read_text(encoding="utf-8")
         self.assertIn("public void Append(IdfObject value)", idf_model_text)
@@ -8442,7 +8457,7 @@ class ConfigurationTests(unittest.TestCase):
                 expected_imugi_idf_object_implementation(symbol)
             )
             implementation_sha256 = "sha256:" + hashlib.sha256(
-                (REPOSITORY_ROOT / implementation_path).read_bytes()
+                (archived_root / implementation_path).read_bytes()
             ).hexdigest()
             self.assertEqual(
                 implementation_path, evidence_entry.implementation_path, symbol
@@ -8553,11 +8568,11 @@ class ConfigurationTests(unittest.TestCase):
         )
 
         imugi_idf_object_list_generator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tools/python-reference/generate_imugi_idf_object_list_core_oracle.py"
         )
         imugi_idf_object_list_validator_path = (
-            REPOSITORY_ROOT
+            archived_root
             / "tests/PythonReference/test_imugi_idf_object_list_core_oracle.py"
         )
         imugi_idf_object_list_test_path = (
@@ -8598,7 +8613,7 @@ class ConfigurationTests(unittest.TestCase):
                 imugi_idf_object_list_validator_sha256,
             ),
             (
-                REPOSITORY_ROOT / imugi_idf_object_list_test_path,
+                archived_root / imugi_idf_object_list_test_path,
                 23633,
                 imugi_idf_object_list_test_sha256,
             ),
@@ -8709,7 +8724,7 @@ class ConfigurationTests(unittest.TestCase):
         self.assertTrue(native_review["no_python_api_or_source_compatibility_claim"])
         self.assertFalse(native_review["python_executes_native_runtime"])
         for source_receipt in native_review["sources"]:
-            source_content = (REPOSITORY_ROOT / source_receipt["path"]).read_bytes()
+            source_content = (archived_root / source_receipt["path"]).read_bytes()
             self.assertEqual(source_receipt["bytes"], len(source_content))
             self.assertEqual(
                 source_receipt["sha256"],
@@ -8718,7 +8733,7 @@ class ConfigurationTests(unittest.TestCase):
             )
         for support_receipt in imugi_idf_object_list_fixture["support"]:
             support_content = (
-                REPOSITORY_ROOT / support_receipt["path"]
+                archived_root / support_receipt["path"]
             ).read_bytes()
             self.assertEqual(support_receipt["bytes"], len(support_content))
             self.assertEqual(
@@ -8737,7 +8752,7 @@ class ConfigurationTests(unittest.TestCase):
             set(case_by_symbol),
         )
         native_test_bytes = (
-            REPOSITORY_ROOT / imugi_idf_object_list_test_path
+            archived_root / imugi_idf_object_list_test_path
         ).read_bytes()
         direct_receipt_hash_block = re.search(
             rb"private static readonly string\[\] ExpectedReceiptHashes\s*=\s*"
@@ -8883,7 +8898,7 @@ class ConfigurationTests(unittest.TestCase):
                 expected_imugi_idf_object_list_implementation(symbol)
             )
             implementation_sha256 = "sha256:" + hashlib.sha256(
-                (REPOSITORY_ROOT / implementation_path).read_bytes()
+                (archived_root / implementation_path).read_bytes()
             ).hexdigest()
             self.assertEqual(
                 implementation_path, evidence_entry.implementation_path, symbol

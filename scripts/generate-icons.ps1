@@ -82,7 +82,8 @@ $products = @(
             (New-ComponentIcon 'RadiantFloorComponent' 13 'radiant-floor'),
             (New-ComponentIcon 'ElectricRadiantFloorComponent' 13 'electric-floor'),
             (New-ComponentIcon 'EnergyRecoveryVentilatorComponent' 12 'erv'),
-            (New-ComponentIcon 'PhotovoltaicPanelComponent' 7 'photovoltaic'))
+            (New-ComponentIcon 'PhotovoltaicPanelComponent' 7 'photovoltaic'),
+            (New-ComponentIcon 'WindTurbineComponent' 7 'wind'))
         Parameters = @(
             (New-ComponentIcon 'DragonMaterialParam' 1 'none'),
             (New-ComponentIcon 'DragonLayerParam' 2 'layer'),
@@ -103,6 +104,7 @@ $products = @(
                 (Join-Path $repositoryRoot 'resources\icons\illustrated\invisible-dragon-domestic-hot-water.png')),
             (New-ComponentIcon 'DragonEnergyRecoveryVentilatorParam' 12 'erv'),
             (New-ComponentIcon 'DragonPhotovoltaicPanelParam' 7 'photovoltaic'),
+            (New-ComponentIcon 'DragonWindTurbineParam' 7 'wind'),
             (New-ComponentIcon 'DragonIdfParam' 8 'none'),
             (New-ComponentIcon 'EnergyPlusResultParam' 15 'none'),
             (New-ComponentIcon 'PreparedWeatherFileParam' 11 'read'),
@@ -151,6 +153,7 @@ $products = @(
             (New-ComponentIcon 'SimpleDragonElectricRadiantFloorComponent' 7 'electric-floor'),
             (New-ComponentIcon 'SimpleDragonEnergyRecoveryVentilatorComponent' 7 'erv'),
             (New-ComponentIcon 'SimpleDragonPhotovoltaicPanelComponent' 7 'photovoltaic'),
+            (New-ComponentIcon 'SimpleDragonWindTurbineComponent' 7 'wind'),
             (New-ComponentIcon 'CreateSimpleDragonModelComponent' 8 'model-compose'),
             (New-ComponentIcon 'GreenRetrofitModelSummaryComponent' 8 'none'),
             (New-ComponentIcon 'ReadGreenRetrofitModelComponent' 8 'read-model'),
@@ -182,6 +185,7 @@ $products = @(
             (New-ComponentIcon 'SimpleDragonSupplySystemParam' 7 'assign'),
             (New-ComponentIcon 'SimpleDragonZoneErvParam' 7 'erv'),
             (New-ComponentIcon 'SimpleDragonPhotovoltaicPanelParam' 7 'photovoltaic'),
+            (New-ComponentIcon 'SimpleDragonWindTurbineParam' 7 'wind'),
             (New-ComponentIcon 'GreenRetrofitModelParam' 8 'none'),
             (New-ComponentIcon 'GreenRetrofitResultParam' 10 'none'),
             (New-ComponentIcon 'SimpleDragonBatchCaseParam' 9 'batch'))
@@ -970,6 +974,19 @@ function Draw-Overlay {
                     [System.Drawing.PointF]::new(48, 67), [System.Drawing.PointF]::new(30, 48)))
                 Draw-Arrow $Graphics $primaryPen 14 25 80 68 12
                 Draw-Arrow $Graphics $hotPen 82 27 16 70 12
+            }
+            'wind' {
+                $Graphics.DrawLine($inkPen, 47, 46, 47, 83)
+                foreach ($points in @(@(47, 44, 52, 12, 57, 22), @(47, 44, 78, 59, 65, 61), @(47, 44, 22, 60, 24, 50))) {
+                    $blade = [System.Drawing.PointF[]]@(
+                        [System.Drawing.PointF]::new($points[0], $points[1]),
+                        [System.Drawing.PointF]::new($points[2], $points[3]),
+                        [System.Drawing.PointF]::new($points[4], $points[5]))
+                    $Graphics.FillPolygon($primaryBrush, $blade)
+                    $Graphics.DrawPolygon($inkPen, $blade)
+                }
+                $Graphics.FillEllipse($accentBrush, 42, 39, 10, 10)
+                $Graphics.DrawEllipse($inkPen, 42, 39, 10, 10)
             }
             'photovoltaic' {
                 $panel = [System.Drawing.PointF[]]@(

@@ -296,7 +296,7 @@ public sealed class GreenRetrofitHvacConversionTests
     }
 
     [Fact]
-    public void DistrictHeatingPreservesNativeExternalSourceAndPinnedLegacyBoiler()
+    public void DistrictHeatingExportsPurchasedHeatInBothIdfProfiles()
     {
         var source = new SourceSystem(
             "district service",
@@ -311,17 +311,35 @@ public sealed class GreenRetrofitHvacConversionTests
         AssertSuccessfulAndSupported(result);
         DragonDistrictHeating converted = Assert.IsType<DragonDistrictHeating>(OnlySupply(result).Source);
         Assert.Equal(source.Id, converted.Id);
-        Assert.Equal(50_000d, converted.NominalCapacityWatts);
+        Assert.Null(converted.NominalCapacityWatts);
         IdfDocument native = result.RequireEnergyModel().ToIdfDocument();
         Assert.Single(native["DistrictHeating:Water"]);
         Assert.Empty(native["Boiler:HotWater"]);
 
-        IdfDocument legacy = result.ToIdfDocument();
-        Assert.Empty(legacy["DistrictHeating:Water"]);
-        IdfObject boiler = Assert.Single(legacy["Boiler:HotWater"]);
-        Assert.Equal("OtherFuel1", boiler[1]);
-        Assert.Equal("autosize", boiler[2]);
-        Assert.Equal("1.0", boiler[3]);
+        IdfDocument compatibility = result.ToIdfDocument();
+        Assert.Single(compatibility["DistrictHeating:Water"]);
+        Assert.Empty(compatibility["Boiler:HotWater"]);
+    }
+
+    [Fact]
+    public void SteamAndDistrictCoolingRespectTheUpstreamFuelAndTerminalContracts()
+    {
+        var steam = new SourceSystem("Steam", SourceSystemType.SteamBoiler, FuelType.Biomass, efficiency: 0.88);
+        var radiator = new SupplySystem("Steam radiator", SupplySystemType.Radiator, steam.Id.Value, steam);
+        var steamResult = Convert(radiator, steam);
+        AssertSuccessfulAndSupported(steamResult);
+        var steamSource = Assert.IsType<InvisibleDragon.Hvac.SteamBoiler>(OnlySupply(steamResult).Source);
+        Assert.Equal(DragonFuel.Coal, steamSource.Fuel);
+        Assert.Equal(0.88, steamSource.Efficiency);
+
+        var district = new SourceSystem("District", SourceSystemType.DistrictCooling);
+        var terminal = FanCoil("DISTRICT-FCU", district);
+        Assert.True(terminal.Coolable);
+        Assert.False(terminal.Heatable);
+        Assert.IsType<InvisibleDragon.Hvac.DistrictCooling>(OnlySupply(Convert(terminal, district)).Source);
+        Assert.Throws<ArgumentException>(() => FanCoil("STEAM-FCU", steam));
+        Assert.Throws<ArgumentException>(() => new SourceSystem("HP", SourceSystemType.HeatPump, FuelType.Biomass));
+        Assert.Throws<ArgumentException>(() => new SourceSystem("Boiler", SourceSystemType.Boiler, FuelType.DistrictCooling));
     }
 
     [Fact]

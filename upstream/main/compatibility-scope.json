@@ -1,0 +1,46 @@
+{
+  "classifications": {
+    "allowed": [
+      "equivalent",
+      "exception",
+      "out_of_scope",
+      "needs_reverification"
+    ],
+    "complete": [
+      "equivalent",
+      "exception",
+      "out_of_scope"
+    ]
+  },
+  "completion_gate": {
+    "forbid": [
+      "needs_reverification"
+    ],
+    "require_exact_inventory_coverage": true,
+    "require_inventory_matches_pinned_source": true
+  },
+  "inventory_policy": {
+    "constant_rule": "uppercase_assignment_target",
+    "exclude_import_aliases": true,
+    "exclude_nested_function_locals": true,
+    "exclude_private_class_members": true,
+    "exclude_private_top_level": true,
+    "include_dunder_class_members": true,
+    "include_kinds": [
+      "class",
+      "constant",
+      "function"
+    ],
+    "include_public_class_members": true,
+    "include_public_top_level": true,
+    "language": "python",
+    "python_feature_version": "3.12",
+    "symbol_universe": "ast_declared_public"
+  },
+  "module_paths": [
+    "src/epsimple",
+    "src/idragon"
+  ],
+  "schema": "dragons.upstream-compatibility-scope.v1",
+  "upstream_commit": "03183298e7faac30a79c1345e3bbfd1aac295382"
+}

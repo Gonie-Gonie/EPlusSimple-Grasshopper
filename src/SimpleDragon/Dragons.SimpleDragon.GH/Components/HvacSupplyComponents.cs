@@ -10,7 +10,7 @@ public sealed class SimpleDragonPackagedAirConditionerComponent : SimpleDragonHv
         : base(
             "SimpleDragon Packaged Air Conditioner",
             "SD Packaged AC",
-            "Creates a cooling-only packaged air conditioner. Capacity is watts; disconnected capacity remains autosized/unset.")
+            "Creates the legacy cooling-only packaged air conditioner. Use DX Indoor Unit for EPlusSimple 0.8.1 GRM exchange.")
     {
     }
 
@@ -120,15 +120,15 @@ public sealed class SimpleDragonAirHandlingUnitComponent : SimpleDragonSourceSup
 {
     public SimpleDragonAirHandlingUnitComponent()
         : base(
-            "SimpleDragon Air Handling Unit",
-            "SD AHU",
-            "Creates an air handling unit. Compatible sources: Heat Pump or Geothermal Heat Pump.")
+            "SimpleDragon DX Indoor Unit",
+            "SD DX Unit",
+            "Creates a direct-expansion indoor unit. Connect a Heat Pump for EPlusSimple 0.8.1.")
     {
     }
 
     protected override SupplySystemType SupplyType => SupplySystemType.AirHandlingUnit;
 
-    protected override string DefaultName => "Air Handling Unit";
+    protected override string DefaultName => "DX Indoor Unit";
 
     public override Guid ComponentGuid => new("8b0839fc-d03d-46af-8897-1ba4a41eab46");
 }

@@ -38,6 +38,7 @@ internal static class SimpleDragonGooSnapshot
             SupplySystem supply => ("supply-system", ToJson(SupplySystemSnapshot.From(supply))),
             VentilationAssignment assignment => ("ventilation-assignment", ToJson(VentilationAssignmentSnapshot.From(assignment))),
             VentilationSystem ventilator => ("energy-recovery-ventilator", ToJson(VentilationSystemSnapshot.From(ventilator))),
+            WindTurbineSystem turbine => ("wind-turbine", ToJson(WindSnapshot.From(turbine))),
             PhotovoltaicSystem panel => ("photovoltaic-panel", ToJson(PhotovoltaicSnapshot.From(panel))),
             GreenRetrofitModel model => ("green-retrofit-model", ToJson(ModelSnapshot.From(model))),
             GreenRetrofitResult result => ("green-retrofit-result", GrrWriter.Serialize(result, writeIndented: false)),
@@ -79,6 +80,7 @@ internal static class SimpleDragonGooSnapshot
             "supply-system" => FromJson<SupplySystemSnapshot>(envelope.Payload).ToDomain(),
             "ventilation-assignment" => FromJson<VentilationAssignmentSnapshot>(envelope.Payload).ToDomain(),
             "energy-recovery-ventilator" => FromJson<VentilationSystemSnapshot>(envelope.Payload).ToDomain(),
+            "wind-turbine" => FromJson<WindSnapshot>(envelope.Payload).ToDomain(),
             "photovoltaic-panel" => FromJson<PhotovoltaicSnapshot>(envelope.Payload).ToDomain(),
             "green-retrofit-model" => FromJson<ModelSnapshot>(envelope.Payload).ToDomain(),
             "green-retrofit-result" => GrrReader.Read(envelope.Payload).RequireResult(),
@@ -229,19 +231,22 @@ internal static class SimpleDragonGooSnapshot
 
         public string Name { get; set; } = string.Empty;
 
+        public string? VintageLayerPosition { get; set; }
+
         public List<SurfaceLayerSnapshot> Layers { get; set; } = new();
 
         public static SurfaceConstructionSnapshot From(SurfaceConstruction value) => new()
         {
             Id = value.Id.Value,
             Name = value.Name,
+            VintageLayerPosition = value.VintageLayerPosition,
             Layers = value.Layers.Select(SurfaceLayerSnapshot.From).ToList(),
         };
 
         public SurfaceConstruction ToDomain() => new(
             Name,
             Layers.Select(item => item.ToDomain()),
-            new EntityId(Id));
+            new EntityId(Id), VintageLayerPosition);
     }
 
     private sealed class FenestrationConstructionSnapshot
@@ -610,7 +615,7 @@ internal static class SimpleDragonGooSnapshot
 
         public string Name { get; set; } = string.Empty;
 
-        public double AirflowRate { get; set; }
+        public double? AirflowRate { get; set; }
 
         public double HeatingEfficiency { get; set; }
 
@@ -620,7 +625,7 @@ internal static class SimpleDragonGooSnapshot
         {
             Id = value.Id.Value,
             Name = value.Name,
-            AirflowRate = value.AirflowRate,
+            AirflowRate = value.DeclaredAirflowRate,
             HeatingEfficiency = value.HeatingEfficiency,
             CoolingEfficiency = value.CoolingEfficiency,
         };
@@ -941,19 +946,22 @@ internal static class SimpleDragonGooSnapshot
 
         public string ClimateRegion { get; set; } = string.Empty;
 
+        public string? CurrentClimateRegion { get; set; }
+
         public DateTime ClimateEffectiveDate { get; set; }
 
         public static WeatherSelectionSnapshot From(WeatherSelection value) => new()
         {
             Metadata = WeatherMetadataSnapshot.From(value.Metadata),
             ClimateRegion = value.ClimateRegion,
+            CurrentClimateRegion = value.CurrentClimateRegion,
             ClimateEffectiveDate = value.ClimateEffectiveDate,
         };
 
         public WeatherSelection ToDomain() => new(
             Metadata.ToDomain(),
             ClimateRegion,
-            ClimateEffectiveDate);
+            ClimateEffectiveDate, CurrentClimateRegion);
     }
 
     private sealed class BatchCaseSnapshot
@@ -969,6 +977,24 @@ internal static class SimpleDragonGooSnapshot
         };
 
         public SimpleDragonBatchCase ToDomain() => new(Model.ToDomain(), CaseId);
+    }
+
+    private sealed class WindSnapshot
+    {
+        public string Id { get; set; } = string.Empty;
+        public string Name { get; set; } = string.Empty;
+        public double Capacity { get; set; }
+        public string Type { get; set; } = string.Empty;
+
+        public static WindSnapshot From(WindTurbineSystem wind) => new()
+        {
+            Id = wind.Id.Value,
+            Name = wind.Name,
+            Capacity = wind.Capacity,
+            Type = wind.Type,
+        };
+
+        public WindTurbineSystem ToDomain() => new(Name, Capacity, Type, new EntityId(Id));
     }
 
     private sealed class ModelSnapshot
@@ -999,6 +1025,12 @@ internal static class SimpleDragonGooSnapshot
 
         public List<PhotovoltaicSnapshot> PhotovoltaicSystems { get; set; } = new();
 
+        public bool LegacyGrm { get; set; } = true;
+
+        public List<string>? PhotovoltaicAssignments { get; set; }
+        public List<string>? WindTurbineAssignments { get; set; }
+        public List<WindSnapshot> WindTurbines { get; set; } = new();
+        public List<UsageProfileSnapshot>? CustomProfiles { get; set; }
         public bool HadWeather { get; set; }
 
         public WeatherSelectionSnapshot? Weather { get; set; }
@@ -1020,6 +1052,11 @@ internal static class SimpleDragonGooSnapshot
             SupplySystems = value.SupplySystems.Select(SupplySystemSnapshot.From).ToList(),
             VentilationSystems = value.VentilationSystems.Select(VentilationSystemSnapshot.From).ToList(),
             PhotovoltaicSystems = value.PhotovoltaicSystems.Select(PhotovoltaicSnapshot.From).ToList(),
+            LegacyGrm = value.LegacyGrm,
+            PhotovoltaicAssignments = value.PhotovoltaicAssignments.ToList(),
+            WindTurbineAssignments = value.WindTurbineAssignments.ToList(),
+            WindTurbines = value.WindTurbines.Select(WindSnapshot.From).ToList(),
+            CustomProfiles = value.CustomProfiles.Select(UsageProfileSnapshot.From).ToList(),
             HadWeather = value.Weather is not null,
             Weather = value.Weather is null ? null : WeatherSelectionSnapshot.From(value.Weather),
         };
@@ -1047,7 +1084,8 @@ internal static class SimpleDragonGooSnapshot
                 SupplySystems.Select(item => item.ToDomain()),
                 VentilationSystems.Select(item => item.ToDomain()),
                 PhotovoltaicSystems.Select(item => item.ToDomain()),
-                weather);
+                weather, LegacyGrm, CustomProfiles?.Select(profile => profile.ToDomain()),
+                PhotovoltaicAssignments, WindTurbines.Select(wind => wind.ToDomain()), WindTurbineAssignments);
         }
     }
 }

@@ -1,7 +1,5 @@
-using System.Globalization;
 using System.Security;
-using System.Security.Cryptography;
-using System.Text;
+using Dragons.EnergyPlus.Runtime;
 
 namespace Dragons.InvisibleDragon.Grasshopper.Types;
 
@@ -24,11 +22,18 @@ public sealed class PreparedWeatherFile
         string provider,
         string weatherIdentity,
         string sha256)
+        : this(artifactPath, provider, weatherIdentity, sha256, null)
+    {
+    }
+
+    internal PreparedWeatherFile(
+        string artifactPath, string provider, string weatherIdentity, string sha256, string? statSha256)
         : this(
             NormalizeArtifactPath(artifactPath),
             provider,
             weatherIdentity,
             sha256,
+            statSha256,
             artifactPathIsNormalized: true)
     {
     }
@@ -38,12 +43,14 @@ public sealed class PreparedWeatherFile
         string provider,
         string weatherIdentity,
         string sha256,
+        string? statSha256,
         bool artifactPathIsNormalized)
     {
         _artifactPath = artifactPathIsNormalized ? artifactPath : null;
         Provider = RequireText(provider, nameof(provider));
         WeatherIdentity = RequireText(weatherIdentity, nameof(weatherIdentity));
         Sha256 = NormalizeSha256(sha256);
+        StatSha256 = statSha256 is null ? null : NormalizeSha256(statSha256);
     }
 
     /// <summary>
@@ -66,6 +73,9 @@ public sealed class PreparedWeatherFile
     /// <summary>Gets the expected SHA-256 digest as uppercase hexadecimal text.</summary>
     public string Sha256 { get; }
 
+    /// <summary>Gets the expected SHA-256 of the companion weather statistics, when present.</summary>
+    public string? StatSha256 { get; }
+
     /// <summary>
     /// Creates a handle for an existing EPW artifact after verifying its LOCATION header,
     /// then records its current SHA-256 digest.
@@ -83,11 +93,13 @@ public sealed class PreparedWeatherFile
             throw new FileNotFoundException("The prepared weather artifact does not exist.");
         }
 
+        EnergyPlusWeatherIdentity content = EnergyPlusWeatherIdentity.ReadVerifiedEpw(normalizedPath);
         return new PreparedWeatherFile(
             normalizedPath,
             normalizedProvider,
             normalizedIdentity,
-            ComputeVerifiedSha256(normalizedPath));
+            content.EpwSha256,
+            content.StatSha256);
     }
 
     /// <summary>
@@ -103,7 +115,7 @@ public sealed class PreparedWeatherFile
         try
         {
             return File.Exists(artifactPath)
-                && string.Equals(ComputeSha256(artifactPath!), Sha256, StringComparison.Ordinal);
+                && new EnergyPlusWeatherIdentity(Sha256, StatSha256).Matches(artifactPath!);
         }
         catch (IOException)
         {
@@ -133,12 +145,13 @@ public sealed class PreparedWeatherFile
     internal static PreparedWeatherFile FromPersistedMetadata(
         string provider,
         string weatherIdentity,
-        string sha256) =>
+        string sha256, string? statSha256 = null) =>
         new(
             artifactPath: null,
             provider,
             weatherIdentity,
             sha256,
+            statSha256,
             artifactPathIsNormalized: false);
 
     /// <summary>Returns path-free Grasshopper display text.</summary>
@@ -194,48 +207,6 @@ public sealed class PreparedWeatherFile
 
         return value!.Trim();
     }
-
-    private static string ComputeSha256(string path)
-    {
-        using FileStream stream = new(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-        return ComputeSha256(stream);
-    }
-
-    private static string ComputeVerifiedSha256(string path)
-    {
-        using FileStream stream = new(path, FileMode.Open, FileAccess.Read, FileShare.Read);
-        using (var reader = new StreamReader(
-            stream,
-            Encoding.UTF8,
-            detectEncodingFromByteOrderMarks: true,
-            bufferSize: 1024,
-            leaveOpen: true))
-        {
-            string? header = reader.ReadLine();
-            if (header is null
-                || !header.StartsWith("LOCATION,", StringComparison.OrdinalIgnoreCase))
-            {
-                throw new InvalidDataException(
-                    "The weather artifact must begin with an EnergyPlus LOCATION header.");
-            }
-        }
-
-        stream.Position = 0;
-        return ComputeSha256(stream);
-    }
-
-    private static string ComputeSha256(Stream stream)
-    {
-        using SHA256 algorithm = SHA256.Create();
-        byte[] hash = algorithm.ComputeHash(stream);
-        var text = new StringBuilder(hash.Length * 2);
-        foreach (byte value in hash)
-        {
-            text.Append(value.ToString("X2", CultureInfo.InvariantCulture));
-        }
-
-        return text.ToString();
-    }
 }
 
 /// <summary>Grasshopper wrapper for a prepared EPW artifact handle.</summary>
@@ -268,8 +239,8 @@ public sealed class PreparedWeatherFileGoo : DragonGoo<PreparedWeatherFile>
         }
 
         PreparedWeatherFile duplicate = Value.TryGetArtifactPath(out string? artifactPath)
-            ? new PreparedWeatherFile(artifactPath!, Value.Provider, Value.WeatherIdentity, Value.Sha256)
-            : PreparedWeatherFile.FromPersistedMetadata(Value.Provider, Value.WeatherIdentity, Value.Sha256);
+            ? new PreparedWeatherFile(artifactPath!, Value.Provider, Value.WeatherIdentity, Value.Sha256, Value.StatSha256)
+            : PreparedWeatherFile.FromPersistedMetadata(Value.Provider, Value.WeatherIdentity, Value.Sha256, Value.StatSha256);
         return new PreparedWeatherFileGoo(duplicate);
     }
 

@@ -3,6 +3,7 @@ using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
 using Dragons.BuildingEnergy.Contracts;
+using Dragons.EnergyPlus.Runtime;
 using Dragons.SimpleDragon.Internal;
 
 namespace Dragons.SimpleDragon.Batch;
@@ -236,10 +237,20 @@ public static class BatchRunner
                 ?? throw new ArgumentException("A batch case cannot be null.", nameof(cases));
             string canonicalModel = BatchDeterminism.CanonicalizeModel(definition.Model);
             string canonicalCaseOptions = BatchDeterminism.CanonicalizeOptions(definition.Options);
-            string? weatherHash = definition.WeatherFilePath is null
-                ? null
-                : BatchDeterminism.Sha256File(definition.WeatherFilePath);
+            EnergyPlusWeatherIdentity? weather = definition.WeatherFilePath is null
+                ? null : EnergyPlusWeatherIdentity.Read(definition.WeatherFilePath);
+            if (definition.ExpectedWeather is not null && !definition.ExpectedWeather.Matches(weather))
+            {
+                throw new InvalidDataException("The weather input changed after it was prepared.");
+            }
+
+            string? weatherHash = weather?.EpwSha256;
             string seed = canonicalModel + "\n" + canonicalCaseOptions + "\n" + (weatherHash ?? "<no-weather>");
+            if (weather?.StatSha256 is not null)
+            {
+                seed += "\n" + weather.StatSha256;
+            }
+
             string caseId = definition.CaseId ?? BatchDeterminism.CreateCaseId(index, seed);
             if (!identifiers.Add(caseId))
             {
@@ -259,14 +270,13 @@ public static class BatchRunner
                 PackageInfo.Compatibility.UpstreamCommit,
                 PackageInfo.Compatibility.UpstreamVersion,
                 executor.RuntimeIdentity,
-                weatherHash);
+                weatherHash) { WeatherStatSha256 = weather?.StatSha256 };
             prepared[index] = new PreparedCase(
                 index,
                 caseId,
                 definition,
                 deterministicInput,
-                BatchDeterminism.Sha256Text(canonicalModel),
-                weatherHash);
+                BatchDeterminism.Sha256Text(canonicalModel));
         }
 
         return prepared;
@@ -355,11 +365,11 @@ public static class BatchRunner
             item.CaseId,
             item.DeterministicInput.CacheKey,
             item.ModelSha256,
-            item.WeatherFileSha256,
+            item.DeterministicInput.WeatherFileSha256,
             status,
             cacheHit,
             metrics,
-            diagnostics);
+            diagnostics) { WeatherStatSha256 = item.DeterministicInput.WeatherStatSha256 };
     }
 
     private sealed class RunConfiguration
@@ -392,15 +402,13 @@ public static class BatchRunner
             string caseId,
             BatchCaseDefinition definition,
             BatchDeterministicInput deterministicInput,
-            string modelSha256,
-            string? weatherFileSha256)
+            string modelSha256)
         {
             Index = index;
             CaseId = caseId;
             Definition = definition;
             DeterministicInput = deterministicInput;
             ModelSha256 = modelSha256;
-            WeatherFileSha256 = weatherFileSha256;
         }
 
         internal int Index { get; }
@@ -408,7 +416,6 @@ public static class BatchRunner
         internal BatchCaseDefinition Definition { get; }
         internal BatchDeterministicInput DeterministicInput { get; }
         internal string ModelSha256 { get; }
-        internal string? WeatherFileSha256 { get; }
     }
 
     private sealed class ProgressTracker
@@ -749,6 +756,11 @@ internal static class BatchOutputWriter
                 else
                 {
                     writer.WriteString("weather_file_sha256", item.WeatherFileSha256);
+                }
+
+                if (item.WeatherStatSha256 is not null)
+                {
+                    writer.WriteString("weather_stat_sha256", item.WeatherStatSha256);
                 }
 
                 writer.WriteString("status", StatusName(item.Status));

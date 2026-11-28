@@ -19,7 +19,7 @@ public sealed class RunManifestTests
             ExpectedRequirementKeys,
             metadata.Requirements.Keys);
         Assert.Equal("0.2", metadata.Requirements["invisible_dragon_core_api"]);
-        Assert.Equal("24.2.0", metadata.Requirements["energyplus"]);
+        Assert.Equal("26.2.0", metadata.Requirements["energyplus"]);
     }
 
     [Fact]

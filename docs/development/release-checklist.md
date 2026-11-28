@@ -57,21 +57,21 @@ For diagnosis, its constituent commands are:
 - Require zero compiler warnings and errors for `net48`, `net7.0-windows`, and
   `net8.0-windows`.
 - Require the user-guide PDF builder to reflect and exactly cross-compare all three public
-  Grasshopper contracts, join detailed guidance 1:1 for all 78 components, and
+  Grasshopper contracts, join detailed guidance 1:1 for all 80 components, and
   postflight the PDF for all component and typed-parameter names, all four
   chapters, the framework coverage statement, and zero internal GUID leakage.
 - Require the Food4Rhino metadata PDF builder to import the canonical
   publishing worksheet through OODocs and postflight its version, document
   metadata, required sections, all field headings and fenced values, and the
   Climate.OneBuilding weather source.
-- Require all 1,242 pinned upstream public symbols to have exact registry
+- Require all pinned upstream public symbols to have exact registry
   coverage, no `needs_reverification` rows, and fresh authoritative assertion
   evidence for every `equivalent` or `exception` row. External evidence JSON
   cannot satisfy this release gate.
 - Require the upstream report to contain no duplicate or case-ambiguous JSON
   object keys, real JSON booleans (never truthy strings), equal nonzero
   required/collected assertion counts, empty evidence failure arrays, and
-  classification counts that total exactly 1,242. The release copies the
+  classification counts that total the public symbol count in the pinned inventory. The release copies the
   already-validated report bytes atomically and attests that exact byte hash.
   It also reconciles each authoritative session's positive project, assertion,
   and indexed-artifact counts and validates the request, child result, receipt,
@@ -173,7 +173,7 @@ Installer ZIP, binary-bearing temporary trees, and the four-file
 `github-assets` directory remain on the protected self-hosted runner and are
 not uploaded or attested. The workflow does not react to tags and does not
 create a GitHub Release or publish to Yak. Its self-hosted Windows x64 runner
-must carry the `rhino7`, `rhino8`, `energyplus-24-2`, and `dragons-release`
+must carry the `rhino7`, `rhino8`, `energyplus-26-2`, and `dragons-release`
 labels and have licensed Rhino 7 and Rhino 8 installations available to the
 interactive host gates. The gate still verifies the pinned EnergyPlus runtime
 and every required tool rather than trusting runner labels alone.

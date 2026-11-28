@@ -7,10 +7,10 @@ public sealed class ProfileDatabaseTests
     {
         UsageProfileDatabase database = SimpleDragonDatabase.Default.UsageProfiles;
 
-        Assert.Equal(24, database.Items.Count);
+        Assert.Equal(25, database.Items.Count);
         Assert.Equal("주거공간", database.Items[0].Name);
-        Assert.Equal("교실(어린이집)", database.Items[23].Name);
-        Assert.Equal(UsageProfileSource.Extended, database.Items[23].Source);
+        Assert.Equal("교실(어린이집)", database.Items[24].Name);
+        Assert.Equal(UsageProfileSource.Extended, database.Items[24].Source);
 
         UsageProfile residential = database.Find("주거공간").Require();
         Assert.Equal(0, residential.OccupantStart);

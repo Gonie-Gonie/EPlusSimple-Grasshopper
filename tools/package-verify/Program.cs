@@ -181,14 +181,14 @@ internal sealed class PackageVerifier
 
         VerifyDistributionPin(
             "invisible-dragon",
-            "energyplus-24.2.0-windows-x64",
+            "energyplus-26.2.0-windows-x64",
             "energyplus-archive",
-            "EnergyPlus-24.2.0-94a887817b-Windows-x86_64.zip",
-            "https://github.com/NREL/EnergyPlus/releases/download/v24.2.0a/EnergyPlus-24.2.0-94a887817b-Windows-x86_64.zip",
-            179248139,
-            "26c7c22b731f54031626750284c8b613fb8f03c3aa56b6bc7ec65b6bf8668df1",
-            "energyplus/EnergyPlus-24.2.0-94a887817b-Windows-x86_64.zip",
-            "runtime/energyplus/EnergyPlus-24.2.0-94a887817b-Windows-x86_64.zip");
+            "EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64.zip",
+            "https://github.com/NatLabRockies/EnergyPlus/releases/download/v26.2.0/EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64.zip",
+            254821638,
+            "15ab698803f459444ec3e97ee52ab9f99db93a583819c7821b17dfcd7b4461e7",
+            "energyplus/EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64.zip",
+            "runtime/energyplus/EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64.zip");
         VerifyDistributionPin(
             "simple-dragon",
             "korean-tmy-v1",
@@ -204,10 +204,10 @@ internal sealed class PackageVerifier
         if (weather is not null)
         {
             Check(SimpleScenario, weather.ArchiveEpwCount == 80
-                    && weather.MetadataReferencedUniqueEpwCount == 78
+                    && weather.MetadataReferencedUniqueEpwCount == 75
                     && weather.MetadataPath == "data/simple-dragon/weather/행정구역별기상데이터.csv"
                     && weather.MetadataColumn == "EPW파일명",
-                "KoreanTMY distribution coverage metadata must pin 80 root EPWs and all 78 metadata-referenced EPWs.");
+                "KoreanTMY distribution coverage metadata must pin 80 root EPWs and all 75 metadata-referenced EPWs.");
             Check(SimpleScenario,
                 weather.Origin.Site == _spec.Publication.WeatherSource
                 && weather.Origin.Dataset == "TMYx"
@@ -223,10 +223,10 @@ internal sealed class PackageVerifier
         if (energyPlus is not null)
         {
             Check(InvisibleScenario,
-                energyPlus.LicenseEntry == "EnergyPlus-24.2.0-94a887817b-Windows-x86_64/LICENSE.txt"
+                energyPlus.LicenseEntry == "EnergyPlus-26.2.0-4bd7a1f26f-Windows-x86_64/LICENSE.txt"
                 && energyPlus.PackageLicensePath == "runtime/energyplus/LICENSE.txt"
-                && energyPlus.LicenseSize == 3182
-                && energyPlus.LicenseSha256 == "b43f1553459a4bcc49d180b42123a64a54fcbb6213cd99ac6ac6aa32cb1c1a05",
+                && energyPlus.LicenseSize == 3184
+                && energyPlus.LicenseSha256 == "261aa3c3a98cb059c57ba2db27f1e06d45546b63ed1a1883e9cd3fd31caaa4f0",
                 "EnergyPlus archive/package license identity differs from the reviewed contract.");
         }
     }
@@ -614,7 +614,7 @@ internal sealed class PackageVerifier
             }
         }
         Check(scenario, references.Count == expected.MetadataReferencedUniqueEpwCount,
-            "Weather metadata unique EPW coverage mismatch: expected 78, found " + references.Count + ".");
+            "Weather metadata unique EPW coverage mismatch: expected 75, found " + references.Count + ".");
         foreach (string reference in references)
         {
             Check(scenario, fileNames.Contains(reference),

@@ -14,7 +14,7 @@ namespace Dragons.InvisibleDragon.Model;
 internal static class EnergyModelIdfAssembler
 {
     private const string LegacyUnconditionedThermostatName = "UNCONDITIONED_THERMOSTAT";
-    private const int PinnedDefaultObjectCount = 17;
+    private const int PinnedDefaultObjectCount = 18;
 
     private static readonly string[] GeneratedPreamble =
     {
@@ -133,10 +133,22 @@ internal static class EnergyModelIdfAssembler
                 options.UseLegacySimpleDragonScheduleMetadata);
         }
 
-        AppendHvac(document, context, model, options, legacyVentilators);
+        if (options.CalculateDemand)
+        {
+            AppendDemandSystems(document, context, model, options);
+        }
+        else
+        {
+            AppendHvac(document, context, model, options, legacyVentilators);
+        }
+
         foreach (PhotovoltaicPanel panel in model.PhotovoltaicPanels)
         {
             Append(document, panel.ToIdfObjects(context));
+        }
+        foreach (WindTurbine turbine in model.WindTurbines)
+        {
+            Append(document, turbine.ToIdfObjects(context));
         }
 
         document.ApplyDefaults();
@@ -171,13 +183,13 @@ internal static class EnergyModelIdfAssembler
                 "GlobalGeometryRules",
                 "UpperLeftCorner",
                 "Counterclockwise",
-                "World",
+                "Relative",
                 "Relative",
                 "Relative");
         }
         else
         {
-            yield return context.CreateRaw("GlobalGeometryRules", "UpperLeftCorner", "CounterClockwise", "World");
+            yield return context.CreateRaw("GlobalGeometryRules", "UpperLeftCorner", "CounterClockwise", "Relative");
         }
 
         bool legacyScheduleMetadata = exactPinnedFields
@@ -313,6 +325,13 @@ internal static class EnergyModelIdfAssembler
                         openingConstruction,
                         surfacesById,
                         options));
+                    if (opening is Door { Construction: NoMassConstruction })
+                    {
+                        // Python's IDD writer emits the default second coefficient even
+                        // when its location is blank. EnergyPlus reports that combination.
+                        document.Append(context.CreateRaw("SurfaceProperty:ConvectionCoefficients",
+                            opening.Name, "Inside", "Simple", null, null, null, null, null, 0.1));
+                    }
                     if (opening is Window shadedWindow && shadedWindow.Shading is not null)
                     {
                         AppendWindowShading(
@@ -663,7 +682,7 @@ internal static class EnergyModelIdfAssembler
                 $"Surface '{host.Name}' has no positive height for legacy rectangular fenestration.");
         }
 
-        double width = (opening.Polygon.Area / height) * safetyFactor;
+        double width = (opening.Area / height) * safetyFactor;
         bool interzone = host.Boundary.Condition == SurfaceBoundaryCondition.Zone;
         string objectType = opening.Type switch
         {
@@ -847,6 +866,111 @@ internal static class EnergyModelIdfAssembler
         return name;
     }
 
+    private static void AppendDemandSystems(
+        IdfDocument document, IdfGenerationContext context, EnergyModel model, EnergyModelIdfOptions options)
+    {
+        var equipmentNames = new List<string>();
+        foreach (Zone zone in model.Zones)
+        {
+            string thermostat = $"EPS_DEMAND_THERMOSTAT:{zone.Name}";
+            if (!model.IsConditionedZone(zone))
+            {
+                if (options.AddIdealLoadsForUnassignedZones)
+                {
+                    document.Append(context.CreateRaw("HVACTemplate:Thermostat", thermostat, null, -30, null, 50));
+                    document.Append(context.CreateRaw("HVACTemplate:Zone:IdealLoadsAirSystem", zone.Name, thermostat, "ALLON"));
+                }
+
+                continue;
+            }
+
+            SupplyGroup supply = model.HvacAssignments.First(item => item.ZoneId.Equals(zone.Id)).Supply;
+            string heating = AppendDemandAvailability(document, context, zone, supply, heating: true);
+            string cooling = AppendDemandAvailability(document, context, zone, supply, heating: false);
+            document.Append(context.CreateRaw("HVACTemplate:Thermostat", thermostat,
+                zone.Profile.HeatingSetpoint!.Name, null, zone.Profile.CoolingSetpoint!.Name));
+            document.Append(context.CreateRaw("HVACTemplate:Zone:IdealLoadsAirSystem",
+                zone.Name, thermostat, "ALLON", 50, 13, 0.0156, 0.0077,
+                "NoLimit", null, null, "NoLimit", null, null, heating, cooling,
+                "None", null, null, "None", null, "None", null, null, null, null,
+                "None", "NoEconomizer", "None"));
+            equipmentNames.Add($"{zone.Name} Ideal Loads Air System");
+        }
+
+        if (equipmentNames.Count == 0)
+        {
+            return;
+        }
+
+        foreach (string mode in new[] { "Heating", "Cooling" })
+        {
+            var fields = new List<object?> { "EPS_DEMAND_" + mode.ToUpperInvariant(), "Generic" };
+            foreach (string equipmentName in equipmentNames)
+            {
+                fields.Add(equipmentName);
+                fields.Add($"Zone Ideal Loads Zone Sensible {mode} Energy");
+            }
+
+            document.Append(context.CreateRaw("Meter:Custom", fields.ToArray()));
+        }
+
+        document.Append(context.CreateRaw("Output:Table:Monthly", "EPS_DEMAND_MONTHLY", 6,
+            "EPS_DEMAND_HEATING", "SumOrAverage", "EPS_DEMAND_COOLING", "SumOrAverage"));
+    }
+
+    private static string AppendDemandAvailability(
+        IdfDocument document, IdfGenerationContext context, Zone zone, SupplyGroup supply, bool heating)
+    {
+        string name = $"EPS_DEMAND_AVAIL_{(heating ? "HEATING" : "COOLING")}:{zone.Name}";
+        Schedule? combined = null;
+        for (int i = 0; i < supply.Systems.Count; i++)
+        {
+            if (!(heating ? supply.Systems[i].CanHeat : supply.Systems[i].CanCool))
+            {
+                continue;
+            }
+
+            Schedule effective = supply.Availabilities[i] ?? zone.Profile.HvacAvailability!;
+            Schedule positive = effective.GreaterThan(0d, name);
+            combined = combined is null ? positive : combined.LogicalOr(positive, name);
+        }
+
+        if (combined is null)
+        {
+            return "ALLOFF";
+        }
+
+        document.Append(ScheduleIdfExporter.Create(context, combined, context.Options.UseLegacySimpleDragonScheduleMetadata));
+        return name;
+    }
+
+    private static void AppendRadiantFloorConstruction(
+        IdfDocument document, IReadOnlyDictionary<EntityId, Surface> surfacesById, Zone zone, SupplySystem system)
+    {
+        string equipment = system.ObjectNameFor(zone);
+        string lower = RadiantFloor.LowerLayerName(equipment);
+        string upper = RadiantFloor.UpperLayerName(equipment);
+        IReadOnlyList<Surface> targets = system is RadiantFloor ? RadiantFloor.GetTargetSurfaces(zone) : zone.FloorSurfaces;
+        foreach (Surface floor in targets)
+        {
+            if (floor.Construction is not OpaqueConstruction)
+            {
+                continue;
+            }
+
+            IdfObject construction = document["Construction"][$"{floor.Construction.Name}:for:{floor.Name}"];
+            construction.Add(lower);
+            construction.Add(upper);
+            if (floor.Boundary.AdjacentSurfaceId is EntityId adjacentId)
+            {
+                Surface other = surfacesById[adjacentId];
+                IdfObject opposite = document["Construction"][$"{other.Construction.Name}:for:{other.Name}"];
+                opposite.Insert(1, lower);
+                opposite.Insert(1, upper);
+            }
+        }
+    }
+
     private static void AppendHvac(
         IdfDocument document,
         IdfGenerationContext context,
@@ -855,6 +979,7 @@ internal static class EnergyModelIdfAssembler
         Dictionary<EntityId, EnergyRecoveryVentilator> legacyVentilators)
     {
         Dictionary<EntityId, Zone> zones = model.Zones.ToDictionary(zone => zone.Id);
+        Dictionary<EntityId, Surface> surfacesById = model.Surfaces.ToDictionary(surface => surface.Id);
         Dictionary<EntityId, List<SupplyIdfFragment>> fragmentsByZone = model.Zones.ToDictionary(zone => zone.Id, _ => new List<SupplyIdfFragment>());
         Dictionary<EntityId, SourceAccumulator> sources = new();
         foreach (ZoneHvacAssignment assignment in model.HvacAssignments.GroupBy(item => item.ZoneId).Select(group => group.First()))
@@ -876,6 +1001,11 @@ internal static class EnergyModelIdfAssembler
                     ?? zone.Profile.HvacAvailability!.Name;
                 SupplyIdfFragment fragment = system.Generate(context, zone, availability);
                 fragmentsByZone[zone.Id].Add(fragment);
+                if (system is RadiantFloor or ElectricRadiantFloor)
+                {
+                    AppendRadiantFloorConstruction(document, surfacesById, zone, system);
+                }
+
                 if (system.Source is not null)
                 {
                     if (!sources.TryGetValue(system.Source.Id, out SourceAccumulator? accumulator))

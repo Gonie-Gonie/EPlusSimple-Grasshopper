@@ -11,6 +11,7 @@ public sealed class EnergyPlusRunnerTests
         var (runtime, _) = await TestRuntimeFactory.CreateAsync(directory);
         var input = directory.WriteFile("inputs/model.idf", "Version,24.2;");
         var weather = directory.WriteFile("inputs/weather.epw", "fake-weather");
+        directory.WriteFile("inputs/weather.stat", "weather statistics");
         var tempRoot = System.IO.Path.Combine(directory.Path, "runs");
         var executor = CreateSuccessfulExecutor();
         var progress = new List<EnergyPlusRunTransition>();
@@ -49,6 +50,7 @@ public sealed class EnergyPlusRunnerTests
 
         var energyRequest = executor.Requests.Single(item => item.Stage == EnergyPlusProcessStage.EnergyPlus);
         var workDirectory = result.WorkDirectory!;
+        Assert.Equal("weather statistics", File.ReadAllText(System.IO.Path.Combine(workDirectory, "in.stat")));
         var localIddPath = System.IO.Path.Combine(workDirectory, "Energy+.idd");
         Assert.True(File.Exists(System.IO.Path.Combine(workDirectory, ".dragons-energyplus-run")));
         Assert.True(RuntimeFileSystem.IsDescendantOf(workDirectory, localIddPath));
@@ -72,6 +74,27 @@ public sealed class EnergyPlusRunnerTests
                 System.IO.Path.Combine(workDirectory, "expanded.idf")
             },
             energyRequest.Arguments);
+    }
+
+    [Fact]
+    public async Task ChangedCompanionStatisticsRejectTheStagedInputBeforeStartingEnergyPlus()
+    {
+        using var directory = new TestDirectory();
+        var (runtime, _) = await TestRuntimeFactory.CreateAsync(directory);
+        string input = directory.WriteFile("model.idf", "Version,26.2;");
+        string weather = directory.WriteFile("weather.epw", "weather");
+        string stat = directory.WriteFile("weather.stat", "profile A");
+        var request = new EnergyPlusRunRequest(runtime, input, weather, Path.Combine(directory.Path, "runs"))
+        {
+            ExpectedWeather = EnergyPlusWeatherIdentity.Read(weather),
+        };
+        await File.WriteAllTextAsync(stat, "profile B");
+        var executor = CreateSuccessfulExecutor();
+        EnergyPlusRunResult result = await new EnergyPlusRunner(executor).RunAsync(request);
+
+        Assert.Equal(EnergyPlusFailureCategory.UserInput, result.Failure?.Category);
+        Assert.Equal("WEATHER_INPUT_CHANGED", result.Failure?.Code);
+        Assert.Empty(executor.Requests);
     }
 
     [Fact]

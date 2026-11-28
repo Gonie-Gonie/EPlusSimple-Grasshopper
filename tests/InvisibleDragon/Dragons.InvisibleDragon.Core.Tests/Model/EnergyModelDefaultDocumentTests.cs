@@ -24,11 +24,12 @@ public sealed class EnergyModelDefaultDocumentTests
         "GlobalGeometryRules",
         "Output:Table:SummaryReports",
         "Output:Table:Monthly",
+        "Output:Table:Monthly",
         "OutputControl:Table:Style",
     };
 
     [Fact]
-    public void SupportedVersionsIsFreshReadOnlyAndPinnedToEnergyPlus242()
+    public void SupportedVersionsIsFreshReadOnlyAndPinnedToEnergyPlus262()
     {
         IReadOnlyList<EnergyPlusVersion> first = EnergyModel.SupportedVersions;
         IReadOnlyList<EnergyPlusVersion> second = EnergyModel.SupportedVersions;
@@ -36,7 +37,7 @@ public sealed class EnergyModelDefaultDocumentTests
         Assert.NotSame(first, second);
         EnergyPlusVersion firstVersion = Assert.Single(first);
         EnergyPlusVersion secondVersion = Assert.Single(second);
-        Assert.Equal(new[] { 24, 2, 0 }, firstVersion.ToArray());
+        Assert.Equal(new[] { 26, 2, 0 }, firstVersion.ToArray());
         Assert.Equal(firstVersion.ToArray(), secondVersion.ToArray());
         Assert.Equal(EnergyPlusDefaults.DefaultVersion.ToArray(), firstVersion.ToArray());
 
@@ -47,7 +48,7 @@ public sealed class EnergyModelDefaultDocumentTests
         {
             _ = first[1];
         });
-        Assert.Equal(new[] { 24, 2, 0 }, Assert.Single(EnergyModel.SupportedVersions).ToArray());
+        Assert.Equal(new[] { 26, 2, 0 }, Assert.Single(EnergyModel.SupportedVersions).ToArray());
     }
 
     [Fact]
@@ -55,7 +56,7 @@ public sealed class EnergyModelDefaultDocumentTests
     {
         IdfDocument document = EnergyModel.CreateDefaultIdfDocument();
 
-        Assert.Equal(17, document.Count);
+        Assert.Equal(18, document.Count);
         Assert.Equal(PinnedObjectTypes, document.Select(item => item.ObjectType));
         Assert.Empty(document["Building"]);
         Assert.Empty(document.PreambleComments);
@@ -69,7 +70,7 @@ public sealed class EnergyModelDefaultDocumentTests
     {
         IdfDocument document = EnergyModel.CreateDefaultIdfDocument();
 
-        AssertFields(Assert.Single(document["Version"]), "24.2");
+        AssertFields(Assert.Single(document["Version"]), "26.2");
         AssertFields(
             Assert.Single(document["SimulationControl"]),
             "Yes", "Yes", "Yes", "No", "Yes", "No");
@@ -113,7 +114,7 @@ public sealed class EnergyModelDefaultDocumentTests
             "$DEFAULT$PEOPLEACTIVITY", "real", "107.0");
         AssertFields(
             Assert.Single(document["GlobalGeometryRules"]),
-            "UpperLeftCorner", "Counterclockwise", "World", "Relative", "Relative");
+            "UpperLeftCorner", "Counterclockwise", "Relative", "Relative", "Relative");
 
         AssertFields(
             Assert.Single(document["Output:Table:SummaryReports"]),
@@ -126,7 +127,7 @@ public sealed class EnergyModelDefaultDocumentTests
             "EndUseEnergyConsumptionGasolineMonthly",
             "EndUseEnergyConsumptionOtherFuelsMonthly");
         AssertFields(
-            Assert.Single(document["Output:Table:Monthly"]),
+            document["Output:Table:Monthly"][0],
             "ElectricityBalanceMonthly",
             "3",
             "ElectricityProduced:Facility",
@@ -161,7 +162,7 @@ public sealed class EnergyModelDefaultDocumentTests
         first["GlobalGeometryRules"][0][0] = "LowerLeftCorner";
         first.Append(new IdfObject("Building", new[] { "Mutated" }));
 
-        Assert.Equal(18, first.Count);
+        Assert.Equal(19, first.Count);
         Assert.Equal("6", Assert.Single(second["Timestep"])[0]);
         Assert.Equal("UpperLeftCorner", Assert.Single(second["GlobalGeometryRules"])[0]);
         Assert.Empty(second["Building"]);

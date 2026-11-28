@@ -9,7 +9,7 @@ namespace Dragons.SimpleDragon;
 
 public static class GrrFormat
 {
-    public const string Version = "0.7.0";
+    public const string Version = "0.8.1";
 }
 
 public sealed class GrrReadResult
@@ -41,7 +41,7 @@ public sealed class GrrReadResult
 }
 
 /// <summary>
-/// Strict, culture-independent reader for the pinned upstream GRR 0.7 JSON tree.
+/// Strict, culture-independent reader for current and historical upstream GRR JSON trees.
 /// </summary>
 public static class GrrReader
 {
@@ -79,6 +79,7 @@ public static class GrrReader
     private sealed class Parser
     {
         private readonly List<Diagnostic> _diagnostics = new();
+        private bool _legacy;
 
         public GrrReadResult Read(string json)
         {
@@ -97,7 +98,11 @@ public static class GrrReader
                 RequireKind(root, JsonValueKind.Object, "$", "object");
                 double area = Number(Object(root, "building", "$"), "total_area", "$.building");
                 ValidatePositive(area, "$.building.total_area");
-                ParseAndValidateConstants(Object(root, "constants", "$"));
+                JsonElement constants = Object(root, "constants", "$");
+                bool hasDemands = root.TryGetProperty("demands", out JsonElement demandElement);
+                // Early 0.8 results already have seven fuels but predate the optional demand run.
+                _legacy = !hasDemands && !Object(constants, "site2source", "$.constants").TryGetProperty("biomass", out _);
+                ParseAndValidateConstants(constants);
 
                 var metrics = new Dictionary<GreenRetrofitMetric, EnergyUseBreakdown>();
                 foreach (GreenRetrofitMetric metric in GrrVocabulary.Metrics)
@@ -110,7 +115,28 @@ public static class GrrReader
                     ParseSummarySet(Object(root, "summary_per_area", "$"), "$.summary_per_area", gross: false);
                 IReadOnlyDictionary<GreenRetrofitMetric, GreenRetrofitSummary> gross =
                     ParseSummarySet(Object(root, "summary_gross", "$"), "$.summary_gross", gross: true);
-                result = new GreenRetrofitResult(area, metrics, perArea, gross);
+                GreenRetrofitDemand? demand = null;
+                if (hasDemands)
+                {
+                    JsonElement perAreaDemand = Property(root.GetProperty("summary_per_area"), "demands", "$.summary_per_area");
+                    JsonElement grossDemand = Property(root.GetProperty("summary_gross"), "demands", "$.summary_gross");
+                    if (demandElement.ValueKind == JsonValueKind.Null)
+                    {
+                        RequireKind(perAreaDemand, JsonValueKind.Null, "$.summary_per_area.demands", "null");
+                        RequireKind(grossDemand, JsonValueKind.Null, "$.summary_gross.demands", "null");
+                    }
+                    else
+                    {
+                        RequireKind(demandElement, JsonValueKind.Object, "$.demands", "object");
+                        var monthly = GreenRetrofitDemand.EndUses.ToDictionary(use => use,
+                            use => Monthly(demandElement, GrrVocabulary.EndUseName(use), "$.demands"));
+                        demand = new GreenRetrofitDemand(monthly,
+                            ParseDemandSummary(perAreaDemand, "$.summary_per_area.demands"),
+                            ParseDemandSummary(grossDemand, "$.summary_gross.demands"));
+                    }
+                }
+
+                result = new GreenRetrofitResult(area, metrics, perArea, gross, _legacy, demand);
                 AddConsistencyDiagnostics(result);
             }
             catch (JsonException exception)
@@ -142,6 +168,15 @@ public static class GrrReader
                 new ReadOnlyCollection<Diagnostic>(_diagnostics.ToArray()));
         }
 
+        private GreenRetrofitDemandSummary ParseDemandSummary(JsonElement element, string path)
+        {
+            RequireKind(element, JsonValueKind.Object, path, "object");
+            var totals = GreenRetrofitDemand.EndUses.ToDictionary(use => use,
+                use => Number(element, GrrVocabulary.EndUseName(use), path));
+            return new GreenRetrofitDemandSummary(totals, Monthly(element, "total_monthly", path),
+                Number(element, "total_annual", path));
+        }
+
         private void ParseAndValidateConstants(JsonElement constants)
         {
             ValidateFactorGroup(
@@ -165,6 +200,11 @@ public static class GrrReader
         {
             foreach (EnergyCarrier carrier in GrrVocabulary.Carriers)
             {
+                if (_legacy && GrrVocabulary.IsNewCarrier(carrier))
+                {
+                    continue;
+                }
+
                 string name = GrrVocabulary.CarrierConstantName(carrier);
                 double value = Number(group, name, path);
                 if (Math.Abs(value - expected(carrier)) > 1e-12)
@@ -172,8 +212,8 @@ public static class GrrReader
                     Fail(
                         "SD.GRR.CONSTANT_MISMATCH",
                         path + "." + name,
-                        "The conversion factor does not match the pinned GRR 0.7 constant.",
-                        "Restore the upstream 0.7 factor before comparing or aggregating results.");
+                        "The conversion factor does not match the declared GRR constant.",
+                        "Restore the upstream factor before comparing or aggregating results.");
                 }
             }
         }
@@ -191,7 +231,7 @@ public static class GrrReader
                     string carrierName = GrrVocabulary.CarrierDataName(carrier);
                     carriers.Add(
                         carrier,
-                        Monthly(use, carrierName, path + "." + useName));
+                        _legacy && GrrVocabulary.IsNewCarrier(carrier) ? MonthlySeries.Zero : Monthly(use, carrierName, path + "." + useName));
                 }
 
                 uses.Add(endUse, new ReadOnlyDictionary<EnergyCarrier, MonthlySeries>(carriers));
@@ -213,7 +253,7 @@ public static class GrrReader
                 string summaryPath = path + "." + metricName;
                 var carriers = GrrVocabulary.Carriers.ToDictionary(
                     carrier => carrier,
-                    carrier => Number(summary, GrrVocabulary.CarrierDataName(carrier), summaryPath));
+                    carrier => _legacy && GrrVocabulary.IsNewCarrier(carrier) ? 0d : Number(summary, GrrVocabulary.CarrierDataName(carrier), summaryPath));
                 var uses = GrrVocabulary.EndUses.ToDictionary(
                     endUse => endUse,
                     endUse => Number(summary, GrrVocabulary.EndUseName(endUse), summaryPath));
@@ -230,7 +270,7 @@ public static class GrrReader
 
         private void AddConsistencyDiagnostics(GreenRetrofitResult result)
         {
-            GreenRetrofitResult derived = GreenRetrofitResult.FromSiteUses(result.TotalArea, result.SiteUses);
+            GreenRetrofitResult derived = GreenRetrofitResult.FromSiteUses(result.TotalArea, result.SiteUses, _legacy);
             foreach (GreenRetrofitMetric metric in GrrVocabulary.Metrics)
             {
                 EnergyUseBreakdown actual = result.Metrics[metric];
@@ -334,7 +374,7 @@ public static class GrrReader
                     "SD.GRR.PROPERTY_REQUIRED",
                     path + "." + name,
                     "Required property '" + name + "' is missing.",
-                    "Add the property using the GRR 0.7 schema.");
+                    "Add the property using the GRR schema.");
             }
 
             return value;

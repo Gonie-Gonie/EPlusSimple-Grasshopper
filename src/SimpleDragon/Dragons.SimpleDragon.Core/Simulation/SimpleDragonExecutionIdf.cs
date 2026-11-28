@@ -8,7 +8,7 @@ namespace Dragons.SimpleDragon;
 /// </summary>
 internal static class SimpleDragonExecutionIdf
 {
-    internal const string ProfileIdentity = "energyplus-24.2-simpledragon-execution-v1";
+    internal const string ProfileIdentity = "energyplus-26.2-simpledragon-execution-v1";
 
     internal static EnergyModelIdfOptions CreateOptions() =>
         new()

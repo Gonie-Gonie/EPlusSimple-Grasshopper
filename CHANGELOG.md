@@ -6,6 +6,16 @@ version exactly: source `0.1.2` maps only to `v0.1.2`.
 
 ## Unreleased
 
+- Target EPlusSimple/IDragon 0.8.1 at `03183298` and the official EnergyPlus
+  26.2.0 Windows runtime (`4bd7a1f26f`). Refresh the developer SDK, Korean
+  regulation/profile/weather data and the upstream reference workflow.
+- Read the resource-based GRM format and resolve custom usage profiles,
+  vintage/current regulation and explicit building-level system assignments.
+- Run the upstream ideal-load demand model alongside annual use and include
+  monthly demand, biomass and district energy in GRR results.
+- Port steam and district systems, wind turbines, and the revised radiant
+  floor and solar geometry through the existing model conversion.
+
 ### Added
 
 - Add an optional `GRR Path` input to `Run SimpleDragon`. A Run Button pulse

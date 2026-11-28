@@ -62,6 +62,8 @@ public sealed class OutputTableSettings
                 "SumOrAverage"));
         }
 
+        objects.Add(context.CreateRaw("Output:Table:Monthly", "EPS_DISTRICT_MONTHLY", 3,
+            "DistrictHeatingWater:Plant", "SumOrAverage", "DistrictCooling:Plant", "SumOrAverage"));
         return objects;
     }
 }

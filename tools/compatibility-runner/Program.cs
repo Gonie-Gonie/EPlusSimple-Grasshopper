@@ -86,6 +86,8 @@ internal static class Program
         string weatherPath = ResolveUnder(runtime.RootPath, item.Weather);
         VerifyPinnedSha256(inputPath, item.InputGrmSha256, item.Id + " GRM");
         VerifyPinnedSha256(weatherPath, item.WeatherSha256, item.Id + " weather");
+        string statPath = Path.ChangeExtension(weatherPath, ".stat");
+        VerifyPinnedSha256(statPath, item.WeatherStatSha256, item.Id + " weather statistics");
         var produced = new List<string>();
 
         GreenRetrofitModel model = GrmReader.ReadFile(inputPath).RequireModel();
@@ -116,6 +118,13 @@ internal static class Program
         await ExpandAsync(authoringPath, expandedPath, runtime, caseRoot).ConfigureAwait(false);
         produced.Add(expandedPath);
 
+        string demandPath = Path.Combine(caseRoot, "demand.idf");
+        string demandExpandedPath = Path.Combine(caseRoot, "demand-expanded.idf");
+        IdfWriter.WriteFile(demandPath, conversion.ToIdfDocument(schema, calculateDemand: true));
+        await ExpandAsync(demandPath, demandExpandedPath, runtime, caseRoot).ConfigureAwait(false);
+        produced.Add(demandPath);
+        produced.Add(demandExpandedPath);
+
         var resultDiagnostics = new List<object>();
         bool declaresSimulation = item.Stages.Any(stage =>
             string.Equals(stage, "energyplus", StringComparison.Ordinal)
@@ -125,24 +134,14 @@ internal static class Program
         {
             string runRoot = Path.Combine(caseRoot, "csharp-energyplus-work");
             Directory.CreateDirectory(runRoot);
-            EnergyPlusRunResult run = await new EnergyPlusRunner().RunAsync(
-                new EnergyPlusRunRequest(runtime, authoringPath, weatherPath, runRoot)
-                {
-                    CleanupPolicy = EnergyPlusCleanupPolicy.KeepAlways,
-                    MaximumCapturedArtifactBytes = 128L * 1024L * 1024L,
-                    Timeout = TimeSpan.FromMinutes(10),
-                }).ConfigureAwait(false);
-            if (!run.IsSuccess)
-            {
-                throw new InvalidOperationException(
-                    "EnergyPlus failed for " + item.Id + ": " + run.Failure?.Code + " "
-                    + run.Failure?.Message + Environment.NewLine + run.Failure?.Detail);
-            }
-
+            var demandRun = await RunSimulationAsync(runtime, demandPath, weatherPath, runRoot, item.Id).ConfigureAwait(false);
+            var run = await RunSimulationAsync(runtime, authoringPath, weatherPath, runRoot, item.Id).ConfigureAwait(false);
             EnergyPlusSimulationResult simulation = EnergyPlusResultParser.Parse(run);
+            EnergyPlusSimulationResult demandSimulation = EnergyPlusResultParser.Parse(demandRun);
             GreenRetrofitResultBuildResult build = GreenRetrofitResultBuilder.Build(
                 model,
                 simulation,
+                demandSimulation,
                 new GreenRetrofitResultBuildOptions
                 {
                     AllowSevereDiagnostics = true,
@@ -161,6 +160,9 @@ internal static class Program
             string warningsPath = Path.Combine(caseRoot, "warnings.json");
             WriteJson(warningsPath, WarningDocument(simulation.ErrorLog));
             produced.Add(warningsPath);
+            string demandWarningsPath = Path.Combine(caseRoot, "demand-warnings.json");
+            WriteJson(demandWarningsPath, WarningDocument(demandSimulation.ErrorLog));
+            produced.Add(demandWarningsPath);
             resultDiagnostics.AddRange(build.Diagnostics.Select(diagnostic => new
             {
                 diagnostic.Code,
@@ -185,7 +187,7 @@ internal static class Program
             Inputs = new
             {
                 Grm = new { Path = item.InputGrm, Sha256 = Sha256File(inputPath) },
-                Weather = new { Path = item.Weather, Sha256 = Sha256File(weatherPath) },
+                Weather = new { Path = item.Weather, Sha256 = Sha256File(weatherPath), StatSha256 = Sha256File(statPath) },
             },
             Runtime = new
             {
@@ -207,6 +209,24 @@ internal static class Program
                 Sha256 = Sha256File(path),
             }),
         });
+    }
+
+    private static async Task<EnergyPlusRunResult> RunSimulationAsync(
+        EnergyPlusRuntimeLayout runtime, string idfPath, string weatherPath, string runRoot, string caseId)
+    {
+        EnergyPlusRunResult run = await new EnergyPlusRunner().RunAsync(
+            new EnergyPlusRunRequest(runtime, idfPath, weatherPath, runRoot)
+            {
+                CleanupPolicy = EnergyPlusCleanupPolicy.KeepAlways,
+                MaximumCapturedArtifactBytes = 128L * 1024L * 1024L,
+                Timeout = TimeSpan.FromMinutes(10),
+            }).ConfigureAwait(false);
+        if (!run.IsSuccess)
+        {
+            throw new InvalidOperationException(
+                $"EnergyPlus failed for {caseId} ({Path.GetFileName(idfPath)}): {run.Failure?.Message} {run.Failure?.Detail}");
+        }
+        return run;
     }
 
     private static object WarningDocument(EnergyPlusErrorLog errorLog)
@@ -351,6 +371,7 @@ internal sealed record CompatibilityCase(
     string InputGrmSha256,
     string Weather,
     string WeatherSha256,
+    string WeatherStatSha256,
     IReadOnlyList<string> Stages);
 
 internal sealed record CommandLine(

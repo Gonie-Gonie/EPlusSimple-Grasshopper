@@ -40,8 +40,8 @@ repository documentation and compatibility work, not for Grasshopper use.
 
 ## EnergyPlus and weather baseline
 
-The supported simulation runtime is EnergyPlus 24.2.0, build
-`94a887817b`. InvisibleDragon packages carry the unchanged hash-pinned official
+The supported simulation runtime is EnergyPlus 26.2.0, build
+`4bd7a1f26f`. InvisibleDragon packages carry the unchanged hash-pinned official
 Windows runtime archive. The archive is verified before a per-user runtime is
 prepared. A directory name alone is never accepted as proof that a runtime is
 correct.
@@ -59,12 +59,12 @@ through `ID Weather`. It does not infer weather from geometry or address.
 EnergyPlus, IDD, runtime-cache, and temporary-work paths remain internal in both
 products.
 
-Only the pinned EnergyPlus version is supported by the 0.1.2 product. A
-different machine-wide EnergyPlus installation is neither required nor used as
-an interchangeable runtime.
+This development build uses the pinned 26.2 engine. Published releases retain
+their bundled engine version as documented in their release notes.
 
 ## Historical engineering baseline
 
+The current development target is EPlusSimple/IDragon 0.8.1 at `03183298`.
 The port's historical behavior baseline is EPlusSimple/IDragon 0.7.0 at exact
 upstream commit:
 
@@ -72,20 +72,20 @@ upstream commit:
 847b01f68f438f560a986072bcaa7768fbf67897
 ```
 
-Compatibility means that the compiled Grasshopper products preserve the
-verified engineering meaning of that baseline for the declared scope. It does
-not mean that the C# API copies Python syntax or mutable Python object behavior.
+The reference workflow can reproduce either baseline. The paired engineering
+tests run against the current target. The release tracker records which upstream
+functions have also been verified individually.
 
-The 0.1.2 engineering scope includes:
+The development compatibility suite covers these workflows.
 
-- GRM 0.7 read/write meaning, defaults, nulls, and relationships.
+- GRM 0.8.1 resource references and existing GRM 0.7 files.
 - Packaged construction, profile, climate, and weather data used by supported
   workflows.
 - SimpleDragon model conversion and deterministic relationship generation.
-- Typed InvisibleDragon model authoring and deterministic EnergyPlus 24.2 IDF
+- Typed InvisibleDragon model authoring and deterministic EnergyPlus 26.2 IDF
   compilation.
-- Supported geometry, openings, interzone topology, HVAC, ERV, and PV paths.
-- EnergyPlus 24.2 results and GRR values for the verified workflow set.
+- Supported geometry, openings, interzone topology, HVAC, ERV, PV and wind.
+- EnergyPlus 26.2 results and GRR values for the verified workflow set.
 - Rhino 7 and Rhino 8 Grasshopper persistence and package loading.
 
 The native Grasshopper interfaces intentionally use typed, immutable values and
@@ -107,7 +107,7 @@ The following are not compatibility promises for the Grasshopper products:
 
 The 0.1.2 release was checked with 11 paired Python/C# engineering cases and
 66 declared stages covering GRM cross-read, authored and expanded IDF,
-EnergyPlus 24.2 execution, GRR values, and diagnostics. The host gates also
+EnergyPlus 26.2 execution, GRR values, and diagnostics. The host gates also
 load, solve, save, and reopen the public components and examples in Rhino 7 and
 Rhino 8. Package gates exercise InvisibleDragon alone, SimpleDragon alone, and
 both products together.
@@ -160,7 +160,7 @@ is not a Python source-compatibility artifact.
 
 - Windows x64 is the only supported platform.
 - Rhino 9 beta and Rhino for macOS are not 0.1.2 targets.
-- Only EnergyPlus 24.2.0 build `94a887817b` is supported.
+- Only EnergyPlus 26.2.0 build `4bd7a1f26f` is supported.
 - SimpleDragon's packaged weather workflow is Korean-address based. An address
   must begin with a supported administrative-area prefix and Vintage must fall
   within that climate record's effective-date coverage. There is currently no

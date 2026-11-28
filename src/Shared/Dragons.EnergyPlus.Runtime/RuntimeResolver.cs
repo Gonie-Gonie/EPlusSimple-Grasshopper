@@ -1,14 +1,14 @@
 namespace Dragons.EnergyPlus.Runtime;
 
 /// <summary>
-/// Finds EnergyPlus 24.2 and verifies its manifest and all required payload hashes.
+/// Finds EnergyPlus 26.2 and verifies its manifest and all required payload hashes.
 /// </summary>
 public sealed class RuntimeResolver
 {
     private static readonly string[] EnvironmentVariableNames =
     {
         "DRAGONS_ENERGYPLUS_ROOT",
-        "ENERGYPLUS_24_2_ROOT",
+        "ENERGYPLUS_26_2_ROOT",
         "ENERGYPLUS_ROOT"
     };
 
@@ -93,7 +93,7 @@ public sealed class RuntimeResolver
                 new EnergyPlusFailure(
                     EnergyPlusFailureCategory.RuntimeNotFound,
                     "RUNTIME_NOT_FOUND",
-                    "A compatible EnergyPlus 24.2.0 installation was not found.",
+                    "A compatible EnergyPlus 26.2.0 installation was not found.",
                     rootResolution.Roots.Count == 0
                         ? "No runtime search roots were configured."
                         : "Checked: " + string.Join(", ", rootResolution.Roots)),
@@ -298,7 +298,7 @@ public sealed class RuntimeResolver
             var systemDrive = Path.GetPathRoot(Environment.SystemDirectory);
             if (!string.IsNullOrWhiteSpace(systemDrive))
             {
-                var conventionalRoot = Path.Combine(systemDrive, "EnergyPlusV24-2-0");
+                var conventionalRoot = Path.Combine(systemDrive, "EnergyPlusV26-2-0");
                 if (seen.Add(conventionalRoot))
                 {
                     roots.Add(conventionalRoot);

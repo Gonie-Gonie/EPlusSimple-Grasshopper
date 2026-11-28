@@ -1,4 +1,4 @@
-"""Run pinned Python 0.7.0 compatibility cases with explicit shared inputs."""
+"""Run pinned Python 0.8.1 compatibility cases with explicit shared inputs."""
 
 from __future__ import annotations
 
@@ -156,6 +156,9 @@ def run_case(
         raise FileNotFoundError(weather_path)
     input_sha256 = sha256_file(input_path)
     weather_sha256 = sha256_file(weather_path)
+    stat_sha256 = sha256_file(weather_path.with_suffix(".stat"))
+    if stat_sha256 != case["weather_stat_sha256"]:
+        raise RuntimeError(f"Pinned {case_id} weather statistics hash mismatch.")
     expected_input_sha256 = str(case["input_grm_sha256"])
     expected_weather_sha256 = str(case["weather_sha256"])
     if input_sha256.casefold() != expected_input_sha256.casefold():
@@ -192,7 +195,11 @@ def run_case(
     expanded = case_root / "expanded.idf"
     expand_idf(run_idf, expanded, runtime_root)
 
-    produced = [authoring, expanded, csharp_roundtrip_authoring]
+    demand_path = case_root / "demand.idf"
+    demand_expanded = case_root / "demand-expanded.idf"
+    write_text(demand_path, str(model.to_idf(mode="demand")))
+    expand_idf(demand_path, demand_expanded, runtime_root)
+    produced = [authoring, expanded, csharp_roundtrip_authoring, demand_path, demand_expanded]
     declares_simulation = any(
         stage in {"energyplus", "grr", "warnings"}
         for stage in case["stages"]
@@ -208,26 +215,32 @@ def run_case(
             output_dir=str(raw_output),
             delete=False,
         )
-        grr = GreenRetrofitResult(model, result)
+        demand_output = case_root / "demand-output"
+        demand_output.mkdir(parents=True, exist_ok=True)
+        demand = run_single(
+            str(demand_path), str(weather_path), ep_dir=str(runtime_root),
+            verbose=False, output_dir=str(demand_output), delete=False,
+        )
+        grr = GreenRetrofitResult(model, demand, result)
         grr_path = case_root / "result.grr"
         grr.write(str(grr_path))
-        error_paths = sorted(raw_output.glob("*.err"))
-        if len(error_paths) != 1:
-            raise RuntimeError(
-                f"Expected one Python EnergyPlus error log; found {len(error_paths)}."
-            )
-        warnings_path = case_root / "warnings.json"
-        write_json(warnings_path, warning_report(error_paths[0]))
-        produced.extend([grr_path, warnings_path])
+        produced.append(grr_path)
+        for folder, filename in ((raw_output, "warnings.json"), (demand_output, "demand-warnings.json")):
+            error_paths = sorted(folder.glob("*.err"))
+            if len(error_paths) != 1:
+                raise RuntimeError(f"Expected one EnergyPlus error log under {folder}; found {len(error_paths)}.")
+            warnings_path = case_root / filename
+            write_json(warnings_path, warning_report(error_paths[0]))
+            produced.append(warnings_path)
 
     metadata = {
         "schema": "dragons.compatibility-engine-output.v1",
-        "producer": "python-0.7.0",
+        "producer": "python-0.8.1",
         "case_id": case_id,
         "upstream_commit": upstream_commit,
         "inputs": {
             "grm": {"path": str(case["input_grm"]), "sha256": input_sha256},
-            "weather": {"path": str(case["weather"]), "sha256": weather_sha256},
+            "weather": {"path": str(case["weather"]), "sha256": weather_sha256, "stat_sha256": stat_sha256},
             "csharp_roundtrip": {
                 "path": str(csharp_roundtrip_path),
                 "sha256": sha256_file(csharp_roundtrip_path),

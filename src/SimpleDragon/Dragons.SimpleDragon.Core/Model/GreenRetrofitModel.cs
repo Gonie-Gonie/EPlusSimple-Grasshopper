@@ -5,7 +5,7 @@ using Dragons.SimpleDragon.Internal;
 namespace Dragons.SimpleDragon;
 
 /// <summary>
-/// Rhino-free aggregate represented by the GRM 0.7 building-energy input format.
+/// Rhino-free aggregate represented by the GRM building-energy input format.
 /// </summary>
 public sealed class GreenRetrofitModel
 {
@@ -23,12 +23,17 @@ public sealed class GreenRetrofitModel
         IEnumerable<SupplySystem>? supplySystems = null,
         IEnumerable<VentilationSystem>? ventilationSystems = null,
         IEnumerable<PhotovoltaicSystem>? photovoltaicSystems = null,
-        WeatherSelection? weather = null)
+        WeatherSelection? weather = null,
+        bool legacyGrm = false,
+        IEnumerable<UsageProfile>? customProfiles = null,
+        IEnumerable<string>? photovoltaicAssignments = null,
+        IEnumerable<WindTurbineSystem>? windTurbines = null,
+        IEnumerable<string>? windTurbineAssignments = null)
     {
         Name = DomainSupport.RequiredText(name, nameof(name));
-        if (double.IsNaN(northAxis) || double.IsInfinity(northAxis) || northAxis < 0d || northAxis >= 360d)
+        if (double.IsNaN(northAxis) || double.IsInfinity(northAxis) || northAxis <= -360d || northAxis >= 360d)
         {
-            throw new ArgumentOutOfRangeException(nameof(northAxis), northAxis, "North axis must be in [0, 360). ");
+            throw new ArgumentOutOfRangeException(nameof(northAxis), northAxis, "North axis must be in (-360, 360).");
         }
 
         NorthAxis = northAxis;
@@ -54,8 +59,17 @@ public sealed class GreenRetrofitModel
         EnsureUnique(SourceSystems.Select(item => item.Id.Value), "source system");
         EnsureUnique(SupplySystems.Select(item => item.Id.Value), "supply system");
         EnsureUnique(VentilationSystems.Select(item => item.Id.Value), "ventilation system");
-        EnsureUnique(PhotovoltaicSystems.Select(item => item.Id.Value), "photovoltaic system");
+        WindTurbines = Copy(windTurbines ?? Array.Empty<WindTurbineSystem>(), nameof(windTurbines));
+        WindTurbineAssignments = Array.AsReadOnly((windTurbineAssignments ?? WindTurbines.Select(item => item.Id.Value)).ToArray());
+        EnsureUnique(PhotovoltaicSystems.Select(item => item.Id.Value).Concat(WindTurbines.Select(item => item.Id.Value)), "renewable");
         Weather = weather;
+        LegacyGrm = legacyGrm;
+        CustomProfiles = Copy(customProfiles ?? Zones.Select(zone => zone.Profile)
+            .OfType<UsageProfile>().Where(profile => profile.Source == UsageProfileSource.Custom)
+            .GroupBy(profile => profile.Id.Value).Select(group => group.First()), nameof(customProfiles));
+        EnsureUnique(CustomProfiles.Select(profile => profile.Id.Value), "profile");
+        PhotovoltaicAssignments = Array.AsReadOnly((photovoltaicAssignments ??
+            PhotovoltaicSystems.Select(system => system.Id.Value)).ToArray());
         Id = DeterministicDomainId.Create(
             "GRM",
             Name,
@@ -97,7 +111,21 @@ public sealed class GreenRetrofitModel
 
     public WeatherSelection? Weather { get; }
 
-    public double Area => Zones.Sum(zone => zone.Area);
+    internal bool LegacyGrm { get; }
+
+    public IReadOnlyList<UsageProfile> CustomProfiles { get; }
+
+    public IReadOnlyList<WindTurbineSystem> WindTurbines { get; }
+
+    public IReadOnlyList<string> WindTurbineAssignments { get; }
+
+    public IReadOnlyList<string> PhotovoltaicAssignments { get; }
+
+    public IReadOnlyList<Zone> ConditionedZones => Zones.Where(zone => zone.IsConditioned).ToArray();
+
+    public IReadOnlyList<Zone> UnconditionedZones => Zones.Where(zone => !zone.IsConditioned).ToArray();
+
+    public double Area => Zones.Sum(zone => zone.GetArea(this));
 
     public IReadOnlyList<Surface> ExteriorWalls => Zones
         .SelectMany(zone => zone.Surfaces)
@@ -136,21 +164,34 @@ public sealed class GreenRetrofitModel
         item => item.Construction!.UValue);
 
     public double AverageLightDensity => WeightedAverage(
-        Zones.Where(zone => zone.LightDensity.HasValue),
-        zone => zone.Area,
-        zone => zone.LightDensity!.Value);
+        Zones,
+        zone => zone.GetArea(this),
+        zone => zone.LightDensity ?? 0d);
 
     public double AverageInfiltration => WeightedAverage(
         Zones,
-        zone => zone.Area * zone.Height,
+        zone => zone.GetArea(this) * zone.Height,
         zone => zone.Infiltration);
 
-    private static double WeightedSurfaceUValue(IEnumerable<Surface> surfaces)
+    private double WeightedSurfaceUValue(IEnumerable<Surface> surfaces)
     {
-        return WeightedAverage(
-            surfaces.Where(surface => surface.Construction is not null),
-            surface => surface.Area,
-            surface => surface.Construction!.GetUValue());
+        return WeightedAverage(surfaces, surface => surface.Area, surface =>
+        {
+            if (surface.Construction is not null)
+            {
+                return surface.Construction.GetUValue();
+            }
+            if (Weather is null || surface.ConstructionReferenceKind is not
+                (SurfaceConstructionReferenceKind.Unknown or SurfaceConstructionReferenceKind.CurrentRegulation))
+            {
+                return 0d;
+            }
+            bool current = surface.ConstructionReferenceKind == SurfaceConstructionReferenceKind.CurrentRegulation;
+            return SimpleDragonDatabase.Default.SurfaceConstructions.FindRegulated(
+                current ? DateTime.Today : Vintage, surface.Type, surface.BoundaryCondition,
+                current ? Weather.CurrentClimateRegion : Weather.ClimateRegion,
+                isMultifamilyHousing: IsMultifamilyHousing).Value?.GetUValue() ?? 0d;
+        });
     }
 
     private static double WeightedAverage<T>(

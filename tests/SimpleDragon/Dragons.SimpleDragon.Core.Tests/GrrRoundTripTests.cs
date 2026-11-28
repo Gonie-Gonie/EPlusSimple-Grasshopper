@@ -3,6 +3,19 @@ namespace Dragons.SimpleDragon.Tests;
 public sealed class GrrRoundTripTests
 {
     [Fact]
+    public void MainKitchenSinkPreservesSevenFuelsWithoutDemandTables()
+    {
+        string path = Path.Combine(Path.GetDirectoryName(Fixture())!, "..", "0.8.1", "grr", "Kitchen-Sink example.grr");
+        GreenRetrofitResult result = GrrReader.ReadFile(path).RequireResult();
+        Assert.Null(result.Demand);
+        Assert.Equal(7, result.Carriers.Count);
+        Assert.Equal(0.03, result.SiteUses[EnergyEndUse.Cooling, EnergyCarrier.DistrictCooling][0]);
+        Assert.Equal(0.37, result.SourceUses[EnergyEndUse.Heating, EnergyCarrier.Biomass][0]);
+        string json = GrrWriter.Serialize(result);
+        Assert.Equal(json, GrrWriter.Serialize(GrrReader.Read(json).RequireResult()));
+    }
+
+    [Fact]
     public void UpstreamAshraeResultLoadsWithExactMonthlyValuesAndSummaries()
     {
         GrrReadResult read = GrrReader.ReadFile(Fixture());
@@ -10,7 +23,7 @@ public sealed class GrrRoundTripTests
         Assert.True(read.Success, Describe(read));
         Assert.Empty(read.Diagnostics);
         GreenRetrofitResult result = read.RequireResult();
-        Assert.Equal("0.7.0", GrrFormat.Version);
+        Assert.Equal("0.8.1", GrrFormat.Version);
         Assert.Equal(48d, result.TotalArea);
         Assert.Equal(3.11d, result.SiteUses[EnergyEndUse.Heating, EnergyCarrier.Electricity][0]);
         Assert.Equal(0.78d, result.SiteUses[EnergyEndUse.HotWater, EnergyCarrier.NaturalGas][0]);

@@ -10,7 +10,7 @@ namespace Dragons.SimpleDragon.Tests;
 
 public sealed class UsageProfileScheduleParityTests
 {
-    private const string UpstreamCommit = "847b01f68f438f560a986072bcaa7768fbf67897";
+    private const string UpstreamCommit = "03183298e7faac30a79c1345e3bbfd1aac295382";
 
     private static readonly JsonSerializerOptions SerializerOptions = new()
     {
@@ -19,7 +19,7 @@ public sealed class UsageProfileScheduleParityTests
 
     public static IEnumerable<object[]> ProfileIndexes()
     {
-        return Enumerable.Range(0, 24).Select(index => new object[] { index });
+        return Enumerable.Range(0, 25).Select(index => new object[] { index });
     }
 
     [Fact]
@@ -30,7 +30,7 @@ public sealed class UsageProfileScheduleParityTests
 
         Assert.Equal("dragons.simpledragon.usage-profile-schedule-oracle.v1", oracle.Schema);
         Assert.Equal(UpstreamCommit, oracle.UpstreamCommit);
-        Assert.Equal(24, oracle.ProfileCount);
+        Assert.Equal(25, oracle.ProfileCount);
         Assert.Equal(oracle.ProfileCount, oracle.Profiles.Count);
         Assert.Equal(oracle.ProfileCount, profiles.Count);
         Assert.Equal(oracle.Profiles.Select(item => item.Name), profiles.Select(item => item.Name));
@@ -38,12 +38,28 @@ public sealed class UsageProfileScheduleParityTests
 
     [Theory]
     [MemberData(nameof(ProfileIndexes))]
-    public void LegacyConversionMatchesPinnedPythonScheduleOracle(int profileIndex)
+    public void DatabaseProfileConversionMatchesPinnedPythonSchedules(int profileIndex)
     {
         UsageProfileOracle root = ReadOracle();
         UsageProfileExpectation expected = root.Profiles[profileIndex];
         UsageProfile profile = SimpleDragonDatabase.Default.UsageProfiles.Items[profileIndex];
 
+        AssertProfileSchedules(expected, profile);
+    }
+
+    [Fact]
+    public void CustomGrmProfileConversionMatchesPinnedPythonSchedules()
+    {
+        string path = Path.Combine(FindRepositoryRoot().FullName, "fixtures", "simple-dragon",
+            "0.8.1", "grm", "Kitchen-Sink example.grm");
+        GreenRetrofitModel model = GrmReader.ReadFile(path).RequireModel();
+        UsageProfile profile = Assert.Single(model.CustomProfiles);
+        UsageProfileExpectation expected = Assert.Single(ReadOracle().CustomProfiles);
+        AssertProfileSchedules(expected, profile);
+    }
+
+    private static void AssertProfileSchedules(UsageProfileExpectation expected, UsageProfile profile)
+    {
         AssertProfileMetadata(expected, profile);
         GreenRetrofitConversionResult conversion = ConvertProfile(profile);
         EnergyModel model = conversion.RequireEnergyModel();
@@ -101,7 +117,7 @@ public sealed class UsageProfileScheduleParityTests
         UsageProfile actual)
     {
         Assert.Equal(expected.Name, actual.Name);
-        Assert.Equal(expected.Id, "$FROM_DB$:" + actual.Name);
+        Assert.Equal(expected.Id, actual.Id.Value);
         Assert.Equal(expected.Source, actual.Source.ToString().ToLowerInvariant());
         Assert.Equal(expected.OccupiedHours, actual.OccupiedHours);
         Assert.Equal(
@@ -192,7 +208,7 @@ public sealed class UsageProfileScheduleParityTests
             FindRepositoryRoot().FullName,
             "fixtures",
             "reference",
-            "python-0.7.0",
+            "python-0.8.1",
             "usage-profile-schedule-oracle.json");
         return JsonSerializer.Deserialize<UsageProfileOracle>(
             File.ReadAllText(path),
@@ -236,6 +252,8 @@ public sealed class UsageProfileScheduleParityTests
         public int ProfileCount { get; init; }
 
         public List<UsageProfileExpectation> Profiles { get; init; } = new();
+
+        public List<UsageProfileExpectation> CustomProfiles { get; init; } = new();
     }
 
     private sealed class UsageProfileExpectation

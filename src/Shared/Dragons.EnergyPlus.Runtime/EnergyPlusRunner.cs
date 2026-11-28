@@ -150,6 +150,19 @@ public sealed class EnergyPlusRunner
             if (validated.WeatherFilePath is not null)
             {
                 File.Copy(validated.WeatherFilePath, localWeatherPath, overwrite: false);
+                // EnergyPlus looks for a matching STAT file to adjust wind turbine generation.
+                string statPath = Path.ChangeExtension(validated.WeatherFilePath, ".stat");
+                if (File.Exists(statPath))
+                {
+                    File.Copy(statPath, Path.ChangeExtension(localWeatherPath, ".stat"), overwrite: false);
+                }
+
+                if (request.ExpectedWeather is not null && !request.ExpectedWeather.Matches(localWeatherPath))
+                {
+                    return Finish(EnergyPlusRunState.Failed, new EnergyPlusFailure(
+                        EnergyPlusFailureCategory.UserInput, "WEATHER_INPUT_CHANGED",
+                        "The staged weather file or its STAT companion changed after preparation."));
+                }
             }
 
             executionToken.ThrowIfCancellationRequested();

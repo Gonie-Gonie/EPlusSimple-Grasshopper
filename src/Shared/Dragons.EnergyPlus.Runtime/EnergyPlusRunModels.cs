@@ -41,6 +41,7 @@ public sealed record EnergyPlusRunRequest(
     string TempRootPath)
 {
     public TimeSpan? Timeout { get; init; } = TimeSpan.FromMinutes(30);
+    public EnergyPlusWeatherIdentity? ExpectedWeather { get; init; }
 
     public EnergyPlusCleanupPolicy CleanupPolicy { get; init; } = EnergyPlusCleanupPolicy.KeepAlways;
 

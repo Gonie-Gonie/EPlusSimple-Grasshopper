@@ -13,11 +13,11 @@ public sealed record EntityId : IComparable<EntityId>
     /// <summary>
     /// Creates an identifier from its stable textual representation.
     /// </summary>
-    /// <param name="value">The non-empty, whitespace-free identifier.</param>
+    /// <param name="value">The non-empty identifier. Interior spaces are preserved.</param>
     [JsonConstructor]
     public EntityId(string value)
     {
-        Value = Validate(value);
+        Value = Validate(value, nameof(value));
     }
 
     /// <summary>
@@ -71,18 +71,18 @@ public sealed record EntityId : IComparable<EntityId>
         return Value;
     }
 
-    private static string Validate(string value)
+    internal static string Validate(string value, string parameterName)
     {
-        string validated = ContractGuard.RequiredText(value, nameof(value));
+        string validated = ContractGuard.RequiredText(value, parameterName);
 
         for (int index = 0; index < validated.Length; index++)
         {
             char character = validated[index];
-            if (char.IsWhiteSpace(character) || char.IsControl(character))
+            if (char.IsControl(character) || (char.IsWhiteSpace(character) && character != ' '))
             {
                 throw new ArgumentException(
-                    "An entity identifier must not contain whitespace or control characters.",
-                    nameof(value));
+                    "An entity identifier may contain interior spaces, but not other whitespace or control characters.",
+                    parameterName);
             }
         }
 

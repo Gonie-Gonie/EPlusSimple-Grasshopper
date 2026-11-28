@@ -26,18 +26,18 @@ public sealed record EnergyPlusRuntimeManifest(
     private const string LegacySchemaV1 = "dragons.energyplus-runtime.v1";
     private const string LegacySchemaV2 = "dragons.energyplus-runtime.v2";
     private const string SupportedEpJsonSchemaSha256 =
-        "aefb16d63495d170468ecab3c935f1aeb68eb07c6551403dd11cbba61cb136fa";
+        "28ba2e4267d79e69331c9988ec52f0211a86077629f0336c46b1cc9103e63c44";
 
     public static EnergyPlusRuntimeManifest Supported { get; } = new(
         SupportedSchema,
-        "24.2.0",
-        "94a887817b",
-        "26c7c22b731f54031626750284c8b613fb8f03c3aa56b6bc7ec65b6bf8668df1",
-        179248139,
-        "95f6047e26b9144fcff7771a85afb1e09da1f2434b748b24c092a0be5ac94728",
-        "3b56fd8afb02a557f1c2cfb963cbc6f53963738bc6aa169f996d7a5175b324a2",
+        "26.2.0",
+        "4bd7a1f26f",
+        "15ab698803f459444ec3e97ee52ab9f99db93a583819c7821b17dfcd7b4461e7",
+        254821638,
+        "71278a62c9c3871922b3f7ee28a3c7c9f658caa995a934fccb92e8f8965a3977",
+        "c307d88afba83fba3603c04899b0ec063f7472879d80d5cfa75020202707d55f",
         SupportedEpJsonSchemaSha256,
-        "a15bd8e10f6a004e270fa4761527cabc95f776c089b92c11603faba19ed541ae",
+        "29e7812dfa5008dc9dfa423684db1c1f5424b357b90a29a2eb0a2f28e4a1c0dd",
         UserSuppliedWeatherPolicy,
         "Dragons");
 

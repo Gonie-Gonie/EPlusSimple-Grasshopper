@@ -197,6 +197,17 @@ public sealed class DragonEnergyRecoveryVentilatorGoo : DragonGoo<EnergyRecovery
     protected override string DisplayText(EnergyRecoveryVentilator value) => $"Energy Recovery Ventilator {value.Name}";
 }
 
+public sealed class DragonWindTurbineGoo : DragonGoo<WindTurbine>
+{
+    public DragonWindTurbineGoo() { }
+    public DragonWindTurbineGoo(WindTurbine value) : base(value) { }
+    public override string TypeName => "InvisibleDragon Wind Turbine";
+    public override string TypeDescription => "A wind turbine with rated electrical capacity and rotor type.";
+    protected override DragonGoo<WindTurbine> Create(WindTurbine value) => new DragonWindTurbineGoo(value);
+    protected override DragonGoo<WindTurbine> CreateEmpty() => new DragonWindTurbineGoo();
+    protected override string DisplayText(WindTurbine value) => $"Wind Turbine {value.Name} ({value.Capacity:0.###} W)";
+}
+
 public sealed class DragonPhotovoltaicPanelGoo : DragonGoo<PhotovoltaicPanel>
 {
     public DragonPhotovoltaicPanelGoo() { }

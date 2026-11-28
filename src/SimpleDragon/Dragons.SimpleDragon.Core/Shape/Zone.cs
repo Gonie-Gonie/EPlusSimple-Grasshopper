@@ -140,6 +140,18 @@ public sealed class Zone
         .Where(surface => surface.Type == SurfaceType.Floor)
         .Sum(surface => surface.Area);
 
+    public bool IsConditioned => HeatingSupplySystems.Count != 0 || CoolingSupplySystems.Count != 0;
+
+    public double GetArea(GreenRetrofitModel model)
+    {
+        DomainSupport.NotNull(model, nameof(model));
+        return Area + model.Zones.SelectMany(zone => zone.Surfaces)
+            .Where(surface => surface.Type == SurfaceType.Ceiling
+                && surface.BoundaryCondition == SurfaceBoundaryCondition.Zone
+                && surface.AdjacentZoneId == Id.Value)
+            .Sum(surface => surface.Area);
+    }
+
     public double Infiltration => Surfaces.Any(surface =>
         surface.BoundaryCondition == SurfaceBoundaryCondition.Outdoors
         && surface.Fenestrations.Any(opening =>

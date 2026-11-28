@@ -35,16 +35,17 @@ SOURCE_ROOTS = (
 class EngineeringProvenanceContractTests(unittest.TestCase):
     def test_manifest_is_exact_eleven_case_sixty_six_stage_climate_contract(self) -> None:
         data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        self.assertTrue(data["compare_demand"])
         cases = data["cases"]
         expected_ids = {
             "ashrae-140-modified",
             "two-zone-one-sided-adjacency-shared-hp",
             "screw-chiller-closed-two-speed-fcu",
-            "packaged-erv-pv-openings",
-            "packaged-erv-pv-openings--tampa",
-            "packaged-erv-pv-openings--golden",
-            "packaged-erv-pv-openings--san-francisco",
-            "geothermal-heat-pump-ahu",
+            "dx-erv-pv-openings",
+            "dx-erv-pv-openings--tampa",
+            "dx-erv-pv-openings--golden",
+            "dx-erv-pv-openings--san-francisco",
+            "kitchen-sink",
             "boiler-heating-fuel-shared-matrix",
             "absorption-default-explicit-electric-radiant",
             "district-shared-fcu-radiator-radiant-dhw",
@@ -59,12 +60,13 @@ class EngineeringProvenanceContractTests(unittest.TestCase):
         for case in cases:
             self.assertEqual(required_stages, set(case["stages"]))
             self.assertRegex(case["weather_sha256"], r"^[0-9a-f]{64}$")
+            self.assertRegex(case["weather_stat_sha256"], r"^[0-9a-f]{64}$")
             self.assertTrue(case["weather"].startswith("WeatherData/"))
             self.assertTrue(case["weather_header"].startswith("LOCATION,"))
 
         climate_cases = {
             case["id"]: case for case in cases
-            if case["id"].startswith("packaged-erv-pv-openings")
+            if case["id"].startswith("dx-erv-pv-openings")
         }
         self.assertEqual(4, len(climate_cases))
         self.assertEqual(4, len({case["weather_sha256"] for case in climate_cases.values()}))
@@ -114,9 +116,9 @@ class EngineeringProvenanceContractTests(unittest.TestCase):
             "declared_case_count -ne 11",
             "$engineeringCases.Count -ne 11",
             "$engineeringStageReceiptCount -ne 66",
-            "packaged-erv-pv-openings--tampa",
-            "packaged-erv-pv-openings--golden",
-            "packaged-erv-pv-openings--san-francisco",
+            "dx-erv-pv-openings--tampa",
+            "dx-erv-pv-openings--golden",
+            "dx-erv-pv-openings--san-francisco",
             "did not declare and execute the exact six release stages",
             "[int] $engineeringCompatibility.skip_count -ne 0",
         ):

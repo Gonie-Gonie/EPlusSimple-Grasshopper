@@ -143,7 +143,12 @@ public sealed class ShapeAndSystemsTests
             SourceSystemType.DistrictHeating,
             hotWaterSupply: false);
 
-        SourceSystem[] sources = { heatPump, geothermal, chiller, absorption, boiler, district };
+        SourceSystem[] sources =
+        {
+            heatPump, geothermal, chiller, absorption, boiler, district,
+            new SourceSystem("steam", SourceSystemType.SteamBoiler, FuelType.Biomass),
+            new SourceSystem("district cooling", SourceSystemType.DistrictCooling),
+        };
         Assert.Equal(Enum.GetValues<SourceSystemType>().Length, sources.Length);
         Assert.Equal(sources.Length, sources.Select(source => source.Id).Distinct().Count());
 

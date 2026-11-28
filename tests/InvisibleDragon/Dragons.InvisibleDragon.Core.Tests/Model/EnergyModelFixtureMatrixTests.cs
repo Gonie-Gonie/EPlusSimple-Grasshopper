@@ -36,7 +36,7 @@ public sealed class EnergyModelFixtureMatrixTests
         Assert.Equal(2, document["Connector:Mixer"].Count);
         Assert.Single(document["OutputControl:Table:Style"]);
         Assert.Single(document["Output:Table:SummaryReports"]);
-        Assert.Single(document["Output:Table:Monthly"]);
+        Assert.Equal(2, document["Output:Table:Monthly"].Count);
     }
 
     [Fact]
@@ -46,7 +46,7 @@ public sealed class EnergyModelFixtureMatrixTests
             FindRepositoryRoot(),
             "fixtures",
             "reference",
-            "python-0.7.0",
+            "python-0.8.1",
             "ashrae-140-modified.idf-summary.json");
         using JsonDocument summary = JsonDocument.Parse(File.ReadAllText(fixture));
         JsonElement expected = summary.RootElement.GetProperty("object_counts");

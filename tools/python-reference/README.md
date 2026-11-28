@@ -1,27 +1,32 @@
 # Python reference oracle
 
-The released Grasshopper plugins do not depend on Python. This tool runs the
-historical `epsimple` and `idragon` implementation only as a behavioral oracle
-for the C# port.
-
-`.\dev.cmd reference` verifies the exact Python 3.12.7 interpreter selected by
-`.\dev.cmd setup`, materializes the commit in `upstream/upstream.lock.json`, installs
-the exact requirements into `.tools/python-reference`, and writes all generated
-work to `temp/reference/python-output`.
-
-The requirements file is a complete `--no-deps` closure. Every run verifies
-that the repo-local directory contains exactly those pinned distributions and
-that all active package metadata requirements are present and compatible; a
-global Python installation cannot satisfy a missing oracle dependency.
-Oracle, compatibility, and nested regeneration processes also disable Python's
-automatic site loading and unsafe path prefix, clear inherited `PYTHONHOME` and
-`PYTHONPATH`, and preserve the pinned `PYTHONHASHSEED=0` behavior.
+`dev.cmd reference -Mode Verify` uses the setup-selected CPython 3.12.7,
+locked dependency closure and official EnergyPlus 26.2.0 data files. It checks
+out the exact commit in `upstream/main.lock.json` under
+`temp/reference/upstream/main`, verifies every packaged data and example file
+against that tree, and compares `temp/reference/main-output` with
+`fixtures/reference/python-0.8.1`. Generated IDFs normalize runtime memory
+addresses and the manifest includes a SHA-256 for every output.
 
 ```text
-.\dev.cmd reference
-.\dev.cmd reference -Mode Verify
-.\dev.cmd reference -RefreshDependencies
+dev.cmd setup -InstallEnergyPlus -RequireEnergyPlus
+dev.cmd reference -Mode Verify
 ```
+
+`dev.cmd reference` leaves candidates under `temp/`. Use `-RefreshDependencies`
+to reinstall the local dependency closure or `-UpdateBaseline` after reviewing
+an intentional source change. `-UpstreamPath` accepts an existing byte-exact
+clone, including the expected origin and detached or branch HEAD at the pin.
+
+## Reproducing 0.7.0
+
+`dev.cmd reference -Historical -Mode Verify` reconstructs the historical
+native port under `temp/tests/port-archive` because those generators also hash
+native implementation and test files. It uses the original scripts and 0.7.0
+lock from port commit `9942b3c38e6b16a9c9b95641979d38c1d72829d4`.
+The historical EnergyPlus installation defaults to `C:\EnergyPlusV24-2-0`.
+Pass `-HistoricalEnergyPlusRoot <path>` to select a different 24.2 installation.
+The following inventories describe this historical workflow.
 
 The generators fix `PYTHONHASHSEED`, remove CPython memory addresses from the
 generated IDF with a stable first-occurrence mapping, and record hashes for

@@ -6,6 +6,10 @@ $testRoot = Split-Path -Parent $PSCommandPath
 $repositoryRoot = (Resolve-Path (Join-Path $testRoot '..\..')).Path
 $toolRoot = Join-Path $repositoryRoot 'tools\upstream-tracker'
 $candidates = @()
+$localPython = Join-Path $repositoryRoot '.tools\python\3.12.7\python.exe'
+if (Test-Path -LiteralPath $localPython -PathType Leaf) {
+    $candidates += [pscustomobject]@{ Executable = $localPython; Prefix = @() }
+}
 $py = Get-Command py.exe -ErrorAction SilentlyContinue
 if ($null -ne $py) {
     $candidates += [pscustomobject]@{ Executable = $py.Source; Prefix = @('-3.12') }

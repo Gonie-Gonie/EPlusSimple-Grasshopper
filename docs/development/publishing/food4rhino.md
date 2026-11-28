@@ -171,7 +171,7 @@ InvisibleDragon is a Grasshopper plugin for explicit, vertex-preserving building
 
 Build opaque constructions, windows, doors, glass doors, floors, ceilings, walls, zones, schedules, HVAC systems, energy-recovery ventilation, and photovoltaics as typed Grasshopper objects. Ownership is expressed by wires: an opening belongs to one surface, surfaces and HVAC belong to a zone, and zones belong to the model. No entity IDs or zone/surface indices are user inputs.
 
-Compile the model to IDF, verify a user-selected EPW, run the internally prepared EnergyPlus 24.2 engine, cancel a run, reuse cached results, and inspect structured outputs. Run, Cancel, and file actions use momentary Grasshopper Buttons. Components accept normal Grasshopper lists and trees.
+Compile the model to IDF, verify a user-selected EPW, run the internally prepared EnergyPlus 26.2 engine, cancel a run, reuse cached results, and inspect structured outputs. Run, Cancel, and file actions use momentary Grasshopper Buttons. Components accept normal Grasshopper lists and trees.
 
 InvisibleDragon supports Windows x64 with Rhino 7 or Rhino 8. Installed packages do not require Python, the .NET SDK, Visual Studio, or a machine-wide EnergyPlus installation.
 

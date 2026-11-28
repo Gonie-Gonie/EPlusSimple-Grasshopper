@@ -51,8 +51,8 @@ public sealed class AirHandlingUnitComponent : DragonComponent
 {
     public AirHandlingUnitComponent()
         : base(
-            "Air Handling Unit",
-            "AHU",
+            "DX Indoor Unit",
+            "DX Unit",
             "Creates a heating-and-cooling air terminal connected to a heat-pump source.",
             "HVAC")
     {
@@ -62,7 +62,7 @@ public sealed class AirHandlingUnitComponent : DragonComponent
 
     protected override void RegisterInputParams(GH_InputParamManager pManager)
     {
-        pManager.AddTextParameter("Name", "N", "Supply-system name.", GH_ParamAccess.item, "Air Handling Unit");
+        pManager.AddTextParameter("Name", "N", "Supply-system name.", GH_ParamAccess.item, "DX Indoor Unit");
         pManager.AddParameter(new DragonSourceSystemParam(), "Heat Pump", "HP", "HeatPump or GeothermalHeatPump source.", GH_ParamAccess.item);
         pManager.AddNumberParameter("Fan Total Efficiency", "FanEff", "Supply-fan total efficiency from 0 to 1.", GH_ParamAccess.item, 0.7);
         pManager.AddNumberParameter("Fan Pressure Rise", "dP", "Supply-fan pressure rise in Pa.", GH_ParamAccess.item, 100.0);
@@ -71,12 +71,12 @@ public sealed class AirHandlingUnitComponent : DragonComponent
 
     protected override void RegisterOutputParams(GH_OutputParamManager pManager)
     {
-        pManager.AddParameter(new DragonSupplySystemParam(), "Supply", "S", "InvisibleDragon air handling unit.", GH_ParamAccess.item);
+        pManager.AddParameter(new DragonSupplySystemParam(), "Supply", "S", "InvisibleDragon direct-expansion indoor unit.", GH_ParamAccess.item);
     }
 
     protected override void Solve(IGH_DataAccess DA)
     {
-        string name = "Air Handling Unit";
+        string name = "DX Indoor Unit";
         DragonSourceSystemGoo? sourceGoo = null;
         double fanEfficiency = 0.7;
         double pressureRise = 100;
@@ -91,7 +91,7 @@ public sealed class AirHandlingUnitComponent : DragonComponent
         }
 
         HeatPump source = HvacComponentSupport.Source<HeatPump>(sourceGoo, "Heat Pump");
-        var supply = new AirHandlingUnit(
+        var supply = new DXIndoorUnit(
             StableIds.Create("air-handling-unit", name, source.Id.Value),
             name,
             source,
@@ -122,7 +122,7 @@ public sealed class FanCoilUnitComponent : DragonComponent
             new DragonSourceSystemParam(),
             "Plant Source",
             "Plant",
-            "Boiler, DistrictHeating, Chiller, or AbsorptionChiller source.",
+            "Boiler, DistrictHeating, DistrictCooling, Chiller, or AbsorptionChiller source.",
             GH_ParamAccess.item);
         pManager.AddNumberParameter("Fan Total Efficiency", "FanEff", "Fan total efficiency from 0 to 1.", GH_ParamAccess.item, 0.7);
         pManager.AddNumberParameter("Fan Pressure Rise", "dP", "Fan pressure rise in Pa.", GH_ParamAccess.item, 100.0);
@@ -151,10 +151,10 @@ public sealed class FanCoilUnitComponent : DragonComponent
         }
 
         SourceSystem source = HvacComponentSupport.Source(sourceGoo, "Plant Source");
-        if (source is not Boiler and not DistrictHeating and not Chiller and not AbsorptionChiller)
+        if (source is not Boiler and not DistrictHeating and not DistrictCooling and not Chiller and not AbsorptionChiller)
         {
             throw new ArgumentException(
-                $"Plant Source requires Boiler, DistrictHeating, Chiller, or AbsorptionChiller; received {source.GetType().Name}.");
+                $"Plant Source requires Boiler, DistrictHeating, DistrictCooling, Chiller, or AbsorptionChiller; received {source.GetType().Name}.");
         }
 
         var supply = new FanCoilUnit(
@@ -184,7 +184,7 @@ public sealed class RadiatorComponent : DragonComponent
     protected override void RegisterInputParams(GH_InputParamManager pManager)
     {
         pManager.AddTextParameter("Name", "N", "Supply-system name.", GH_ParamAccess.item, "Radiator");
-        pManager.AddParameter(new DragonSourceSystemParam(), "Heating Source", "Plant", "Boiler or DistrictHeating source.", GH_ParamAccess.item);
+        pManager.AddParameter(new DragonSourceSystemParam(), "Heating Source", "Plant", "Boiler, SteamBoiler, or DistrictHeating source.", GH_ParamAccess.item);
         pManager.AddNumberParameter("Heating Capacity", "Cap", "Rated heating capacity in W; 0 means autosize.", GH_ParamAccess.item, 0);
         pManager.AddNumberParameter("Radiant Fraction", "Rad", "Fraction of heat emitted radiantly, from 0 to 1.", GH_ParamAccess.item, 0);
     }
@@ -209,10 +209,10 @@ public sealed class RadiatorComponent : DragonComponent
         }
 
         SourceSystem source = HvacComponentSupport.Source(sourceGoo, "Heating Source");
-        if (source is not Boiler and not DistrictHeating)
+        if (source is not Boiler and not DistrictHeating and not SteamBoiler)
         {
             throw new ArgumentException(
-                $"Heating Source requires Boiler or DistrictHeating; received {source.GetType().Name}.");
+                $"Heating Source requires Boiler, SteamBoiler, or DistrictHeating; received {source.GetType().Name}.");
         }
 
         var supply = new Radiator(

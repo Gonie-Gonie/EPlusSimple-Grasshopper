@@ -6,8 +6,8 @@ public sealed class CompatibilityIdentityTests
     public void CurrentIdentityPinsThePlannedUpstreamCommit()
     {
         Assert.Equal(
-            "847b01f68f438f560a986072bcaa7768fbf67897",
+            "03183298e7faac30a79c1345e3bbfd1aac295382",
             CompatibilityIdentity.Current.UpstreamCommit);
-        Assert.Equal("24.2.0", CompatibilityIdentity.Current.EnergyPlusVersion);
+        Assert.Equal("26.2.0", CompatibilityIdentity.Current.EnergyPlusVersion);
     }
 }

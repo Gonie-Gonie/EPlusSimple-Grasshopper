@@ -11,6 +11,18 @@ namespace Dragons.SimpleDragon.Grasshopper.Tests;
 public sealed class HvacSimpleDragonGooTests
 {
     [Fact]
+    public void WindTurbineArchivePreservesIdentityPowerAndRotor()
+    {
+        var turbine = new WindTurbineSystem("Turbine", 650, "vertical", new EntityId("wind-1"));
+        var archived = ArchiveRoundTrip(new SimpleDragonWindTurbineGoo(turbine), new SimpleDragonWindTurbineGoo()).Value;
+
+        Assert.Equal(turbine.Id, archived.Id);
+        Assert.Equal(turbine.Name, archived.Name);
+        Assert.Equal(turbine.Capacity, archived.Capacity);
+        Assert.Equal(turbine.Type, archived.Type);
+    }
+
+    [Fact]
     public void EverySourceFamilyDuplicatesAndArchiveRoundTripsLosslessly()
     {
         foreach (SourceSystem source in Sources())

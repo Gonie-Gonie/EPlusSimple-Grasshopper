@@ -19,10 +19,11 @@ direct runner keeps InvisibleDragon conversion, IDF, weather, and EnergyPlus
 execution values behind the `SD Model -> Run SimpleDragon -> GRR` boundary, so
 the SimpleDragon GHA does not depend on InvisibleDragon Grasshopper types.
 
-## Historical baseline
+## Upstream and historical baselines
 
-The port tracks EPlusSimple/IDragon 0.7.0 at the exact repository commit in
-`upstream/upstream.lock.json`. Historical names and paths are retained only in
+The current target is EPlusSimple/IDragon 0.8.1 at the commit in
+`upstream/main.lock.json`. The 0.7.0 reference remains available with
+`dev.cmd reference -Historical` for regression analysis. Historical names and paths are retained only in
 provenance, symbol maps, fixtures, and compatibility reports. The public
 products, namespaces, packages, schemas, and owned directory structure use
 InvisibleDragon and SimpleDragon identities.
@@ -32,24 +33,25 @@ Compatibility is assessed at several levels:
 1. Deterministic database, GRM, and serialization fixtures.
 2. Algorithm and default-value comparisons against the Python 3.12 oracle.
 3. Semantic IDF object/field comparison rather than byte layout alone.
-4. Real EnergyPlus 24.2.0 validity and numerical result tolerances.
+4. Real EnergyPlus 26.2.0 validity and numerical result tolerances.
 5. Rhino geometry conversion and real Grasshopper host load/save/reopen gates.
 6. Package-only, dual-package, shared-assembly, and no-Python checks.
 
 The paired engineering gate is `dev.cmd compatibility`. Every case records the GRM SHA-256 and
-the EPW runtime-relative path, SHA-256, and `LOCATION` header receipt in
+the EPW runtime-relative path, SHA-256, `LOCATION` header and companion STAT
+file hash (used for wind generation) in
 `fixtures/compatibility/cases.json`; both engines reject changed inputs before model
 generation. The gate also fixes the upstream commit and EnergyPlus executable/IDD/ExpandObjects
-hashes. For every case, the C# writer emits a deterministic GRM that the pinned Python 0.7.0
+hashes. For every case, the C# writer emits a deterministic GRM that the pinned Python 0.8.1
 reader must accept and convert to the same semantic IDF. The gate then compares authoring and
-expanded IDF separately and records path-level GRR numeric errors and warning differences in
+expanded IDF for both use and demand modes and records path-level GRR numeric errors and warning differences in
 `artifacts/reports/engineering-compatibility.json`.
 `-AllowDifferences` is a development-only reporting mode and is never evidence of compatibility.
 
 Every push and pull request runs the compatibility reporter regression suite and the same strict
 eleven-case, sixty-six-stage paired EnergyPlus gate on Windows. It retains all eight Chicago cases
-and reruns `packaged-erv-pv-openings` with Tampa, Golden, and San Francisco weather. CI prepares
-the hash-pinned EnergyPlus 24.2 runtime,
+and reruns `dx-erv-pv-openings` with Tampa, Golden, and San Francisco weather. CI prepares
+the hash-pinned EnergyPlus 26.2 runtime,
 IDD, and ExpandObjects through `dev.cmd setup`; the gate then requires and hash-checks its pinned
 EPW before either engine runs. An immutable Actions cache avoids repeated runtime downloads, while
 setup still revalidates restored runtime files. The oracle job reuses its single reference
@@ -74,15 +76,15 @@ maximum observed error and its JSON path, so a tolerance pass cannot hide where
 the largest difference occurred. Cases with deliberately limited evidence also
 publish limitation and diagnostic-exception counts and IDs.
 
-The data parity suite exhaustively checks all 24 pinned usage profiles through their final
-legacy `Schedule:Compact` fields, every surface-regulation branch, every fenestration key, all
-252 weather rows, and climate effective-date boundaries. `dev.cmd examples` separately solves,
+The data parity suite checks all 25 pinned usage profiles through their final
+`Schedule:Compact` fields, every surface-regulation branch, every fenestration key, all
+229 weather rows, and climate effective-date boundaries. `dev.cmd examples` separately solves,
 saves, and reopens eight tracked Grasshopper definitions and validates two Rhino building models
 inside both Rhino 7 and Rhino 8. Its full-workflow definition also executes the gated EnergyPlus,
 Result, GRR, CSV, cache/cancellation, and batch paths when a verified runtime and EPW are available.
 Known authoring quirks retained for exact upstream parity are
-listed in `upstream/compatibility-exceptions.yml`; they remain visible as warnings and are not
-silently removed from the emitted IDF.
+listed in `upstream/main/compatibility-exceptions.yml`. The engineering report
+records the matching EnergyPlus diagnostics.
 
 A broad class or object name in the port map does not by itself assert complete
 behavioral parity. Review the tracked compatibility exceptions, generated
@@ -97,12 +99,12 @@ that have symbol-level evidence or a reviewed exception.
 
 | In the 0.1.2 engineering scope | Outside the Grasshopper product scope |
 |---|---|
-| GRM 0.7.0 read/write semantics, defaults, nulls, and references | Python package import and function-call syntax |
+| GRM 0.8.1 building/resource references and legacy 0.7.0 files | Python package import and function-call syntax |
 | Pinned construction, profile, climate, and weather data/query results | Excel/GREXCEL input conversion and execution |
 | EPlusSimple-to-IDragon model conversion and deterministic identities | Original Python CLI commands and console formatting |
-| Typed model authoring and deterministic EnergyPlus 24.2 IDF compilation | pandas/DataFrame-linked IDF mutation APIs |
+| Typed model authoring and deterministic EnergyPlus 26.2 IDF compilation | pandas/DataFrame-linked IDF mutation APIs |
 | Expanded IDF meaning, reference topology, and geometry | regex/callable/list Python indexing behavior |
-| EnergyPlus 24.2.0 results, GRR values, and warnings within declared tolerances | Python mutable-container behavior, `shrink`, and `quick_map` syntax |
+| EnergyPlus 26.2.0 results, GRR values, and warnings within declared tolerances | Python mutable-container behavior, `shrink`, and `quick_map` syntax |
 | Rhino 7/8 geometry adapters, Grasshopper persistence, and packaged workflows | General editing support for every EnergyPlus object |
 
 Generated address tokens are nondeterministic implementation details, but their graph is not ignored.
@@ -114,7 +116,7 @@ The C# APIs and Grasshopper components are native product interfaces. They may
 be more immutable, deterministic, or strongly typed than the historical Python
 objects while preserving the verified model meaning. Any such difference that
 affects authoring text, expanded IDF, warnings, or results must be registered in
-`upstream/compatibility-exceptions.yml`; otherwise it is a release failure.
+`upstream/main/compatibility-exceptions.yml` for the current target.
 
 Active absorption parity is exercised by
 `absorption-default-explicit-electric-radiant`: a 10 W/m² internal lighting load

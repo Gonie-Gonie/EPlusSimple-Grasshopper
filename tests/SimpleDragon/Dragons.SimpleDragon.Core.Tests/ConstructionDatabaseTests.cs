@@ -24,7 +24,7 @@ public sealed class ConstructionDatabaseTests
     {
         SurfaceConstructionDatabase database = SimpleDragonDatabase.Default.SurfaceConstructions;
 
-        Assert.Equal(1344, database.Entries.Count);
+        Assert.Equal(912, database.Entries.Count);
         Assert.Equal(14, database.RegulationDates.Count);
         SurfaceConstruction result = database.FindRegulated(
             new DateTime(2020, 1, 1),
@@ -37,6 +37,7 @@ public sealed class ConstructionDatabaseTests
         Assert.Equal(0.17d, result.GetUValue(), 10);
         Assert.Collection(
             result.Layers,
+            layer => Assert.Equal("concrete", layer.Material.Name),
             layer => Assert.Equal("insulation", layer.Material.Name),
             layer => Assert.Equal("concrete", layer.Material.Name));
     }

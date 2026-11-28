@@ -13,7 +13,7 @@ public sealed class EnergyPlusIddIntegrationTests
     public void RepresentativeModelPassesInstalledEnergyPlusIddValidation()
     {
         string path = Path.Combine(
-            Environment.GetEnvironmentVariable("ENERGYPLUS_ROOT") ?? @"C:\EnergyPlusV24-2-0",
+            Environment.GetEnvironmentVariable("ENERGYPLUS_ROOT") ?? @"C:\EnergyPlusV26-2-0",
             "Energy+.idd");
         if (!File.Exists(path))
         {
@@ -36,7 +36,7 @@ public sealed class EnergyPlusIddIntegrationTests
     public void ErvAndPvFamiliesPassInstalledEnergyPlusIddValidation()
     {
         string path = Path.Combine(
-            Environment.GetEnvironmentVariable("ENERGYPLUS_ROOT") ?? @"C:\EnergyPlusV24-2-0",
+            Environment.GetEnvironmentVariable("ENERGYPLUS_ROOT") ?? @"C:\EnergyPlusV26-2-0",
             "Energy+.idd");
         if (!File.Exists(path))
         {
@@ -66,7 +66,7 @@ public sealed class EnergyPlusIddIntegrationTests
     public void DistrictAndElectricRadiantFamiliesPassInstalledEnergyPlusIddValidation()
     {
         string path = Path.Combine(
-            Environment.GetEnvironmentVariable("ENERGYPLUS_ROOT") ?? @"C:\EnergyPlusV24-2-0",
+            Environment.GetEnvironmentVariable("ENERGYPLUS_ROOT") ?? @"C:\EnergyPlusV26-2-0",
             "Energy+.idd");
         if (!File.Exists(path))
         {

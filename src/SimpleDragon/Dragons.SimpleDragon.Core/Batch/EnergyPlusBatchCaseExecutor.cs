@@ -108,6 +108,9 @@ public sealed class EnergyPlusBatchCaseExecutor : IBatchCaseExecutor
                 context.WeatherFilePath,
                 context.WorkRootPath)
             {
+                ExpectedWeather = context.DeterministicInput.WeatherFileSha256 is string epwSha256
+                    ? new EnergyPlusWeatherIdentity(epwSha256, context.DeterministicInput.WeatherStatSha256)
+                    : null,
                 Timeout = _timeout,
                 CleanupPolicy = EnergyPlusCleanupPolicy.DeleteOnSuccess,
                 MaximumCapturedArtifactBytes = _maximumCapturedArtifactBytes,

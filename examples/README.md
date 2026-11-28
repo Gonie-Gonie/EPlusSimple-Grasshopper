@@ -110,7 +110,7 @@ can replace or extend the inputs for geometry studies.
 ## Further workflow recipes
 
 - Example 02 uses `Compile InvisibleDragon`, whose managed IDD and embedded
-  EnergyPlus 24.2 execution mapping require no path input. To run it deliberately,
+  EnergyPlus 26.2 execution mapping require no path input. To run it deliberately,
   select an EPW in the empty EPW File parameter, pass it through `ID Weather`,
   and press the `Run InvisibleDragon` Button. Use example 14 to see
   SimpleDragon select and verify weather from Model Address/Vintage and perform
