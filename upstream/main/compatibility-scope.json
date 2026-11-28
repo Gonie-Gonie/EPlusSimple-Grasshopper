@@ -42,5 +42,5 @@
     "src/idragon"
   ],
   "schema": "dragons.upstream-compatibility-scope.v1",
-  "upstream_commit": "03183298e7faac30a79c1345e3bbfd1aac295382"
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b"
 }

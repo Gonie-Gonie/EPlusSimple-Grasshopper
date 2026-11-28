@@ -6,7 +6,7 @@ namespace Dragons.SimpleDragon.Tests;
 
 public sealed class DatabaseParityOracleTests
 {
-    private const string UpstreamCommit = "03183298e7faac30a79c1345e3bbfd1aac295382";
+    private const string UpstreamCommit = "36bdd95bc4cba26ef95848f5c99d910f4646d33b";
 
     private static readonly JsonSerializerOptions SerializerOptions = new()
     {
@@ -285,7 +285,7 @@ public sealed class DatabaseParityOracleTests
             FindRepositoryRoot().FullName,
             "fixtures",
             "reference",
-            "python-0.8.1",
+            "python-0.8.2",
             fileName);
         return JsonSerializer.Deserialize<T>(File.ReadAllText(path), SerializerOptions)
             ?? throw new InvalidDataException("Could not deserialize database parity oracle: " + path);

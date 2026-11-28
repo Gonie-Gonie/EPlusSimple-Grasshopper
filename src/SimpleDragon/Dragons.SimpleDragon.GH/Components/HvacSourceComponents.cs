@@ -95,7 +95,7 @@ public sealed class SimpleDragonGeothermalHeatPumpComponent : SimpleDragonHeatPu
         : base(
             "SimpleDragon Geothermal Heat Pump",
             "SD Geothermal",
-            "Creates the legacy geothermal heat-pump source. Use Heat Pump for EPlusSimple 0.8.1 GRM exchange.")
+            "Creates the legacy geothermal heat-pump source. Use Heat Pump for EPlusSimple 0.8.2 GRM exchange.")
     {
     }
 

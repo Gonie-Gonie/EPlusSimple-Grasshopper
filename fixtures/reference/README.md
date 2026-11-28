@@ -1,9 +1,12 @@
 # Reference baselines
 
-`python-0.8.1` contains the current source metadata, four database catalogs,
+`python-0.8.2` contains the current source metadata, four database catalogs,
 regulation and weather lookups, usage schedules, ASHRAE 140 model/IDF and the
 official EnergyPlus 26.2.0 IDD/schema projection. `dev.cmd reference -Mode Verify`
 regenerates the complete file set and compares every SHA-256.
+
+`python-0.8.1` preserves the previous observations, including the original
+failure for the current-regulation exterior floor U-value.
 
 ## Historical 0.7.0 references
 

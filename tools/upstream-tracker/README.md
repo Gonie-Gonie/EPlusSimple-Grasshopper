@@ -17,8 +17,8 @@ dev.cmd upstream validate
 dev.cmd upstream compatibility-report --source-root temp/reference/upstream/main --require-verified-pin
 ```
 
-At the 0.8.1 pin, 204 hash-identical scope decisions carry forward from the
-historical baseline. Each additional scope decision identifies the current
+The 0.8.2 pin retains the 233 reviewed scope decisions whose symbol hashes
+match the 0.8.1 inventory. Each additional scope decision identifies the current
 declaration and its product boundary. Each equivalence or exception claim
 requires a fresh run of its current behavioral test. The release gate
 reports the number of declarations still awaiting review.
@@ -158,7 +158,7 @@ decision id. Missing, extra, duplicate, stale, or broad scope decisions fail
 configuration validation.
 
 The 252-symbol `apply-safe-scope` generator belongs to the historical 0.7.0
-inventory. Its fixed input digest rejects use with the 0.8.1 inventory.
+inventory. Its fixed input digest rejects use with a later inventory.
 New or changed symbols require individual review.
 
 Create a review template for a newly generated inventory without inferring

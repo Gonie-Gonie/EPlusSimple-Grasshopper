@@ -2,8 +2,8 @@
 
 ## 0.2.0 — Local test candidate
 
-Both Dragon products target EPlusSimple/IDragon 0.8.1 at upstream commit
-`03183298`. EnergyPlus moves from 24.2.0 to 26.2.0, build `4bd7a1f26f`.
+Both Dragon products target EPlusSimple/IDragon 0.8.2 at upstream commit
+`36bdd95b`. EnergyPlus moves from 24.2.0 to 26.2.0, build `4bd7a1f26f`.
 
 - SimpleDragon reads resource-based GRM files, including custom usage
   profiles, envelope regulation and building-level system assignments.
@@ -16,6 +16,8 @@ Both Dragon products target EPlusSimple/IDragon 0.8.1 at upstream commit
 - SimpleDragon accepts photovoltaic azimuths strictly between −360° and 360°.
   Single and batch simulations use the EPlusSimple electric radiant floor
   setpoint control and recalculate results cached under the earlier profile.
+- The exterior floor U-value in `SD Model Summary` matches the corrected
+  EPlusSimple 0.8.2 calculation for current-regulation constructions.
 - Earlier Grasshopper definitions preserve their existing connections and
   saved values when loading the newly appended optional inputs.
 - Grasshopper automatically registers the installed Dragon parameters when

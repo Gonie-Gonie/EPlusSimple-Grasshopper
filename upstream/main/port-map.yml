@@ -306,3 +306,36 @@
   tests:
     - UsageProfileScheduleParityTests
   status: implemented
+
+- upstream:
+    path: src/epsimple/constants.py
+    symbol: PackageInfo.VERSION
+  dotnet:
+    project: Dragons.SimpleDragon.Core
+    file: PackageInfo.cs
+    symbol: Dragons.SimpleDragon.PackageInfo.Compatibility
+  tests:
+    - Dragons.SimpleDragon.Tests.PackageInfoTests.PackageHasIndependentVersionAndUpstreamCompatibility
+  status: implemented
+
+- upstream:
+    path: src/idragon/constants.py
+    symbol: PackageInfo.VERSION
+  dotnet:
+    project: Dragons.InvisibleDragon.Core
+    file: PackageInfo.cs
+    symbol: Dragons.InvisibleDragon.PackageInfo.Compatibility
+  tests:
+    - Dragons.InvisibleDragon.Tests.PackageInfoTests.PackageHasIndependentVersionAndUpstreamCompatibility
+  status: implemented
+
+- upstream:
+    path: src/epsimple/core/model.py
+    symbol: GreenRetrofitModel.averaged_exteriorfloor_Uvalue
+  dotnet:
+    project: Dragons.SimpleDragon.Core
+    file: Model/GreenRetrofitModel.cs
+    symbol: Dragons.SimpleDragon.GreenRetrofitModel.AverageExteriorFloorUValue
+  tests:
+    - Dragons.SimpleDragon.Tests.ExteriorFloorAverageTests.CalculatesCurrentRegulationAlongsideAnExplicitFloor
+  status: implemented

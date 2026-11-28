@@ -10,7 +10,7 @@ public sealed class SimpleDragonPackagedAirConditionerComponent : SimpleDragonHv
         : base(
             "SimpleDragon Packaged Air Conditioner",
             "SD Packaged AC",
-            "Creates the legacy cooling-only packaged air conditioner. Use DX Indoor Unit for EPlusSimple 0.8.1 GRM exchange.")
+            "Creates the legacy cooling-only packaged air conditioner. Use DX Indoor Unit for EPlusSimple 0.8.2 GRM exchange.")
     {
     }
 
@@ -122,7 +122,7 @@ public sealed class SimpleDragonAirHandlingUnitComponent : SimpleDragonSourceSup
         : base(
             "SimpleDragon DX Indoor Unit",
             "SD DX Unit",
-            "Creates a direct-expansion indoor unit. Connect a Heat Pump for EPlusSimple 0.8.1.")
+            "Creates a direct-expansion indoor unit. Connect a Heat Pump for EPlusSimple 0.8.2.")
     {
     }
 

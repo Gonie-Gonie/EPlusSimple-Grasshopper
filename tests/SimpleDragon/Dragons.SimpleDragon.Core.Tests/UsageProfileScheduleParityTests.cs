@@ -10,7 +10,7 @@ namespace Dragons.SimpleDragon.Tests;
 
 public sealed class UsageProfileScheduleParityTests
 {
-    private const string UpstreamCommit = "03183298e7faac30a79c1345e3bbfd1aac295382";
+    private const string UpstreamCommit = "36bdd95bc4cba26ef95848f5c99d910f4646d33b";
 
     private static readonly JsonSerializerOptions SerializerOptions = new()
     {
@@ -51,7 +51,7 @@ public sealed class UsageProfileScheduleParityTests
     public void CustomGrmProfileConversionMatchesPinnedPythonSchedules()
     {
         string path = Path.Combine(FindRepositoryRoot().FullName, "fixtures", "simple-dragon",
-            "0.8.1", "grm", "Kitchen-Sink example.grm");
+            "0.8.2", "grm", "Kitchen-Sink example.grm");
         GreenRetrofitModel model = GrmReader.ReadFile(path).RequireModel();
         UsageProfile profile = Assert.Single(model.CustomProfiles);
         UsageProfileExpectation expected = Assert.Single(ReadOracle().CustomProfiles);
@@ -208,7 +208,7 @@ public sealed class UsageProfileScheduleParityTests
             FindRepositoryRoot().FullName,
             "fixtures",
             "reference",
-            "python-0.8.1",
+            "python-0.8.2",
             "usage-profile-schedule-oracle.json");
         return JsonSerializer.Deserialize<UsageProfileOracle>(
             File.ReadAllText(path),

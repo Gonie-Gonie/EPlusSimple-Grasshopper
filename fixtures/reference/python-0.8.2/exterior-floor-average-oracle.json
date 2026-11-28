@@ -1,0 +1,47 @@
+{
+  "schema": "dragons.python-reference.exterior-floor-average.v1",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "symbol": "GreenRetrofitModel.averaged_exteriorfloor_Uvalue",
+  "symbol_sha256": "sha256:03f9a2cfec27328c82f950d2969bc3d990e88407f02a36190257427891ab359b",
+  "source_sha256": "sha256:f0d63f9109e16f473c84384d06a155841f91c5585f6c6d5fd5965e19568ea3f2",
+  "grm": "fixtures/compatibility/0.8.1/two-zone-one-sided-adjacency-shared-hp.grm",
+  "grm_sha256": "f9d091a6c069e0001f8de58b9bdc16fa7ce445fb01fa92166cf524a49ca05f8d",
+  "west_floor_id": "SURF-0x100000",
+  "east_floor_id": "SURF-0x100006",
+  "checked_date": "2026-11-28",
+  "cases": [
+    {
+      "west_construction": "explicit",
+      "west_area": 15.0,
+      "east_area": 30.0,
+      "west_u": 0.6621890076624728,
+      "east_u": 0.6621890076624728,
+      "weighted_u": 0.6621890076624728,
+      "public_property": {
+        "value": 0.6621890076624728
+      }
+    },
+    {
+      "west_construction": "vintage_regulation",
+      "west_area": 15.0,
+      "east_area": 30.0,
+      "west_u": 0.22000000000000003,
+      "east_u": 0.6621890076624728,
+      "weighted_u": 0.5147926717749819,
+      "public_property": {
+        "value": 0.5147926717749819
+      }
+    },
+    {
+      "west_construction": "current_regulation",
+      "west_area": 15.0,
+      "east_area": 30.0,
+      "west_u": 0.20000000000000004,
+      "east_u": 0.6621890076624728,
+      "weighted_u": 0.5081260051083152,
+      "public_property": {
+        "value": 0.5081260051083152
+      }
+    }
+  ]
+}

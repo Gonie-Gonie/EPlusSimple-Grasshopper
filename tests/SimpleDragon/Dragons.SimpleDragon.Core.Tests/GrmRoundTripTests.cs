@@ -23,7 +23,7 @@ public sealed class GrmRoundTripTests
         Assert.Empty(result.Diagnostics);
         GreenRetrofitModel model = result.RequireModel();
 
-        Assert.Equal(GrmFormat.Version, "0.8.1");
+        Assert.Equal(GrmFormat.Version, "0.8.2");
         Assert.Equal("ASHRAE 140 modified", model.Name);
         Assert.Equal(new DateTime(2000, 1, 1), model.Vintage);
         Assert.False(model.IsMultifamilyHousing);
@@ -268,7 +268,7 @@ public sealed class GrmRoundTripTests
     public void MainFixturesPreserveResourceReferencesAndAssignments(string fileName)
     {
         string fixtureRoot = Directory.GetParent(Path.GetDirectoryName(GetFixturePath())!)!.FullName;
-        GreenRetrofitModel model = GrmReader.ReadFile(Path.Combine(fixtureRoot, "0.8.1", "grm", fileName)).RequireModel();
+        GreenRetrofitModel model = GrmReader.ReadFile(Path.Combine(fixtureRoot, "0.8.2", "grm", fileName)).RequireModel();
         string written = GrmWriter.Serialize(model);
         using JsonDocument json = JsonDocument.Parse(written);
         Assert.Equal(model.CustomProfiles.Count, json.RootElement.GetProperty("resources").GetProperty("profiles").GetArrayLength());

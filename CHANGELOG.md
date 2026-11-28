@@ -8,7 +8,7 @@ version exactly. The tag for a future `0.2.0` release is `v0.2.0`.
 
 - Register both products' companion parameter libraries during ordinary
   Grasshopper startup so saved definitions resolve their typed parameters.
-- Target EPlusSimple/IDragon 0.8.1 at `03183298` and the official EnergyPlus
+- Target EPlusSimple/IDragon 0.8.2 at `36bdd95b` and the official EnergyPlus
   26.2.0 Windows runtime (`4bd7a1f26f`). Refresh the developer SDK, Korean
   regulation/profile/weather data and the upstream reference workflow.
 - Read the resource-based GRM format and resolve custom usage profiles,

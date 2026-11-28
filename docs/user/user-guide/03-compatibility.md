@@ -64,7 +64,7 @@ their bundled engine version as documented in their release notes.
 
 ## Historical engineering baseline
 
-The current development target is EPlusSimple/IDragon 0.8.1 at `03183298`.
+The current development target is EPlusSimple/IDragon 0.8.2 at `36bdd95b`.
 The port's historical behavior baseline is EPlusSimple/IDragon 0.7.0 at exact
 upstream commit:
 
@@ -78,7 +78,7 @@ functions have also been verified individually.
 
 The development compatibility suite covers these workflows.
 
-- GRM 0.8.1 resource references and existing GRM 0.7 files.
+- GRM 0.8.2 resource references and existing GRM 0.7 files.
 - Packaged construction, profile, climate, and weather data used by supported
   workflows.
 - SimpleDragon model conversion and deterministic relationship generation.
@@ -112,11 +112,10 @@ Both counts have been checked through native IDF validation, writing and
 reopening. Extra fields on a fixed-length object such as `Version` are
 still rejected.
 
-`SD Model Summary` includes current-regulation floors in the area-weighted
-exterior floor U-value. It uses the construction prescribed for the model's
-current climate region. The corresponding EPlusSimple 0.8.1 summary property
-raises `AttributeError` for those floors. The explicit and vintage-regulation
-floor cases in the reference suite produce matching averages.
+`SD Model Summary` reports the area-weighted exterior floor U-value. For
+current-regulation floors it uses the construction prescribed for the model's
+current climate region. The explicit, vintage-regulation, and current-regulation
+floor cases all match the EPlusSimple 0.8.2 summary property.
 
 The 0.2.0 development suite compares 11 paired Python/C# engineering cases in
 66 declared stages covering GRM cross-read, authored and expanded IDF,
@@ -165,7 +164,7 @@ authors an `Energy Model`, compiles it to an IDF, verifies one local EPW with
 `ID Weather`, and sends the IDF and opaque Weather value to
 `Run InvisibleDragon`.
 
-GRM and GRR exchange targets EPlusSimple 0.8.1. SimpleDragon also accepts
+GRM and GRR exchange targets EPlusSimple 0.8.2. SimpleDragon also accepts
 0.7 GRM and GRR files. Saving a model loaded from a legacy GRM preserves its
 original layout.
 

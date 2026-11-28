@@ -1,7 +1,7 @@
 {
   "schema": "dragons.upstream-data-hashes.v1",
   "algorithm": "sha256",
-  "upstream_commit": "03183298e7faac30a79c1345e3bbfd1aac295382",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
   "files": {
     "src/epsimple/_data/construction/construction_regulation_fenestration.csv": "5b452e853be1c2743f187d151fa424af049584a0968a60839d657e10e391b0c7",
     "src/epsimple/_data/construction/construction_regulation_surface.csv": "b1c23887ef182f05518570150fd6281b4631fa6ae4fab540625b20a3fd3cb454",

@@ -1,0 +1,474 @@
+{
+  "schema": "dragons.python-reference.epsimple-constant-values.v1",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "source_sha256": "sha256:d029ae47c7b652d44357f6d62b1334ebab35899b3ad3948d12dc74edd26f19fa",
+  "symbols": {
+    "AUTOID_PREFIX.DAY_SCHEDULE": "sha256:7d4821ca360166e6a06218c647b7ea935dd62080d896fd2f45cdff14da52eea0",
+    "AUTOID_PREFIX.FENESTRATION": "sha256:d327acd7e82d257668484c17fe1ad79cca5a086b7977682c6e0a07af27987603",
+    "AUTOID_PREFIX.FENESTRATION_CONSTRUCTION": "sha256:a00d7b14c20b1fbeaedf4e6b456bff8555bcb9ee539f74799d9e7e42a40fcc80",
+    "AUTOID_PREFIX.HEAT_EXCHANGER": "sha256:d76b9ddc6df8f01d27ebf334bb8797bf798947ed40835eea8f0cf5fc84d94ccd",
+    "AUTOID_PREFIX.MATERIAL": "sha256:9b7489e4c9b530dab76d9d2dd9cc834d6f751d1d35188c70976af5ecea048275",
+    "AUTOID_PREFIX.PROFILE": "sha256:f04014577c229312753d0289ef8342419fb7fed9452799dc2bce8e6d5438c32e",
+    "AUTOID_PREFIX.PV_PANEL": "sha256:46500b8a4aa511167e9fcfb13e33c74b901d1ba1a274ec71390708960fee493a",
+    "AUTOID_PREFIX.RULESET": "sha256:e5ac2688f0382545b277dae27cc3a02744e6d5f7f3de1c1111ce2b487751bc15",
+    "AUTOID_PREFIX.SCHEDULE": "sha256:c61dbb424961f11afedba70eabadd6c54ccdb52a7f7be1d56299ede42c0468c6",
+    "AUTOID_PREFIX.SOURCE_SYSTEM": "sha256:60d016219cabe29d48669ee37e1d223932bfc6556bcc8f0a4a5ea0af147655c3",
+    "AUTOID_PREFIX.SUPPLY_SYSTEM": "sha256:c2e6d435b1a6650d0998650fdb23d4310cd07ce02806553a645755990ca3bcd4",
+    "AUTOID_PREFIX.SURFACE": "sha256:7fca2d17fabcb91b32dd28349a50f44fe1ed0c0be63cf6dba21d37ffbf229472",
+    "AUTOID_PREFIX.SURFACE_CONSTRUCTION": "sha256:147095a3d8aeedcd5fb82264a34c353733325268d6ad25b8e85222340fff3ca5",
+    "AUTOID_PREFIX.WIND_TURBINE": "sha256:a3618b1f85ab09403803ceacff42075066d6dc7804763c98ed971f6dee441fa1",
+    "AUTOID_PREFIX.ZONE": "sha256:5f36f9019cc2b5ad1e96b3338a84b04d4da0360941a4499db6846ddafa926ccf",
+    "AUTOID_PREFIX.__format__": "sha256:d0c85092c98182b0366673cd287507b75d62850d9e272b32896597e787a58170",
+    "AUTOID_PREFIX.__str__": "sha256:13ed292afebbf1a59717e776df9d6ba3e220d2cc248ac2cc450deab9c2261c98",
+    "ConvectionHeatTransfer.IN": "sha256:f4d1b69119dd3619805511a2f0b25fddbe63554a38c3001f672cd1efdcea1edf",
+    "ConvectionHeatTransfer.OUT": "sha256:c36faf62dd987cd8561bd92a0c78e218baa23444f8d487070612ff8b5b3aa5b9",
+    "Site2CO2.BIOMASS": "sha256:b540dbd6ac9cde6f51810081d5a9ce075633d858813d3dd32e0f936cd9f2d70a",
+    "Site2CO2.DISTRICTCOOLING": "sha256:2be466487b42b50302fe67dc587f2412ba2cd7115549907340cdcc32aa30da68",
+    "Site2CO2.DISTRICTHEATING": "sha256:1d7b874c5a80a7b28fe56c8dbc5b20c395c260feb0c339657a1ee76922bf447d",
+    "Site2CO2.ELECTRICITY": "sha256:427886a21467ffa2e70b09b222f44e9185d1bdc8cf3ff6cc3d858f370b439b5a",
+    "Site2CO2.LPG": "sha256:68cf7791fd2569d21d8dfdc36fffb54c82dcb4493c258708b2da1bda096b62f1",
+    "Site2CO2.NATURALGAS": "sha256:860c2f939cbd8d3c6c89855296706c774d24d3a93a70fb1595e7f04cec6a9e90",
+    "Site2CO2.OIL": "sha256:4a1979a27d16ba6b4e0765d2d5f97142a35f5485967e05be6e52916100e07727",
+    "Site2Cost.BIOMASS": "sha256:9b8adbbe43227dcff4436037595cb754fb494f9fb81e9bab1eabd43cef3593bd",
+    "Site2Cost.DISTRICTCOOLING": "sha256:a9275aa3b41e8afd2515da9e53494ae3b2993841c04e4802d80337d264960587",
+    "Site2Cost.DISTRICTHEATING": "sha256:956e2b0d76110c8aa33eb3b33fec599d6e1ea9f8c98b7cb58d535c5f16884ebb",
+    "Site2Cost.ELECTRICITY": "sha256:b9b2bc9925459d830c1de8a4e971d5f4597021ec62d980f162e8a7718ac9abff",
+    "Site2Cost.LPG": "sha256:08fe014b98f9d0492866d4b64446982476f8b07432d981ccd8ff76a96cec5ecf",
+    "Site2Cost.NATURALGAS": "sha256:6c00bbfc4ae58ce5287c7748b5f9dd75141457e56c37b6e9d4a9284a57064055",
+    "Site2Cost.OIL": "sha256:f58bfe501cf9658b50f5541c6fa314ddcb98369d59b760f626fd1318aaf607d1",
+    "Site2Source.BIOMASS": "sha256:2efab43031b3be530d676260497c53d6c8e668fcc5431fd296bd92d7f8bbdafa",
+    "Site2Source.DISTRICTCOOLING": "sha256:d8c0a47dd50e0cc11ac4e0f2ceb7b90c29737b68af4a8370ddea22b0d5fbbcb6",
+    "Site2Source.DISTRICTHEATING": "sha256:5f0ca3b7ed38e426a21befb255af26cd257c025be81734a4e7be8469a777f9f7",
+    "Site2Source.ELECTRICITY": "sha256:9f6e831e10bc5bee518399cec50e39fc7258fa7186028636d6e7dce89cbd637c",
+    "Site2Source.LPG": "sha256:f891444c39ad8d08e27afa90b0bd7817d5704ee1b70b187e35c86bf1bf08582e",
+    "Site2Source.NATURALGAS": "sha256:8661aaeabf25d8c5c520b75d20acb9994e59b3153f07d21eafa57971ab6c7394",
+    "Site2Source.OIL": "sha256:18468fb1b142964ae9104c7ad816347e9109c40ef4205c7872dc577758efc254",
+    "SpecialTag.CLONE": "sha256:00989ee6011feaa240308f2a1e1bb8c47def1f4be493b51b91e75c75ee7bf39f",
+    "SpecialTag.COOLROOF": "sha256:622c00d22fff7838ef72f37deeac6461b137ff084511ea1085717955cc893f4b",
+    "SpecialTag.DB": "sha256:a43168ea5003995edfe35fec6f3f6b25ad26eb9111e97337db7dece5e0ede870",
+    "SpecialTag.FLIP": "sha256:4a5884386e242adce385eb0991559fb93426172ac5e152276000036947d4683f",
+    "SpecialTag.RESERVED": "sha256:4bfafd74b6e8be9069db503403214f0558f8e5873c9a53c64313a50bd99a2ee2",
+    "SpecialTag.SPECIAL": "sha256:0faf9b24524c68d912d1b0d1438b85bf856778fbbdc7a11ef7c20137c8d08be6",
+    "SpecialTag.__format__": "sha256:4ef932bb8135c4cfaf7e17e805cfb299e50d9400f4a106605bdb2fb75477d3a0",
+    "SpecialTag.__str__": "sha256:13ed292afebbf1a59717e776df9d6ba3e220d2cc248ac2cc450deab9c2261c98",
+    "Unit.ACH50_TO_ACH": "sha256:fd2a09b09735722d7642be7d9f6f477970306a19540ac5b01d0357ea47c57401",
+    "Unit.CMH_TO_M3_PER_S": "sha256:0e00f6dc65af99da1ae00964255581ba2e8add7b67acb73757023e87266e9bf1",
+    "Unit.FRACTION_TO_PERCENT": "sha256:55d3f412e4fc8dc309ceb1e5d298946b289c8adb66736a8de5de2533b5050880",
+    "Unit.M3_PER_S_TO_CMH": "sha256:c67e87d901a7d2de66c51d559d4b4d6552f188503c1f9dc331d5bf698540ea73",
+    "Unit.MM_TO_M": "sha256:78d61c825c4faade4c8268ca8c23a95c00ad44ce68574bc3afaf7791387ba1b5",
+    "Unit.M_TO_MM": "sha256:b49a8507bdd65b293983e5930a4b5710befca44ce1583d8ae3ada9d7ddd4c85b",
+    "Unit.PERCENT_TO_FRACTION": "sha256:2f91a99f89863099df480e571f6e4f05249479b3adb70f77f1f141838035e240",
+    "Unit.W_TO_KW": "sha256:9891f5c1310487862261f06e345c18941cad2fac3c22b2210a7a5ee92e22f215"
+  },
+  "numeric": {
+    "Unit.MM_TO_M": {
+      "value": 0.001,
+      "value_type": "float",
+      "canonical_name": "MM_TO_M"
+    },
+    "Unit.M_TO_MM": {
+      "value": 1000.0,
+      "value_type": "float",
+      "canonical_name": "M_TO_MM"
+    },
+    "Unit.FRACTION_TO_PERCENT": {
+      "value": 100.0,
+      "value_type": "float",
+      "canonical_name": "FRACTION_TO_PERCENT"
+    },
+    "Unit.PERCENT_TO_FRACTION": {
+      "value": 0.01,
+      "value_type": "float",
+      "canonical_name": "PERCENT_TO_FRACTION"
+    },
+    "Unit.W_TO_KW": {
+      "value": 0.001,
+      "value_type": "float",
+      "canonical_name": "MM_TO_M"
+    },
+    "Unit.ACH50_TO_ACH": {
+      "value": 0.07,
+      "value_type": "float",
+      "canonical_name": "ACH50_TO_ACH"
+    },
+    "Unit.M3_PER_S_TO_CMH": {
+      "value": 3600.0,
+      "value_type": "float",
+      "canonical_name": "M3_PER_S_TO_CMH"
+    },
+    "Unit.CMH_TO_M3_PER_S": {
+      "value": 0.0002777777777777778,
+      "value_type": "float",
+      "canonical_name": "CMH_TO_M3_PER_S"
+    },
+    "ConvectionHeatTransfer.IN": {
+      "value": 9.090909090909092,
+      "value_type": "float",
+      "canonical_name": "IN"
+    },
+    "ConvectionHeatTransfer.OUT": {
+      "value": 23.255813953488374,
+      "value_type": "float",
+      "canonical_name": "OUT"
+    },
+    "Site2Source.ELECTRICITY": {
+      "value": 2.75,
+      "value_type": "float",
+      "canonical_name": "ELECTRICITY"
+    },
+    "Site2Source.NATURALGAS": {
+      "value": 1.1,
+      "value_type": "float",
+      "canonical_name": "NATURALGAS"
+    },
+    "Site2Source.LPG": {
+      "value": 1.1,
+      "value_type": "float",
+      "canonical_name": "NATURALGAS"
+    },
+    "Site2Source.OIL": {
+      "value": 1.1,
+      "value_type": "float",
+      "canonical_name": "NATURALGAS"
+    },
+    "Site2Source.BIOMASS": {
+      "value": 1.1,
+      "value_type": "float",
+      "canonical_name": "NATURALGAS"
+    },
+    "Site2Source.DISTRICTHEATING": {
+      "value": 0.728,
+      "value_type": "float",
+      "canonical_name": "DISTRICTHEATING"
+    },
+    "Site2Source.DISTRICTCOOLING": {
+      "value": 0.937,
+      "value_type": "float",
+      "canonical_name": "DISTRICTCOOLING"
+    },
+    "Site2CO2.ELECTRICITY": {
+      "value": 0.4541,
+      "value_type": "float",
+      "canonical_name": "ELECTRICITY"
+    },
+    "Site2CO2.NATURALGAS": {
+      "value": 0.2024,
+      "value_type": "float",
+      "canonical_name": "NATURALGAS"
+    },
+    "Site2CO2.LPG": {
+      "value": 0.2326,
+      "value_type": "float",
+      "canonical_name": "LPG"
+    },
+    "Site2CO2.OIL": {
+      "value": 0.2603,
+      "value_type": "float",
+      "canonical_name": "OIL"
+    },
+    "Site2CO2.BIOMASS": {
+      "value": 0.0271,
+      "value_type": "float",
+      "canonical_name": "BIOMASS"
+    },
+    "Site2CO2.DISTRICTHEATING": {
+      "value": 0.1358,
+      "value_type": "float",
+      "canonical_name": "DISTRICTHEATING"
+    },
+    "Site2CO2.DISTRICTCOOLING": {
+      "value": 0.1054,
+      "value_type": "float",
+      "canonical_name": "DISTRICTCOOLING"
+    },
+    "Site2Cost.ELECTRICITY": {
+      "value": 162.92,
+      "value_type": "float",
+      "canonical_name": "ELECTRICITY"
+    },
+    "Site2Cost.NATURALGAS": {
+      "value": 78.12,
+      "value_type": "float",
+      "canonical_name": "NATURALGAS"
+    },
+    "Site2Cost.LPG": {
+      "value": 184.89,
+      "value_type": "float",
+      "canonical_name": "LPG"
+    },
+    "Site2Cost.OIL": {
+      "value": 141.92,
+      "value_type": "float",
+      "canonical_name": "OIL"
+    },
+    "Site2Cost.BIOMASS": {
+      "value": 212.78,
+      "value_type": "float",
+      "canonical_name": "BIOMASS"
+    },
+    "Site2Cost.DISTRICTHEATING": {
+      "value": 94.98,
+      "value_type": "float",
+      "canonical_name": "DISTRICTHEATING"
+    },
+    "Site2Cost.DISTRICTCOOLING": {
+      "value": 89.58,
+      "value_type": "float",
+      "canonical_name": "DISTRICTCOOLING"
+    }
+  },
+  "tokens": {
+    "AUTOID_PREFIX.MATERIAL": {
+      "value": "MTRL",
+      "value_type": "str",
+      "name": "MATERIAL",
+      "text": "MTRL-",
+      "formats": {
+        "": "MTRL-",
+        "ZONE": "MTRL:ZONE-",
+        "한글:Δ": "MTRL:한글:Δ-",
+        " ": "MTRL: -"
+      }
+    },
+    "AUTOID_PREFIX.SURFACE_CONSTRUCTION": {
+      "value": "CTSF",
+      "value_type": "str",
+      "name": "SURFACE_CONSTRUCTION",
+      "text": "CTSF-",
+      "formats": {
+        "": "CTSF-",
+        "ZONE": "CTSF:ZONE-",
+        "한글:Δ": "CTSF:한글:Δ-",
+        " ": "CTSF: -"
+      }
+    },
+    "AUTOID_PREFIX.FENESTRATION_CONSTRUCTION": {
+      "value": "CTFN",
+      "value_type": "str",
+      "name": "FENESTRATION_CONSTRUCTION",
+      "text": "CTFN-",
+      "formats": {
+        "": "CTFN-",
+        "ZONE": "CTFN:ZONE-",
+        "한글:Δ": "CTFN:한글:Δ-",
+        " ": "CTFN: -"
+      }
+    },
+    "AUTOID_PREFIX.SOURCE_SYSTEM": {
+      "value": "SRCE",
+      "value_type": "str",
+      "name": "SOURCE_SYSTEM",
+      "text": "SRCE-",
+      "formats": {
+        "": "SRCE-",
+        "ZONE": "SRCE:ZONE-",
+        "한글:Δ": "SRCE:한글:Δ-",
+        " ": "SRCE: -"
+      }
+    },
+    "AUTOID_PREFIX.SUPPLY_SYSTEM": {
+      "value": "SUPL",
+      "value_type": "str",
+      "name": "SUPPLY_SYSTEM",
+      "text": "SUPL-",
+      "formats": {
+        "": "SUPL-",
+        "ZONE": "SUPL:ZONE-",
+        "한글:Δ": "SUPL:한글:Δ-",
+        " ": "SUPL: -"
+      }
+    },
+    "AUTOID_PREFIX.HEAT_EXCHANGER": {
+      "value": "ERVT",
+      "value_type": "str",
+      "name": "HEAT_EXCHANGER",
+      "text": "ERVT-",
+      "formats": {
+        "": "ERVT-",
+        "ZONE": "ERVT:ZONE-",
+        "한글:Δ": "ERVT:한글:Δ-",
+        " ": "ERVT: -"
+      }
+    },
+    "AUTOID_PREFIX.PV_PANEL": {
+      "value": "PVPN",
+      "value_type": "str",
+      "name": "PV_PANEL",
+      "text": "PVPN-",
+      "formats": {
+        "": "PVPN-",
+        "ZONE": "PVPN:ZONE-",
+        "한글:Δ": "PVPN:한글:Δ-",
+        " ": "PVPN: -"
+      }
+    },
+    "AUTOID_PREFIX.WIND_TURBINE": {
+      "value": "WDTB",
+      "value_type": "str",
+      "name": "WIND_TURBINE",
+      "text": "WDTB-",
+      "formats": {
+        "": "WDTB-",
+        "ZONE": "WDTB:ZONE-",
+        "한글:Δ": "WDTB:한글:Δ-",
+        " ": "WDTB: -"
+      }
+    },
+    "AUTOID_PREFIX.SURFACE": {
+      "value": "SURF",
+      "value_type": "str",
+      "name": "SURFACE",
+      "text": "SURF-",
+      "formats": {
+        "": "SURF-",
+        "ZONE": "SURF:ZONE-",
+        "한글:Δ": "SURF:한글:Δ-",
+        " ": "SURF: -"
+      }
+    },
+    "AUTOID_PREFIX.FENESTRATION": {
+      "value": "FNST",
+      "value_type": "str",
+      "name": "FENESTRATION",
+      "text": "FNST-",
+      "formats": {
+        "": "FNST-",
+        "ZONE": "FNST:ZONE-",
+        "한글:Δ": "FNST:한글:Δ-",
+        " ": "FNST: -"
+      }
+    },
+    "AUTOID_PREFIX.ZONE": {
+      "value": "ZONE",
+      "value_type": "str",
+      "name": "ZONE",
+      "text": "ZONE-",
+      "formats": {
+        "": "ZONE-",
+        "ZONE": "ZONE:ZONE-",
+        "한글:Δ": "ZONE:한글:Δ-",
+        " ": "ZONE: -"
+      }
+    },
+    "AUTOID_PREFIX.DAY_SCHEDULE": {
+      "value": "DYSC",
+      "value_type": "str",
+      "name": "DAY_SCHEDULE",
+      "text": "DYSC-",
+      "formats": {
+        "": "DYSC-",
+        "ZONE": "DYSC:ZONE-",
+        "한글:Δ": "DYSC:한글:Δ-",
+        " ": "DYSC: -"
+      }
+    },
+    "AUTOID_PREFIX.RULESET": {
+      "value": "RLST",
+      "value_type": "str",
+      "name": "RULESET",
+      "text": "RLST-",
+      "formats": {
+        "": "RLST-",
+        "ZONE": "RLST:ZONE-",
+        "한글:Δ": "RLST:한글:Δ-",
+        " ": "RLST: -"
+      }
+    },
+    "AUTOID_PREFIX.SCHEDULE": {
+      "value": "SCHE",
+      "value_type": "str",
+      "name": "SCHEDULE",
+      "text": "SCHE-",
+      "formats": {
+        "": "SCHE-",
+        "ZONE": "SCHE:ZONE-",
+        "한글:Δ": "SCHE:한글:Δ-",
+        " ": "SCHE: -"
+      }
+    },
+    "AUTOID_PREFIX.PROFILE": {
+      "value": "PRFL",
+      "value_type": "str",
+      "name": "PROFILE",
+      "text": "PRFL-",
+      "formats": {
+        "": "PRFL-",
+        "ZONE": "PRFL:ZONE-",
+        "한글:Δ": "PRFL:한글:Δ-",
+        " ": "PRFL: -"
+      }
+    },
+    "SpecialTag.RESERVED": {
+      "value": "@",
+      "value_type": "str",
+      "name": "RESERVED",
+      "text": "$@$:",
+      "formats": {
+        "": "$@$:",
+        "ZONE": "$@:ZONE$:",
+        "한글:Δ": "$@:한글:Δ$:",
+        " ": "$@: $:"
+      }
+    },
+    "SpecialTag.SPECIAL": {
+      "value": "SPECIAL",
+      "value_type": "str",
+      "name": "SPECIAL",
+      "text": "$SPECIAL$:",
+      "formats": {
+        "": "$SPECIAL$:",
+        "ZONE": "$SPECIAL:ZONE$:",
+        "한글:Δ": "$SPECIAL:한글:Δ$:",
+        " ": "$SPECIAL: $:"
+      }
+    },
+    "SpecialTag.DB": {
+      "value": "FROM_DB",
+      "value_type": "str",
+      "name": "DB",
+      "text": "$FROM_DB$:",
+      "formats": {
+        "": "$FROM_DB$:",
+        "ZONE": "$FROM_DB:ZONE$:",
+        "한글:Δ": "$FROM_DB:한글:Δ$:",
+        " ": "$FROM_DB: $:"
+      }
+    },
+    "SpecialTag.CLONE": {
+      "value": "CLONE_OF",
+      "value_type": "str",
+      "name": "CLONE",
+      "text": "$CLONE_OF$:",
+      "formats": {
+        "": "$CLONE_OF$:",
+        "ZONE": "$CLONE_OF:ZONE$:",
+        "한글:Δ": "$CLONE_OF:한글:Δ$:",
+        " ": "$CLONE_OF: $:"
+      }
+    },
+    "SpecialTag.FLIP": {
+      "value": "REVERSED",
+      "value_type": "str",
+      "name": "FLIP",
+      "text": "$REVERSED$:",
+      "formats": {
+        "": "$REVERSED$:",
+        "ZONE": "$REVERSED:ZONE$:",
+        "한글:Δ": "$REVERSED:한글:Δ$:",
+        " ": "$REVERSED: $:"
+      }
+    },
+    "SpecialTag.COOLROOF": {
+      "value": "FOR_COOLROOF",
+      "value_type": "str",
+      "name": "COOLROOF",
+      "text": "$FOR_COOLROOF$:",
+      "formats": {
+        "": "$FOR_COOLROOF$:",
+        "ZONE": "$FOR_COOLROOF:ZONE$:",
+        "한글:Δ": "$FOR_COOLROOF:한글:Δ$:",
+        " ": "$FOR_COOLROOF: $:"
+      }
+    }
+  }
+}

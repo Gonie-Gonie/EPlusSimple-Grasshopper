@@ -1,5 +1,5 @@
 {
-  "content_sha256": "sha256:89c3f093a1636ac2f0393d1336c3eea22a3d9ed268a6eb6d229dc5d5b61772ea",
+  "content_sha256": "sha256:fe2d1299447b65fa50c5d3816459be5345171e363966baf53697a7196df6a26c",
   "files": [
     {
       "ast_hash": "sha256:797fe39a1c6a9a56cbcfd3fcc2caee29cedc931f3e99c76c3557929d7d319849",
@@ -17,8 +17,8 @@
       "path": "src/epsimple/api.py"
     },
     {
-      "ast_hash": "sha256:fae0e85c303b116b11a43e2b0f8475935e32f35d550b9498317ce6ecd0b0e961",
-      "content_hash": "sha256:ce903fcd9310863516afa5032012bbad900985f32832380cbbf39029ff262f8d",
+      "ast_hash": "sha256:52c5a3b04b6f1e06435a083e1e8c91d6f942d9f0a0b5fc41cd9777d0de896475",
+      "content_hash": "sha256:d029ae47c7b652d44357f6d62b1334ebab35899b3ad3948d12dc74edd26f19fa",
       "path": "src/epsimple/constants.py"
     },
     {
@@ -37,8 +37,8 @@
       "path": "src/epsimple/core/hvac.py"
     },
     {
-      "ast_hash": "sha256:5df11a9a0e41f3944c73e41f03882e7381ffa9658663dafe3fc3c4ae0835dc02",
-      "content_hash": "sha256:081f41be55dbacc76219335b7d416b7046d628b6e541abb28a2f4f88b8289442",
+      "ast_hash": "sha256:0e12ba2a01b14dcbb97dce6108659d66ea476b6f32c840dc99e26a5d04479733",
+      "content_hash": "sha256:f0d63f9109e16f473c84384d06a155841f91c5585f6c6d5fd5965e19568ea3f2",
       "path": "src/epsimple/core/model.py"
     },
     {
@@ -72,8 +72,8 @@
       "path": "src/idragon/common.py"
     },
     {
-      "ast_hash": "sha256:e5058648b6b133cfe46cc34adaf0271c8d6f5781e0ab26d44f358327c31ecac6",
-      "content_hash": "sha256:52e89ee6695290d214276d92765eaa85407901d5b88f17580cf619411dc74464",
+      "ast_hash": "sha256:11c5d285476eb515bf948c51569d28eacb9e6574a20af9de06af280bf2c2d988",
+      "content_hash": "sha256:fb129d00d105db0c9e4d0736640b3186db68d463b7beb4b6f53ba455b7e26326",
       "path": "src/idragon/constants.py"
     },
     {
@@ -128,7 +128,7 @@
     }
   ],
   "schema": "dragons.upstream-public-symbol-inventory.v2",
-  "scope_sha256": "sha256:8b1aea89a89aa754d04e279b962e09cd5b97c5ff6e7562f45502367007397cbd",
+  "scope_sha256": "sha256:a22a7c1180aaaaef9d46c569fa39ada093d03725ffaf66e721384c4f2d17a520",
   "summary": {
     "kind_counts": {
       "class": 159,
@@ -460,12 +460,12 @@
       "symbol_hash": "sha256:cf74d0eb707a3668aa515bdd31d767109337841bcf28f03b96c6e9264d9407a4"
     },
     {
-      "body_hash": "sha256:4dd5aca5b7de68559e0c7229bf8db28cfecf86273f703a967c12e8d91dd7ae79",
+      "body_hash": "sha256:01ac0db222521faa7a45caffa6c1ce07fb56857f073843583f90ec80af1b5dcd",
       "kind": "constant",
       "path": "src/epsimple/constants.py",
       "signature_hash": "sha256:5c9774e81f3886d7a93f4152480e1ed58f8749a486ce411bd4e0830807b1e6e7",
       "symbol": "PackageInfo.VERSION",
-      "symbol_hash": "sha256:0c582375f598426aecf3955e6a328d084dd770a0c4a01ecca0e87dbf780079ca"
+      "symbol_hash": "sha256:9e8b66b37a9b663314e85b46d90a968888fb158a1f2520f69b991f0483d3659d"
     },
     {
       "body_hash": "sha256:643d5437104296e21d906ecb15b2c96ad278f20cfc4af53b12bb6069bd853726",
@@ -3180,12 +3180,12 @@
       "symbol_hash": "sha256:c619ce30ecf674cdfd0fe8aafa6e47dd64a44e2b9dcc6dd817079f65a75e36ba"
     },
     {
-      "body_hash": "sha256:dd97665f6b2f2d137ea6e231b848d405af92d58d6f3d306c44af277f87fb7a32",
+      "body_hash": "sha256:fdd385a514ef929e40c7b2a391a4ad7410fa4b0620d4778d26961dfee7c0a92f",
       "kind": "function",
       "path": "src/epsimple/core/model.py",
       "signature_hash": "sha256:a42366eda169c0da7d82ff37d52c5efd8af8f131bc96546d7c925077ed2036e4",
       "symbol": "GreenRetrofitModel.averaged_exteriorfloor_Uvalue",
-      "symbol_hash": "sha256:0aca9657f9cef91998b9db0542eff940af872f3c5f641fce9c746b70c368c711"
+      "symbol_hash": "sha256:03f9a2cfec27328c82f950d2969bc3d990e88407f02a36190257427891ab359b"
     },
     {
       "body_hash": "sha256:cdd2e539be150f00e8a52d093269f13df3aa95308570993d57f531b1736324df",
@@ -5196,12 +5196,12 @@
       "symbol_hash": "sha256:cf74d0eb707a3668aa515bdd31d767109337841bcf28f03b96c6e9264d9407a4"
     },
     {
-      "body_hash": "sha256:4dd5aca5b7de68559e0c7229bf8db28cfecf86273f703a967c12e8d91dd7ae79",
+      "body_hash": "sha256:01ac0db222521faa7a45caffa6c1ce07fb56857f073843583f90ec80af1b5dcd",
       "kind": "constant",
       "path": "src/idragon/constants.py",
       "signature_hash": "sha256:5c9774e81f3886d7a93f4152480e1ed58f8749a486ce411bd4e0830807b1e6e7",
       "symbol": "PackageInfo.VERSION",
-      "symbol_hash": "sha256:0c582375f598426aecf3955e6a328d084dd770a0c4a01ecca0e87dbf780079ca"
+      "symbol_hash": "sha256:9e8b66b37a9b663314e85b46d90a968888fb158a1f2520f69b991f0483d3659d"
     },
     {
       "body_hash": "sha256:6fc602e0b8b0b1645f60e55ce92377f0bd588d14ad881f17d1946bfddbd659c6",
@@ -10868,5 +10868,5 @@
       "symbol_hash": "sha256:d2d6da05e97ccf6815cd924a3c8e4502fcb9055aa771281f95f609cd11c6eb26"
     }
   ],
-  "upstream_commit": "03183298e7faac30a79c1345e3bbfd1aac295382"
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b"
 }

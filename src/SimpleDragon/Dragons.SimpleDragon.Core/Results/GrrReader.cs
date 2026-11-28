@@ -9,7 +9,7 @@ namespace Dragons.SimpleDragon;
 
 public static class GrrFormat
 {
-    public const string Version = "0.8.1";
+    public const string Version = "0.8.2";
 }
 
 public sealed class GrrReadResult

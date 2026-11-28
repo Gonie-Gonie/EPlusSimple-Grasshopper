@@ -1,5 +1,5 @@
 {
-  "content_sha256": "sha256:ec2abe7c8a6e6f3b2f48deee451e6285850cbbd8f432ff83d736934e823ebca1",
+  "content_sha256": "sha256:f23a7a548ee351ced818a79c0bb60f4af35e615345fc046bc54e1b1952c2e735",
   "decisions": [
     {
       "approval": "approved",
@@ -2565,12 +2565,12 @@
       "upstream_symbol_hash": "sha256:7ea313e286a02d2b5d91dbad013147073955ae7a8d62af949c54743dcf862a70"
     }
   ],
-  "inventory_sha256": "sha256:89c3f093a1636ac2f0393d1336c3eea22a3d9ed268a6eb6d229dc5d5b61772ea",
+  "inventory_sha256": "sha256:fe2d1299447b65fa50c5d3816459be5345171e363966baf53697a7196df6a26c",
   "schema": "dragons.upstream-scope-decisions.v1",
   "summary": {
     "approved_count": 233,
     "decision_count": 233,
     "out_of_scope_count": 233
   },
-  "upstream_commit": "03183298e7faac30a79c1345e3bbfd1aac295382"
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b"
 }

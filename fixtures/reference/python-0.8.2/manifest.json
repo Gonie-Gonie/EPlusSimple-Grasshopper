@@ -1,0 +1,101 @@
+{
+  "schema": "dragons.python-reference.manifest.v1",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "files": [
+    {
+      "path": "ashrae-140-modified-demand.idf",
+      "bytes": 51290,
+      "sha256": "88b6c4e9a609f45948e54f91e8a3bd8c8367c8fc9ccecfd336a0e113193af0b3"
+    },
+    {
+      "path": "ashrae-140-modified-demand.idf-summary.json",
+      "bytes": 1245,
+      "sha256": "130abbf4bb25100e1b9e63929cce6c7af58032486fc0550c6bc662598ba14120"
+    },
+    {
+      "path": "ashrae-140-modified.idf",
+      "bytes": 102606,
+      "sha256": "02cb6acb9e62a0b107d41ffaa7fdc1ed75e3bc1d47b16205122077a1c91e1953"
+    },
+    {
+      "path": "ashrae-140-modified.idf-summary.json",
+      "bytes": 2482,
+      "sha256": "a196ac20f164eb617fec0a8ecea30d75b37901c93085ec05e1c215456fb955c0"
+    },
+    {
+      "path": "ashrae-140-modified.model.json",
+      "bytes": 4580,
+      "sha256": "09c80859506a705dabef56f3c08dd601b5bfe10bb3df9d776706af45ef6df0d2"
+    },
+    {
+      "path": "capacity-boundaries.idd.gz",
+      "bytes": 4100,
+      "sha256": "4c5a7f4ae93ef5fead7a345f6515070028605dd734aae36a423b261aad40163a"
+    },
+    {
+      "path": "database-query-oracle.json",
+      "bytes": 2889407,
+      "sha256": "f50fb7e5e44d6e12b3a35d7849ae93f29d938f8d0ecdd90044589b2bd1c6fff3"
+    },
+    {
+      "path": "day-schedule-metrics-oracle.json",
+      "bytes": 20347,
+      "sha256": "1c1f7609c536990681c8ad9fb7417c3ec24aed91fd8284c29fb2a9bf8f7a8f86"
+    },
+    {
+      "path": "epsimple-constant-values.json",
+      "bytes": 16090,
+      "sha256": "cec8f2ba0fafcdec17e3faa70c7a033dba0785b4945ea6ac461242c78137e957"
+    },
+    {
+      "path": "exterior-floor-average-oracle.json",
+      "bytes": 1552,
+      "sha256": "3e54b4e605267fda2240566f9be15196152d94c1b83944c005d42f13e537c2a8"
+    },
+    {
+      "path": "fenestration-construction-database.json",
+      "bytes": 54144,
+      "sha256": "a69b766d40f622440e87f605db5c0799e4319336783ee55741886168a39f4321"
+    },
+    {
+      "path": "idd-26.2.0.schema.json.gz",
+      "bytes": 602617,
+      "sha256": "e1985a8d73f771753a4fe1b8a34807913d6c5acc6c4c9a00fcbd6393ac0507f7"
+    },
+    {
+      "path": "idf-capacity-oracle.json",
+      "bytes": 2301,
+      "sha256": "b6e9116ce3c9eb55e1b8a0bbd286016224aeaf04b81e795d545139486fd44a30"
+    },
+    {
+      "path": "material-database.json",
+      "bytes": 656,
+      "sha256": "5cde67c45a63c2a42d326b1d50bc971e52e712d78e977a88b388fe51f49e9048"
+    },
+    {
+      "path": "metadata.json",
+      "bytes": 509,
+      "sha256": "52acec6e9ac7cee6690396f878e4a2c96a8cb25e4af3845c40537d414ff5aa0e"
+    },
+    {
+      "path": "profile-database.json",
+      "bytes": 13720,
+      "sha256": "5fefa7f100cd65a29e8a28c1cd5aef78fbc38df099e67d17dd0cfdaf019feb84"
+    },
+    {
+      "path": "schedule-predicates-oracle.json.gz",
+      "bytes": 37208,
+      "sha256": "0ca25cab13be75247648468ceb2c48350c7bbef936e2d306e64b431a80d8450f"
+    },
+    {
+      "path": "surface-construction-database.json",
+      "bytes": 683043,
+      "sha256": "4edbc387e05be73e79213163a6e936150a0821abae7a652ce59641a8ade006e2"
+    },
+    {
+      "path": "usage-profile-schedule-oracle.json",
+      "bytes": 356534,
+      "sha256": "a873d79b3457bb7883270fda067f0d75488a54d1b8e6818a7661b40960f1994c"
+    }
+  ]
+}

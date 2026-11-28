@@ -367,7 +367,7 @@ SimpleDragon 0.2.0
 ### Yak-managed Release Description [VERIFY OR PASTE IF EDITABLE]
 
 ```text
-Reads EPlusSimple 0.8.1 GRMs with resource and system assignments while retaining legacy GRM support. The EnergyPlus 26.2.0 workflow adds ideal-load demand, monthly results and wind generation. Runs on Rhino 7 and Rhino 8.
+Reads EPlusSimple 0.8.2 GRMs with resource and system assignments while retaining legacy GRM support. The EnergyPlus 26.2.0 workflow adds ideal-load demand, monthly results and wind generation. Runs on Rhino 7 and Rhino 8.
 ```
 
 Do not create a second manual release record if the Yak connection has already

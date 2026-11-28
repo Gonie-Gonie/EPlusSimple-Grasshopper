@@ -2,19 +2,19 @@
   "schema": "dragons.upstream-lock.v1",
   "repository": "https://github.com/snu-bslab/EPlusSimple.git",
   "branch": "main",
-  "commit": "03183298e7faac30a79c1345e3bbfd1aac295382",
+  "commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
   "checked_at": "2026-11-28",
   "source_license_declared_in": "citation.cff",
   "source_license": "MIT",
   "modules": {
     "idragon": {
-      "version": "0.8.1",
+      "version": "0.8.2",
       "paths": [
         "src/idragon"
       ]
     },
     "epsimple": {
-      "version": "0.8.1",
+      "version": "0.8.2",
       "paths": [
         "src/epsimple"
       ]

@@ -1,6 +1,6 @@
 # Ported reference data
 
-The CSV files under `data/simple-dragon` are exact copies from the 0.8.1
+The CSV files under `data/simple-dragon` are exact copies from the 0.8.2
 upstream commit in `upstream/main.lock.json`. Their SHA-256 values are
 pinned in `upstream/data-hashes.json` and are verified before reference or
 release tests.

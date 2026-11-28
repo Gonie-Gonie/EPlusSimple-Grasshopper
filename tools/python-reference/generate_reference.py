@@ -543,21 +543,11 @@ def exterior_floor_average(repository: Path, upstream: Path, lock: dict[str, Any
                 is_multifamily_housing=model.is_multifamlily_housing,
             ).get_U()
         east_u = east.construction.get_U()
-        try:
-            public_average = model.averaged_exteriorfloor_Uvalue
-        except AttributeError as error:
-            if construction != "current_regulation" or error.name != "get_U" or error.obj is not CurrentConstruction():
-                raise
-            observation = {"error": type(error).__name__, "message": str(error)}
-        else:
-            if construction == "current_regulation":
-                raise ValueError("Upstream now resolves a CurrentConstruction floor; review its compatibility exception.")
-            observation = {"value": public_average}
         cases.append({
             "west_construction": construction, "west_area": west.area, "east_area": east.area,
             "west_u": west_u, "east_u": east_u,
             "weighted_u": (west.area * west_u + east.area * east_u) / (west.area + east.area),
-            "public_property": observation,
+            "public_property": {"value": model.averaged_exteriorfloor_Uvalue},
         })
     return {
         "schema": "dragons.python-reference.exterior-floor-average.v1", "upstream_commit": lock["commit"],

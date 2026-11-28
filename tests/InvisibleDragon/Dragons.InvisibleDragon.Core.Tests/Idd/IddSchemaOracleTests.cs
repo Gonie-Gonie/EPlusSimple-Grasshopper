@@ -269,7 +269,7 @@ public sealed class IddSchemaOracleTests
             repository,
             "fixtures",
             "reference",
-            "python-0.8.1",
+            "python-0.8.2",
             "idd-26.2.0.schema.json.gz");
     }
 

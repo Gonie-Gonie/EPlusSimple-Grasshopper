@@ -1,4 +1,4 @@
-"""Run pinned Python 0.8.1 compatibility cases with explicit shared inputs."""
+"""Run pinned Python compatibility cases with explicit shared inputs."""
 
 from __future__ import annotations
 
@@ -142,6 +142,7 @@ def run_case(
     upstream_commit: str,
     skip_energyplus: bool,
 ) -> None:
+    from epsimple.constants import PackageInfo
     from epsimple.core import GreenRetrofitModel, GreenRetrofitResult
     from idragon.launcher import run_single
 
@@ -235,7 +236,7 @@ def run_case(
 
     metadata = {
         "schema": "dragons.compatibility-engine-output.v1",
-        "producer": "python-0.8.1",
+        "producer": "python-" + ".".join(map(str, PackageInfo.VERSION)),
         "case_id": case_id,
         "upstream_commit": upstream_commit,
         "inputs": {

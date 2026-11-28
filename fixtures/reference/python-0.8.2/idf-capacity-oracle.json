@@ -1,0 +1,77 @@
+{
+  "schema": "dragons.python-reference.idf-capacity.v1",
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+  "source_path": "src/idragon/idd_capacity_hotfix.py",
+  "source_sha256": "sha256:b4c48bb639cd5ce2cab3e1a32e52a870f191beefc3a64ecba42b2c84e45b1244",
+  "symbol": "check_idf",
+  "symbol_sha256": "sha256:14808d8633f836ef7d35b4bde796b82cbd6c62e86cfdfa6c3922d5aaa88c9449",
+  "official_idd_sha256": "c307d88afba83fba3603c04899b0ec063f7472879d80d5cfa75020202707d55f",
+  "excerpt_sha256": "e28b4906aa5cde196dfa14247d93f140999bf01c5a10dd6392183733d3df1918",
+  "nonextensible_version_error": "Version[0] exceeds named capacity: 1 hidden tail fields; increase startup capacity, or fix a non-extensible object",
+  "cases": [
+    {
+      "profile": "default",
+      "object": "BranchList",
+      "groups": 1200,
+      "fields": 1201,
+      "accepted": true,
+      "error": null
+    },
+    {
+      "profile": "default",
+      "object": "BranchList",
+      "groups": 1201,
+      "fields": 1202,
+      "accepted": false,
+      "error": "BranchList[0] exceeds named capacity: 1 hidden tail fields; increase startup capacity, or fix a non-extensible object"
+    },
+    {
+      "profile": "default",
+      "object": "ZoneHVAC:EquipmentList",
+      "groups": 80,
+      "fields": 482,
+      "accepted": true,
+      "error": null
+    },
+    {
+      "profile": "default",
+      "object": "ZoneHVAC:EquipmentList",
+      "groups": 81,
+      "fields": 488,
+      "accepted": false,
+      "error": "ZoneHVAC:EquipmentList[0] exceeds named capacity: 6 hidden tail fields; increase startup capacity, or fix a non-extensible object"
+    },
+    {
+      "profile": "increased",
+      "object": "BranchList",
+      "groups": 1200,
+      "fields": 1201,
+      "accepted": true,
+      "error": null
+    },
+    {
+      "profile": "increased",
+      "object": "BranchList",
+      "groups": 1201,
+      "fields": 1202,
+      "accepted": true,
+      "error": null
+    },
+    {
+      "profile": "increased",
+      "object": "ZoneHVAC:EquipmentList",
+      "groups": 80,
+      "fields": 482,
+      "accepted": true,
+      "error": null
+    },
+    {
+      "profile": "increased",
+      "object": "ZoneHVAC:EquipmentList",
+      "groups": 81,
+      "fields": 488,
+      "accepted": true,
+      "error": null
+    }
+  ]
+}

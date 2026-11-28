@@ -1,6 +1,6 @@
 # Dragons-Grasshopper
 
-This repository ports the upstream EPlusSimple 0.8.1 project and its IDragon
+This repository ports the upstream EPlusSimple 0.8.2 project and its IDragon
 layer to two independently installable Rhino 7+ / Grasshopper plugins written
 in C#. The public product names in this port are:
 
@@ -129,7 +129,7 @@ command list.
 ## Current status
 
 InvisibleDragon and SimpleDragon share version **0.2.0** for local testing.
-This candidate targets EPlusSimple/IDragon 0.8.1 and EnergyPlus 26.2.0.
+This candidate targets EPlusSimple/IDragon 0.8.2 and EnergyPlus 26.2.0.
 Version 0.1.2 remains the published release. The release checklist covers
 the engineering, Rhino/Grasshopper, package and upstream evidence gates.
 

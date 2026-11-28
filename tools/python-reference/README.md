@@ -5,7 +5,7 @@ locked dependency closure and official EnergyPlus 26.2.0 data files. It checks
 out the exact commit in `upstream/main.lock.json` under
 `temp/reference/upstream/main`, verifies every packaged data and example file
 against that tree, and compares `temp/reference/main-output` with
-`fixtures/reference/python-0.8.1`. Generated IDFs normalize runtime memory
+`fixtures/reference/python-0.8.2`. Generated IDFs normalize runtime memory
 addresses and the manifest includes a SHA-256 for every output.
 
 The SimpleDragon constants oracle reads numeric values, identifier tokens and

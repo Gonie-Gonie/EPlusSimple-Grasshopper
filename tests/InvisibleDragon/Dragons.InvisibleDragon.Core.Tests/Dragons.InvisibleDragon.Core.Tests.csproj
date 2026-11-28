@@ -7,11 +7,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\metadata.json" LogicalName="upstream-metadata.json" />
     <Compile Include="..\..\..\tools\upstream-tracker\csharp\TrustedEvidenceRecorder.cs" Link="TrustedEvidenceRecorder.cs" />
-    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.1\day-schedule-metrics-oracle.json" LogicalName="DayScheduleMetricsOracle.json" />
-    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.1\schedule-predicates-oracle.json.gz" LogicalName="SchedulePredicateOracle.gz" />
-    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.1\idf-capacity-oracle.json" LogicalName="idf-capacity-oracle.json" />
-    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.1\capacity-boundaries.idd.gz" LogicalName="capacity-boundaries.idd.gz" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\day-schedule-metrics-oracle.json" LogicalName="DayScheduleMetricsOracle.json" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\schedule-predicates-oracle.json.gz" LogicalName="SchedulePredicateOracle.gz" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\idf-capacity-oracle.json" LogicalName="idf-capacity-oracle.json" />
+    <EmbeddedResource Include="..\..\..\fixtures\reference\python-0.8.2\capacity-boundaries.idd.gz" LogicalName="capacity-boundaries.idd.gz" />
     <Using Include="Xunit" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" />
     <PackageReference Include="xunit" />

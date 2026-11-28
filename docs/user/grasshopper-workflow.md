@@ -101,7 +101,7 @@ runtime, executes EnergyPlus, and constructs the GRR. Its public outputs are
 only GRR, State, Success, and Diagnostics. The **Calculate Demand** input defaults to true.
 It runs an ideal-loads simulation for the monthly heating and cooling demand
 and a separate simulation with the assigned equipment for energy use. Turn it
-off for an energy-use-only run. The 0.8.1 result includes biomass and district
+off for an energy-use-only run. The 0.8.2 result includes biomass and district
 cooling alongside electricity, natural gas, LPG, oil and district heating.
 
 Let the definition solve once with the Run and Cancel Buttons at their resting
@@ -241,12 +241,12 @@ Open the tracked definitions from the [examples directory](../../examples/README
 Each action Button is saved unpressed, so opening an example does not start a
 simulation or write a file.
 
-## GRM exchange with EPlusSimple 0.8.1
+## GRM exchange with EPlusSimple 0.8.2
 
 For a direct-expansion terminal, wire Heat Pump into DX Indoor Unit. Existing
 Grasshopper definitions keep their component IDs. The retained Geothermal Heat
 Pump and Packaged Air Conditioner components use legacy system groups that the
-0.8.1 Python reader cannot import. Grasshopper can still simulate those models.
+0.8.2 Python reader cannot import. Grasshopper can still simulate those models.
 A GRM loaded in 0.7 format keeps its original layout when saved.
 
 ## Saving and reopening

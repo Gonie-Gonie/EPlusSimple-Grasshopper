@@ -8,7 +8,7 @@ namespace Dragons.SimpleDragon;
 /// </summary>
 public static class GrmFormat
 {
-    public const string Version = "0.8.1";
+    public const string Version = "0.8.2";
 
     private static readonly int[] LegacyVintage = { 1900, 1, 1 };
 

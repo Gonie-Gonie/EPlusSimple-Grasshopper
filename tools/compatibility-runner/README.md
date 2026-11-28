@@ -1,6 +1,6 @@
 # Engineering compatibility runner
 
-`dev.cmd compatibility` runs the pinned Python 0.8.1 implementation and the C# port with the
+`dev.cmd compatibility` runs the pinned Python 0.8.2 implementation and the C# port with the
 same tracked GRM, EPW and companion STAT file, and hash-verified EnergyPlus 26.2.0 runtime.
 Each engine emits authoring IDF, expanded IDF and warnings for both demand and use,
 along with the combined GRR. The reporter performs order-independent

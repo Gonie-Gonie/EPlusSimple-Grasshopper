@@ -40,14 +40,6 @@
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
-    "needs_reverification",
-    "needs_reverification",
-    "equivalent",
-    "equivalent",
-    "equivalent",
-    "equivalent",
-    "equivalent",
-    "equivalent",
     "equivalent",
     "needs_reverification",
     "equivalent",
@@ -73,6 +65,14 @@
     "equivalent",
     "equivalent",
     "equivalent",
+    "needs_reverification",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
+    "equivalent",
     "out_of_scope",
     "equivalent",
     "needs_reverification",
@@ -380,7 +380,7 @@
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
-    "exception",
+    "equivalent",
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
@@ -632,7 +632,7 @@
     "needs_reverification",
     "needs_reverification",
     "needs_reverification",
-    "needs_reverification",
+    "equivalent",
     "needs_reverification",
     "out_of_scope",
     "out_of_scope",
@@ -1342,7 +1342,7 @@
     "needs_reverification",
     "needs_reverification"
   ],
-  "content_sha256": "sha256:f601370e29899e8d80afac92197e59dd32e9c079de32518ebe8cd49f6bec3f08",
+  "content_sha256": "sha256:4fafec1d620c83ac3a0dc729c1ec0bdf0a3e6a269dead7eaa822b079aa982ad1",
   "details": [
     {
       "evidence": [
@@ -1532,6 +1532,13 @@
       ],
       "index": 31,
       "rationale": "The native scalar for ConvectionHeatTransfer.OUT has the same IEEE 754 binary64 bits as the pinned Python enum member's float value, including the value selected by its canonical Python name."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#epsimple-package-info-version"
+      ],
+      "index": 40,
+      "rationale": "The SimpleDragon package reports the upstream version produced by the pinned Python epsimple.PackageInfo.VERSION tuple as a dotted string, and its compatibility identity identifies the same upstream commit."
     },
     {
       "evidence": [
@@ -2179,12 +2186,10 @@
     },
     {
       "evidence": [
-        "upstream/main/compatibility-exceptions.yml#current-regulation-exterior-floor-average",
-        "upstream/main/symbol-evidence.json#epsimple-exterior-floor-average-0aca9657"
+        "upstream/main/symbol-evidence.json#epsimple-exterior-floor-average-03f9a2cf"
       ],
-      "exception_id": "current-regulation-exterior-floor-average",
       "index": 380,
-      "rationale": "On the pinned two-zone Seoul GRM with unequal floor areas, explicit and vintage-regulation controls match the Python average. For a current-regulation floor the Python property raises AttributeError on CurrentConstruction.get_U, while the native result matches independent area weighting of the pinned Python construction U-values."
+      "rationale": "On the pinned two-zone Seoul GRM with unequal floor areas, the native exterior-floor average matches the public Python property and independent area weighting of the pinned Python construction U-values for the explicit, vintage-regulation, and current-regulation cases."
     },
     {
       "evidence": [
@@ -2997,6 +3002,13 @@
       ],
       "index": 618,
       "rationale": "The reviewed call sites use this result only for human summaries/errors (or do not call it at all); engineering tokens for this type are obtained through .value, explicit mapping, or a separately retained writer symbol. Console/display formatting is outside scope."
+    },
+    {
+      "evidence": [
+        "upstream/main/symbol-evidence.json#idragon-package-info-version"
+      ],
+      "index": 632,
+      "rationale": "The InvisibleDragon package reports the upstream version produced by the pinned Python idragon.PackageInfo.VERSION tuple as a dotted string, and its compatibility identity identifies the same upstream commit."
     },
     {
       "evidence": [
@@ -3828,17 +3840,17 @@
     }
   ],
   "entry_order": "public-symbol-inventory.symbols",
-  "inventory_sha256": "sha256:89c3f093a1636ac2f0393d1336c3eea22a3d9ed268a6eb6d229dc5d5b61772ea",
+  "inventory_sha256": "sha256:fe2d1299447b65fa50c5d3816459be5345171e363966baf53697a7196df6a26c",
   "needs_reverification_rationale": "No symbol-level equivalence, verified exception, or out-of-scope evidence is registered.",
   "schema": "dragons.upstream-compatibility-matrix.v1",
   "summary": {
     "classification_counts": {
-      "equivalent": 119,
-      "exception": 2,
-      "needs_reverification": 987,
+      "equivalent": 122,
+      "exception": 1,
+      "needs_reverification": 985,
       "out_of_scope": 233
     },
     "entry_count": 1341
   },
-  "upstream_commit": "03183298e7faac30a79c1345e3bbfd1aac295382"
+  "upstream_commit": "36bdd95bc4cba26ef95848f5c99d910f4646d33b"
 }

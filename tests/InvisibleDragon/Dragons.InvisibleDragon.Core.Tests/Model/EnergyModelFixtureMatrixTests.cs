@@ -46,7 +46,7 @@ public sealed class EnergyModelFixtureMatrixTests
             FindRepositoryRoot(),
             "fixtures",
             "reference",
-            "python-0.8.1",
+            "python-0.8.2",
             "ashrae-140-modified.idf-summary.json");
         using JsonDocument summary = JsonDocument.Parse(File.ReadAllText(fixture));
         JsonElement expected = summary.RootElement.GetProperty("object_counts");

@@ -31,8 +31,8 @@ public sealed record CompatibilityIdentity
     /// </summary>
     public static CompatibilityIdentity Current { get; } = new(
         "snu-bslab/EPlusSimple",
-        "03183298e7faac30a79c1345e3bbfd1aac295382",
-        "0.8.1",
+        "36bdd95bc4cba26ef95848f5c99d910f4646d33b",
+        "0.8.2",
         "26.2.0",
         "4bd7a1f26f");
 

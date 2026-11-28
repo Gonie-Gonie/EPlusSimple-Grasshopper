@@ -21,7 +21,7 @@ the SimpleDragon GHA does not depend on InvisibleDragon Grasshopper types.
 
 ## Upstream and historical baselines
 
-The current target is EPlusSimple/IDragon 0.8.1 at the commit in
+The current target is EPlusSimple/IDragon 0.8.2 at the commit in
 `upstream/main.lock.json`. The 0.7.0 reference remains available with
 `dev.cmd reference -Historical` for regression analysis. Historical names and paths are retained only in
 provenance, symbol maps, fixtures, and compatibility reports. The public
@@ -42,7 +42,7 @@ the EPW runtime-relative path, SHA-256, `LOCATION` header and companion STAT
 file hash (used for wind generation) in
 `fixtures/compatibility/cases.json`; both engines reject changed inputs before model
 generation. The gate also fixes the upstream commit and EnergyPlus executable/IDD/ExpandObjects
-hashes. For every case, the C# writer emits a deterministic GRM that the pinned Python 0.8.1
+hashes. For every case, the C# writer emits a deterministic GRM that the pinned Python 0.8.2
 reader must accept and convert to the same semantic IDF. The gate then compares authoring and
 expanded IDF for both use and demand modes and records path-level GRR numeric errors and warning differences in
 `artifacts/reports/engineering-compatibility.json`.
@@ -99,7 +99,7 @@ that have symbol-level evidence or a reviewed exception.
 
 | In the 0.2.0 engineering scope | Outside the Grasshopper product scope |
 |---|---|
-| GRM 0.8.1 building/resource references and legacy 0.7.0 files | Python package import and function-call syntax |
+| GRM 0.8.2 building/resource references and legacy 0.7.0 files | Python package import and function-call syntax |
 | Pinned construction, profile, climate, and weather data/query results | Excel/GREXCEL input conversion and execution |
 | EPlusSimple-to-IDragon model conversion and deterministic identities | Original Python CLI commands and console formatting |
 | Typed model authoring and deterministic EnergyPlus 26.2 IDF compilation | pandas/DataFrame-linked IDF mutation APIs |
